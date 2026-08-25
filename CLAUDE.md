@@ -1,0 +1,85 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Repository overview
+
+This is Waveshare's official example/support repo for the **ESP32-C6-LCD-0.85** board (ESP32-C6, 0.85" 128×128 ST7735 LCD, Wi-Fi 6 + BT 5 LE, I2S codec, TF card slot, WS2812B RGB LED, two GPIO buttons, battery management). It contains pre-built firmware, Arduino examples, ESP-IDF examples, and hardware schematics — there is no single build for "the repo"; each subfolder under `Example/` is an independent, separately built project.
+
+```
+Example/Arduino/examples/<NN_name>/   # one .ino sketch per example
+Example/Arduino/libraries/            # bundled third-party libs (see caveat below)
+Example/ESP-IDF/<NN_name>/            # one idf.py project per example
+Firmware/                             # pre-built .bin files matching the examples above
+hardware/                             # schematic PDFs
+```
+
+Full docs (pinout, dev-env setup, official flashing walkthrough): https://docs.waveshare.net/ESP32-C6-LCD-0.85 (flashing page: `.../Firmware-Flashing`).
+
+## Board pinout (from `Example/ESP-IDF/01_factory/components/esp_bsp`)
+
+| Function | Pins |
+|---|---|
+| LCD SPI | MOSI=2, SCLK=1, CS=5, DC=3, RST=4, BL=6 |
+| I2C (codec) | SDA=8, SCL=7 |
+| SD card | shares SPI bus (MISO=16, MOSI=2, SCLK=1), CS=17 |
+| I2S codec (ES8311) | MCLK=19, BCLK=20, LRCK=22, DOUT=23, DIN=21, PA_CTRL=15 |
+| WS2812B RGB LED | GPIO 14 |
+| Buttons | BOOT btn=GPIO9, PLUS btn=GPIO18 |
+| Battery ADC | GPIO0 |
+
+## Flashing (device connection)
+
+The board enumerates over native **USB-Serial/JTAG** (chip: ESP32-C6FH8, 8MB flash). To get a COM port to appear:
+1. Hold **BOOT**, plug in (or replug) the USB cable, wait ~1-2s, then release BOOT. This is required if the board isn't already enumerating — it does **not** auto-appear on a plain replug.
+2. Once enumerated (`USB Serial Device (COMxx)` in Device Manager), esptool can talk to it directly; a manual BOOT-hold is generally NOT needed for subsequent flashes since USB-Serial/JTAG supports auto-reset into the bootloader.
+
+Flash with esptool (already covers everything the official "Flash Download Tool" GUI does):
+```sh
+python -m esptool --chip esp32c6 --port COMxx --baud 1152000 write_flash 0x0 <path/to/firmware.bin>
+```
+- Flash address is always `0x0`.
+- For a `merged.bin` produced by `arduino-cli compile` (bootloader+partitions+app combined), flash it the same way at `0x0`.
+- Verify a `.bin`'s target chip before flashing: `python -m esptool --chip esp32c6 image_info <file.bin>` and check `Chip ID: 13 (ESP32-C6)`.
+
+**Known issue**: as of the current checkout, `Firmware/02_button_example.bin`, `03_ws2812b_example.bin`, `04_sd_card_test.bin`, and `05_lvgl_example.bin` are mis-tagged with `Chip ID: 9 (ESP32-S3)` — they were apparently built for the wrong target and will not run correctly on this ESP32-C6 board. Only `01_factory.bin` has the correct C6 chip ID. Don't trust the pre-built `.bin` files blindly; check `image_info` first, or build from the matching `Example/` source instead.
+
+## Building the Arduino examples
+
+Toolchain: `arduino-cli` with the `esp32:esp32` core installed (`arduino-cli core install esp32:esp32`).
+
+Board FQBN and options (from `Example/Arduino/ESP32-C6-LCD-0.85-Arduino-Setting.png`):
+```
+esp32:esp32:esp32c6:CDCOnBoot=cdc,FlashSize=8M,PartitionScheme=default_8MB
+```
+(`USB CDC On Boot: Enabled`, `Flash Size: 8MB`, `Partition Scheme: 8M with spiffs (3MB APP/1.5MB SPIFFS)`, `Upload Speed: 921600`.)
+
+Compile:
+```sh
+arduino-cli compile --fqbn esp32:esp32:esp32c6:CDCOnBoot=cdc,FlashSize=8M,PartitionScheme=default_8MB \
+  Example/Arduino/examples/<NN_name> --output-dir <build_dir>
+```
+Then flash `<build_dir>/<sketch>.ino.merged.bin` at `0x0` as above (or use `arduino-cli upload` directly if the COM port is stable).
+
+**Library caveat**: `Example/Arduino/libraries/GFX_Library_for_Arduino` bundled in this repo is v1.6.0, which does **not** compile against esp32 core 3.3.11 (`spiFrequencyToClockDiv` signature mismatch in `Arduino_ESP32SPIDMA.cpp`). Install the current version from the Library Manager instead and don't pass `--library` pointing at the bundled copy:
+```sh
+arduino-cli lib install "GFX Library for Arduino"
+```
+Other bundled libraries (`FastLED`, `OneButton`, `U8g2`, `lvgl`, `ESP32-audioI2S-master`, `esp32-waveshare-epd`) haven't been verified against the current core and may have the same kind of drift — check compile errors for signature mismatches before assuming the code is wrong.
+
+## Building the ESP-IDF examples
+
+Each `Example/ESP-IDF/<NN_name>/` is a standalone idf.py project (requires ESP-IDF >= 5.1, set up via `idf.py set-target esp32c6` once per project). Standard flow:
+```sh
+cd Example/ESP-IDF/<NN_name>
+idf.py set-target esp32c6
+idf.py build
+idf.py -p COMxx flash monitor
+```
+Dependencies are pulled via the IDF Component Manager — see each project's `main/idf_component.yml` (e.g. `01_factory` pulls `lvgl/lvgl`, `espressif/esp_lvgl_port`, `espressif/esp_codec_dev`, `espressif/button`, `espressif/led_strip`, `teriyakigod/esp_lcd_st7735`).
+
+## Our own SelfTest sketch (not part of the official repo)
+
+`SelfTest/` is a bring-up test we added ourselves, modeled on the test-design conventions (PASS/WARN/FAIL reporting, I2C scan, button idle-state check, LED sweep, SD mount attempt) used by the ESP32-S3-LCD-0.85 BSP in the sibling `esp32_test` repo — hardware details are NOT shared between the two boards, only the methodology. `SelfTest/pins.h` carries the same `[OK]`/`[REF]`/`[DOC]` confidence tagging as that reference project. See `SelfTest/README.md` for the current verification snapshot (5 PASS / 1 WARN / 0 FAIL as of 2026-08-24) and open items (notably: an undocumented I2C device at `0x40`, and battery ADC has no calibrated mV ratio yet). The SD-card SPI pins in the official `bsp_spi.h` were initially suspected of a swap vs. `bsp_display.h` but are bench-confirmed correct as-declared, and 400kHz (not the Arduino SD library's 4MHz default) is the working init frequency — but SD *mount reliability* itself is unresolved flaky (worked once, failed on repeated later attempts across both soft reset and full power-cycle) and reported as WARN, not FAIL. **Do not spend time re-debugging the SD interface unless the user explicitly asks** — this is a deliberate instruction, not an oversight.
+
+`01_factory` is the most complete example and shows the overall architecture other examples follow: a `components/esp_bsp/` BSP layer (`bsp_display`, `bsp_i2c`, `bsp_spi`, `bsp_codec`, `bsp_sdcard`, `bsp_wifi`, `bsp_led`, `bsp_power_manager`) that owns pin config and peripheral init, plus a `components/lvgl_ui/` layer with a tileview-based UI driven by the two buttons (BOOT = next tile, PLUS = prev tile / long-press toggles the WS2812 effect). `app_main` in `main/main.c` wires these together and starts an ES8311 record/playback task triggered by long-pressing BOOT.

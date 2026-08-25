@@ -1,0 +1,19 @@
+# Build artifacts (Arduino CLI, ESP-IDF, PlatformIO)
+build/
+*.merged.bin
+*.elf
+*.map
+
+# ESP-IDF
+managed_components/
+sdkconfig.old
+dependencies.lock
+
+# Arduino CLI
+*.ino.bin
+*.ino.hex
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
