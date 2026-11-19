@@ -16,14 +16,14 @@ This repository provides sample programs, factory firmware, and hardware design 
 ```text
 .
 ├── Example/         # Sample programs for Arduino and ESP-IDF
-├── Firmware/        # Pre-built factory and peripheral test firmware (.bin)
+├── firmware/        # Factory firmware and prebuilt examples
 ├── hardware/        # Hardware schematics (PDF)
 └── assets/          # Images used in the documentation
 ```
 
 ## Getting Started
 
-Pre-built firmware is available in [`Firmware/`](Firmware), including factory, button, WS2812B, SD card, and LVGL examples. Source code for Arduino and ESP-IDF is provided in [`Example/`](Example).
+For factory firmware and flashing instructions, see [`firmware/`](firmware/). Source code for Arduino and ESP-IDF is provided in [`Example/`](Example).
 
 For development environment setup, flashing instructions, pin definitions, and detailed configuration, refer to the [documentation page](https://docs.waveshare.com/ESP32-C6-LCD-0.85).
 
