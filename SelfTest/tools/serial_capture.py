@@ -11,8 +11,8 @@ matches). Raw bytes go to the log file unchanged; a short capture report
 (reset method, drops, byte count) goes to stderr.
 
 Optional: --send "s" writes a command to the board after --send-after seconds
-(used by the canvas screenshot command), and --until stops early once the
-given byte string has been seen.
+and records it in the log as a "[host] sent ..." line; --until stops early
+once the given byte string has been seen.
 """
 import argparse
 import sys
@@ -28,6 +28,7 @@ def open_port(port, until):
             s.port = port
             s.baudrate = 115200
             s.timeout = 0.05
+            s.write_timeout = 1.0  # never block past --seconds if the board stops reading
             # USB-Serial/JTAG resets the chip whenever it sees RTS=1 with DTR=0.
             # macOS raises both lines on open, and pyserial then applies DTR
             # before RTS, so asking for (DTR=0, RTS=0) passes through (0, 1)
@@ -77,8 +78,11 @@ def main():
             if not sent and time.time() - t0 >= a.send_after:
                 try:
                     s.write(a.send.encode())
-                    s.flush()
                     sent = True
+                    # Record what the host sent, so the log alone shows which
+                    # command produced the output that follows.
+                    f.write(f"\n[host] sent {a.send!r} at +{time.time() - t0:.1f}s\n".encode())
+                    f.flush()
                 except (serial.SerialException, OSError):
                     pass
             try:

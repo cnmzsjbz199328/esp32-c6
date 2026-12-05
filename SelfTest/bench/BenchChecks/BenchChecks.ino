@@ -15,7 +15,7 @@
 // board and the host log stay in step:
 //   '4' border   '5' LED order   '6' backlight steps   '7' flush benchmark
 //   '8' heap now 'w' Wi-Fi scan with heap before/after
-//   'f' next LCD SPI clock (27 -> 40 -> 80 MHz) + V7 again + detail pattern
+//   'f' next LCD SPI clock (27 -> 40 MHz requested) + V7 again + detail pattern
 //   'd' detail pattern (colour bars + 1 px checker) at the current clock
 //   'p' LED step mode: one LED lit, PLUS (or 'n') steps 0..7 at the observer's pace
 //   'b' backlight step mode: PLUS (or 'n') steps 100/50/25/0 %, 'q' quits
@@ -52,9 +52,13 @@ Arduino_Canvas *canvas = nullptr;
 
 static CRGB s_leds[RGB_LED_COUNT];
 static bool s_bl_ledc = false;
-// LCD SPI clock. Arduino_ST7735::begin() asks for 27 MHz when given none; 'f'
-// cycles through faster clocks (SPI2 runs off 80 MHz, so 40/80 are exact).
-static const uint32_t kSpiSpeeds[] = {27000000, 40000000, 80000000};
+// LCD SPI clock. Arduino_ST7735::begin() asks for 27 MHz when given none. On
+// the C6 with core 3.3.11 the SPI clock is divided down from the 40 MHz XTAL
+// (APB_CLK_FREQ = 40 MHz) and never rounds up, so a 27 MHz request runs at
+// 20 MHz and 40 MHz is the ceiling: asking for more still gives 40 MHz.
+// (Corrected 2026-12-06 after the P0 acceptance review; an earlier version
+// assumed an 80 MHz source and also listed an 80 MHz step, never tested.)
+static const uint32_t kSpiSpeeds[] = {27000000, 40000000};
 static int s_spi_idx = 0;
 
 // ---- helpers ---------------------------------------------------------------
