@@ -6,7 +6,9 @@
 // BSP's boards/lcd_085/selftest.cpp + interactive_test.cpp in the sibling
 // esp32_test repo. Pin numbers and peripheral details are NOT shared between
 // the two boards -- see pins.h for this board's own, separately sourced pin
-// table and its [OK]/[REF]/[DOC] confidence tags.
+// table and its [OK]/[REF]/[DOC] confidence tags. The Wi-Fi scan and the
+// ES7210 check were added 2026-12-05 after a cross-check against the
+// official schematic and docs.
 //
 // Board settings (Arduino IDE / arduino-cli), matching the official repo's
 // Example/Arduino/ESP32-C6-LCD-0.85-Arduino-Setting.png:
@@ -20,6 +22,7 @@
 #include <SPI.h>
 #include <SD.h>
 #include <FastLED.h>
+#include <WiFi.h>
 
 #include "pins.h"
 
@@ -78,7 +81,7 @@ static void test_display(void) {
 static void test_i2c(void) {
     Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL, I2C_FREQ);
     int found = 0;
-    bool es8311 = false;
+    bool es8311 = false, es7210 = false;
     char list[64] = {0};
     size_t used = 0;
 
@@ -87,15 +90,19 @@ static void test_i2c(void) {
         if (Wire.endTransmission() != 0) continue;
         found++;
         if (addr == ES8311_ADDR) es8311 = true;
+        if (addr == ES7210_ADDR) es7210 = true;
         if (used < sizeof(list) - 6) used += snprintf(list + used, sizeof(list) - used, "%02X ", addr);
     }
 
+    // Both audio chips sit on this bus: ES8311 = speaker DAC, ES7210 = the
+    // only mic capture path (see pins.h). Either one missing breaks audio.
     if (found == 0) {
         report(S_FAIL, "I2C", "no devices (SDA=%d SCL=%d)", PIN_I2C_SDA, PIN_I2C_SCL);
-    } else if (es8311) {
-        report(S_PASS, "I2C", "%s(ES8311 ok)", list);
+    } else if (es8311 && es7210) {
+        report(S_PASS, "I2C", "%s(ES8311+ES7210 ok)", list);
     } else {
-        report(S_WARN, "I2C", "%s(ES8311 @0x%02X missing)", list, ES8311_ADDR);
+        report(S_WARN, "I2C", "%s(%s%s missing)", list,
+               es8311 ? "" : "ES8311@0x18 ", es7210 ? "" : "ES7210@0x40");
     }
 }
 
@@ -167,6 +174,26 @@ static void test_sdcard(void) {
            kMaxAttempts, (unsigned long)PIN_SD_INIT_FREQ_HZ, PIN_SD_SCLK, PIN_SD_MOSI, PIN_SD_MISO, PIN_SD_CS);
 }
 
+// Radio liveness: one 2.4GHz scan exercises the RF front end + chip antenna
+// that Wi-Fi 6, BLE 5 and 802.15.4 all share on the C6. A scan error is a
+// FAIL; zero networks is only a WARN, since the room may have none in range.
+static void test_wifi(void) {
+    WiFi.mode(WIFI_STA);
+    WiFi.disconnect();
+    const int n = WiFi.scanNetworks();
+    if (n < 0) {
+        report(S_FAIL, "WiFi", "scan error %d", n);
+    } else if (n == 0) {
+        report(S_WARN, "WiFi", "scan ok, 0 networks seen");
+    } else {
+        int best = -127;
+        for (int i = 0; i < n; i++) best = max(best, (int)WiFi.RSSI(i));
+        report(S_PASS, "WiFi", "%d networks, best %d dBm", n, best);
+    }
+    WiFi.scanDelete();
+    WiFi.mode(WIFI_OFF);
+}
+
 static void test_battery(void) {
     const int raw = analogRead(PIN_BAT_ADC);
     // No bench-calibrated mV ratio for this board yet -- report raw ADC only.
@@ -215,6 +242,7 @@ void setup(void) {
     test_i2c();
     test_buttons_idle();
     test_sdcard();
+    test_wifi();
     test_battery();
     test_led(); // last: takes ~1.5s and repaints nothing on-screen while running
 

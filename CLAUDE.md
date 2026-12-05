@@ -16,17 +16,19 @@ hardware/                             # schematic PDFs
 
 Full docs (pinout, dev-env setup, official flashing walkthrough): https://docs.waveshare.net/ESP32-C6-LCD-0.85 (flashing page: `.../Firmware-Flashing`).
 
-## Board pinout (from `Example/ESP-IDF/01_factory/components/esp_bsp`)
+## Board pinout (from `Example/ESP-IDF/01_factory/components/esp_bsp`, cross-checked 2026-12-05 against the schematic's GPIO table)
 
 | Function | Pins |
 |---|---|
-| LCD SPI | MOSI=2, SCLK=1, CS=5, DC=3, RST=4, BL=6 |
-| I2C (codec) | SDA=8, SCL=7 |
-| SD card | shares SPI bus (MISO=16, MOSI=2, SCLK=1), CS=17 |
-| I2S codec (ES8311) | MCLK=19, BCLK=20, LRCK=22, DOUT=23, DIN=21, PA_CTRL=15 |
-| WS2812B RGB LED | GPIO 14 |
-| Buttons | BOOT btn=GPIO9, PLUS btn=GPIO18 |
-| Battery ADC | GPIO0 |
+| LCD SPI (ST7735, SPI2) | MOSI=2, SCLK=1, CS=5, DC=3, RST=4, BL=6 (active HIGH) |
+| I2C (both audio chips) | SDA=8, SCL=7; ES8311 @0x18, ES7210 @0x40 |
+| SD card | shares the one SPI2 bus with the LCD (MISO=16, MOSI=2, SCLK=1), CS=17 |
+| I2S | MCLK=19, BCLK=20, LRCK=22, DOUT=23 (→ES8311 DAC), DIN=21 (←ES7210 mic ADC, TDM); PA_CTRL=15 (NS4150B) |
+| WS2812B RGB LED | GPIO 14 (8 LEDs, ring) |
+| Buttons | BOOT btn=GPIO9, PLUS btn=GPIO18; PWR button is a hardware power latch with no GPIO |
+| Battery ADC | GPIO0 (charger STAT is not routed to a GPIO) |
+
+Note: the `bsp_display.h` MOSI/SCLK macros are swapped, but they are dead code; the bus is set up from `bsp_spi.h`. GPIO16/17 double as UART0 TX/RX on the exposed pads. The docs' `SD_MMC` example snippet is copied from another board (the C6 has no SDMMC host).
 
 ## Flashing (device connection)
 
@@ -69,7 +71,7 @@ Other bundled libraries (`FastLED`, `OneButton`, `U8g2`, `lvgl`, `ESP32-audioI2S
 
 ## Building the ESP-IDF examples
 
-Each `Example/ESP-IDF/<NN_name>/` is a standalone idf.py project (requires ESP-IDF >= 5.1, set up via `idf.py set-target esp32c6` once per project). Standard flow:
+Each `Example/ESP-IDF/<NN_name>/` is a standalone idf.py project (the official docs require ESP-IDF >= 5.5.0, set up via `idf.py set-target esp32c6` once per project). Standard flow:
 ```sh
 cd Example/ESP-IDF/<NN_name>
 idf.py set-target esp32c6
@@ -80,6 +82,6 @@ Dependencies are pulled via the IDF Component Manager — see each project's `ma
 
 ## Our own SelfTest sketch (not part of the official repo)
 
-`SelfTest/` is a bring-up test we added ourselves, modeled on the test-design conventions (PASS/WARN/FAIL reporting, I2C scan, button idle-state check, LED sweep, SD mount attempt) used by the ESP32-S3-LCD-0.85 BSP in the sibling `esp32_test` repo — hardware details are NOT shared between the two boards, only the methodology. `SelfTest/pins.h` carries the same `[OK]`/`[REF]`/`[DOC]` confidence tagging as that reference project. See `SelfTest/README.md` for the current verification snapshot (5 PASS / 1 WARN / 0 FAIL as of 2026-08-24) and open items (notably: an undocumented I2C device at `0x40`, and battery ADC has no calibrated mV ratio yet). The SD-card SPI pins in the official `bsp_spi.h` were initially suspected of a swap vs. `bsp_display.h` but are bench-confirmed correct as-declared, and 400kHz (not the Arduino SD library's 4MHz default) is the working init frequency — but SD *mount reliability* itself is unresolved flaky (worked once, failed on repeated later attempts across both soft reset and full power-cycle) and reported as WARN, not FAIL. **Do not spend time re-debugging the SD interface unless the user explicitly asks** — this is a deliberate instruction, not an oversight.
+`SelfTest/` is a bring-up test we added ourselves, modeled on the test-design conventions (PASS/WARN/FAIL reporting, I2C scan, button idle-state check, LED sweep, SD mount attempt) used by the ESP32-S3-LCD-0.85 BSP in the sibling `esp32_test` repo — hardware details are NOT shared between the two boards, only the methodology. `SelfTest/pins.h` carries the same `[OK]`/`[REF]`/`[DOC]` confidence tagging as that reference project. See `SelfTest/README.md` for the current verification snapshot (5 PASS / 1 WARN / 0 FAIL as of 2026-08-24) and open items (notably: battery ADC has no calibrated mV ratio yet, and a 2026-12-05 finding that `test_sdcard()`'s local `SPIClass` detaches the shared SPI2 pins when it goes out of scope, which likely leaves the LCD dead for later tests; the `0x40` I2C device is resolved as the ES7210 mic ADC). The SD-card SPI pins in the official `bsp_spi.h` were initially suspected of a swap vs. `bsp_display.h` but are bench-confirmed correct as-declared, and 400kHz (not the Arduino SD library's 4MHz default) is the working init frequency — but SD *mount reliability* itself is unresolved flaky (worked once, failed on repeated later attempts across both soft reset and full power-cycle) and reported as WARN, not FAIL. **Do not spend time re-debugging the SD interface unless the user explicitly asks** — this is a deliberate instruction, not an oversight.
 
 `01_factory` is the most complete example and shows the overall architecture other examples follow: a `components/esp_bsp/` BSP layer (`bsp_display`, `bsp_i2c`, `bsp_spi`, `bsp_codec`, `bsp_sdcard`, `bsp_wifi`, `bsp_led`, `bsp_power_manager`) that owns pin config and peripheral init, plus a `components/lvgl_ui/` layer with a tileview-based UI driven by the two buttons (BOOT = next tile, PLUS = prev tile / long-press toggles the WS2812 effect). `app_main` in `main/main.c` wires these together and starts an ES8311 record/playback task triggered by long-pressing BOOT.
