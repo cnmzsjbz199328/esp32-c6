@@ -10,7 +10,7 @@ This is Waveshare's official example/support repo for the **ESP32-C6-LCD-0.85** 
 Example/Arduino/examples/<NN_name>/   # one .ino sketch per example
 Example/Arduino/libraries/            # bundled third-party libs (see caveat below)
 Example/ESP-IDF/<NN_name>/            # one idf.py project per example
-Firmware/                             # pre-built .bin files matching the examples above
+firmware/                             # factory image + legacy example .bin files (renamed from Firmware/ upstream)
 hardware/                             # schematic PDFs
 ```
 
@@ -44,7 +44,7 @@ python -m esptool --chip esp32c6 --port COMxx --baud 1152000 write_flash 0x0 <pa
 - For a `merged.bin` produced by `arduino-cli compile` (bootloader+partitions+app combined), flash it the same way at `0x0`.
 - Verify a `.bin`'s target chip before flashing: `python -m esptool --chip esp32c6 image_info <file.bin>` and check `Chip ID: 13 (ESP32-C6)`.
 
-**Known issue**: as of the current checkout, `Firmware/02_button_example.bin`, `03_ws2812b_example.bin`, `04_sd_card_test.bin`, and `05_lvgl_example.bin` are mis-tagged with `Chip ID: 9 (ESP32-S3)` — they were apparently built for the wrong target and will not run correctly on this ESP32-C6 board. Only `01_factory.bin` has the correct C6 chip ID. Don't trust the pre-built `.bin` files blindly; check `image_info` first, or build from the matching `Example/` source instead.
+**Known issue**: `firmware/examples/02_button_example.bin`, `03_ws2812b_example.bin`, `04_sd_card_test.bin`, and `05_lvgl_example.bin` are tagged `Chip ID: 9 (ESP32-S3)` — upstream's own `firmware/README.md` says they are identical to the ESP32-S3-LCD-0.85 binaries, so they will not run on this ESP32-C6 board. Only `firmware/ESP32-C6-LCD-0.85_FactoryOnly_20260507.bin` has the C6 chip ID (`Chip ID: 13`); it is a byte-identical rename of the old `Firmware/01_factory.bin` (upstream `b73e562`, merged 2026-12-06). Don't trust the pre-built `.bin` files blindly; check `image-info` first, or build from the matching `Example/` source instead.
 
 ## Building the Arduino examples
 

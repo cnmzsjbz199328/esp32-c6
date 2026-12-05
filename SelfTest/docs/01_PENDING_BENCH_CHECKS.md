@@ -47,7 +47,7 @@
 | O1 | **SPI2 总线的归属** | ✅ 你已明确同意（2026-12-05）。项目规则是没有你的明确要求不再调试 SD，这次只改总线归属 | **已写进代码（2026-12-05），V3 真机确认有效（E2，2026-12-06）**：`setup()` 一开始调用 `spi_bus_begin()`，先把 LCD 和 SD 的 CS 都拉高，再用 SCLK=1、MISO=16、MOSI=2 启动全局 `SPI`。LCD（`Arduino_HWSPI`，共享模式，每次写入单独开一个 transaction）和 `SD.begin(PIN_SD_CS, SPI, 400000)` 都用这个对象；删掉了局部的 `SPIClass`。`pins.h` 新增 `PIN_SPI_*`，并用 `static_assert` 保证 LCD 和 SD 的 SCLK/MOSI 是同一组引脚 | 做法和官方 BSP 一致：`bsp_spi.c` 先初始化总线，LCD 和 SD 作为两个设备挂上去。核对过 core 3.3.11 源码：`SPIClass::begin()` 在总线已启动时直接返回，`SD.end()` 不会调用 `SPI.end()`。挂载逻辑（5 次、400 kHz）没动 |
 | O2 | LCD 测试太弱 | O1 ✅ | 测试图案改为"边框 + 色条"，在屏幕上让人确认，不再只比较 `width()`/`height()` | 并入 02 号文档里的 LCD 详情卡 |
 | O3 | 音频数据通路（I2S）没有测试 | V1 ✅ | 可以复用 `../esp32-c6-hub/spikes/es7210_bringup` 的经验（那边已在真机上验证过 ES7210 双通道采集）。先做麦克风电平条，再做喇叭提示音（PA_CTRL=GPIO15） | 放到 02 号文档的 Phase 3 |
-| O4 | 合并上游 `b73e562` | 无 | 先 `git fetch upstream`，再 merge。注意上游把 `Firmware/` 改名成了 `firmware/`，CLAUDE.md 和 README 里的路径要跟着改 | 新增了官方 C6 出厂固件 `ESP32-C6-LCD-0.85_FactoryOnly_20260507.bin` |
+| O4 | 合并上游 `b73e562` | 无 | **已完成（2026-12-06）**：添加远程 `upstream`（`waveshareteam/ESP32-C6-LCD-0.85`），`git merge --no-ff upstream/main`，无冲突。CLAUDE.md、`SelfTest/README.md` 里的 `Firmware/` 路径已改成 `firmware/`；macOS 不区分大小写，合并后确认磁盘上的目录名也是小写 | **更正**：所谓「新增」的 `ESP32-C6-LCD-0.85_FactoryOnly_20260507.bin` 其实是 `Firmware/01_factory.bin` 的原样改名（git `R100`，`Chip ID: 13`），不是新固件。`firmware/examples/` 下 4 个 bin 仍是 `Chip ID: 9 (ESP32-S3)` |
 | O5 | 图形化 UI | V3 ✅、V5 ✅、V7 ✅、V8 ✅ | 见 `02_UI_REDESIGN_PLAN.md` | 界面语言已定为英文（D1）。LCD SPI 用 40 MHz（V7），LED 映射 `(k+2)%8`（V5） |
 
 ## 4. 已知但暂不处理（保持原样）
