@@ -10,6 +10,8 @@ arduino-cli compile --fqbn esp32:esp32:esp32c6:CDCOnBoot=cdc,FlashSize=8M,Partit
 python -m esptool --chip esp32c6 --port COMxx --baud 1152000 write_flash 0x0 <build_dir>/SelfTest.ino.merged.bin
 ```
 
+`COMxx` is the Windows name; on macOS the port is `/dev/cu.usbmodem*`. On macOS, `tools/setup_toolchain.sh` installs the pinned toolchain once and `tools/bench_baseline.sh` does compile → Chip ID check → flash → time-limited serial capture in one go (see `docs/01_PENDING_BENCH_CHECKS.md` §1).
+
 Requires the Library Manager versions of `GFX Library for Arduino` and `FastLED` (not the ones bundled under `Example/Arduino/libraries/` — see `../CLAUDE.md`).
 
 Results print over serial (115200 baud) on boot and also paint a PASS/WARN/FAIL list on the LCD. `loop()` then just logs BOOT/PLUS button press/release edges to serial, for a live continuity check.
@@ -26,9 +28,11 @@ Results print over serial (115200 baud) on boot and also paint a PASS/WARN/FAIL 
 | Battery ADC (GPIO0) | INFO only | Raw ADC ~1403-1405 (12-bit). No bench-calibrated mV conversion ratio exists yet for this board (the S3 board's `×3.0` ratio is not known to apply here) — treat as a relative/liveness signal only, not a real voltage. **Deliberately not being pursued — see open items.** |
 | WS2812B LED ×8 (GPIO14) | PASS | Sweep + RGB flood ran without error; color/order needs eyeballing against the physical board (FastLED reported using its `PARLIO` driver backend on this chip) |
 
-| Wi-Fi scan | *not bench-run yet* | Added 2026-12-05 and compile-checked only (esp32 core 3.3.11). It runs one 2.4 GHz scan to prove the RF front end and chip antenna work; Wi-Fi 6, BLE 5 and 802.15.4 all share them. Result: FAIL on a scan error, WARN on 0 networks, PASS otherwise. |
+| Wi-Fi scan | PASS (2026-12-06) | Added 2026-12-05; bench-run 2026-12-06: `4 networks, best -51 dBm`. It runs one 2.4 GHz scan to prove the RF front end and chip antenna work; Wi-Fi 6, BLE 5 and 802.15.4 all share them. Result: FAIL on a scan error, WARN on 0 networks, PASS otherwise. |
 
 **Summary: 5 PASS, 1 WARN (SD, flaky), 0 FAIL** (the 2026-08-24 run, before the Wi-Fi test existed).
+
+**2026-12-06 re-run (after O1, core 3.3.11, macOS host): 6 PASS, 1 WARN (SD), 0 FAIL.** I2C `18 40 (ES8311+ES7210 ok)`, Wi-Fi `4 networks, best -51 dBm`, all eight rows plus the summary line visible on the LCD (V3). Full bench results for V1–V9 (LCD offsets, LED ring orientation, backlight PWM, flush timing, heap) are in [`docs/01_PENDING_BENCH_CHECKS.md`](docs/01_PENDING_BENCH_CHECKS.md) §2/§5; raw serial logs are under `logs/`.
 
 ## Cross-check against the official docs and schematic (2026-12-05)
 
@@ -67,7 +71,7 @@ Bench checks still waiting on hardware, and the optimizations that depend on the
 
 - **LCD test is a weak check**: `SelfTest.ino`'s LCD test (around line 74) only asserts `gfx->width() == LCD_W && gfx->height() == LCD_H` — that's an object property fixed at construction time, true regardless of whether the physical SPI wiring is actually correct. It did not catch the `PIN_LCD_MOSI`/`PIN_LCD_SCLK` transposition in `pins.h` (found and fixed 2026-08-25). Any future LCD-related PASS from this specific test should be read with that caveat unless separately eyeballed on the physical screen.
 - **I2C device at 0x40**: resolved. It's the ES7210 mic ADC (`U6` on the schematic), and the official `01_factory` firmware uses it as the only capture path; see the corrected I2C row above.
-- **SPI2 bus ownership (found 2026-12-05; fixed in code the same day with the user's explicit approval; compile-only, E1, awaiting bench check V3)**:
+- **SPI2 bus ownership (found 2026-12-05; fixed in code the same day with the user's explicit approval; bench-confirmed by V3 on 2026-12-06, E2)**:
   - *The bug.* `test_sdcard()` used to create a second, local `SPIClass sdSPI(FSPI)` on the controller the LCD was already using; the C6 has only one general-purpose SPI. When the function returned, that object's destructor called `end()`, which detaches GPIO1/2/16 (core 3.3.11, `SPI.cpp`). So the LCD probably stopped updating for the tests after the SD test.
   - *The fix.* `spi_bus_begin()` now brings the bus up once at the start of `setup()` (SCLK 1, MISO 16, MOSI 2), with both CS lines driven HIGH first. The LCD and `SD.begin(PIN_SD_CS, SPI, ...)` share the global `SPI` object, which is how the official BSP's `bsp_spi.c` does it. The SD mount logic itself (5 attempts at 400 kHz) is unchanged.
   - *Rule.* Never create a second `SPIClass` on FSPI and never call `SPI.end()`.

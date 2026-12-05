@@ -1,0 +1,19 @@
+[V5] lighting LED 0..7 one at a time, 1.5 s each, two rounds
+[V5] LED 0 on
+[V5] LED 1 on
+[V5] LED 2 on
+[V5] LED 3 on
+[V5] LED 4 on
+[V5] LED 5 on
+[V5] LED 6 on
+[V5] LED 7 on
+[V5] LED 0 on
+[V5] LED 1 on
+[V5] LED 2 on
+[V5] LED 3 on
+[V5] LED 4 on
+[V5] LED 5 on
+[V5] LED 6 on
+[V5] LED 7 on
+[V5] holding LED0=RED LED1=GREEN LED2=BLUE
+[READY]

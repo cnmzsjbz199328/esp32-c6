@@ -1,0 +1,27 @@
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4201b3a4
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40875730,len:0x1278
+load:0x4086b910,len:0xc58
+load:0x4086e610,len:0x31c0
+entry 0x4086b910
+
+=== BenchChecks V4-V8 ===
+[V8] boot                   free=366956  max_alloc=344052  min_free=361968
+[V6] backlight 100%  duty=1023/1023  @5000 Hz
+[V8] after gfx begin        free=366512  max_alloc=344052  min_free=361912
+[V8] after FastLED          free=363284  max_alloc=344052  min_free=361912
+[V8] after canvas alloc     free=330400  max_alloc=311284  min_free=330400
+[V7] flush 128x128 RGB565 (32768 B) x100: mean=15.89 ms  min=15.88  max=15.96  -> 62.9 FPS max
+[V7] SPI clock: Arduino_ST7735 default (27 MHz requested), CPU 160 MHz
+[V8] before Wi-Fi scan      free=330136  max_alloc=311284  min_free=330024
+[V8] after scan, Wi-Fi on   free=276728  max_alloc=258036  min_free=274292
+[V8] scan result: 5 networks
+[V8] after WIFI_OFF         free=312212  max_alloc=262132  min_free=274292
+[V8] end of setup           free=312212  max_alloc=262132  min_free=274292
+[V4] border shown: top=RED right=GREEN bottom=BLUE left=YELLOW, white frame at inset 3
+[cmd] 4=border 5=LED order 6=backlight 7=flush bench 8=heap w=Wi-Fi scan+heap h=help
+[READY]

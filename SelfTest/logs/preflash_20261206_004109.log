@@ -1,0 +1,16 @@
+ESP-ROM:esp32c6-20220919
+BuiESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x408060e6
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40875730,len:0x1278
+load:0x4086b910,len:0xc58
+load:0x4086e610,len:0x31c0
+entry 0x4086b910
+
+=== esp32-c6-hub shell: Gate 1 Phase 2+3 ===
+[ECP] advertising name=ECO-esp32c6_lcd085-04A6B0 service=7e0d0001-7b83-4b74-9d5c-6b5851120001
+[ble] ecp_ble_begin() OK
+[setup] complete
