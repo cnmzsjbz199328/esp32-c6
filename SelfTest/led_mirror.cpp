@@ -35,7 +35,7 @@ void begin() {
     FastLED.addLeds<WS2812B, PIN_RGB_LED, GRB>(s_leds, RGB_LED_COUNT);
     FastLED.setBrightness(255);  // scaling is done per colour from the theme
     FastLED.clear(true);
-    memset(s_shown, 0, sizeof(s_shown));
+    fill_solid(s_shown, RGB_LED_COUNT, CRGB(0, 0, 0));
 }
 
 void sweep_selftest() {
@@ -53,7 +53,7 @@ void sweep_selftest() {
     }
     fill_solid(s_leds, RGB_LED_COUNT, CRGB(0, 0, 0));
     FastLED.show();
-    memset(s_shown, 0, sizeof(s_shown));
+    fill_solid(s_shown, RGB_LED_COUNT, CRGB(0, 0, 0));
 }
 
 void set_mode(Mode m) { s_mode = m; }
@@ -117,9 +117,11 @@ void update(const st::Model &m, uint32_t now_ms) {
         case Mode::Blue: fill_solid(s_leds, RGB_LED_COUNT, from_token(theme::kPrimary888, theme::kLedFocus)); break;
         default: break;
     }
-    if (memcmp(s_leds, s_shown, sizeof(s_leds)) != 0) {
+    bool changed = false;
+    for (int i = 0; i < RGB_LED_COUNT; i++) changed |= (s_leds[i] != s_shown[i]);
+    if (changed) {
         FastLED.show();
-        memcpy(s_shown, s_leds, sizeof(s_leds));
+        for (int i = 0; i < RGB_LED_COUNT; i++) s_shown[i] = s_leds[i];
     }
 }
 

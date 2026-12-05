@@ -17,7 +17,8 @@
 // action, PLUS long = back (on Overview: run all tests again).
 // Serial (115200): n p e b = the same four events, 0-7 = open card k,
 // o = back to Overview (never reruns), s = screenshot, r = rerun,
-// t = device smoke test, u = UI timing + heap, h = help.
+// t = device smoke test, u = UI timing + heap, d = dim now, h = help.
+// After 60 s idle the backlight dims to 25 %; the next key press only wakes.
 //
 // Board settings (Arduino IDE / arduino-cli), matching the official repo's
 // Example/Arduino/ESP32-C6-LCD-0.85-Arduino-Setting.png:
@@ -236,9 +237,16 @@ static bool card_tick(uint32_t now) {
 
 // ---- events ----------------------------------------------------------------------
 
+// A rerun waits until both keys are up: PLUS long fires while PLUS is still
+// held, and the Keys test (4th) would otherwise read it as stuck (P1 review).
+static bool g_rerun_pending = false;
+
 static void handle_action(st::Action a) {
     switch (a) {
-        case st::Action::RerunAll: run_all_tests(); break;
+        case st::Action::RerunAll:
+            g_rerun_pending = true;
+            Serial.println("[UI] rerun when keys are released");
+            break;
         case st::Action::OverviewShown:
             Serial.printf("[UI] overview, focus %s\n", hw::ui_name(g_model.focus));
             break;
@@ -259,20 +267,77 @@ static void handle_event(st::Event e, uint32_t now) { handle_action(st::on_event
 
 static bool smoke_running();
 
+// ---- idle dim (P4) -----------------------------------------------------------------------
+// After 60 s without input the backlight drops to 25 % (a V6-verified level).
+// While dimmed, the first key press only wakes the screen and is otherwise
+// swallowed, so a press meant to "see the screen" never changes it
+// (pattern from desk-buddy's power service). Serial input also wakes.
+static constexpr uint32_t kIdleDimMs = 60000;
+static constexpr int kIdleDimPercent = 25;
+static uint32_t g_last_input_ms = 0;
+static bool g_dimmed = false;
+static int g_pre_dim_percent = 100;
+
+static void note_input(uint32_t now) { g_last_input_ms = now; }
+
+static bool wake(uint32_t now) {
+    note_input(now);
+    if (!g_dimmed) return false;
+    g_dimmed = false;
+    hw::backlight_set(g_pre_dim_percent);
+    Serial.printf("[UI] wake: backlight %d%%\n", g_pre_dim_percent);
+    return true;
+}
+
+static void dim_now(uint32_t now, const char *why) {
+    if (g_dimmed || hw::g_data.bl_percent <= kIdleDimPercent) return;
+    g_pre_dim_percent = hw::g_data.bl_percent;
+    hw::backlight_set(kIdleDimPercent);
+    g_dimmed = true;
+    Serial.printf("[UI] %s after %lu ms: backlight %d%% -> %d%%\n", why, (unsigned long)(now - g_last_input_ms),
+                  g_pre_dim_percent, kIdleDimPercent);
+}
+
+static void idle_tick(uint32_t now) {
+    const ui::CardState &c = ui::g_card;
+    // Things that are "busy" count as activity: tests, scripted runs, a
+    // running rescan, the keys test.
+    if (g_model.page == st::Page::Scan || smoke_running() || c.wifi_rescanning || c.keys_test) {
+        if (!g_dimmed) note_input(now);
+        return;
+    }
+    if (!g_dimmed && now - g_last_input_ms >= kIdleDimMs) dim_now(now, "idle");
+}
+
 static void poll_keys(uint32_t now) {
-    struct K { input::ButtonLogic *b; input::Key key; uint8_t pin; const char *name; bool was; uint32_t down_ms; };
-    static K keys[2] = {{&g_boot, input::Key::Boot, PIN_BTN_BOOT, "BOOT", false, 0},
-                        {&g_plus, input::Key::Plus, PIN_BTN_PLUS, "PLUS", false, 0}};
+    struct K {
+        input::ButtonLogic *b;
+        input::Key key;
+        uint8_t pin;
+        const char *name;
+        bool was;
+        uint32_t down_ms;
+        bool swallow;  // this press only woke the screen
+    };
+    static K keys[2] = {{&g_boot, input::Key::Boot, PIN_BTN_BOOT, "BOOT", false, 0, false},
+                        {&g_plus, input::Key::Plus, PIN_BTN_PLUS, "PLUS", false, 0, false}};
     ui::CardState &c = ui::g_card;
     // Keys card test mode: the buttons are only displayed, never navigate,
     // which resolves "the keys both navigate and are under test" (02 s.5.3).
     const bool keys_test = c.keys_test && g_model.page == st::Page::Detail && g_model.focus == hw::kKeys;
     for (K &k : keys) {
         const input::Gesture g = k.b->update(digitalRead(k.pin) == LOW, now);
+        bool swallow = k.swallow;
         if (k.b->pressed() != k.was) {  // debounced edges, as the old monitor printed
             k.was = k.b->pressed();
             Serial.printf("Btn %s %s\n", k.name, k.was ? "DOWN" : "UP");
-            if (keys_test) {
+            if (k.was) {
+                if (wake(now)) swallow = k.swallow = true;
+            } else {
+                note_input(now);
+                k.swallow = false;  // the gesture of this release (if any) is still swallowed
+            }
+            if (keys_test && !swallow) {
                 const bool boot = k.key == input::Key::Boot;
                 (boot ? c.boot_down : c.plus_down) = k.was;
                 if (k.was) {
@@ -286,9 +351,12 @@ static void poll_keys(uint32_t now) {
             }
         }
         if (g != input::Gesture::None) {
-            const bool ignore = smoke_running() || keys_test;
+            const bool ignore = smoke_running() || keys_test || swallow;
             Serial.printf("[key] %s %s%s\n", k.name, g == input::Gesture::Click ? "click" : "long",
-                          smoke_running() ? " (ignored: smoke test running)" : keys_test ? " (keys test mode)" : "");
+                          swallow           ? " (wake only)"
+                          : smoke_running() ? " (ignored: smoke test running)"
+                          : keys_test       ? " (keys test mode)"
+                                            : "");
             if (!ignore) handle_event(input::to_event(k.key, g), now);
         }
     }
@@ -378,13 +446,15 @@ static void smoke_step(uint32_t now) {
 
 static void help() {
     Serial.println("[cmd] n=next p=prev e=enter b=back 0-7=open card o=overview s=screenshot r=rerun "
-                   "t=smoke test u=UI timing+heap h=help");
+                   "t=smoke test u=UI timing+heap d=dim now h=help");
 }
 
 static void handle_serial(uint32_t now) {
     while (Serial.available()) {
         const int c = Serial.read();
+        if (c != 'd' && c != 's' && c != 'u') wake(now);  // serial input wakes, and still runs
         switch (c) {
+            case 'd': dim_now(now, "dim command"); break;
             case 'n': handle_event(st::Event::Next, now); break;
             case 'p': handle_event(st::Event::Prev, now); break;
             case 'e': handle_event(st::Event::Enter, now); break;
@@ -393,7 +463,7 @@ static void handle_serial(uint32_t now) {
                 if (g_model.dirty) draw_frame(now);  // shoot what is current
                 ui::screenshot(Serial);
                 break;
-            case 'r': run_all_tests(); break;
+            case 'r': g_rerun_pending = true; break;
             case 'o': handle_action(st::to_overview(g_model)); break;
             case '0': case '1': case '2': case '3': case '4': case '5': case '6': case '7':
                 handle_action(st::open_card(g_model, c - '0'));
@@ -430,11 +500,19 @@ void setup(void) {
 }
 
 void loop(void) {
-    const uint32_t now = millis();
+    uint32_t now = millis();
     handle_serial(now);
     poll_keys(now);
+    if (g_rerun_pending && !g_boot.pressed() && !g_plus.pressed()) {
+        g_rerun_pending = false;
+        run_all_tests();
+    }
+    // The calls above can block (rerun ~6 s, SD retry ~1 s): never tick or
+    // pace frames with a time taken before them (P1 review, stale-now bug).
+    now = millis();
     handle_action(st::tick(g_model, now));
     const bool card_live = card_tick(now);
+    idle_tick(now);
     led::update(g_model, now);
     if (g_model.animating || card_live) {
         if (now - g_last_frame_ms >= theme::kFrameMs) draw_frame(now);

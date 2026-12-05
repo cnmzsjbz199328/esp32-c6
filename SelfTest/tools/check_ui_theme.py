@@ -10,10 +10,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent  # SelfTest/
-CHECKED = ["ui_render.cpp", "ui_render.h", "led_mirror.cpp", "led_mirror.h"]
+CHECKED = ["ui_render.cpp", "ui_render.h", "led_mirror.cpp", "led_mirror.h", "SelfTest.ino", "hw_tests.cpp"]
 PATTERNS = [
     (re.compile(r"\bRGB565_[A-Z_]+\b"), "Arduino_GFX colour constant"),
     (re.compile(r"\bCRGB::[A-Za-z]+\b"), "FastLED named colour"),
+    # CRGB(0, 0, 0) means "off" and is allowed; any other literal triple is a colour.
+    (re.compile(r"\bCRGB\(\s*(?!0\s*,\s*0\s*,\s*0\s*\))\d+\s*,\s*\d+\s*,\s*\d+\s*\)"), "FastLED literal colour"),
     (re.compile(r"\b0x[0-9A-Fa-f]{4}\b(?!\s*[,}]\s*//\s*icon)"), "16-bit colour literal"),
     (re.compile(r"\b0x[0-9A-Fa-f]{6}\b"), "24-bit colour literal"),
 ]

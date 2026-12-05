@@ -122,14 +122,20 @@ Action to_overview(Model &m) {
     return Action::CardClosed;
 }
 
+// Elapsed time as a signed value: a caller's `now` taken before a blocking
+// call can be older than a timestamp set during it, and an unsigned
+// difference would wrap to ~49 days (bug found in the P1 review: a rerun
+// skipped the 600 ms hold). Negative means "not yet".
+static int32_t since(uint32_t now_ms, uint32_t then_ms) { return (int32_t)(now_ms - then_ms); }
+
 Action tick(Model &m, uint32_t now_ms) {
-    if (m.page == Page::Scan && m.scan_complete && now_ms - m.scan_complete_ms >= kScanHoldMs) {
+    if (m.page == Page::Scan && m.scan_complete && since(now_ms, m.scan_complete_ms) >= (int32_t)kScanHoldMs) {
         m.page = Page::Overview;
         m.focus = (uint8_t)first_problem(m);
         m.dirty = true;
         return Action::OverviewShown;
     }
-    if (m.animating && now_ms - m.anim_start_ms >= kAnimMs) {
+    if (m.animating && since(now_ms, m.anim_start_ms) >= (int32_t)kAnimMs) {
         m.animating = false;
         m.dirty = true;
     }
@@ -148,9 +154,10 @@ uint16_t ease_out_cubic_q8(uint16_t p) {
 
 uint16_t eased_q8(const Model &m, uint32_t now_ms) {
     if (!m.animating) return 256;
-    const uint32_t dt = now_ms - m.anim_start_ms;
-    if (dt >= kAnimMs) return 256;
-    return ease_out_cubic_q8((uint16_t)(dt * 256u / kAnimMs));
+    const int32_t dt = since(now_ms, m.anim_start_ms);
+    if (dt <= 0) return 0;
+    if (dt >= (int32_t)kAnimMs) return 256;
+    return ease_out_cubic_q8((uint16_t)((uint32_t)dt * 256u / kAnimMs));
 }
 
 int32_t focus_angle_x10(const Model &m, uint32_t now_ms) {

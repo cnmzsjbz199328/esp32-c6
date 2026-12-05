@@ -20,6 +20,10 @@
 
 #pragma once
 
+// The core variant's pins_arduino.h must come first so the overrides below
+// (PIN_RGB_LED) win regardless of the including file's include order.
+#include <Arduino.h>
+
 // ============================================================================
 // LCD -- ST7735, 128x128, 4-wire SPI on the SHARED SPI2 bus (see "Shared
 // SPI2 bus" below the SD section; the SD card is the other device on it)

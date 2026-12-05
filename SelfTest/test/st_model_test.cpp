@@ -149,6 +149,61 @@ static void test_detail_flow() {
     CHECK(st::on_event(m, Event::Back, now) == Action::RerunAll, "Back on Overview reruns");
 }
 
+// Gaps found in the P1 review.
+static void test_review_gaps() {
+    // A stale `now` (taken before a blocking rerun) must not skip the hold.
+    st::Model m;
+    st::init(m, true);
+    st::scan_begin(m, 5000);
+    for (int i = 0; i < 8; i++) {
+        st::test_started(m, i, 5000);
+        st::test_finished(m, i, Status::Pass, 11000);  // tests ended at t = 11 s
+    }
+    CHECK(st::tick(m, 4990) == Action::None && m.page == Page::Scan, "stale now before completion: still Scan");
+    CHECK(st::tick(m, 11599) == Action::None, "hold not over at 599 ms");
+    CHECK(st::tick(m, 11600) == Action::OverviewShown, "hold over at 600 ms");
+    // A stale now must not end an animation early either.
+    st::on_event(m, Event::Next, 20000);
+    CHECK(st::tick(m, 19000) == Action::None && m.animating, "stale now keeps the animation");
+    CHECK(st::eased_q8(m, 19000) == 0, "stale now: eased progress 0");
+
+    // FAIL before WARN: focus goes to the first problem, whichever kind.
+    const Status mix[8] = {Status::Pass, Status::Fail, Status::Pass, Status::Warn,
+                           Status::Pass, Status::Pass, Status::Info, Status::Pass};
+    st::Model f;
+    st::init(f, true);
+    uint32_t now = 0;
+    finish_scan(f, mix, now);
+    CHECK(f.focus == 1, "first problem is the FAIL at slot 1");
+
+    // Mixed queue keeps its order, and a queued Back reruns after the move.
+    st::Model q;
+    st::init(q, true);
+    now = 0;
+    finish_scan(q, kAllPass, now);
+    st::on_event(q, Event::Next, now);  // -> 1, animating
+    st::on_event(q, Event::Prev, now);  // queued: -> 0
+    st::on_event(q, Event::Prev, now);  // queued: -> 7
+    st::on_event(q, Event::Next, now);  // queued: -> 0
+    st::on_event(q, Event::Prev, now);  // queued: -> 7
+    uint8_t seen[4];
+    for (int i = 0; i < 4; i++) {
+        now += st::kAnimMs;
+        st::tick(q, now);
+        seen[i] = q.focus;
+    }
+    CHECK(seen[0] == 0 && seen[1] == 7 && seen[2] == 0 && seen[3] == 7, "mixed queue replays in order");
+    settle(q, now);
+    st::on_event(q, Event::Next, now);
+    st::on_event(q, Event::Back, now);  // queued during the animation
+    Action a = Action::None;
+    for (int i = 0; i < 20 && a == Action::None; i++) {
+        now += 33;
+        a = st::tick(q, now);
+    }
+    CHECK(a == Action::RerunAll, "queued Back replays as RerunAll after the move");
+}
+
 static void test_direct_navigation() {
     st::Model m;
     st::init(m, true);
@@ -227,10 +282,16 @@ static void test_buttons() {
     b.update(true, 6030);
     CHECK(b.update(false, 6300) == Gesture::None, "late poll of a short hold: not long");
     CHECK(b.update(false, 6330) == Gesture::Click, "short hold is a click");
+    // Known limitation (P1 review): times are poll times. A 300 ms press whose
+    // release is only seen 1 s later (loop blocked) reads as a long press.
+    b.update(true, 6500);
+    b.update(true, 6530);
+    CHECK(b.update(false, 7500) == Gesture::Long, "late-seen release stretches a short press (documented)");
+    b.update(false, 7530);
     // A press and release that both fall between two polls cannot be told
     // apart from a glitch; it is dropped (inherent to debouncing by polling).
-    b.update(true, 7000);
-    CHECK(b.update(false, 7700) == Gesture::None && b.update(false, 7800) == Gesture::None,
+    b.update(true, 8000);
+    CHECK(b.update(false, 8700) == Gesture::None && b.update(false, 8800) == Gesture::None,
           "press never seen twice is dropped");
 
     input::ButtonLogic held;
@@ -251,6 +312,7 @@ int main() {
     test_queue();
     test_detail_flow();
     test_direct_navigation();
+    test_review_gaps();
     test_no_canvas_mode();
     test_easing();
     test_buttons();

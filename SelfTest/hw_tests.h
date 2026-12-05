@@ -15,7 +15,7 @@ constexpr int kWifiBars = 7;
 
 struct Result {
     st::Status status;
-    char metric[12];   // short value for the Overview centre, <= 9 chars
+    char metric[12];   // short value for the Overview centre: <= 9 chars fit (54 px); 11 max
 };
 
 struct Data {
