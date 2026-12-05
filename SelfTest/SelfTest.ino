@@ -84,9 +84,14 @@ static void stats_report() {
 }
 
 // Keep the screen and LEDs alive while a test blocks the loop (Wi-Fi scan).
+// Only the screenshot command is served here, so the Scan page can be captured.
 static void pump_ui(uint32_t now) {
     led::update(g_model, now);
     if (now - g_last_frame_ms >= theme::kFrameMs) draw_frame(now);
+    if (Serial.available() && Serial.peek() == 's') {
+        Serial.read();
+        ui::screenshot(Serial);
+    }
 }
 
 static st::Status run_one(int slot) {
@@ -248,7 +253,9 @@ static void handle_action(st::Action a) {
             Serial.println("[UI] rerun when keys are released");
             break;
         case st::Action::OverviewShown:
-            Serial.printf("[UI] overview, focus %s\n", hw::ui_name(g_model.focus));
+            // The hold is the time the finished scan stays visible (02 s.5.1: 600 ms).
+            Serial.printf("[UI] overview after %lu ms hold, focus %s\n",
+                          (unsigned long)(millis() - g_model.scan_complete_ms), hw::ui_name(g_model.focus));
             break;
         case st::Action::CardOpened:
             card_reset();

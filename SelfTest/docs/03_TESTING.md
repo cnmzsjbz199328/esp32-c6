@@ -46,6 +46,14 @@ python SelfTest/tools/serial_screenshot.py <PORT> card.png --keys e    # 先发�
 
 截取的是设备上的画布（RGB565，4 倍放大），能证明渲染内容正确，但**不能**证明面板的偏移、颜色和亮度。后者属于实机检查清单（§5）。打开端口不会复位芯片。截图放在 `docs/ui_device/`。
 
+一次截全部页面（Overview、8 张卡及其 PLUS 动作后的状态、Scan 页），并生成总览图：
+
+```sh
+bash SelfTest/tools/capture_ui_screens.sh <PORT>
+```
+
+注意：脚本会触发 LCD 图案、亮度、SD 重试、Wi-Fi 重扫、LED 模式和一次完整重跑；它只用串口命令，不需要碰板子。
+
 ## 5. 实机检查清单（需要人眼和手）
 
 每次改动 UI 或硬件相关代码后，至少过一遍和改动相关的条目：
@@ -54,6 +62,7 @@ python SelfTest/tools/serial_screenshot.py <PORT> card.png --keys e    # 先发�
 - 开机时环逐段填色，当前测试的那一段为蓝色并扫动，板上对应的 LED 呼吸闪烁；结束约 0.6 s 后进入 Overview。
 - Overview 的焦点落在第一个 WARN/FAIL 项上；没有 WARN/FAIL 时落在 12 点（LCD）。
 - 屏幕环和 LED 环同一方位颜色一致（LED 0 在 9 点、顺时针，映射 `(k+2)%8`）；焦点项的 LED 更亮。
+- **LED 颜色顺序**：LED 卡切到 red / green / blue 时实物必须是红 / 绿 / 天蓝。如果红绿互换，说明颜色顺序不对（这块板是 RGB，见 `pins.h`）。
 - BOOT 单击：焦点圈顺时针平滑移动一格，高亮 LED 同步移动；BOOT 长按：逆时针。连按不丢键。
 
 **详情卡（P2）**
@@ -61,7 +70,11 @@ python SelfTest/tools/serial_screenshot.py <PORT> card.png --keys e    # 先发�
 - 每张卡的 PLUS 动作都有可见结果（见 02 号文档 §5.3）。
 - LCD 卡的边框四边（红 / 绿 / 蓝 / 黄）完整，内框间隙均匀。
 - Light 卡切换 100 / 50 / 25 / 0 % 时亮度分明、不闪。
-- Keys 卡测试模式下按键只显示、不导航，5 秒无操作自动退出。
+- Keys 卡测试模式下按键只显示、不导航，5 秒无操作自动退出。**要在日志里确认**有 `[key] ... (keys test mode)` 行：5 秒窗口很短，两次实测都是还没按就退出了。
+
+**空闲调暗（P4）**
+- 不碰板子 60 秒：日志 `[UI] idle after 60000 ms: backlight ... -> 25%`，屏幕变暗。
+- 变暗后第一次按键：日志 `[UI] wake` 和 `[key] ... (wake only)`，页面不变；第二次按键才生效。串口命令 `d` 可以立即调暗，方便复测。
 
 **稳定性（E3，未做）**
 - 连续运行 1 小时以上、反复重跑测试 30 次以上，`[MEM]` 不持续下降，没有看门狗复位。

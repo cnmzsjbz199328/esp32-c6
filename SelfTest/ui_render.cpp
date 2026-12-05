@@ -413,9 +413,9 @@ static void card_sd(Arduino_GFX *t, const st::Model &m, const hw::Data &d) {
     if (ok) snprintf(buf, sizeof(buf), "OK");
     else snprintf(buf, sizeof(buf), "0/%d", d.sd_tries ? d.sd_tries : hw::kSdAttempts);
     text_at(t, 44, 33, buf, c, 2);
-    if (ok) {
+    if (ok) {  // under "OK", not beside it: "29819 MB" would touch the right edge
         snprintf(buf, sizeof(buf), "%lu MB", (unsigned long)d.sd_mb);
-        text_at(t, 80, 37, buf, theme::kMuted);
+        text_at(t, 44, 50, buf, theme::kMuted);
     }
     for (int i = 0; i < hw::kSdAttempts; i++) {  // one cell per attempt, shape = outcome
         const int x = 8 + i * 23;

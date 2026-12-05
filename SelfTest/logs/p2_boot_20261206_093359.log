@@ -1,0 +1,27 @@
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200324e
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40875730,len:0x1278
+load:0x4086b910,len:0xc58
+load:0x4086e610,len:0x31c0
+entry 0x4086b910
+[MEM] boot               free=365848 max_alloc=344052 min_free=360860
+[MEM] after canvas       free=323480 max_alloc=303092 min_free=323480
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     6 networks, best -57 dBm
+[INFO] Bat      raw ADC=1414 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[MEM] after tests        free=299952 max_alloc=249844 min_free=262256
+[cmd] n=next p=prev e=enter b=back 0-7=open card o=overview s=screenshot r=rerun t=smoke test u=UI timing+heap d=dim now h=help
+[UI] overview after 600 ms hold, focus LCD

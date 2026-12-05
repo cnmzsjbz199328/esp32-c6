@@ -1,0 +1,137 @@
+
+[host] sent '7' at +0.0s
+[UI] card LED
+[UI] idle after 60000 ms: backlight 100% -> 25%
+Btn PLUS DOWN
+[UI] wake: backlight 100%
+Btn PLUS UP
+[key] PLUS click (wake only)
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode chase
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode red
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode green
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode blue
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode status
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode chase
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode red
+Btn BOOT DOWN
+[key] BOOT long
+[UI] card Batt
+Btn BOOT UP
+Btn BOOT DOWN
+[key] BOOT long
+[UI] card Wi-Fi
+Btn BOOT UP
+Btn BOOT DOWN
+[key] BOOT long
+[UI] card SD
+Btn BOOT UP
+Btn BOOT DOWN
+Btn BOOT UP
+[key] BOOT click
+[UI] card Wi-Fi
+Btn BOOT DOWN
+Btn BOOT UP
+[key] BOOT click
+[UI] card Batt
+Btn BOOT DOWN
+Btn BOOT UP
+[key] BOOT click
+[UI] card LED
+Btn BOOT DOWN
+Btn BOOT UP
+[key] BOOT click
+[UI] card LCD
+Btn BOOT DOWN
+Btn BOOT UP
+[key] BOOT click
+[UI] card Light
+Btn BOOT DOWN
+Btn BOOT UP
+[key] BOOT click
+[UI] card Audio
+Btn BOOT DOWN
+Btn BOOT UP
+[key] BOOT click
+[UI] card Keys
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] keys test mode on (5 s idle exits)
+[UI] keys test mode off
+Btn BOOT DOWN
+Btn BOOT UP
+[key] BOOT click
+[UI] card SD
+Btn BOOT DOWN
+Btn BOOT UP
+[key] BOOT click
+[UI] card Wi-Fi
+Btn BOOT DOWN
+Btn BOOT UP
+[key] BOOT click
+[UI] card Batt
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] Batt card has no action
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] Batt card has no action
+Btn BOOT DOWN
+Btn BOOT UP
+[key] BOOT click
+[UI] card LED
+[UI] idle after 60000 ms: backlight 100% -> 25%
+Btn BOOT DOWN
+[UI] wake: backlight 100%
+Btn BOOT UP
+[key] BOOT click (wake only)
+Btn BOOT DOWN
+Btn BOOT UP
+[key] BOOT click
+[UI] card LCD
+Btn BOOT DOWN
+Btn BOOT UP
+[key] BOOT click
+[UI] card Light
+Btn BOOT DOWN
+Btn BOOT UP
+[key] BOOT click
+[UI] card Audio
+Btn BOOT DOWN
+Btn BOOT UP
+[key] BOOT click
+[UI] card Keys
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] keys test mode on (5 s idle exits)
+Btn BOOT DOWN
+Btn BOOT UP
+[key] BOOT click (keys test mode)
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click (keys test mode)
+[UI] keys test mode off

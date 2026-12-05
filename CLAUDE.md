@@ -24,7 +24,7 @@ Full docs (pinout, dev-env setup, official flashing walkthrough): https://docs.w
 | I2C (both audio chips) | SDA=8, SCL=7; ES8311 @0x18, ES7210 @0x40 |
 | SD card | shares the one SPI2 bus with the LCD (MISO=16, MOSI=2, SCLK=1), CS=17 |
 | I2S | MCLK=19, BCLK=20, LRCK=22, DOUT=23 (→ES8311 DAC), DIN=21 (←ES7210 mic ADC, TDM); PA_CTRL=15 (NS4150B) |
-| WS2812B RGB LED | GPIO 14 (8 LEDs, ring) |
+| WS2812B RGB LED | GPIO 14 (8 LEDs, ring). **Colour order RGB, not GRB** (bench 2026-12-06; the official Arduino example uses `COLOR_ORDER RGB`, the IDF BSP swaps to `(g, r, b)`). With the screen upright, LED 0 is at 9 o'clock and indices go clockwise (V5) |
 | Buttons | BOOT btn=GPIO9, PLUS btn=GPIO18; PWR button is a hardware power latch with no GPIO |
 | Battery ADC | GPIO0 (charger STAT is not routed to a GPIO) |
 

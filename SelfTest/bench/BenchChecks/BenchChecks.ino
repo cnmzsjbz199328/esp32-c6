@@ -347,7 +347,10 @@ void setup(void) {
     gfx->fillScreen(RGB565_BLACK);
     heap_report("after gfx begin");
 
-    FastLED.addLeds<WS2812B, PIN_RGB_LED, GRB>(s_leds, RGB_LED_COUNT);
+    // RGB order (pins.h, found 2026-12-06 after V5/V6 ran with GRB: the V5
+    // step marker "dim red" actually showed green; V5's judgments were
+    // relative, so its result stands).
+    FastLED.addLeds<WS2812B, PIN_RGB_LED, RGB_LED_ORDER>(s_leds, RGB_LED_COUNT);
     FastLED.setBrightness(40);
     FastLED.clear();
     FastLED.show();

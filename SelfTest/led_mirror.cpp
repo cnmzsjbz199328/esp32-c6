@@ -32,7 +32,12 @@ static uint32_t status_token(st::Status s) {
 }
 
 void begin() {
-    FastLED.addLeds<WS2812B, PIN_RGB_LED, GRB>(s_leds, RGB_LED_COUNT);
+    // Colour order RGB, not the usual WS2812B GRB: bench 2026-12-06 showed red
+    // and green swapped with GRB (sky blue looked purple, red looked green).
+    // The official Arduino example 03_ws2812b_example uses COLOR_ORDER RGB,
+    // and the official BSP passes (g, r, b) into a GRB led_strip, i.e. the same
+    // swap. See pins.h.
+    FastLED.addLeds<WS2812B, PIN_RGB_LED, RGB_LED_ORDER>(s_leds, RGB_LED_COUNT);
     FastLED.setBrightness(255);  // scaling is done per colour from the theme
     FastLED.clear(true);
     fill_solid(s_shown, RGB_LED_COUNT, CRGB(0, 0, 0));

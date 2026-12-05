@@ -138,6 +138,13 @@ static_assert(PIN_SD_SCLK == PIN_LCD_SCLK && PIN_SD_MOSI == PIN_LCD_MOSI,
 #endif
 #define PIN_RGB_LED    14  // [REF]
 #define RGB_LED_COUNT  8   // [REF] Example/ESP-IDF/.../bsp_led.h WS2812_LED_COUNT
+// [OK] bench 2026-12-06: the ring's colour order is RGB, not the WS2812B
+// default GRB (with GRB, red showed green and green showed magenta-red).
+// Matches Example/Arduino/examples/03_ws2812b_example (COLOR_ORDER RGB) and
+// the official BSP's led_strip_set_pixel(strip, i, g, r, b) swap.
+#define RGB_LED_ORDER  RGB
+// [OK] bench 2026-12-06 (V5): with the screen upright, LED 0 sits at
+// 9 o'clock and the index grows clockwise, 45 deg apart.
 
 // ============================================================================
 // Buttons (BOOT + PLUS), both active LOW, need INPUT_PULLUP
