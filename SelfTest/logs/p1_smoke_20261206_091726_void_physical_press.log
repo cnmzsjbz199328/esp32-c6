@@ -1,0 +1,97 @@
+
+[host] sent 't' at +0.0s
+[SMOKE] BEGIN rounds=4 steps=120
+Btn PLUS UP
+[key] PLUS click
+[UI] card Light
+[SMOKE] FAIL step 0: page=2 focus=1, want page=1 focus=1
+[UI] card Audio
+[SMOKE] FAIL step 1: page=2 focus=2, want page=1 focus=2
+[UI] card Keys
+[SMOKE] FAIL step 2: page=2 focus=3, want page=1 focus=3
+[UI] card SD
+[SMOKE] FAIL step 3: page=2 focus=4, want page=1 focus=4
+[UI] card Wi-Fi
+[SMOKE] FAIL step 4: page=2 focus=5, want page=1 focus=5
+[UI] card Batt
+[SMOKE] FAIL step 5: page=2 focus=6, want page=1 focus=6
+[UI] card LED
+[SMOKE] FAIL step 6: page=2 focus=7, want page=1 focus=7
+[UI] card LCD
+[SMOKE] FAIL step 7: page=2 focus=0, want page=1 focus=0
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[SMOKE] FAIL step 8: page=2 focus=3, want page=1 focus=3
+[UI] card Audio
+[UI] card Light
+[UI] card LCD
+[SMOKE] FAIL step 9: page=2 focus=0, want page=1 focus=0
+[UI] card LED
+[SMOKE] FAIL step 10: page=2 focus=7, want page=1 focus=7
+[UI] card Batt
+[SMOKE] FAIL step 11: page=2 focus=6, want page=1 focus=6
+[UI] card Wi-Fi
+[SMOKE] FAIL step 12: page=2 focus=5, want page=1 focus=5
+[UI] card SD
+[SMOKE] FAIL step 13: page=2 focus=4, want page=1 focus=4
+[UI] card Keys
+[SMOKE] FAIL step 14: page=2 focus=3, want page=1 focus=3
+[UI] card Audio
+[SMOKE] FAIL step 15: page=2 focus=2, want page=1 focus=2
+[UI] card Light
+[SMOKE] FAIL step 16: page=2 focus=1, want page=1 focus=1
+[UI] card LCD
+[SMOKE] FAIL step 17: page=2 focus=0, want page=1 focus=0
+[UI] action on LCD (P2)
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=102 expected=120 in 15441 ms
+[UIBENCH] anim   frames=409 avg_us=11471 max_us=11790
+[UIBENCH] static frames=120 avg_us=10825 max_us=11618
+[MEM] now                free=300192 max_alloc=249844 min_free=262572

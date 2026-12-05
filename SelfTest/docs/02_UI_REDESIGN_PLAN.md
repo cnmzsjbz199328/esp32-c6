@@ -2,9 +2,9 @@
 
 | 字段 | 值 |
 |---|---|
-| 版本 | v0.2（2026-12-05）：D1 定为英文；D2 同意，O1 已在代码中实施 |
-| 证据等级 | **E0（仅设计）**：本文的效果图由脚本渲染生成，不是真机截图 |
-| 前置条件 | `01_PENDING_BENCH_CHECKS.md` 中的 V3、V5、V7、V8 已在真机上完成。O1 已获你同意并写进代码（E1，只编译通过），由 V3 在真机上确认 |
+| 版本 | v0.3（2026-12-06）：P0 完成（V1–V9 均 E2）；P1 已实施并在真机验收（E2），见 §11；P3 按你的决定跳过（D6）；后续开发参考 [Waveshare-wulu/desk-buddy](https://github.com/Waveshare-wulu/desk-buddy)（D7） |
+| 证据等级 | §1–§8 是设计（E0）。`ui_mockups/*.png` 由脚本渲染，**不是**真机截图；真机截图在 `ui_device/`，由 `../tools/serial_screenshot.py` 从设备画布取得 |
+| 前置条件 | `01_PENDING_BENCH_CHECKS.md` 中的 V3、V5、V7、V8 已在真机上完成（2026-12-06）。O1 由 V3 确认有效 |
 | 效果图 | `ui_mockups/*.png`，由 `../tools/render_ui_mockups.py` 生成（按 128×128 绘制、颜色量化为 RGB565、4 倍最近邻放大） |
 
 ![总览](ui_mockups/ui_mockups_sheet.png)
@@ -163,10 +163,10 @@ SelfTest/
 
 | 阶段 | 内容 | 验收（证据等级） |
 |---|---|---|
-| **P0 前置** | `01_PENDING_BENCH_CHECKS.md` 中的 V1–V9（其中 V3 用来确认已写进代码的 O1 修复） | 每项都在 01 号文档里记录日期和串口摘录（E2） |
-| **P1 框架** | `ui_theme`、`ui_icons` 生成、`input`、`st_model`（含 g++ 测试）、`ui_render` 的 Scan 和 Overview 两个页面、`led_mirror` 的 status 模式 | E1：编译通过，主机测试通过。E2：真机上 Scan→Overview 正常流转；实测帧率 ≥ 25 FPS；分配画布后剩余堆 ≥ 120 KB；屏幕弧段方位与 LED 实物方位一致（拍照为证） |
+| **P0 前置** ✅ | `01_PENDING_BENCH_CHECKS.md` 中的 V1–V9（其中 V3 用来确认已写进代码的 O1 修复） | 每项都在 01 号文档里记录日期和串口摘录（E2）。**2026-12-06 完成，独立验收通过（有 7 处文档 / 工具瑕疵，已修正）** |
+| **P1 框架** ✅ | `ui_theme`、`ui_icons` 生成、`input`、`st_model`（含 g++ 测试）、`ui_render` 的 Scan 和 Overview 两个页面、`led_mirror` 的 status 模式 | E1：编译通过，主机测试通过。E2：真机上 Scan→Overview 正常流转；实测帧率 ≥ 25 FPS；分配画布后剩余堆 ≥ 120 KB；屏幕弧段方位与 LED 实物方位一致（拍照为证）。**2026-12-06 全部达成，见 §11.1** |
 | **P2 详情卡** | §5.3 的 8 张卡（SD 重试除外）；LCD 测试图案取代 width 检查（O2） | E2：逐卡拍照；每个 PLUS 动作都有可观察的结果 |
-| **P3 音频** | 移植 hub 的 ES7210 spike 做麦克风电平条；ES8311 + PA（GPIO15）播放提示音 | E2：对着麦克风说话时电平条有反应；喇叭能出声。Audio 卡去掉 `NOT TESTED` |
+| **P3 音频** ⏭ | 移植 hub 的 ES7210 spike 做麦克风电平条；ES8311 + PA（GPIO15）播放提示音 | **跳过（D6，2026-12-06）**：这台 Mac 上没有 `esp32-c6-hub`（也就没有 `spikes/es7210_bringup`），你决定跳过这一步。Audio 卡继续如实显示 `I2S NOT TESTED` |
 | **P4 打磨** | 通过串口截屏（收到 `s` 命令时把画布按 RGB565 原样输出，由 `tools/` 中的脚本转成 PNG）；空闲 60 秒后调暗背光 | 文档里的效果图逐步换成真机截图（E2） |
 
 每个阶段完成后单独提交，提交信息里写明证据等级。只编译通过的内容不得写成"已验证"。
@@ -181,3 +181,25 @@ SelfTest/
 | R1 | 刷新太慢，达不到 30 FPS | — | 由 V7 决定；退路是降到 15 FPS 或只刷新环形区域 |
 | R2 | LED 实物顺序与屏幕弧段对不上 | — | 由 V5 决定；用 `kLedForSlot[8]` 映射表处理，绘制代码不用改 |
 | R3 | Wi-Fi 运行后堆内存不够分配画布 | — | 由 V8 决定；先分配画布，再启动 Wi-Fi |
+| D4 | LCD / LED 测试的判定 | 保持 PASS / 改为 INFO | **INFO（2026-12-06，实施时决定）**：固件看不到面板和 LED，原来的 PASS 只说明"驱动跑完了"（LCD 是 `width()==128`，即 O2 说的"形同虚设"）。改为 INFO，由人在 LCD / LED 详情卡上确认。背光仍可判 PASS/FAIL（`ledcAttach` 是真实检查）。Overview 焦点落在第一个 WARN/FAIL 上，INFO 视为中性（电池恒为 INFO） |
+| D5 | 字体 | u8g2 西文字体 / GFX 内置 5×7 | **内置 5×7（放大 1–3 倍）**：GFX 1.6.7 自带的 u8g2 字体只有中日韩字库，`helvB08` 这类要另装 U8g2 库（未获批准的新依赖）。需要时再评估 |
+| D6 | P3 音频 | 做 / 跳过 | **跳过（你的决定，2026-12-06）**，原因见 §9 |
+| D7 | 后续开发的参考 | — | **[Waveshare-wulu/desk-buddy](https://github.com/Waveshare-wulu/desk-buddy)**（你的要求，2026-12-06）。它是 ESP32-S3-Touch-AMOLED-2.16 + ESP-IDF + LVGL 的固件，硬件不同，只借方法：纯 C++ 核心层可主机测试；按键逻辑以原始边沿计时（主循环被阻塞也判得准）；实机冒烟测试走正常命令路径、以 `END passed=N expected=N` 结尾；刷新耗时日志；生成的资源进仓库；测试文档附实机检查清单；熄屏后第一次按键只唤醒 |
+
+## 11. 实施记录
+
+### 11.1 P1（2026-12-06，E2）
+
+代码：`st_model.{h,cpp}`、`input.{h,cpp}`、`ui_theme.h`、`ui_icons.h`（`render_ui_mockups.py --emit-header` 生成）、`hw_tests.{h,cpp}`、`ui_render.{h,cpp}`、`led_mirror.{h,cpp}`，`SelfTest.ino` 只做装配。测试方法见 `03_TESTING.md`。
+
+| 验收项 | 结果 | 证据 |
+|---|---|---|
+| E1 编译 | 通过，程序 1 207 426 B（36 %），无本项目代码的警告 | `bench_baseline.sh` 输出 |
+| E1 主机测试 | 101 项检查全部通过（焦点循环、方向队列、Enter/Back、600 ms 停留、缓动、去抖 / 单击 / 长按 / 延迟轮询） | `test/run_host_tests.sh` |
+| E2 Scan→Overview | 开机逐项跑 8 项测试，环逐段填色，结束 600 ms 后进入 Overview | `logs/p1_boot_20261206_091810.log`，`ui_device/p1_overview.png` |
+| E2 帧率 ≥ 25 FPS | 动画帧（渲染 + 40 MHz flush）平均 11.47 ms、最大 11.87 ms；按 33 ms 节拍，88 次 220 ms 动画共 537 帧，约 6.1 帧 / 次 ≈ 28 FPS | `logs/p1_smoke_20261206_091852.log` 的 `[UIBENCH]` |
+| E2 堆 ≥ 120 KB | 画布 + 环查找表分配后 free 323 704，测试结束后 300 192，冒烟 120 步后 300 184（无泄漏迹象） | 同上 `[MEM]` 行 |
+| E2 环与 LED 方位一致 | 你肉眼确认：LED 颜色方位与屏幕环一致，按 BOOT 时焦点圈和高亮 LED 同步顺时针移动，动画顺滑 | 2026-12-06 现场确认（未拍照） |
+| 冒烟测试 | `[SMOKE] END passed=120 expected=120 in 19891 ms`（4 轮 × 30 步，含方向队列突发 3 连按）。第一次跑时有人按了实体 PLUS，脚本如实报出 18 步偏差；之后改为冒烟期间忽略实体按键 | `logs/p1_smoke_*.log` |
+
+实施中的偏差（相对 §1–§8 的设计）：环用开机时预算的约 2 200 个像素的角度查找表绘制，不用 `fillArc`（后者每像素浮点运算，C6 没有 FPU）；串口截屏（原 P4）提前做了，作为验收工具；串口命令 `n/p/e/b` 注入与按键相同的事件（§5.2 的"标准输入等价原则"）。

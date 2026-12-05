@@ -1,0 +1,67 @@
+# 03 · SelfTest 测试说明
+
+写法参考 [Waveshare-wulu/desk-buddy](https://github.com/Waveshare-wulu/desk-buddy) 的 `docs/TESTING.md`：能自动化的先自动化，剩下需要人眼和手的列成实机检查清单。证据等级沿用 01 号文档：E1 = 编译 / 主机测试通过，E2 = 单项真机验证，E3 = 连续运行 / 异常场景。
+
+## 1. 主机测试（E1）
+
+`st_model`（页面、焦点、动画、方向队列）和 `input`（去抖、单击 / 长按）是纯逻辑，只依赖 `<stdint.h>`，在电脑上用 c++ 编译运行：
+
+```sh
+bash SelfTest/test/run_host_tests.sh
+```
+
+输出 `host tests: N checks, 0 failed` 和 `theme check: ... clean` 即通过，退出码为 0。脚本同时运行 `tools/check_ui_theme.py`：页面和 LED 代码里不得出现颜色字面量，颜色只能来自 `ui_theme.h`。
+
+说明：这台 Mac（Apple clang 17）上开 AddressSanitizer 的测试程序会在进入 `main()` 之前空转，所以脚本只开 UBSan，并用 `perl alarm` 限时 20 秒。
+
+## 2. 编译、烧录、开机日志
+
+```sh
+bash SelfTest/tools/bench_baseline.sh            # 编译 → 检查 Chip ID 13 → 烧录 → 录 40 s 开机日志
+PORT=/dev/cu.usbmodemXXXX bash SelfTest/tools/bench_baseline.sh
+```
+
+开机日志里应有 8 行 `[PASS|WARN|FAIL|INFO] 名称 ...`、`=== Summary: ... ===`，以及 `[MEM]` 行（启动时、画布分配后、测试结束后）。
+
+## 3. 实机冒烟测试（E2，不需要人）
+
+SelfTest 在 Overview 页收到串口命令 `t` 后，通过和按键相同的事件路径（`n/p/e/b` 也走这条路）自动走 4 轮、共 120 步：顺时针 8 步、3 连按突发（测试方向队列）、逆时针 8 步、进入详情卡、翻 8 张卡、返回。每一步都会核对页面和焦点。冒烟期间按实体键只会记日志，不会生效。
+
+```sh
+python SelfTest/tools/serial_capture.py <PORT> SelfTest/logs/smoke_$(date +%Y%m%d_%H%M%S).log \
+  --seconds 120 --no-reset --send t --until "[MEM] now"
+```
+
+通过条件：出现 `[SMOKE] END passed=120 expected=120`，中间没有 `[SMOKE] FAIL`，没有重启。同时会输出：
+
+- `[UIBENCH] anim/static frames=… avg_us=… max_us=…`：每帧渲染 + 刷新耗时。验收线为平均 ≤ 33 ms（30 FPS 节拍），P1 实测 11.5 ms。
+- `[MEM] now free=… max_alloc=… min_free=…`：和开机时的 `after tests` 比，不应持续下降。
+
+## 4. 串口截屏（E2，不需要人）
+
+```sh
+python SelfTest/tools/serial_screenshot.py <PORT> out.png              # 当前页面
+python SelfTest/tools/serial_screenshot.py <PORT> card.png --keys e    # 先发命令再截屏，例如打开焦点项的卡片
+```
+
+截取的是设备上的画布（RGB565，4 倍放大），能证明渲染内容正确，但**不能**证明面板的偏移、颜色和亮度。后者属于实机检查清单（§5）。打开端口不会复位芯片。截图放在 `docs/ui_device/`。
+
+## 5. 实机检查清单（需要人眼和手）
+
+每次改动 UI 或硬件相关代码后，至少过一遍和改动相关的条目：
+
+**开机与 Overview**
+- 开机时环逐段填色，当前测试的那一段为蓝色并扫动，板上对应的 LED 呼吸闪烁；结束约 0.6 s 后进入 Overview。
+- Overview 的焦点落在第一个 WARN/FAIL 项上；没有 WARN/FAIL 时落在 12 点（LCD）。
+- 屏幕环和 LED 环同一方位颜色一致（LED 0 在 9 点、顺时针，映射 `(k+2)%8`）；焦点项的 LED 更亮。
+- BOOT 单击：焦点圈顺时针平滑移动一格，高亮 LED 同步移动；BOOT 长按：逆时针。连按不丢键。
+
+**详情卡（P2）**
+- PLUS 单击打开焦点项的卡片；BOOT 单击 / 长按翻下一张 / 上一张；PLUS 长按回到 Overview。
+- 每张卡的 PLUS 动作都有可见结果（见 02 号文档 §5.3）。
+- LCD 卡的边框四边（红 / 绿 / 蓝 / 黄）完整，内框间隙均匀。
+- Light 卡切换 100 / 50 / 25 / 0 % 时亮度分明、不闪。
+- Keys 卡测试模式下按键只显示、不导航，5 秒无操作自动退出。
+
+**稳定性（E3，未做）**
+- 连续运行 1 小时以上、反复重跑测试 30 次以上，`[MEM]` 不持续下降，没有看门狗复位。
