@@ -21,7 +21,8 @@
 #pragma once
 
 // ============================================================================
-// LCD -- ST7735, 128x128, 4-wire SPI (dedicated bus, not shared with SD)
+// LCD -- ST7735, 128x128, 4-wire SPI on the SHARED SPI2 bus (see "Shared
+// SPI2 bus" below the SD section; the SD card is the other device on it)
 // ============================================================================
 // CORRECTED 2026-08-25: PIN_LCD_MOSI/PIN_LCD_SCLK were transposed below (swap
 // bug, not a naming quirk). 04_gfx_helloworld.ino line 6 constructs
@@ -105,6 +106,20 @@
 // further diagnosis needs hands-on hardware checks (different card, PC
 // card reader), not more code iteration.
 #define PIN_SD_CS      17  // [REF] Example/ESP-IDF/.../bsp_sdcard.h (CS is unambiguous, only one candidate)
+
+// ============================================================================
+// Shared SPI2 bus (LCD + SD) -- brought up ONCE, owned by the global `SPI`
+// ============================================================================
+// Since 2026-12-05 (user-approved fix O1, see docs/01_PENDING_BENCH_CHECKS.md)
+// SelfTest.ino starts the bus once with these three pins, and both the LCD
+// driver and SD.begin() use the global `SPI` object. Never create a second
+// SPIClass on FSPI or call SPI.end(): that detaches GPIO1/2/16 and the LCD
+// stops updating.
+#define PIN_SPI_SCLK   PIN_LCD_SCLK
+#define PIN_SPI_MOSI   PIN_LCD_MOSI
+#define PIN_SPI_MISO   PIN_SD_MISO   // only the SD card drives it
+static_assert(PIN_SD_SCLK == PIN_LCD_SCLK && PIN_SD_MOSI == PIN_LCD_MOSI,
+              "LCD and SD share one SPI2 bus: SCLK/MOSI must be the same pins");
 
 // ============================================================================
 // WS2812B RGB LED strip

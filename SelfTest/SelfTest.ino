@@ -8,7 +8,9 @@
 // the two boards -- see pins.h for this board's own, separately sourced pin
 // table and its [OK]/[REF]/[DOC] confidence tags. The Wi-Fi scan and the
 // ES7210 check were added 2026-12-05 after a cross-check against the
-// official schematic and docs.
+// official schematic and docs. Also 2026-12-05 (user-approved fix O1): the
+// LCD and SD card now share ONE SPI2 bus object instead of the SD test
+// creating its own, which used to detach the LCD's pins (see spi_bus_begin).
 //
 // Board settings (Arduino IDE / arduino-cli), matching the official repo's
 // Example/Arduino/ESP32-C6-LCD-0.85-Arduino-Setting.png:
@@ -27,7 +29,9 @@
 #include "pins.h"
 
 // ---- LCD --------------------------------------------------------------
-Arduino_DataBus *bus = new Arduino_HWSPI(PIN_LCD_DC, PIN_LCD_CS, PIN_LCD_SCLK, PIN_LCD_MOSI, PIN_LCD_MISO);
+// On the shared SPI2 bus with the SD card -- see spi_bus_begin() for the rules.
+Arduino_DataBus *bus = new Arduino_HWSPI(PIN_LCD_DC, PIN_LCD_CS, PIN_SPI_SCLK, PIN_SPI_MOSI, PIN_SPI_MISO,
+                                         &SPI, true /* shared bus: transaction per write */);
 Arduino_GFX *gfx = new Arduino_ST7735(bus, PIN_LCD_RST, 0 /* rotation */, true /* IPS */,
                                       LCD_W, LCD_H, 2 /* col offset */, 3 /* row offset */);
 
@@ -154,12 +158,14 @@ static void test_led(void) {
 // explicitly asks -- further diagnosis needs hands-on hardware checks
 // (try the card in a PC reader, try a different card) that aren't
 // productive to keep iterating on blind from serial output alone.
+//
+// Bus: uses the shared global SPI started in spi_bus_begin() (fix O1,
+// 2026-12-05). The mount logic itself -- 5 attempts at 400kHz -- is unchanged.
+// SD.end() only unmounts; it does not stop the bus (core 3.3.11 sd_diskio).
 static void test_sdcard(void) {
-    SPIClass sdSPI(FSPI);
     const int kMaxAttempts = 5;
     for (int attempt = 1; attempt <= kMaxAttempts; attempt++) {
-        sdSPI.begin(PIN_SD_SCLK, PIN_SD_MISO, PIN_SD_MOSI, PIN_SD_CS);
-        if (SD.begin(PIN_SD_CS, sdSPI, PIN_SD_INIT_FREQ_HZ)) {
+        if (SD.begin(PIN_SD_CS, SPI, PIN_SD_INIT_FREQ_HZ)) {
             const uint64_t mb = SD.cardSize() / (1024ULL * 1024ULL);
             report(S_PASS, "SD", "%llu MB @ %luHz (attempt %d/%d)",
                    mb, (unsigned long)PIN_SD_INIT_FREQ_HZ, attempt, kMaxAttempts);
@@ -226,11 +232,38 @@ static void poll_buttons(void) {
     }
 }
 
+// ---- SPI2: one bus, two devices -------------------------------------------
+// The C6 has a single general-purpose SPI controller (SPI2/FSPI). The LCD
+// and the SD card are two devices on it with their own CS lines, as in the
+// official BSP (bsp_spi.c inits the bus once, then both attach). So:
+//   - the bus is started ONCE, here, with MISO=16 for the SD card;
+//   - the LCD driver and SD.begin() both use the global SPI object. Their own
+//     SPI.begin() calls return early once the bus is up (core 3.3.11);
+//   - Arduino_HWSPI is in shared mode, so every LCD write runs inside its own
+//     beginTransaction(), and the SD card's 400kHz doesn't stick to the LCD;
+//   - nothing may call SPI.end() or create a second SPIClass on FSPI. Its
+//     end() / destructor detaches GPIO1/2/16 and the LCD stops updating (the
+//     bug this replaced: test_sdcard() used a local SPIClass).
+// (Defined down here, not next to the LCD globals, because Arduino inserts
+// its auto-generated prototypes above the first function definition, and
+// those need `enum Status` to be declared already.)
+static void spi_bus_begin(void) {
+    // Deselect both devices before the first clock edge reaches the bus.
+    pinMode(PIN_LCD_CS, OUTPUT);
+    digitalWrite(PIN_LCD_CS, HIGH);
+    pinMode(PIN_SD_CS, OUTPUT);
+    digitalWrite(PIN_SD_CS, HIGH);
+    if (!SPI.begin(PIN_SPI_SCLK, PIN_SPI_MISO, PIN_SPI_MOSI)) {
+        Serial.println("SPI.begin() failed -- LCD and SD will not work");
+    }
+}
+
 void setup(void) {
     Serial.begin(115200);
     delay(300);
     Serial.println("\n=== ESP32-C6-LCD-0.85 SelfTest ===");
 
+    spi_bus_begin(); // before gfx->begin(): the bus must come up with MISO=16
     if (!gfx->begin()) {
         Serial.println("gfx->begin() failed!");
     }
