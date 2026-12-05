@@ -70,7 +70,7 @@ bash SelfTest/tools/capture_ui_screens.sh <PORT>
 - 每张卡的 PLUS 动作都有可见结果（见 02 号文档 §5.3）。
 - LCD 卡的边框四边（红 / 绿 / 蓝 / 黄）完整，内框间隙均匀。
 - Light 卡切换 100 / 50 / 25 / 0 % 时亮度分明、不闪。
-- Keys 卡测试模式下按键只显示、不导航，5 秒无操作自动退出。**要在日志里确认**有 `[key] ... (keys test mode)` 行：5 秒窗口很短，两次实测都是还没按就退出了。
+- Keys 卡测试模式下按键只显示、不导航；首按前有 10 秒，之后 5 秒无操作自动退出（D8）。**要在日志里确认**有 `[key] ... (keys test mode)` 行：原来只有 5 秒时，4 次实测有 3 次还没按就退出了；退出时日志会写 `off after N ms idle (a + b presses)`。
 
 **空闲调暗（P4）**
 - 不碰板子 60 秒：日志 `[UI] idle after 60000 ms: backlight ... -> 25%`，屏幕变暗。

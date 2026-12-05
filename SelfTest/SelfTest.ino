@@ -117,7 +117,16 @@ static st::Status run_one(int slot) {
     }
 }
 
+static void card_reset();
+static bool wake(uint32_t now);
+
 static void run_all_tests() {
+    // A rerun can start from a card (serial 'r'): undo card state first, or a
+    // Light card left at 0 % would keep the whole scan dark, and a pending
+    // Wi-Fi rescan would later report the deleted results as a scan error.
+    wake(millis());
+    card_reset();
+    ui::g_card.wifi_rescanning = false;
     Serial.println("\n=== ESP32-C6-LCD-0.85 SelfTest ===");
     hw::reset_data();
     st::scan_begin(g_model, millis());
@@ -138,6 +147,7 @@ static void run_all_tests() {
 
 static uint32_t g_wifi_rescan_t0 = 0;
 static uint32_t g_bat_next_ms = 0;
+static bool g_bat_sampled = false;  // no sentinel value in g_bat_next_ms (it broke after ~24.9 days)
 
 // Leaving or switching a card puts everything a card action changed back.
 static void card_reset() {
@@ -151,8 +161,9 @@ static void card_reset() {
     c.boot_down = c.plus_down = false;
     c.boot_presses = c.plus_presses = 0;
     c.last_press_ms = 0;
+    c.sd_retries = 0;
     c.bat_n = 0;
-    g_bat_next_ms = 0;
+    g_bat_sampled = false;
     led::set_mode(led::Mode::Status);
 }
 
@@ -173,7 +184,7 @@ static void card_action(int slot, uint32_t now) {
             c.keys_last_ms = now;
             c.boot_presses = c.plus_presses = 0;
             c.last_press_ms = 0;
-            Serial.println("[UI] keys test mode on (5 s idle exits)");
+            Serial.println("[UI] keys test mode on (10 s for the first press, then 5 s idle exits)");
             break;
         case hw::kSd:
             if (c.sd_retrying) break;
@@ -185,6 +196,7 @@ static void card_action(int slot, uint32_t now) {
             st::test_started(g_model, hw::kSd, now);
             st::test_finished(g_model, hw::kSd, hw::test_sd(), millis());
             c.sd_retrying = false;
+            c.sd_retries++;
             break;
         case hw::kWifi:
             if (c.wifi_rescanning) break;
@@ -216,7 +228,8 @@ static bool card_tick(uint32_t now) {
         }
     }
     const bool detail = g_model.page == st::Page::Detail;
-    if (detail && g_model.focus == hw::kBatt && (int32_t)(now - g_bat_next_ms) >= 0) {
+    if (detail && g_model.focus == hw::kBatt && (!g_bat_sampled || (int32_t)(now - g_bat_next_ms) >= 0)) {
+        g_bat_sampled = true;
         const int v = hw::battery_sample();
         hw::g_data.bat_raw = v;
         if (c.bat_n == ui::kBatHist) memmove(c.bat_hist, c.bat_hist + 1, sizeof(c.bat_hist) - sizeof(c.bat_hist[0]));
@@ -225,11 +238,15 @@ static bool card_tick(uint32_t now) {
         g_bat_next_ms = now + 1000;  // at most 1 Hz (02 doc section 6.3)
         g_model.dirty = true;
     }
-    if (c.keys_test && now - c.keys_last_ms >= ui::kKeysTestIdleMs) {
+    // D8: 10 s to make the first press (5 s timed out in 3 of 4 bench tries),
+    // then the planned 5 s of inactivity ends the test mode.
+    const uint32_t keys_window = (c.boot_presses || c.plus_presses) ? ui::kKeysTestIdleMs : ui::kKeysTestFirstMs;
+    if (c.keys_test && now - c.keys_last_ms >= keys_window) {
         c.keys_test = false;
         c.boot_down = c.plus_down = false;
         g_model.dirty = true;
-        Serial.println("[UI] keys test mode off");
+        Serial.printf("[UI] keys test mode off after %lu ms idle (%u + %u presses)\n",
+                      (unsigned long)(now - c.keys_last_ms), c.boot_presses, c.plus_presses);
     }
     for (int k = 0; k < st::kSlots; k++) c.led_slot_rgb[k] = led::slot_rgb(g_model, k, now);
     c.led_mode = (uint8_t)led::mode();

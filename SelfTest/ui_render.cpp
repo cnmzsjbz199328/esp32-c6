@@ -317,7 +317,8 @@ static void lcd_edges(Arduino_GFX *t) {
 
 static void card_lcd(Arduino_GFX *t, const st::Model &m) {
     const uint8_t p = g_card.lcd_pattern % kLcdPatterns;
-    if (p == 2) {  // full white: dead pixels, backlight bleed; no frame at all
+    if (p == 2) {  // full white: dead pixels, backlight bleed. Deliberately no header or
+                   // page dots (deviation from the shared card frame, 02 s.11.2)
         t->fillScreen(theme::kPatWhite);
         return;
     }
@@ -388,8 +389,10 @@ static void card_keys(Arduino_GFX *t, const st::Model &m, const hw::Data &d, uin
     key_box(t, 70, "PLUS", g_card.keys_test && g_card.plus_down, g_card.plus_presses);
     char buf[24];
     if (g_card.keys_test) {
+        const bool pressed_yet = g_card.boot_presses || g_card.plus_presses;
+        const uint32_t window = pressed_yet ? kKeysTestIdleMs : kKeysTestFirstMs;
         const uint32_t idle = now - g_card.keys_last_ms;
-        const uint32_t left = idle >= kKeysTestIdleMs ? 0 : (kKeysTestIdleMs - idle + 999) / 1000;
+        const uint32_t left = idle >= window ? 0 : (window - idle + 999) / 1000;
         snprintf(buf, sizeof(buf), "test mode  %lus", (unsigned long)left);
         text_center(t, theme::kCx, 76, buf, theme::kCaution);
     } else {
@@ -430,8 +433,14 @@ static void card_sd(Arduino_GFX *t, const st::Model &m, const hw::Data &d) {
     text_at(t, 20, 86, "pins", theme::kMuted);
     t->drawBitmap(66, 86, glyph_for(st::Status::Pass), UI_GLYPH_W, UI_GLYPH_H, theme::kPositive);
     text_at(t, 78, 86, "400k", theme::kMuted);
-    if (g_card.sd_retrying) text_center(t, theme::kCx, 104, "retrying...", theme::kPrimary);
-    else hint(t, 38, 102, "retry");
+    if (g_card.sd_retrying) {
+        text_center(t, theme::kCx, 104, "retrying...", theme::kPrimary);
+    } else if (g_card.sd_retries) {  // a successful retry looks like the boot result: say it ran
+        snprintf(buf, sizeof(buf), "retried x%u", g_card.sd_retries);
+        hint(t, 26, 102, buf);
+    } else {
+        hint(t, 38, 102, "retry");
+    }
 }
 
 static void card_wifi(Arduino_GFX *t, const st::Model &m, const hw::Data &d, uint32_t now) {

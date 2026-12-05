@@ -12,7 +12,8 @@ namespace ui {
 constexpr int kLcdPatterns = 3;    // 0 = edges + bars, 1 = grey ramp, 2 = full white
 constexpr int kLightLevels = 4;    // {100, 50, 25, 0} %
 constexpr int kBatHist = 60;       // Batt card: last 60 samples at 1 Hz
-constexpr uint32_t kKeysTestIdleMs = 5000;
+constexpr uint32_t kKeysTestIdleMs = 5000;    // after a press: 5 s idle exits (02 s.5.3)
+constexpr uint32_t kKeysTestFirstMs = 10000;  // before the first press (D8: 3 of 4 tries timed out at 5 s)
 
 struct CardState {
     uint8_t lcd_pattern;
@@ -23,6 +24,7 @@ struct CardState {
     uint32_t last_press_ms;     // duration of the most recent press in test mode
     bool boot_down, plus_down;  // live levels while in test mode
     bool sd_retrying;
+    uint16_t sd_retries;        // retries since the card was opened (visible result of PLUS)
     bool wifi_rescanning;
     int16_t bat_hist[kBatHist];
     uint8_t bat_n;

@@ -348,8 +348,8 @@ void setup(void) {
     heap_report("after gfx begin");
 
     // RGB order (pins.h, found 2026-12-06 after V5/V6 ran with GRB: the V5
-    // step marker "dim red" actually showed green; V5's judgments were
-    // relative, so its result stands).
+    // step marker "dim red" actually showed green, but V5's judgments were
+    // relative, so its result stands; V6's level LEDs are blue, unaffected).
     FastLED.addLeds<WS2812B, PIN_RGB_LED, RGB_LED_ORDER>(s_leds, RGB_LED_COUNT);
     FastLED.setBrightness(40);
     FastLED.clear();

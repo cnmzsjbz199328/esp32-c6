@@ -84,7 +84,7 @@
 
 LED 0 的方位和"顺时针、相邻、闭合"由肉眼确认；中间各颗的钟点按 8 颗等距推出。`kLedForSlot[k] = (k + 2) % 8`。
 
-**颜色顺序（P2 实测，2026-12-06）**：灯环是 **RGB**，不是 WS2812B 惯用的 GRB。按 GRB 发送时天蓝显示为紫、红显示为绿、绿显示为品红；改成 RGB 后五种模式都和屏幕镜像一致（肉眼确认，`logs/p2_handson2_20261206_094723.log`）。官方 Arduino 例程 `03_ws2812b_example` 用的就是 `COLOR_ORDER RGB`，官方 BSP 则以 `led_strip_set_pixel(strip, i, g, r, b)` 做同样的对调。V5/V6 用的是白色和单色标记，相对判断不受影响，结论不变。`pins.h` 的 `RGB_LED_ORDER`。
+**颜色顺序（P2 实测，2026-12-06）**：灯环是 **RGB**，不是 WS2812B 惯用的 GRB。按 GRB 发送时天蓝显示为紫、红显示为绿、绿显示为品红；改成 RGB 后五种模式都和屏幕镜像一致（肉眼确认，`logs/p2_handson2_20261206_094723.log`）。官方 Arduino 例程 `03_ws2812b_example` 用的就是 `COLOR_ORDER RGB`，官方 BSP 则以 `led_strip_set_pixel(strip, i, g, r, b)` 做同样的对调。V5 用的是白灯加单色标记（标记色会被红绿互换，但判断是相对的），V6 的档位指示灯是蓝色（不受红绿互换影响），两项结论都不变。`pins.h` 的 `RGB_LED_ORDER`。
 
 ### 5.3 刷新耗时（V7）
 
