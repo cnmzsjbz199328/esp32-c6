@@ -287,12 +287,246 @@ static void draw_card_frame(Arduino_GFX *t, const st::Model &m, int k) {
     }
 }
 
+// ---- detail cards (P2, docs/02_UI_REDESIGN_PLAN.md section 5.3) ------------------------
+
+int light_percent(uint8_t level) {
+    static const int kLevels[kLightLevels] = {100, 50, 25, 0};
+    return kLevels[level % kLightLevels];
+}
+
+// "(+) label": only for actions that can't be discovered otherwise (s.1.1).
+static void hint(Arduino_GFX *t, int x, int y, const char *label) {
+    t->drawCircle(x + 4, y + 4, 4, theme::kDim);
+    t->drawFastHLine(x + 2, y + 4, 5, theme::kDim);
+    t->drawFastVLine(x + 4, y + 2, 5, theme::kDim);
+    text_at(t, x + 11, y + 1, label, theme::kDim);
+}
+
+static uint16_t grey(int level, int steps) {
+    const uint32_t g = (uint32_t)(255 * level / (steps - 1));
+    return theme::rgb565((g << 16) | (g << 8) | g);
+}
+
+static void lcd_edges(Arduino_GFX *t) {
+    // Outermost pixel rows/columns, one pure colour per edge (V4 pattern).
+    t->drawFastHLine(0, 0, theme::kW, theme::kPatRed);
+    t->drawFastVLine(theme::kW - 1, 0, theme::kH, theme::kPatGreen);
+    t->drawFastHLine(0, theme::kH - 1, theme::kW, theme::kPatBlue);
+    t->drawFastVLine(0, 0, theme::kH, theme::kPatYellow);
+}
+
+static void card_lcd(Arduino_GFX *t, const st::Model &m) {
+    const uint8_t p = g_card.lcd_pattern % kLcdPatterns;
+    if (p == 2) {  // full white: dead pixels, backlight bleed; no frame at all
+        t->fillScreen(theme::kPatWhite);
+        return;
+    }
+    draw_card_frame(t, m, hw::kLcd);
+    if (p == 0) {
+        static const uint16_t kBars[8] = {theme::kPatWhite, theme::kPatYellow, theme::kPatCyan, theme::kPatGreen,
+                                          theme::kPatMagenta, theme::kPatRed, theme::kPatBlue, theme::kPatBlack};
+        for (int i = 0; i < 8; i++) t->fillRect(i * 16, 20, 16, 34, kBars[i]);
+        for (int i = 0; i < 16; i++) t->fillRect(i * 8, 58, 8, 18, grey(i, 16));
+        for (int y = 80; y < 102; y++)
+            for (int x = 8; x < 120; x++) plot(t, x, y, ((x + y) & 1) ? theme::kPatWhite : theme::kPatBlack);
+        text_center(t, theme::kCx, 106, "edges R G B Y", theme::kDim);
+    } else {
+        for (int i = 0; i < 32; i++) t->fillRect(i * 4, 20, 4, 82, grey(i, 32));
+        text_center(t, theme::kCx, 106, "grey ramp 32", theme::kDim);
+    }
+    lcd_edges(t);
+}
+
+static void card_light(Arduino_GFX *t, const st::Model &m, const hw::Data &d) {
+    draw_card_frame(t, m, hw::kLight);
+    char buf[12];
+    snprintf(buf, sizeof(buf), "%d%%", d.bl_percent);
+    text_center(t, theme::kCx, 28, buf, theme::kText, 3);
+    t->drawRect(13, 62, 102, 14, theme::kMuted);
+    t->fillRect(14, 63, d.bl_percent, 12, theme::kPrimary);
+    text_center(t, theme::kCx, 84, d.bl_pwm ? "LEDC 5kHz 10-bit" : "no PWM", theme::kDim);
+    hint(t, 38, 102, "level");
+}
+
+static void card_audio(Arduino_GFX *t, const st::Model &m, const hw::Data &d) {
+    draw_card_frame(t, m, hw::kAudio);
+    t->fillRoundRect(3, 46, 31, 35, 4, theme::kPanel);
+    t->drawRoundRect(3, 46, 31, 35, 4, theme::kMuted);
+    text_center(t, 18, 58, "C6", theme::kText);
+    text_center(t, 18, 85, "I2C", theme::kDim);
+    t->fillRect(34, 62, 11, 2, theme::kPrimary);   // trunk
+    t->fillRect(43, 35, 2, 59, theme::kPrimary);
+    t->fillRect(43, 35, 13, 2, theme::kPrimary);   // branches
+    t->fillRect(43, 92, 13, 2, theme::kPrimary);
+    struct Chip { int y; const char *name, *addr; bool ok; };
+    const Chip chips[2] = {{22, "ES8311", "0x18 DAC", d.es8311}, {78, "ES7210", "0x40 MIC", d.es7210}};
+    for (const Chip &c : chips) {
+        const uint16_t col = c.ok ? theme::kPositive : theme::kDanger;
+        t->fillRoundRect(56, c.y, 69, 28, 4, theme::kPanel);
+        t->drawRoundRect(56, c.y, 69, 28, 4, col);
+        text_at(t, 60, c.y + 4, c.name, theme::kText);
+        t->drawBitmap(113, c.y + 4, glyph_for(c.ok ? st::Status::Pass : st::Status::Fail), UI_GLYPH_W, UI_GLYPH_H, col);
+        text_at(t, 60, c.y + 16, c.addr, theme::kMuted);
+    }
+    // Honest coverage marker: the I2S data path is not exercised (P3 skipped).
+    text_at(t, 3, 109, "I2S", theme::kDim);
+    text_right(t, 124, 109, "NOT TESTED", theme::kCaution);
+}
+
+static void key_box(Arduino_GFX *t, int x, const char *name, bool down, uint16_t presses) {
+    t->fillRoundRect(x, 24, 48, 30, 6, down ? theme::kPrimary : theme::kPanel);
+    t->drawRoundRect(x, 24, 48, 30, 6, theme::kMuted);
+    text_center(t, x + 24, 35, name, down ? theme::kBg : theme::kText);
+    char buf[10];
+    snprintf(buf, sizeof(buf), "x%u", presses);
+    text_center(t, x + 24, 60, buf, theme::kMuted);
+}
+
+static void card_keys(Arduino_GFX *t, const st::Model &m, const hw::Data &d, uint32_t now) {
+    draw_card_frame(t, m, hw::kKeys);
+    key_box(t, 10, "BOOT", g_card.keys_test && g_card.boot_down, g_card.boot_presses);
+    key_box(t, 70, "PLUS", g_card.keys_test && g_card.plus_down, g_card.plus_presses);
+    char buf[24];
+    if (g_card.keys_test) {
+        const uint32_t idle = now - g_card.keys_last_ms;
+        const uint32_t left = idle >= kKeysTestIdleMs ? 0 : (kKeysTestIdleMs - idle + 999) / 1000;
+        snprintf(buf, sizeof(buf), "test mode  %lus", (unsigned long)left);
+        text_center(t, theme::kCx, 76, buf, theme::kCaution);
+    } else {
+        const bool ok = d.boot_idle_high && d.plus_idle_high;
+        text_center(t, theme::kCx, 76, ok ? "idle HIGH ok" : "held at test?", ok ? theme::kPositive : theme::kCaution);
+    }
+    if (g_card.last_press_ms) {
+        snprintf(buf, sizeof(buf), "last %lu ms", (unsigned long)g_card.last_press_ms);
+        text_center(t, theme::kCx, 88, buf, theme::kDim);
+    }
+    if (!g_card.keys_test) hint(t, 38, 102, "test");
+}
+
+static void card_sd(Arduino_GFX *t, const st::Model &m, const hw::Data &d) {
+    draw_card_frame(t, m, hw::kSd);
+    const bool ok = d.sd_ok_try > 0;
+    const uint16_t c = ok ? theme::kPositive : theme::kCaution;
+    bitmap_scaled(t, 6, 21, kUiIcons[hw::kSd], UI_ICON_W, UI_ICON_H, 2, c);
+    text_at(t, 44, 22, "mount", theme::kMuted);
+    char buf[16];
+    if (ok) snprintf(buf, sizeof(buf), "OK");
+    else snprintf(buf, sizeof(buf), "0/%d", d.sd_tries ? d.sd_tries : hw::kSdAttempts);
+    text_at(t, 44, 33, buf, c, 2);
+    if (ok) {
+        snprintf(buf, sizeof(buf), "%lu MB", (unsigned long)d.sd_mb);
+        text_at(t, 80, 37, buf, theme::kMuted);
+    }
+    for (int i = 0; i < hw::kSdAttempts; i++) {  // one cell per attempt, shape = outcome
+        const int x = 8 + i * 23;
+        const bool tried = i < d.sd_tries;
+        const bool good = ok && i + 1 == d.sd_ok_try;
+        const uint16_t cc = !tried ? theme::kTrack : good ? theme::kPositive : theme::kCaution;
+        t->drawRect(x, 60, 19, 17, cc);
+        if (tried) t->drawBitmap(x + 5, 64, glyph_for(good ? st::Status::Pass : st::Status::Fail), UI_GLYPH_W, UI_GLYPH_H, cc);
+    }
+    // Facts already bench-confirmed, so a WARN isn't misread as a pin bug.
+    t->drawBitmap(8, 86, glyph_for(st::Status::Pass), UI_GLYPH_W, UI_GLYPH_H, theme::kPositive);
+    text_at(t, 20, 86, "pins", theme::kMuted);
+    t->drawBitmap(66, 86, glyph_for(st::Status::Pass), UI_GLYPH_W, UI_GLYPH_H, theme::kPositive);
+    text_at(t, 78, 86, "400k", theme::kMuted);
+    if (g_card.sd_retrying) text_center(t, theme::kCx, 104, "retrying...", theme::kPrimary);
+    else hint(t, 38, 102, "retry");
+}
+
+static void card_wifi(Arduino_GFX *t, const st::Model &m, const hw::Data &d, uint32_t now) {
+    draw_card_frame(t, m, hw::kWifi);
+    if (g_card.wifi_rescanning) {
+        static const char *const kDots[4] = {"scanning", "scanning.", "scanning..", "scanning..."};
+        text_at(t, 34, 60, kDots[(now / 300) % 4], theme::kPrimary);
+        return;
+    }
+    char buf[16];
+    snprintf(buf, sizeof(buf), "%d", d.wifi_count < 0 ? 0 : d.wifi_count);
+    text_at(t, 6, 20, buf, theme::kText, 3);
+    text_at(t, 8 + text_w(buf, 3), 34, "APs", theme::kMuted);
+    if (d.wifi_bars) {
+        text_right(t, 122, 21, "best", theme::kDim);
+        snprintf(buf, sizeof(buf), "%d dBm", d.wifi_best);
+        text_right(t, 122, 33, buf, d.wifi_best >= -60 ? theme::kPositive : theme::kPrimary);
+    }
+    const int base = 112, span = 52;  // -100 dBm .. -30 dBm -> 0 .. 52 px
+    t->drawFastHLine(6, base + 1, 116, theme::kTrack);
+    const int y70 = base - (100 - 70) * span / 70;  // -70 dBm reference
+    for (int x = 6; x < 122; x += 4) plot(t, x, y70, theme::kDim);
+    for (int i = 0; i < d.wifi_bars; i++) {
+        const int r = d.wifi_rssi[i];
+        const int h = constrain((r + 100) * span / 70, 2, span);
+        const uint16_t c = r >= -60 ? theme::kPositive : r >= -75 ? theme::kPrimary : theme::kDim;
+        t->fillRect(8 + i * 16, base - h, 11, h, c);
+    }
+    hint(t, 38, 44, "rescan");
+}
+
+static void card_batt(Arduino_GFX *t, const st::Model &m, const hw::Data &d) {
+    draw_card_frame(t, m, hw::kBatt);
+    char buf[12];
+    snprintf(buf, sizeof(buf), "%d", d.bat_raw);
+    text_center(t, theme::kCx, 22, buf, theme::kText, 3);
+    text_center(t, theme::kCx, 48, "RAW ADC, no mV", theme::kDim);
+    const int x0 = 8, y0 = 62, w = 112, h = 48;
+    t->drawRect(x0, y0, w, h, theme::kTrack);
+    const int n = g_card.bat_n;
+    if (n < 2) {
+        text_center(t, theme::kCx, y0 + 20, "sampling 1 Hz", theme::kDim);
+        return;
+    }
+    int lo = g_card.bat_hist[0], hi = lo;
+    for (int i = 1; i < n; i++) {
+        lo = min(lo, (int)g_card.bat_hist[i]);
+        hi = max(hi, (int)g_card.bat_hist[i]);
+    }
+    lo -= 2;
+    hi += 2;  // keep a flat line off the border
+    int px = 0, py = 0;
+    for (int i = 0; i < n; i++) {
+        const int x = x0 + 1 + i * (w - 3) / (kBatHist - 1);
+        const int y = y0 + h - 2 - (g_card.bat_hist[i] - lo) * (h - 3) / (hi - lo);
+        if (i) t->drawLine(px, py, x, y, theme::kPrimary);
+        px = x;
+        py = y;
+    }
+    snprintf(buf, sizeof(buf), "%d", hi - 2);
+    text_at(t, x0 + 2, y0 + 2, buf, theme::kDim);
+    snprintf(buf, sizeof(buf), "%d", lo + 2);
+    text_at(t, x0 + 2, y0 + h - 9, buf, theme::kDim);
+}
+
+static void card_led(Arduino_GFX *t, const st::Model &m) {
+    draw_card_frame(t, m, hw::kLed);
+    const int cy = 62;
+    for (int k = 0; k < st::kSlots; k++) {  // same slot geometry as the status ring
+        const float rad = (float)(k * 45) * (float)M_PI / 180.0f;
+        const int x = (int)lroundf(theme::kCx + 34 * sinf(rad));
+        const int y = (int)lroundf(cy - 34 * cosf(rad));
+        const uint32_t rgb = g_card.led_slot_rgb[k];
+        if (rgb) t->fillCircle(x, y, 6, theme::rgb565(rgb));
+        else t->drawCircle(x, y, 6, theme::kTrack);
+    }
+    text_center(t, theme::kCx, cy - 9, g_card.led_mode_name ? g_card.led_mode_name : "?", theme::kText);
+    char buf[8];
+    snprintf(buf, sizeof(buf), "%u/%u", g_card.led_mode + 1, g_card.led_modes);
+    text_center(t, theme::kCx, cy + 3, buf, theme::kDim);
+    hint(t, 38, 102, "mode");
+}
+
 static void render_detail(Arduino_GFX *t, const st::Model &m, const hw::Data &d, uint32_t now) {
-    const int k = m.focus;
-    draw_card_frame(t, m, k);
-    // P1 body: the key value, large. P2 replaces this per card.
-    text_center(t, theme::kCx, 56, d.r[k].metric, status_color(m.status[k]), 2);
-    (void)now;
+    switch (m.focus) {
+        case hw::kLcd: card_lcd(t, m); break;
+        case hw::kLight: card_light(t, m, d); break;
+        case hw::kAudio: card_audio(t, m, d); break;
+        case hw::kKeys: card_keys(t, m, d, now); break;
+        case hw::kSd: card_sd(t, m, d); break;
+        case hw::kWifi: card_wifi(t, m, d, now); break;
+        case hw::kBatt: card_batt(t, m, d); break;
+        case hw::kLed: card_led(t, m); break;
+        default: draw_card_frame(t, m, m.focus); break;
+    }
 }
 
 void render(const st::Model &m, const hw::Data &d, uint32_t now_ms) {

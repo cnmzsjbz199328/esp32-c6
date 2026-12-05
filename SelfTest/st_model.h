@@ -55,6 +55,11 @@ void test_started(Model &m, int slot, uint32_t now_ms);
 void test_finished(Model &m, int slot, Status s, uint32_t now_ms);
 
 Action on_event(Model &m, Event e, uint32_t now_ms);
+// Direct navigation for scripted checks (serial '0'..'7' and 'o'); ignored
+// during Scan. open_card -> CardOpened; to_overview -> CardClosed when it
+// left a card, None when already on Overview (unlike Back, never reruns).
+Action open_card(Model &m, int slot);
+Action to_overview(Model &m);
 // Advances time: Scan -> Overview after the hold, ends animations and
 // replays one queued event per finished animation.
 Action tick(Model &m, uint32_t now_ms);

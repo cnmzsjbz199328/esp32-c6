@@ -105,6 +105,23 @@ Action on_event(Model &m, Event e, uint32_t now_ms) {
     return Action::None;
 }
 
+Action open_card(Model &m, int slot) {
+    if (m.page == Page::Scan || slot < 0 || slot >= kSlots) return Action::None;
+    m.animating = false;
+    m.q_len = 0;
+    m.focus = (uint8_t)slot;
+    m.page = Page::Detail;
+    m.dirty = true;
+    return Action::CardOpened;
+}
+
+Action to_overview(Model &m) {
+    if (m.page != Page::Detail) return Action::None;
+    m.page = Page::Overview;
+    m.dirty = true;
+    return Action::CardClosed;
+}
+
 Action tick(Model &m, uint32_t now_ms) {
     if (m.page == Page::Scan && m.scan_complete && now_ms - m.scan_complete_ms >= kScanHoldMs) {
         m.page = Page::Overview;

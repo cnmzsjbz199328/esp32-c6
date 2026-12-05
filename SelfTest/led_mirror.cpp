@@ -72,6 +72,17 @@ const char *mode_name(Mode m) {
 
 void next_mode() { s_mode = (Mode)(((uint8_t)s_mode + 1) % (uint8_t)Mode::kCount); }
 
+uint32_t slot_rgb(const st::Model &m, int slot, uint32_t now_ms) {
+    switch (s_mode) {
+        case Mode::Status: return status_token(m.status[slot]);
+        case Mode::Chase: return (int)((now_ms / 125) % st::kSlots) == slot ? theme::kPrimary888 : 0;
+        case Mode::Red: return theme::kDanger888;
+        case Mode::Green: return theme::kPositive888;
+        case Mode::Blue: return theme::kPrimary888;
+        default: return 0;
+    }
+}
+
 void update(const st::Model &m, uint32_t now_ms) {
     if (now_ms - s_last_ms < theme::kFrameMs) return;
     s_last_ms = now_ms;

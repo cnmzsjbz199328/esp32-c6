@@ -249,6 +249,8 @@ st::Status test_battery() {
     return report(kBatt, st::Status::Info, metric, "raw ADC=%d (no calibrated ratio yet)", g_data.bat_raw);
 }
 
+int battery_sample() { return analogRead(PIN_BAT_ADC); }
+
 st::Status test_led() {
     led::sweep_selftest();
     return report(kLed, st::Status::Info, "look", "%d x WS2812B swept (driver has no feedback), "

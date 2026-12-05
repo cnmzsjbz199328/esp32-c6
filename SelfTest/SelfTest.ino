@@ -15,7 +15,8 @@
 //
 // Keys: BOOT click = next, BOOT long = previous, PLUS click = open / card
 // action, PLUS long = back (on Overview: run all tests again).
-// Serial (115200): n p e b = the same four events, s = screenshot, r = rerun,
+// Serial (115200): n p e b = the same four events, 0-7 = open card k,
+// o = back to Overview (never reruns), s = screenshot, r = rerun,
 // t = device smoke test, u = UI timing + heap, h = help.
 //
 // Board settings (Arduino IDE / arduino-cli), matching the official repo's
@@ -127,6 +128,112 @@ static void run_all_tests() {
     hw::print_summary();
 }
 
+// ---- detail cards (P2) ------------------------------------------------------------------
+
+static uint32_t g_wifi_rescan_t0 = 0;
+static uint32_t g_bat_next_ms = 0;
+
+// Leaving or switching a card puts everything a card action changed back.
+static void card_reset() {
+    ui::CardState &c = ui::g_card;
+    c.lcd_pattern = 0;
+    if (c.light_level != 0) {
+        c.light_level = 0;
+        hw::backlight_set(ui::light_percent(0));
+    }
+    c.keys_test = false;
+    c.boot_down = c.plus_down = false;
+    c.boot_presses = c.plus_presses = 0;
+    c.last_press_ms = 0;
+    c.bat_n = 0;
+    g_bat_next_ms = 0;
+    led::set_mode(led::Mode::Status);
+}
+
+static void card_action(int slot, uint32_t now) {
+    ui::CardState &c = ui::g_card;
+    switch (slot) {
+        case hw::kLcd:
+            c.lcd_pattern = (uint8_t)((c.lcd_pattern + 1) % ui::kLcdPatterns);
+            Serial.printf("[UI] LCD pattern %u/%d\n", c.lcd_pattern + 1, ui::kLcdPatterns);
+            break;
+        case hw::kLight:
+            c.light_level = (uint8_t)((c.light_level + 1) % ui::kLightLevels);
+            hw::backlight_set(ui::light_percent(c.light_level));
+            Serial.printf("[UI] backlight %d%%\n", ui::light_percent(c.light_level));
+            break;
+        case hw::kKeys:
+            c.keys_test = true;
+            c.keys_last_ms = now;
+            c.boot_presses = c.plus_presses = 0;
+            c.last_press_ms = 0;
+            Serial.println("[UI] keys test mode on (5 s idle exits)");
+            break;
+        case hw::kSd:
+            if (c.sd_retrying) break;
+            // The same mount test as at boot (5 x 400 kHz, unchanged); no frames
+            // are drawn while it runs because SD and LCD share SPI2.
+            c.sd_retrying = true;
+            draw_frame(now);
+            Serial.println("[UI] SD retry");
+            st::test_started(g_model, hw::kSd, now);
+            st::test_finished(g_model, hw::kSd, hw::test_sd(), millis());
+            c.sd_retrying = false;
+            break;
+        case hw::kWifi:
+            if (c.wifi_rescanning) break;
+            Serial.println("[UI] Wi-Fi rescan");
+            hw::wifi_scan_start();
+            g_wifi_rescan_t0 = now;
+            c.wifi_rescanning = true;
+            st::test_started(g_model, hw::kWifi, now);
+            break;
+        case hw::kLed:
+            led::next_mode();
+            Serial.printf("[UI] LED mode %s\n", led::mode_name(led::mode()));
+            break;
+        default:  // Audio (I2S not tested, P3 skipped) and Batt have no action
+            Serial.printf("[UI] %s card has no action\n", hw::ui_name(slot));
+            break;
+    }
+    g_model.dirty = true;
+}
+
+// Background work for the cards; returns true while the open card animates.
+static bool card_tick(uint32_t now) {
+    ui::CardState &c = ui::g_card;
+    if (c.wifi_rescanning) {
+        st::Status s;
+        if (hw::wifi_scan_poll(&s, now - g_wifi_rescan_t0)) {
+            c.wifi_rescanning = false;
+            st::test_finished(g_model, hw::kWifi, s, millis());
+        }
+    }
+    const bool detail = g_model.page == st::Page::Detail;
+    if (detail && g_model.focus == hw::kBatt && (int32_t)(now - g_bat_next_ms) >= 0) {
+        const int v = hw::battery_sample();
+        hw::g_data.bat_raw = v;
+        if (c.bat_n == ui::kBatHist) memmove(c.bat_hist, c.bat_hist + 1, sizeof(c.bat_hist) - sizeof(c.bat_hist[0]));
+        else c.bat_n++;
+        c.bat_hist[c.bat_n - 1] = (int16_t)v;
+        g_bat_next_ms = now + 1000;  // at most 1 Hz (02 doc section 6.3)
+        g_model.dirty = true;
+    }
+    if (c.keys_test && now - c.keys_last_ms >= ui::kKeysTestIdleMs) {
+        c.keys_test = false;
+        c.boot_down = c.plus_down = false;
+        g_model.dirty = true;
+        Serial.println("[UI] keys test mode off");
+    }
+    for (int k = 0; k < st::kSlots; k++) c.led_slot_rgb[k] = led::slot_rgb(g_model, k, now);
+    c.led_mode = (uint8_t)led::mode();
+    c.led_modes = (uint8_t)led::Mode::kCount;
+    c.led_mode_name = led::mode_name(led::mode());
+    if (!detail) return false;
+    return (g_model.focus == hw::kLed && led::mode() == led::Mode::Chase) ||
+           (g_model.focus == hw::kWifi && c.wifi_rescanning) || (g_model.focus == hw::kKeys && c.keys_test);
+}
+
 // ---- events ----------------------------------------------------------------------
 
 static void handle_action(st::Action a) {
@@ -136,10 +243,14 @@ static void handle_action(st::Action a) {
             Serial.printf("[UI] overview, focus %s\n", hw::ui_name(g_model.focus));
             break;
         case st::Action::CardOpened:
+            card_reset();
             Serial.printf("[UI] card %s\n", hw::ui_name(g_model.focus));
             break;
-        case st::Action::CardClosed: Serial.println("[UI] overview"); break;
-        case st::Action::CardAction: Serial.printf("[UI] action on %s (P2)\n", hw::ui_name(g_model.focus)); break;
+        case st::Action::CardClosed:
+            card_reset();
+            Serial.println("[UI] overview");
+            break;
+        case st::Action::CardAction: card_action(g_model.focus, millis()); break;
         default: break;
     }
 }
@@ -149,19 +260,35 @@ static void handle_event(st::Event e, uint32_t now) { handle_action(st::on_event
 static bool smoke_running();
 
 static void poll_keys(uint32_t now) {
-    struct K { input::ButtonLogic *b; input::Key key; uint8_t pin; const char *name; bool was; };
-    static K keys[2] = {{&g_boot, input::Key::Boot, PIN_BTN_BOOT, "BOOT", false},
-                        {&g_plus, input::Key::Plus, PIN_BTN_PLUS, "PLUS", false}};
+    struct K { input::ButtonLogic *b; input::Key key; uint8_t pin; const char *name; bool was; uint32_t down_ms; };
+    static K keys[2] = {{&g_boot, input::Key::Boot, PIN_BTN_BOOT, "BOOT", false, 0},
+                        {&g_plus, input::Key::Plus, PIN_BTN_PLUS, "PLUS", false, 0}};
+    ui::CardState &c = ui::g_card;
+    // Keys card test mode: the buttons are only displayed, never navigate,
+    // which resolves "the keys both navigate and are under test" (02 s.5.3).
+    const bool keys_test = c.keys_test && g_model.page == st::Page::Detail && g_model.focus == hw::kKeys;
     for (K &k : keys) {
         const input::Gesture g = k.b->update(digitalRead(k.pin) == LOW, now);
         if (k.b->pressed() != k.was) {  // debounced edges, as the old monitor printed
             k.was = k.b->pressed();
             Serial.printf("Btn %s %s\n", k.name, k.was ? "DOWN" : "UP");
+            if (keys_test) {
+                const bool boot = k.key == input::Key::Boot;
+                (boot ? c.boot_down : c.plus_down) = k.was;
+                if (k.was) {
+                    k.down_ms = now;
+                } else {
+                    (boot ? c.boot_presses : c.plus_presses)++;
+                    c.last_press_ms = now - k.down_ms;
+                }
+                c.keys_last_ms = now;
+                g_model.dirty = true;
+            }
         }
         if (g != input::Gesture::None) {
-            const bool ignore = smoke_running();  // a real press would derail the scripted run
+            const bool ignore = smoke_running() || keys_test;
             Serial.printf("[key] %s %s%s\n", k.name, g == input::Gesture::Click ? "click" : "long",
-                          ignore ? " (ignored: smoke test running)" : "");
+                          smoke_running() ? " (ignored: smoke test running)" : keys_test ? " (keys test mode)" : "");
             if (!ignore) handle_event(input::to_event(k.key, g), now);
         }
     }
@@ -250,7 +377,8 @@ static void smoke_step(uint32_t now) {
 // ---- serial commands -----------------------------------------------------------------
 
 static void help() {
-    Serial.println("[cmd] n=next p=prev e=enter b=back s=screenshot r=rerun t=smoke test u=UI timing+heap h=help");
+    Serial.println("[cmd] n=next p=prev e=enter b=back 0-7=open card o=overview s=screenshot r=rerun "
+                   "t=smoke test u=UI timing+heap h=help");
 }
 
 static void handle_serial(uint32_t now) {
@@ -266,6 +394,10 @@ static void handle_serial(uint32_t now) {
                 ui::screenshot(Serial);
                 break;
             case 'r': run_all_tests(); break;
+            case 'o': handle_action(st::to_overview(g_model)); break;
+            case '0': case '1': case '2': case '3': case '4': case '5': case '6': case '7':
+                handle_action(st::open_card(g_model, c - '0'));
+                break;
             case 't': smoke_start(now); break;
             case 'u': stats_report(); break;
             case 'h': help(); break;
@@ -302,8 +434,9 @@ void loop(void) {
     handle_serial(now);
     poll_keys(now);
     handle_action(st::tick(g_model, now));
+    const bool card_live = card_tick(now);
     led::update(g_model, now);
-    if (g_model.animating) {
+    if (g_model.animating || card_live) {
         if (now - g_last_frame_ms >= theme::kFrameMs) draw_frame(now);
     } else if (g_model.dirty) {
         draw_frame(now);

@@ -21,5 +21,8 @@ const char *mode_name(Mode m);
 void next_mode();
 // Call every loop: draws the current mode, rate-limited, shows only on change.
 void update(const st::Model &m, uint32_t now_ms);
+// Full-brightness 24-bit colour the LED at ring slot k shows right now
+// (0 = off), for the on-screen mirror on the LED card.
+uint32_t slot_rgb(const st::Model &m, int slot, uint32_t now_ms);
 
 }  // namespace led

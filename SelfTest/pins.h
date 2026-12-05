@@ -124,6 +124,14 @@ static_assert(PIN_SD_SCLK == PIN_LCD_SCLK && PIN_SD_MOSI == PIN_LCD_MOSI,
 // ============================================================================
 // WS2812B RGB LED strip
 // ============================================================================
+// The generic esp32c6 Arduino variant (core 3.3.11 pins_arduino.h) defines
+// PIN_RGB_LED 8 for the Espressif DevKit's LED, and LED_BUILTIN / RGB_BUILTIN
+// from it. On THIS board GPIO8 is I2C SDA: never use LED_BUILTIN, RGB_BUILTIN
+// or rgbLedWrite() here. Undefine first so 14 wins without a redefinition
+// warning, whatever the include order.
+#ifdef PIN_RGB_LED
+#undef PIN_RGB_LED
+#endif
 #define PIN_RGB_LED    14  // [REF]
 #define RGB_LED_COUNT  8   // [REF] Example/ESP-IDF/.../bsp_led.h WS2812_LED_COUNT
 

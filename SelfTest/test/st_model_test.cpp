@@ -149,6 +149,23 @@ static void test_detail_flow() {
     CHECK(st::on_event(m, Event::Back, now) == Action::RerunAll, "Back on Overview reruns");
 }
 
+static void test_direct_navigation() {
+    st::Model m;
+    st::init(m, true);
+    uint32_t now = 0;
+    st::scan_begin(m, now);
+    CHECK(st::open_card(m, 3) == Action::None && m.page == Page::Scan, "no jumps during Scan");
+    finish_scan(m, kAllPass, now);
+    CHECK(st::to_overview(m) == Action::None && m.page == Page::Overview, "to_overview on Overview is a no-op");
+    st::on_event(m, Event::Next, now);  // animating
+    CHECK(st::open_card(m, 6) == Action::CardOpened, "open_card works mid-animation");
+    CHECK(m.page == Page::Detail && m.focus == 6 && !m.animating && m.q_len == 0, "lands on card 6, clean");
+    CHECK(st::open_card(m, 8) == Action::None && st::open_card(m, -1) == Action::None, "bad slot ignored");
+    CHECK(st::open_card(m, 2) == Action::CardOpened && m.focus == 2, "card to card");
+    CHECK(st::to_overview(m) == Action::CardClosed && m.page == Page::Overview && m.focus == 2,
+          "to_overview leaves the card, focus kept");
+}
+
 static void test_no_canvas_mode() {
     st::Model m;
     st::init(m, false);
@@ -233,6 +250,7 @@ int main() {
     test_focus_cycle_and_animation();
     test_queue();
     test_detail_flow();
+    test_direct_navigation();
     test_no_canvas_mode();
     test_easing();
     test_buttons();

@@ -62,6 +62,7 @@ st::Status test_sd();
 bool wifi_scan_start();
 bool wifi_scan_poll(st::Status *out, uint32_t elapsed_ms);  // true when finished
 st::Status test_battery();
+int battery_sample();               // raw ADC, no report (Batt card graph)
 st::Status test_led();              // runs the LED sweep via led_mirror
 
 void print_summary();
