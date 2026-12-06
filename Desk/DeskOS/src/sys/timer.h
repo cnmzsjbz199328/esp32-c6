@@ -3,6 +3,7 @@
 #include "../core/timer.h"
 namespace sys {
 void timerBegin();
+void timerInvalidateRetention();
 void timerLoop();
 void timerSettingsChanged();
 bool timerActionValid(const char *action);

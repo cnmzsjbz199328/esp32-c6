@@ -239,14 +239,14 @@ LittleFS 的 rename 是原子的、掉电安全的；整个流程不把整包读
 | C3 | C | 切页、运行游戏时计时不停 | 日志 | E2 | E2（echo应用路径）；真实游戏 DEFERRED(E) | 最终镜像 `logs/c_final_timer_result_20261206.txt`：运行test.echo时到时暂停应用、ack后恢复；真实游戏移交E复测 |
 | C4 | C | 软重启恢复（RTC）/ 断电恢复为暂停（需用户断电） | 日志 | E2 | E2（软复位）；完全断电 DEFERRED(用户) | 最终镜像软复位剩余28811→25111 ms，`logs/c_final_timer_result_20261206.txt`/`c_final_timer_serial_20261206.log`；完全断电待用户（H），HTTP重启不代替 |
 | C5 | C | 计时参数保存、10 分钟误差 ≤ 1 s | 日志 + 主机时间 | E2 | E2（误差，主机参照）；参数软复位保存 E2 旁证；断电后保存 DEFERRED(用户) | 600 s 倒计时主机测得 599.956 s，`logs/c_final_drift_result_20261206.txt`（USB 记录到达时刻，单次、空载、已调暗；设备单调 600.000042 s 只表示检测延迟，不是漂移证据）；countdown_s=30 跨软复位保留，`logs/c_final_timer_serial_20261206.log:50` |
-| D1 | D | **真实手机** SoftAP 配网 | 手机 + 日志 | E2 | TODO | |
-| D2 | D | SNTP 校时、时区与夏令时（TZ 解析主机测试 + 真机） | host + 日志 | E2 | TODO | |
-| D3 | D | 亮度、空闲调暗、计时参数手机设置 | 手机 + 日志 | E2 | TODO | |
-| D4 | D | 网络状态与失败反馈（错密码、AP 消失） | 日志 + 截屏 | E2 | TODO | |
-| D5 | D | 离线时计时与已安装应用可用 | 日志 | E2 | TODO | |
-| D6 | D | 配网失败恢复、恢复出厂 | 日志 | E2 | TODO | |
-| D7 | D | 配对授权（无令牌 401、配对码过期、错误锁定） | API 测试 | E2 | TODO | |
-| D8 | D | 日志/接口不泄露密码与令牌 | 日志扫描脚本 | E2 | TODO | |
+| D1 | D | **真实手机** SoftAP 配网 | 手机 + 日志 | E2 | DEFERRED(用户/真实手机) | SoftAP 配网与设备端 "A SETUP" 入口沿用 A/B 实现；D 内未做真实手机配网（电脑不能加入板子 AP）。H 合并用户步骤 |
+| D2 | D | SNTP 校时、时区与夏令时（TZ 解析主机测试 + 真机） | host + 日志 | E2 | E2 | 主机 `logs/d_timezone_host_20261206.txt` 33/33（仅校验规则）；真机 `logs/d_tz_result_20261206.txt`（run3）29/29：7 个时区当前偏移/DST 与 zoneinfo 一致、Adelaide 2027 DST 结束/开始两侧 ±120 s、非法 TZ 400。SNTP 来源证据在 `d_tz_result_run1_20261206.txt` 第 1–2 行（source=ntp、last_sync=1796558605、偏差 −0.69 s）；run3 来源为 phone（前两轮 `/api/time` 所致）。北半球 DST 边沿未在真机测 |
+| D3 | D | 亮度、空闲调暗、计时参数手机设置 | 手机 + 日志 | E2 | DEFERRED(timebox) | `test/d_settings_api_test.py` 已写好（应用/越界拒绝/重启后保持/恢复），超时未运行，移交 H 回归；真实手机待用户 |
+| D4 | D | 网络状态与失败反馈（错密码、AP 消失） | 日志 + 截屏 | E2 | DEFERRED(用户) | 需改 Wi-Fi 或关路由；本机没有 Wi-Fi 密码，无法自行恢复，H 合并用户步骤 |
+| D5 | D | 离线时计时与已安装应用可用 | 日志 | E2 | DEFERRED(用户) | 需断开 Wi-Fi/路由；计时只依赖单调时钟（C1 主机 E1），离线真机待 H |
+| D6 | D | 配网失败恢复、恢复出厂 | 日志 | E2 | 恢复出厂 E1（仅编译）、失败分支与 RESET FAILED 页 E0；真机 DEFERRED(用户)；配网失败恢复无 D 证据 DEFERRED(用户，同 D4) | 恢复出厂：`/api/factory_reset` 记 NVS 意图→重启→启动早期先格式化 appfs 再清 `desk` 命名空间，失败保留意图并进 RESET FAILED 页（Wi-Fi/应用关闭）；未真机执行（会清掉 Wi-Fi 凭据）。设备端无恢复出厂入口，只有 Wi-Fi 页 "A SETUP" 开 SoftAP（R-D-RESET）。审查见 `20_PHASE_D_REVIEW.md` |
+| D7 | D | 配对授权（无令牌 401、配对码过期、错误锁定） | API 测试 | E2 | E2（401/锁定）；解锁/过期时长 E1（主机 pair_window） | `logs/d_pair_result_20261206.txt` 13 条 PASS：无/错令牌 401、无窗口 410、第 5 次错码 429、锁定中 start 429；0.3 s 时已锁定、1067 s 时已解除，约 179 s 时窗口已过期（主机挂起拉长两段等待）。锁定/窗口时长上下界未在真机取样，脚本未记录设备 uptime，不能排除期间重启；精确 60 s/120 s 由主机 `pair_window_test` 覆盖 |
+| D8 | D | 日志/接口不泄露密码与令牌 | 日志扫描脚本 | E2 | E2 部分 | `logs/d_tz_result_20261206.txt`：status/settings 不含令牌和密码字段，`Desk/logs/*` 无令牌；Wi-Fi 密码本机未知，未能扫描密码明文 |
 | E1 | E | 原生游戏确定问题修复并编译 | arduino-cli | E1 | TODO | |
 | E2 | E | 恐龙跳、开飞机 Lua 应用包；主机无头运行 N 帧无错误 | host harness | E1 | TODO | |
 | E3 | E | 真机操作/暂停/退出/重玩、按住松开语义 | 用户 + 日志 | E2 | TODO | |
@@ -304,3 +304,4 @@ LittleFS 的 rename 是原子的、掉电安全的；整个流程不把整包读
 - v1.3（2026-12-06，用户新指示）：每阶段实施/排查预算上限为 **1 小时**；超过预算的未解决问题记录证据、风险和后续测试/移除建议，允许带明确遗留项提交并进入下一阶段，不再以单个未达指标无限阻塞。该规则覆盖 §6 原有“所有项通过才进入下一阶段”的推进门槛，**不修改验收指标、不把失败写成通过**。新增状态 DEFERRED(timebox)。A 已超时，按此规则收口；独立 agent 核对交付与遗留，不授予原 A-GATE 数值通过。
 
 - v1.4（2026-12-06）：阶段 C 时间盒收口（截止 22:12 Adelaide，最终长测 22:01 完成）。C2/C4 实体部分（LED 可见、完全断电）与 C3 真实游戏路径列为 DEFERRED，不写成通过。
+- v1.5（2026-12-06）：阶段 D 时间盒收口（截止 22:52 Adelaide）。D2/D7 E2，D6 E1，D8 部分；D1/D3/D4/D5 与 D6 真机列为 DEFERRED，不写成通过。

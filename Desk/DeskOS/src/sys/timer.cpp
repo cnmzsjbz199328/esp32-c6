@@ -69,6 +69,7 @@ void alarm() {
     checkpoint();
 }
 }
+void timerInvalidateRetention() { retained.magic = 0; }
 void timerBegin() {
     configure();
     Record r = retained;

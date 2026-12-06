@@ -42,6 +42,7 @@ namespace {
 uint32_t s_last_status = 0, s_last_mem = 0;
 bool s_healthy = false;
 bool s_reload_apps = false;
+bool s_reset_failed = false;
 char s_line[256];
 size_t s_line_len = 0;
 bool s_in_line = false;
@@ -209,6 +210,12 @@ void handleBus() {
             case sys::Cmd::NetChanged: ui::dirty(); break;
             case sys::Cmd::SettingsChanged: ui::applySettings(); sys::timerSettingsChanged(); break;
             case sys::Cmd::TimerCmd: sys::timerCommand(m.arg); break;
+            case sys::Cmd::FactoryReset:
+                if (!sys::nvsPutU32("reset_pending", 1)) { ui::toast("Reset save failed"); break; }
+                app::stop("factory reset");
+                delay(200);
+                ESP.restart();
+                break;
             case sys::Cmd::Reboot:
                 Serial.println("[SYS] restart requested from the phone");
                 app::stop("restart");
@@ -307,6 +314,14 @@ void setup() {
     Serial.printf("[BOOT] running from %s @0x%06x\n", run ? run->label : "?", run ? (unsigned)run->address : 0);
     printMem("boot");
 
+    if (sys::nvsGetU32("reset_pending", 0)) {
+        // No network handlers or app file handles exist at this boot stage.
+        const bool erased = sys::fsFormat();
+        const bool cleared = erased && sys::settingsFactoryReset();
+        sys::timerInvalidateRetention();
+        s_reset_failed = !cleared;
+        Serial.printf("[SYS] factory reset %s\n", cleared ? "complete" : "failed; pending intent retained");
+    }
     char log[160];
     if (!sys::fsBegin(log, sizeof(log))) Serial.printf("[BOOT] %s\n", log);
     else if (log[0]) Serial.printf("[STORE] recovery: %s\n", log);
@@ -318,14 +333,14 @@ void setup() {
     sys::clockBegin();
     hal::ledsBegin();
     ui::begin();
-    if (!bi.safe_mode) sys::installBuiltinsOnFirstBoot();
+    if (!bi.safe_mode && !s_reset_failed) sys::installBuiltinsOnFirstBoot();
     ui::appsReload();
 
-    sys::netBegin(bi.safe_mode);
-    if (!bi.safe_mode) sys::webBegin();
+    sys::netBegin(bi.safe_mode || s_reset_failed);
+    if (!bi.safe_mode && !s_reset_failed) sys::webBegin();
 
-    ui::push(ui::makeLauncher());
-    sys::timerBegin();
+    ui::push(s_reset_failed ? ui::makeResetRecovery() : ui::makeLauncher());
+    if (!s_reset_failed) sys::timerBegin();
     if (bi.safe_mode) {
         ui::push(ui::makeNotice("SAFE MODE", "Wi-Fi and the phone page are off. Apps are not started automatically. "
                                              "Restart to leave safe mode."));
@@ -348,7 +363,7 @@ void loop() {
     console();
     handleBus();
     sys::netLoop(now);
-    sys::timerLoop();
+    if (!s_reset_failed) sys::timerLoop();
     ui::loop(now);
     hal::ledsShow();
     app::perfLog(now);

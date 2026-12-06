@@ -21,6 +21,7 @@ enum class Cmd : uint8_t {
     SettingsChanged,
     TimerCmd,      // arg = action string (see timer service)
     Reboot,
+    FactoryReset,  // persist intent; erase on next boot before network/files open
 };
 
 struct Message {

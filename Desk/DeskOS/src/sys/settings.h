@@ -28,7 +28,7 @@ struct Settings {
 void settingsBegin();
 Settings settingsGet();
 bool settingsPut(const Settings &s);  // validates ranges, saves, returns false on NVS error
-void settingsFactoryReset();          // erases the whole "desk" namespace (Wi-Fi, tokens, settings)
+bool settingsFactoryReset();          // erases the whole "desk" namespace (Wi-Fi, tokens, settings)
 
 // Wi-Fi credentials (never logged)
 bool wifiCredsGet(char *ssid, size_t ssid_cap, char *pass, size_t pass_cap);

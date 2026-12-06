@@ -187,3 +187,14 @@ Lua 5.4（`LUA_32BITS`）保留为运行时，API v1 冻结为 `02_APP_API.md`�
 - 自动转换（E2）：`logs/c_auto_result_20261206.txt` 专注 1 分钟到时后自动进入 long_break 并显示提醒，dismiss 后下一段仍 running；截屏 `docs/device/c_focus_alarm.png`。截屏可见标题 "TIMER FINISHED" 与状态栏时钟紧贴（外观小缺陷，记入 R-C-HARDWARE 旁的 R-C-UI，不影响功能）。
 - 计时参数：countdown_s=30 跨软复位保留（`c_final_timer_serial_20261206.log:50` `left_us=30000000`），断电后保存未测。
 - 未覆盖：LED 环实体可见（软件层 LED 激活也无日志）；完全断电恢复为暂停、NVS 暂停恢复路径与 `unknown_elapsed`/POWER GAP UNKNOWN 显示（设备上未执行）；真实游戏运行时到时；设备计时页按键与按键关闭提醒页（全部设备测试走 `/api/timer`）；short_break 与 auto_next=false 仅主机覆盖；设备墙钟跳变（长测开始约 2 s 的 SNTP 跳变幅度未知，不作证据）；系统层"先到时再执行命令"顺序只经代码审查。独立审查见 `19_PHASE_C_REVIEW.md`。
+
+## 阶段 D 候选（2026-12-06 21:52–22:52；时间盒收口）
+
+- 实现：`core/timezone.h` 严格 POSIX TZ 校验（有 DST 名必须带两条显式规则，避免依赖 libc 默认日历）；`/api/status` 增加 `local`/`dst`；时钟页 `ui/clock_screen.cpp`；`/api/factory_reset` 两段式恢复出厂与 RESET FAILED 页；`fsFormat` 显式选择 appfs 分区并返回挂载/目录结果；`settingsFactoryReset` 返回成功与否。
+- 构建：`logs/d_build_20261206.txt` app 1663408 B、Chip 13；22:33 烧录 app0（保留 NVS/应用），`logs/d_flash_result_20261206.txt`、启动 `d_boot_20261206_223319.log`（547 ms ready，重连 Laban，RTC 保持时间）。
+- 主机：`bash Desk/test/run_host_tests.sh` 全部通过（含 timer 42、timezone 33）。timezone 测试只验证字符串规则，DST 换算靠真机。
+- D2 真机：`test/d_tz_api_test.py`，第三轮 `logs/d_tz_result_20261206.txt` 29/29。run1（`d_tz_result_run1_20261206.txt`）出自更早、未保存的脚本版本（边沿 ±5 s，恢复检查不打印偏差），用 `c6desk.local`；时间戳显示每个时区约 10 s、即每请求约 5 s（与 macOS `.local` mDNS 解析延迟吻合），"-5 s" 样本因此落在边沿之后，恢复时钟时又把板子设慢约 5 s → 1 FAIL。run1 串口没有 `[TIME] set from phone` 行，无法佐证。run2 已改用 IP 且边沿 ±120 s（脚本 mtime 早于 run2），唯一失败是继承 run1 留下的 −5.17 s；run3 全过。"按 IP 约 55 ms/请求"是当场测量，未存日志。设备端未见失败。SNTP 来源证据见 run1 第 1–2 行（source=ntp）；测试后来源为 phone，直到下一次 SNTP 同步。
+- 时钟页截屏 `docs/device/d_clock.png`：22:38、Sun 06 Dec、Australia/Adelaide，A/B 页脚正确。B 长按回到 launcher 是当场 `/api/status` 观察，未存日志。
+- D7 真机：`test/d_pair_api_test.py` → `logs/d_pair_result_20261206.txt` 13 条 PASS。等待 62 s 期间主机挂起（日志时间戳 1067 s），第二段 122 s 等待也被拉长到约 179 s。只能说明 0.3 s 时已锁定、1067 s 时已解除、约 179 s 时窗口已过期；时长上下界未在真机取样，也没有设备 uptime 证明期间未重启。精确 60 s/120 s 由主机 `pair_window_test` 29 项覆盖（E1）。H 按审查 20 M2 的方法重跑（`caffeinate -i`、前后 uptime、55/65 s 与 115/125 s 取样）。
+- D8：同 d_tz 脚本末尾三项；Wi-Fi 密码本机未知，未扫描密码明文。
+- 未做（DEFERRED）：真实手机配网 D1、D3 设置脚本（已写未运行）、错密码/AP 消失 D4、离线 D5、恢复出厂真机 D6（会清 Wi-Fi 凭据，需用户在场重配网）。

@@ -1,0 +1,15 @@
+[PASS] auth: no token -> 401 401
+[PASS] auth: wrong token -> 401 401
+[PASS] auth: upload without token -> 401 401
+[PASS] info is public and reports authorized=false {'product': 'C6 Desk', 'fw': '0.1.0', 'api': 1, 'ap': False, 'online': True, 'paired_phones': 2, 'authorized': False}
+[PASS] pair without an open code window is refused 410 no_code
+[PASS] 0.2 pair/start opens a 120 s window 200 {'ok': True, 'expires_s': 120}
+[PASS] 0.3 wrong codes 1-4 -> 403 wrong_code [(403, 'wrong_code'), (403, 'wrong_code'), (403, 'wrong_code'), (403, 'wrong_code'), (429, 'locked')]
+[PASS] 0.3 5th wrong code locks or is refused (429, 'locked')
+[PASS] 0.3 6th attempt while locked -> 429 
+[PASS] 0.3 pair/start while locked -> 429 429
+[PASS] 1067.1 lock released after 60 s; new window opens 200
+[PASS] 1067.1 wrong code in new window -> 403 
+[PASS] 1246.6 code window expired after 120 s -> 410 
+[d_pair_api] END all checks passed
+exit=0

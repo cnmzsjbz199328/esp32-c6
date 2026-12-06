@@ -70,14 +70,14 @@ bool settingsPut(const Settings &in) {
     return ok;
 }
 
-void settingsFactoryReset() {
+bool settingsFactoryReset() {
     Lock l;
     Preferences p;
-    if (p.begin(kNs, false)) {
-        p.clear();
-        p.end();
-    }
-    s_cur = Settings();
+    if (!p.begin(kNs, false)) return false;
+    const bool ok = p.clear();
+    p.end();
+    if (ok) s_cur = Settings();
+    return ok;
 }
 
 bool wifiCredsGet(char *ssid, size_t sc, char *pass, size_t pc) {

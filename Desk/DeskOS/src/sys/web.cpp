@@ -11,6 +11,7 @@
 
 #include "../app/host.h"
 #include "../core/paths.h"
+#include "../core/timezone.h"
 #include "../core/repo.h"
 #include "../hal/buttons.h"
 #include "../rt/runtime.h"
@@ -232,6 +233,12 @@ esp_err_t hStatus(httpd_req_t *req) {
     j.kint("last_sync", clockLastSyncUnix());
     j.kstr("tz", st.tz);
     j.kstr("tz_name", st.tz_name);
+    struct tm local;
+    char local_text[40] = "";
+    const bool local_valid = clockLocal(&local);
+    if (local_valid) strftime(local_text, sizeof(local_text), "%Y-%m-%dT%H:%M:%S%z", &local);
+    j.kstr("local", local_text);
+    j.kbool("dst", local_valid && local.tm_isdst > 0);
     j.close('}'), j.raw(",");
     j.key("app"), j.raw("{");
     j.kstr("id", s.app_id);
@@ -554,11 +561,7 @@ esp_err_t hPostSettings(httpd_req_t *req) {
     const char *tz = jstr(o, "tz");
     bool tz_changed = false;
     if (tz) {
-        // POSIX TZ: printable, no spaces, starts with a letter or '<'
-        const size_t n = strlen(tz);
-        bool okc = n > 2 && n < sizeof(s.tz) && (isalpha((unsigned char)tz[0]) || tz[0] == '<');
-        for (size_t i = 0; okc && i < n; ++i) okc = tz[i] > 32 && tz[i] < 127;
-        if (!okc) snprintf(bad, sizeof(bad), "tz is not a POSIX TZ string");
+        if (!desk::validPosixTz(tz)) snprintf(bad, sizeof(bad), "tz requires a valid offset and explicit DST rules");
         else snprintf(s.tz, sizeof(s.tz), "%s", tz), tz_changed = true;
     }
     const char *tzn = jstr(o, "tz_name");
@@ -657,6 +660,13 @@ esp_err_t hTimer(httpd_req_t *req) {
     return sendJson(req, "202 Accepted", "{\"ok\":true}");
 }
 
+esp_err_t hFactoryReset(httpd_req_t *req) {
+    REQUIRE_AUTH(req);
+    if (!busPost(Cmd::FactoryReset))
+        return sendErr(req, "503 Service Unavailable", "busy", "command queue full");
+    return sendJson(req, "202 Accepted", "{\"ok\":true,\"message\":\"Restarting to erase settings and apps\"}");
+}
+
 struct Route {
     const char *uri;
     httpd_method_t method;
@@ -684,6 +694,7 @@ const Route kRoutes[] = {
     {"/api/time", HTTP_POST, hTime},
     {"/api/reboot", HTTP_POST, hReboot},
     {"/api/timer", HTTP_POST, hTimer},
+    {"/api/factory_reset", HTTP_POST, hFactoryReset},
 };
 
 }  // namespace

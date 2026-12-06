@@ -13,6 +13,7 @@ Screen *makeSettings();
 Screen *makeWifiInfo();
 Screen *makeAbout();
 Screen *makeClock();
+Screen *makeResetRecovery();
 Screen *makeTimer();
 void showTimerAlarm();
 Screen *makeStore();

@@ -2,6 +2,5 @@
 #include "screens.h"
 
 namespace ui {
-Screen *makeClock() { return makeNotice("CLOCK", "The clock arrives in phase D."); }
 Screen *makeStore() { return makeNotice("STORE", "The on-device store arrives in phase F. Use the phone page meanwhile."); }
 }  // namespace ui

@@ -30,11 +30,13 @@ uint64_t fsFree() {
 }
 
 bool fsFormat() {
+    // Select the explicit partition even when formatting before the first mount.
+    LittleFS.begin(false, kFsRoot, 8, "appfs");
     LittleFS.end();
     const bool ok = LittleFS.format();
-    LittleFS.begin(true, kFsRoot, 8, "appfs");
-    desk::repoInitDirs(kFsRoot);
-    return ok;
+    const bool mounted = LittleFS.begin(false, kFsRoot, 8, "appfs");
+    const bool dirs = mounted && desk::repoInitDirs(kFsRoot);
+    return ok && mounted && dirs;
 }
 
 // ---------------------------------------------------------------- boot guard

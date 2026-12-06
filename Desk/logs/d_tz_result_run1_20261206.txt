@@ -1,0 +1,30 @@
+[PASS] clock valid source=ntp last_sync=1796558605
+[PASS] device unix within 2 s of host delta=-0.69
+[PASS] set tz Australia/Adelaide 200
+[PASS] now in Australia/Adelaide device=2026-12-06T22:34:16+1030 dst=True expected=2026-12-06T22:34:16+1030 dst=True
+[PASS] set tz Australia/Darwin 200
+[PASS] now in Australia/Darwin device=2026-12-06T21:34:26+0930 dst=False expected=2026-12-06T21:34:26+0930 dst=False
+[PASS] set tz Pacific/Auckland 200
+[PASS] now in Pacific/Auckland device=2026-12-07T01:04:36+1300 dst=True expected=2026-12-07T01:04:36+1300 dst=True
+[PASS] set tz Europe/London 200
+[PASS] now in Europe/London device=2026-12-06T12:04:47+0000 dst=False expected=2026-12-06T12:04:47+0000 dst=False
+[PASS] set tz America/New_York 200
+[PASS] now in America/New_York device=2026-12-06T07:04:57-0500 dst=False expected=2026-12-06T07:04:57-0500 dst=False
+[PASS] set tz Asia/Kolkata 200
+[PASS] now in Asia/Kolkata device=2026-12-06T17:35:08+0530 dst=False expected=2026-12-06T17:35:08+0530 dst=False
+[PASS] set tz UTC 200
+[PASS] now in UTC device=2026-12-06T12:05:18+0000 dst=False expected=2026-12-06T12:05:18+0000 dst=False
+[PASS] reject tz 'EST5EDT' 400
+[PASS] reject tz 'UTC' 400
+[PASS] reject tz 'ABC-5:60' 400
+[PASS] reject tz '../etc/passwd' 400
+[PASS] tz unchanged after rejects 
+[PASS] DST end 2027-04-04 03:00 ACDT -5s device=2027-04-04T02:00:00+0930 dst=False expected=2027-04-04T02:00:00+0930 dst=False
+[PASS] DST end 2027-04-04 03:00 ACDT +5s device=2027-04-04T02:00:10+0930 dst=False expected=2027-04-04T02:00:10+0930 dst=False
+[PASS] DST start 2027-10-03 02:00 ACST -5s device=2027-10-03T03:00:00+1030 dst=True expected=2027-10-03T03:00:00+1030 dst=True
+[PASS] DST start 2027-10-03 02:00 ACST +5s device=2027-10-03T03:00:10+1030 dst=True expected=2027-10-03T03:00:10+1030 dst=True
+[FAIL] restored tz and wall clock tz=ACST-9:30ACDT,M10.1.0,M4.1.0/3 source=phone
+[PASS] status/settings carry no token 
+[PASS] settings carry no Wi-Fi password field 
+[PASS] no saved log contains the API token 
+[d_tz_api] END 1 failed
