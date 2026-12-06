@@ -1,0 +1,12 @@
+budget_tick_test: 12002 checks, 0 failed
+float_math_test: worst error 1 ULP
+float_math_test: 2471236 checks, 0 failed
+  desk.dino: frames=2941 mem_peak=66883/98304 update_max=337us draw_max=194us (host, -O1 UBSan)
+  desk.plane: frames=2941 mem_peak=88560/98304 update_max=108us draw_max=120us (host, -O1 UBSan)
+games_test: 24 checks, 0 failed
+gesture_test: 19 checks, 0 failed
+pair_window_test: 29 checks, 0 failed
+repo_test: 191 checks, 0 failed
+timer_test: 42 checks, 0 failed
+timezone_test: 33 checks, 0 failed
+host tests: all passed

@@ -1,0 +1,1 @@
+2026-12-06 23:09 Adelaide: flash not attempted - Desk/tools/flash.sh found no /dev/cu.usbmodem* (board absent from USB; ping 192.168.0.104 100% loss). Board still runs the D image (d_boot_20261206_223319) as far as known.

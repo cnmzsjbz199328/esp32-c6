@@ -15,11 +15,16 @@ static Arduino_GFX *lcd =
     new Arduino_ST7735(lcd_bus, GAME_LCD_RST, 0, true, GAME_LCD_W, GAME_LCD_H, 2, 3);
 static Arduino_Canvas *canvas = nullptr;
 
+// Same semantics as C6 Desk: BOOT acts on release (click) or after 1 s (long),
+// and a long press never produces a click first.
+constexpr uint32_t kLongMs = 1000;
+
 struct Button {
     bool initialized = false;
     bool raw = false;
     bool stable = false;
     bool pressed_edge = false;
+    bool click_edge = false;   // released before the long-press time (no long sent)
     bool long_edge = false;
     bool long_sent = false;
     uint32_t raw_changed_ms = 0;
@@ -34,6 +39,7 @@ struct Button {
 
     void update(bool down, uint32_t now_ms) {
         pressed_edge = false;
+        click_edge = false;
         long_edge = false;
         if (!initialized) {
             begin(down, now_ms);
@@ -50,10 +56,11 @@ struct Button {
                 down_ms = raw_changed_ms;
                 long_sent = false;
             } else {
+                if (!long_sent) click_edge = true;
                 long_sent = false;
             }
         }
-        if (stable && !long_sent && now_ms - down_ms >= 700) {
+        if (stable && !long_sent && now_ms - down_ms >= kLongMs) {
             long_sent = true;
             long_edge = true;
         }
@@ -115,13 +122,18 @@ void loop() {
     boot_button.update(digitalRead(GAME_BTN_BOOT) == LOW, now);
     plus_button.update(digitalRead(GAME_BTN_PLUS) == LOW, now);
 
-    arcade::input(plus_button.stable, plus_button.pressed_edge, boot_button.pressed_edge,
+    arcade::input(plus_button.stable, plus_button.pressed_edge, boot_button.click_edge,
                   boot_button.long_edge, now);
 
-    if (now - last_frame_ms >= 33) {
-        last_frame_ms = now;
+    // Fixed 33 ms game steps that follow real time: catch up a few steps after a
+    // slow frame instead of slowing the game, and resynchronise after long stalls.
+    int steps = 0;
+    while (now - last_frame_ms >= 33 && steps < 4) {
+        last_frame_ms += 33;
         arcade::tick(now);
-        arcade::render();
+        ++steps;
     }
+    if (now - last_frame_ms >= 33) last_frame_ms = now;
+    if (steps) arcade::render();
     delay(1);
 }

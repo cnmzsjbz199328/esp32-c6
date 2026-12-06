@@ -1,0 +1,34 @@
+[PASS] built-in desk.dino installed 1.0.0
+[PASS] built-in desk.plane installed 1.0.0
+[PASS] launch desk.dino 
+[PASS] desk.dino still running after play (paused in-game) {'id': 'desk.dino', 'state': 'running', 'fps10': 293, 'update_us': 1302, 'draw_us': 3576, 'flush_us': 9659, 'mem': 37793, 'mem_limit': 98304}
+[PASS] desk.dino exited by B hold 
+[PASS] desk.dino reached game over and logged the score overs=6
+[PASS] launch desk.plane 
+[PASS] desk.plane still running after play (paused in-game) {'id': 'desk.plane', 'state': 'running', 'fps10': 292, 'update_us': 1475, 'draw_us': 8521, 'flush_us': 9576, 'mem': 50580, 'mem_limit': 98304}
+[PASS] desk.plane exited by B hold 
+[PASS] desk.plane reached game over and logged the score overs=10
+[MEASURE] free after exit: 195380 195344 195360 195364 195380 195368 195368 195392 195400 195412 195412 195424 195424 195424 195428 195432 195420 195424 195436 195424
+[PASS] 20 launch/exit cycles: heap back to baseline (+-1 KB) 195380 -> 195424
+[PASS] 20 launch/exit cycles: no downward trend (> -8 B/cycle) +4.4 B/cycle
+[PASS] update desk.dino to 1.0.1 200 {'ok': True, 'error': '', 'message': 'installed', 'id': 'desk.dino', 'name': 'Dino Jump', 'version': '1.0.1', 'old_version': '1.0.0', 'replaced': True, 'bytes': 12044, 'ms': 506}
+[PASS] best score kept after update before=61 after=61
+[PASS] plane uninstalled 
+[PASS] plane reinstalled from package 200 {'ok': True, 'error': '', 'message': 'installed', 'id': 'desk.plane', 'name': 'Airplane', 'version': '1.0.0', 'old_version': '', 'replaced': False, 'bytes': 13316, 'ms': 410}
+[PASS] reinstalled plane launches 
+[MEASURE] status polls during play: 144
+  [PERF] desk.dino fps=29.5 update avg=1364 max=16881 draw avg=3585 max=6938 flush avg=9535 max=14214 us key_lat_max=34 ms lua=37625/98304 peak=45047 heap free=142240 max_alloc=112628 min_free=128272 frames=148 window_ms=5006
+  [PERF] desk.dino fps=29.3 update avg=1315 max=20337 draw avg=3646 max=11064 flush avg=9577 max=12620 us key_lat_max=32 ms lua=37644/98304 peak=45047 heap free=137756 max_alloc=112628 min_free=128272 frames=147 window_ms=5017
+  [PERF] desk.dino fps=29.5 update avg=1226 max=2891 draw avg=3503 max=9328 flush avg=9532 max=13074 us key_lat_max=32 ms lua=37851/98304 peak=45047 heap free=140008 max_alloc=112628 min_free=128116 frames=148 window_ms=5014
+  [PERF] desk.dino fps=29.4 update avg=1365 max=21335 draw avg=3568 max=8006 flush avg=9629 max=12565 us key_lat_max=33 ms lua=37829/98304 peak=45047 heap free=142004 max_alloc=112628 min_free=127816 frames=147 window_ms=5000
+  [PERF] desk.dino fps=29.3 update avg=1302 max=4068 draw avg=3576 max=6847 flush avg=9659 max=12643 us key_lat_max=33 ms lua=37793/98304 peak=45047 heap free=142064 max_alloc=112628 min_free=127488 frames=147 window_ms=5002
+[PASS] desk.dino >= 25 FPS in every 5 s window while polled fps=[29.5, 29.3, 29.5, 29.4, 29.3]
+  [PERF] desk.plane fps=29.2 update avg=1724 max=26036 draw avg=8861 max=24373 flush avg=9503 max=11464 us key_lat_max=50 ms lua=54036/98304 peak=55745 heap free=121520 max_alloc=96244 min_free=111188 frames=147 window_ms=5019
+  [PERF] desk.plane fps=29.3 update avg=1443 max=4298 draw avg=8606 max=15346 flush avg=9560 max=12425 us key_lat_max=35 ms lua=54100/98304 peak=55745 heap free=123812 max_alloc=96244 min_free=109964 frames=147 window_ms=5008
+  [PERF] desk.plane fps=29.3 update avg=1393 max=4371 draw avg=8444 max=14523 flush avg=9705 max=12299 us key_lat_max=34 ms lua=54036/98304 peak=55745 heap free=123908 max_alloc=96244 min_free=109964 frames=147 window_ms=5004
+  [PERF] desk.plane fps=29.3 update avg=1436 max=4631 draw avg=8480 max=13496 flush avg=9613 max=12100 us key_lat_max=35 ms lua=50580/98304 peak=55745 heap free=126100 max_alloc=96244 min_free=109964 frames=147 window_ms=5016
+  [PERF] desk.plane fps=29.2 update avg=1475 max=7102 draw avg=8521 max=13102 flush avg=9576 max=12032 us key_lat_max=36 ms lua=50602/98304 peak=55745 heap free=128008 max_alloc=96244 min_free=109964 frames=147 window_ms=5021
+[PASS] desk.plane >= 25 FPS in every 5 s window while polled fps=[29.2, 29.3, 29.3, 29.3, 29.2]
+serial: Desk/logs/e_games_serial_20261207_080635.log
+[e_games] END all checks passed
+exit=0

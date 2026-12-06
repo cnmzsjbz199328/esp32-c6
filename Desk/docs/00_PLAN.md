@@ -247,15 +247,15 @@ LittleFS 的 rename 是原子的、掉电安全的；整个流程不把整包读
 | D6 | D | 配网失败恢复、恢复出厂 | 日志 | E2 | 恢复出厂 E1（仅编译）、失败分支与 RESET FAILED 页 E0；真机 DEFERRED(用户)；配网失败恢复无 D 证据 DEFERRED(用户，同 D4) | 恢复出厂：`/api/factory_reset` 记 NVS 意图→重启→启动早期先格式化 appfs 再清 `desk` 命名空间，失败保留意图并进 RESET FAILED 页（Wi-Fi/应用关闭）；未真机执行（会清掉 Wi-Fi 凭据）。设备端无恢复出厂入口，只有 Wi-Fi 页 "A SETUP" 开 SoftAP（R-D-RESET）。审查见 `20_PHASE_D_REVIEW.md` |
 | D7 | D | 配对授权（无令牌 401、配对码过期、错误锁定） | API 测试 | E2 | E2（401/锁定）；解锁/过期时长 E1（主机 pair_window） | `logs/d_pair_result_20261206.txt` 13 条 PASS：无/错令牌 401、无窗口 410、第 5 次错码 429、锁定中 start 429；0.3 s 时已锁定、1067 s 时已解除，约 179 s 时窗口已过期（主机挂起拉长两段等待）。锁定/窗口时长上下界未在真机取样，脚本未记录设备 uptime，不能排除期间重启；精确 60 s/120 s 由主机 `pair_window_test` 覆盖 |
 | D8 | D | 日志/接口不泄露密码与令牌 | 日志扫描脚本 | E2 | E2 部分 | `logs/d_tz_result_20261206.txt`：status/settings 不含令牌和密码字段，`Desk/logs/*` 无令牌；Wi-Fi 密码本机未知，未能扫描密码明文 |
-| E1 | E | 原生游戏确定问题修复并编译 | arduino-cli | E1 | TODO | |
-| E2 | E | 恐龙跳、开飞机 Lua 应用包；主机无头运行 N 帧无错误 | host harness | E1 | TODO | |
-| E3 | E | 真机操作/暂停/退出/重玩、按住松开语义 | 用户 + 日志 | E2 | TODO | |
-| E4 | E | 最高分持久化、更新后保留 | 日志 | E2 | TODO | |
-| E5 | E | 重复启动退出无持续堆下降 | 自动 | E2 | TODO | |
-| E6 | E | 逻辑/绘图/flush 耗时，≥ 25 FPS | `[PERF]` | E2 | TODO | |
-| E7 | E | 联网与管理服务存在时仍可玩 | 日志 | E2 | TODO | |
-| E8 | E | 两款都能从应用包重新安装 | 日志 | E2 | TODO | |
-| E9 | E | 出处与许可证记录 | 文档 + 用户确认 | E0 | E0（权利确认，移植出处记录待补） | 用户 2026-12-06 确认拥有 msu2-mini/games 权利并允许按 Apache-2.0 发布 |
+| E1 | E | 原生游戏确定问题修复并编译 | arduino-cli | E1 | E1 | `game/`：fillRoundRect 半径/颜色参数对调已修；BOOT 改为松开单击、1 s 长按且长按不先触发单击（与 Desk 一致）；主循环改为跟随真实时间的 33 ms 固定步、慢帧最多追 4 步；"退出清理"：原生游戏没有应用退出，返回菜单时清空物体与粒子（原代码已有，未改）；Lua 版退出由系统调用 on_exit 写存档；编译 `logs/e1_native_build_20261206.txt`（380216 B）。未烧录真机（原生游戏只作参考） |
+| E2 | E | 恐龙跳、开飞机 Lua 应用包；主机无头运行 N 帧无错误 | host harness | E1 | E1 | `apps/dino`、`apps/plane`（desk.dino/desk.plane 1.0.0，mem_kb 96）；`test/host/games_test.cpp` 每款 3000 帧 24/24（只证明能无错跑完；游戏结束/重玩、存档往返、暂停不补帧由审查 21 的独立探针确认），`logs/e_host_20261207.txt`；`tools/gen_builtin.py` 把两包嵌入固件（可复现，审查 21 逐字节复核） |
+| E3 | E | 真机操作/暂停/退出/重玩、按住松开语义 | 用户 + 日志 | E2 | E2（注入按键路径）；实体手感 DEFERRED(用户) | G 候选镜像（app 1833344 B，sha256 `1c0d84aa…`，`Desk/logs/g_app_hash_20261207.txt`；其中 E 代码自 E 审查后未变） 上 `logs/e_games_result_20261207.txt`：两款各玩 25 s 到游戏结束（dino 6 次、plane 10 次 over 日志）、B 单击暂停/继续、B 长按退出。注入的 down..up 期间 `input.held` 为真；实体按键手感待用户（H） |
+| E4 | E | 最高分持久化、更新后保留 | 日志 | E2 | E2 | 同日志：更新到 1.0.1（替换 1.0.0，506 ms）后启动日志 best 61 = 更新前 61 |
+| E5 | E | 重复启动退出无持续堆下降 | 自动 | E2 | E2 | 两款交替 20 次启动/退出，退出后 free 195380→195424，斜率 +4.4 B/次 |
+| E6 | E | 逻辑/绘图/flush 耗时，≥ 25 FPS | `[PERF]` | E2 | E2 | dino 每个 5 s 窗口 29.3–29.5 FPS（update 1.2–1.4 ms、draw 3.5–3.6 ms、flush 9.5–9.7 ms 平均）；plane 29.2–29.3 FPS（draw 8.4–8.9 ms）；单帧最大 update 26 ms/draw 24 ms 出现在窗口内但未使窗口低于 29 FPS；Lua 峰值 dino 45047 B、plane 55745 B / 98304 |
+| E7 | E | 联网与管理服务存在时仍可玩 | 日志 | E2 | E2（状态轮询）；上传并发与计时检查点 DEFERRED(H) | 游戏中 4 Hz 轮询 `/api/status`（共 144 次）时 FPS 如 E6；游戏中上传安装（R-A6）与计时 NVS 检查点（R-C-NVS）未测 |
+| E8 | E | 两款都能从应用包重新安装 | 日志 | E2 | E2 | 首启内置安装（`logs/g_boot_20261207_080619.log`：dino 336 ms、plane 346 ms）；plane 卸载后从 .mapk 重装并启动；dino 经 1.0.1 更新包安装 |
+| E9 | E | 出处与许可证记录 | 文档 + 用户确认 | E0 | E0 | 用户 2026-12-06 确认拥有 msu2-mini/games 权利并允许按 Apache-2.0 发布；两款 `main.lua` 头注释写明移植自 `game/arcade.cpp`（原出 msu2-mini/games） |
 | F1 | F | 包格式与打包/校验工具（含负面样本） | Python 测试 | E1 | TODO | |
 | F2 | F | 手机：上传/安装/更新/卸载/空间/错误 | **真实手机** | E2 | TODO | |
 | F3 | F | 设备商店：列表/详情/状态/更新/卸载/空间 | 截屏 + 实机 | E2 | TODO | |
@@ -305,3 +305,4 @@ LittleFS 的 rename 是原子的、掉电安全的；整个流程不把整包读
 
 - v1.4（2026-12-06）：阶段 C 时间盒收口（截止 22:12 Adelaide，最终长测 22:01 完成）。C2/C4 实体部分（LED 可见、完全断电）与 C3 真实游戏路径列为 DEFERRED，不写成通过。
 - v1.5（2026-12-06）：阶段 D 时间盒收口（截止 22:52 Adelaide）。D2/D7 E2，D6 E1，D8 部分；D1/D3/D4/D5 与 D6 真机列为 DEFERRED，不写成通过。
+- v1.6（2026-12-07）：板子恢复后在 G 候选镜像上完成 E 设备测试，E3（注入路径）–E8 由 BLOCKED 改为 E2；实体手感、上传并发、计时检查点仍为遗留。

@@ -1,0 +1,12 @@
+{
+  "id": "desk.dino",
+  "name": "Dino Jump",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "game",
+  "mem_kb": 96,
+  "storage_kb": 1,
+  "color": "#78CD5F",
+  "desc": "One-button runner: A jumps (hold = higher), B pauses. Grab eggs, dodge rocks.",
+  "author": "C6 Desk"
+}

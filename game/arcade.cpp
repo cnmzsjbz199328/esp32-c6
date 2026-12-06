@@ -612,7 +612,7 @@ void draw_plane(int x, int y, float vy, uint32_t frame) {
     s_gfx->fillTriangle(x, yy + 2, x + 5, yy + 5, x + 1, yy + 9, outline);
     s_gfx->fillTriangle(x + 1, yy + 2, x + 4, yy + 5, x + 2, yy + 8, red);
     s_gfx->fillRect(x + 3, yy + 4, 15, 6, outline);
-    s_gfx->fillRoundRect(x + 4, yy + 5, 13, 4, red, 2);
+    s_gfx->fillRoundRect(x + 4, yy + 5, 13, 4, 2, red);  // (x, y, w, h, radius, colour)
     s_gfx->fillTriangle(x + 7, yy + 8, x + 14, yy + 8, x + 11, yy + 12, outline);
     s_gfx->fillTriangle(x + 8, yy + 8, x + 13, yy + 8, x + 11, yy + 10, red_dark);
     s_gfx->drawFastHLine(x + 6, yy + 5, 8, red_light);
