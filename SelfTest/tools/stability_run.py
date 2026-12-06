@@ -9,7 +9,10 @@ Meditation", "abort()", "panic"), smoke failures, and the heap trend from
 hard deadline.
 
     python SelfTest/tools/stability_run.py <PORT> SelfTest/logs/e3_stability_<ts>.log --minutes 60
-Exit code 0 = no reset/crash/smoke failure and at least --min-reruns reruns.
+    python SelfTest/tools/stability_run.py --analyze <log> [--minutes 60]   # verdict for an existing log
+The verdict is computed from the whole log (evaluate()): exit 0 = PASS,
+2 = PASS-SHORT (all stability checks pass but the run was shorter than
+--minutes), 1 = FAIL.
 """
 import argparse
 import os
@@ -20,7 +23,8 @@ import time
 
 import serial
 
-CRASH = re.compile(rb"ESP-ROM|rst:0x|Guru Meditation|abort\(\)|panic|Backtrace")
+# Resets, crashes, and the task watchdog (which can warn without resetting).
+CRASH = re.compile(rb"ESP-ROM|rst:0x|Guru Meditation|abort\(\)|panic|Backtrace|task_wdt|Task watchdog")
 
 
 def open_port(port):
@@ -111,18 +115,112 @@ def main():
             break
         if cycles % 10 == 0 and mem:
             note(f"cycle {cycles}: reruns={reruns} smoke ok/bad={smoke_ok}/{smoke_bad} mem(free,max,min)={mem[-1]}")
-    crash = bool(CRASH.search(buf))
     s.reset_output_buffer()
     s.close()
-    minutes = (time.time() - t0) / 60
-    first, last = (mem[0], mem[-1]) if mem else ((0, 0, 0), (0, 0, 0))
-    free_min = min(x[0] for x in mem) if mem else 0
-    ok = not crash and smoke_bad == 0 and reruns >= a.min_reruns and minutes >= a.minutes * 0.98
-    note(f"END minutes={minutes:.1f} cycles={cycles} reruns={reruns} smoke_ok={smoke_ok} smoke_bad={smoke_bad} "
-         f"crash_or_reset={crash} mem_first={first} mem_last={last} free_lowest={free_min} -> {'PASS' if ok else 'FAIL'}")
     log.close()
-    sys.exit(0 if ok else 1)
+    # The verdict always comes from the whole log, so a live run and a later
+    # `--analyze` of the same log can never disagree.
+    sys.exit(report(evaluate(open(a.log, "rb").read(), a.minutes, a.min_reruns), a.log, append=True))
+
+
+# ---- verdict from a log -----------------------------------------------------------------
+# Criteria (03_TESTING.md, stability): no reset/crash/watchdog signature; every
+# rerun reaches Overview and reports no [FAIL]; every smoke ends 120/120; the
+# free heap shows no downward trend; enough reruns; full duration.
+
+HEAP_SLOPE_LIMIT = -8.0   # bytes per cycle; below this the heap is trending down
+HEAP_DROP_LIMIT = 1024    # bytes, last vs first "[MEM] now" free
+
+
+def evaluate(d, minutes_target, min_reruns):
+    host = re.findall(rb"\[host\] sent '(\w+)' at \+([\d.]+)s", d)
+    cmds = [h[0] for h in host]
+    elapsed = float(host[-1][1]) / 60 if host else 0.0
+    # Split the log at each rerun command; every chunk after an 'r' must hold
+    # an Overview line, a Summary and no [FAIL]. The final chunk may be cut
+    # short when a run is stopped by hand: that is reported, not failed.
+    tail_after_last_cmd = d.rsplit(b"[host] sent", 1)[-1] if host else d
+    cut = False
+    # Reruns: every 'r' chunk (up to the next host command) needs the Overview
+    # line and a Summary; only the very last chunk may be missing them, and
+    # only if the log simply ends there (run stopped by hand).
+    parts = re.split(rb"\[host\] sent 'r' at", d)[1:]
+    rerun_bad = 0
+    for i, p in enumerate(parts):
+        seg = p.split(b"[host] sent", 1)[0]
+        if b"overview after" in seg and b"=== Summary" in seg:
+            continue
+        if i == len(parts) - 1 and b"[host] sent" not in p:
+            cut = True
+        else:
+            rerun_bad += 1
+    # Any [FAIL] anywhere (boot tests, reruns, SD retry, Wi-Fi rescan) fails the run.
+    fail_lines = len(re.findall(rb"\[FAIL\]", d))
+    # Smoke tests: every BEGIN needs a matching END at 120/120; a missing END
+    # is excused only for the last BEGIN when the log ends inside it.
+    begins = len(re.findall(rb"\[SMOKE\] BEGIN", d))
+    ends = re.findall(rb"\[SMOKE\] END passed=(\d+) expected=(\d+)", d)
+    smoke_bad = sum(1 for e in ends if e[0] != e[1])
+    missing = begins - len(ends)
+    if missing == 1 and cmds and cmds[-1] == b"t" and b"[SMOKE] END" not in tail_after_last_cmd:
+        cut = True
+        missing = 0
+    smoke_bad += max(0, missing)
+    rerun_fail_lines = fail_lines
+    mem = [tuple(map(int, m)) for m in re.findall(rb"\[MEM\] now\s+free=(\d+) max_alloc=(\d+) min_free=(\d+)", d)]
+    slope = 0.0
+    if len(mem) >= 2:
+        xs = range(len(mem))
+        ys = [m[0] for m in mem]
+        mx, my = sum(xs) / len(mem), sum(ys) / len(mem)
+        den = sum((x - mx) ** 2 for x in xs)
+        slope = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / den if den else 0.0
+    drop = (mem[0][0] - mem[-1][0]) if mem else 0
+    crash = len(CRASH.search(d) and CRASH.findall(d) or [])
+    reruns = len(re.findall(rb"overview after \d+ ms hold", d))
+    checks = {
+        "no_crash_reset_wdt": crash == 0,
+        "reruns_reach_overview": rerun_bad == 0,
+        "no_FAIL_lines": rerun_fail_lines == 0,
+        "smoke_all_120": smoke_bad == 0 and len(ends) > 0,
+        "heap_no_downtrend": len(mem) >= 2 and slope >= HEAP_SLOPE_LIMIT and drop <= HEAP_DROP_LIMIT,
+        "enough_reruns": reruns >= min_reruns,
+        "full_duration": elapsed >= minutes_target * 0.98,
+    }
+    return {
+        "elapsed_min": elapsed, "reruns": reruns, "rerun_bad": rerun_bad, "fail_lines": rerun_fail_lines,
+        "smoke_end": len(ends), "smoke_bad": smoke_bad, "cut": cut, "crash": crash, "mem_n": len(mem),
+        "free_first": mem[0][0] if mem else 0, "free_last": mem[-1][0] if mem else 0,
+        "free_range": (min(m[0] for m in mem), max(m[0] for m in mem)) if mem else (0, 0),
+        "max_alloc_range": (min(m[1] for m in mem), max(m[1] for m in mem)) if mem else (0, 0),
+        "min_free_lowest": min(m[2] for m in mem) if mem else 0,
+        "slope_b_per_cycle": slope, "checks": checks,
+    }
+
+
+def report(r, log_path, append=False):
+    c = r["checks"]
+    stability_ok = all(v for k, v in c.items() if k != "full_duration")
+    verdict = "PASS" if stability_ok and c["full_duration"] else ("PASS-SHORT" if stability_ok else "FAIL")
+    line = (f"[stability] END minutes={r['elapsed_min']:.1f} reruns={r['reruns']} rerun_bad={r['rerun_bad']} "
+            f"fail_lines={r['fail_lines']} smoke_end={r['smoke_end']} smoke_bad={r['smoke_bad']} cut={r['cut']} "
+            f"crash={r['crash']} free={r['free_first']}->{r['free_last']} range={r['free_range']} "
+            f"slope={r['slope_b_per_cycle']:+.2f}B/cycle max_alloc={r['max_alloc_range']} "
+            f"min_free_lowest={r['min_free_lowest']} checks={ {k: int(v) for k, v in c.items()} } -> {verdict}\n")
+    sys.stdout.write(line)
+    if append:
+        with open(log_path, "ab") as f:
+            f.write(line.encode())
+    return 0 if verdict == "PASS" else (2 if verdict == "PASS-SHORT" else 1)
 
 
 if __name__ == "__main__":
+    if len(sys.argv) >= 3 and sys.argv[1] == "--analyze":
+        # python stability_run.py --analyze LOG [--minutes 60] [--min-reruns 30]
+        ap = argparse.ArgumentParser()
+        ap.add_argument("--analyze", dest="log", required=True)
+        ap.add_argument("--minutes", type=float, default=60.0)
+        ap.add_argument("--min-reruns", type=int, default=30)
+        a = ap.parse_args()
+        sys.exit(report(evaluate(open(a.log, "rb").read(), a.minutes, a.min_reruns), a.log))
     main()

@@ -85,4 +85,4 @@ python SelfTest/tools/stability_run.py <PORT> SelfTest/logs/e3_stability_$(date 
 
 2026-12-06 实际跑了缩短版：约 20 分钟、32 次重跑，结果见 02 号文档 §11.7。
 
-每轮依次做：SD 重试、Wi-Fi 重扫、LED chase、背光 50 %、回 Overview、完整重跑、120 步冒烟。全程检查有没有复位或崩溃的特征（`ESP-ROM`、`rst:0x`、`Guru Meditation`、`abort()`、`panic`、`Backtrace`），并记录每轮 `[MEM] now`。最后一行 `END ... -> PASS/FAIL`，退出码 0 表示通过。脚本不会主动复位芯片，并且有硬性超时。
+每轮依次做：SD 重试、Wi-Fi 重扫、LED chase、背光 50 %、回 Overview、完整重跑、120 步冒烟。全程检查有没有复位或崩溃的特征（`ESP-ROM`、`rst:0x`、`Guru Meditation`、`abort()`、`panic`、`Backtrace`），并记录每轮 `[MEM] now`。最后一行 `[stability] END ... checks={...} -> PASS / PASS-SHORT / FAIL`，退出码依次为 0 / 2 / 1。判定由整份日志计算：不能有复位、崩溃或看门狗特征；每次重跑都要回到 Overview；整份日志不能有 `[FAIL]`；每次冒烟都要 120/120；free 堆没有下降趋势（斜率不低于 −8 B/轮，首尾下降不超过 1 KB）；重跑次数和时长都要达标。`--analyze <log>` 可以对已有日志重新判定。脚本不会主动复位芯片，并且有硬性超时。
