@@ -1,0 +1,77 @@
+119.log: exit=1
+[stability] END minutes=19.7 reruns=32 rerun_bad=0 fail_lines=0 smoke_end=31 smoke_bad=1 cut=True crash=0 free=299936->299948 range=(299928, 299960) slope=+0.38B/cycle max_alloc=(249844, 249844) min_free_lowest=234664 checks={'no_crash_reset_wdt': 1, 'reruns_reach_overview': 1, 'no_FAIL_lines': 1, 'smoke_all_120': 0, 'heap_no_downtrend': 1, 'enough_reruns': 1, 'full_duration': 1} -> FAIL
+
+both119.log: exit=1
+[stability] END minutes=19.7 reruns=32 rerun_bad=0 fail_lines=0 smoke_end=31 smoke_bad=1 cut=True crash=0 free=299936->299948 range=(299928, 299960) slope=+0.38B/cycle max_alloc=(249844, 249844) min_free_lowest=234664 checks={'no_crash_reset_wdt': 1, 'reruns_reach_overview': 1, 'no_FAIL_lines': 1, 'smoke_all_120': 0, 'heap_no_downtrend': 1, 'enough_reruns': 1, 'full_duration': 1} -> FAIL
+
+empty.log: exit=1
+[stability] END minutes=0.0 reruns=0 rerun_bad=0 fail_lines=0 smoke_end=0 smoke_bad=0 cut=False crash=0 free=0->0 range=(0, 0) slope=+0.00B/cycle max_alloc=(0, 0) min_free_lowest=0 checks={'no_crash_reset_wdt': 1, 'reruns_reach_overview': 1, 'no_FAIL_lines': 1, 'smoke_all_120': 0, 'heap_no_downtrend': 0, 'enough_reruns': 0, 'full_duration': 0} -> FAIL
+
+end_before_begin.log: exit=1
+[stability] END minutes=19.7 reruns=32 rerun_bad=0 fail_lines=0 smoke_end=31 smoke_bad=1 cut=True crash=0 free=299936->299948 range=(299928, 299960) slope=+0.38B/cycle max_alloc=(249844, 249844) min_free_lowest=234664 checks={'no_crash_reset_wdt': 1, 'reruns_reach_overview': 1, 'no_FAIL_lines': 1, 'smoke_all_120': 0, 'heap_no_downtrend': 1, 'enough_reruns': 1, 'full_duration': 1} -> FAIL
+
+end_missing_but_mem.log: exit=1
+[stability] END minutes=19.1 reruns=31 rerun_bad=0 fail_lines=0 smoke_end=30 smoke_bad=1 cut=False crash=0 free=299936->299948 range=(299928, 299960) slope=+0.38B/cycle max_alloc=(249844, 249844) min_free_lowest=234664 checks={'no_crash_reset_wdt': 1, 'reruns_reach_overview': 1, 'no_FAIL_lines': 1, 'smoke_all_120': 0, 'heap_no_downtrend': 1, 'enough_reruns': 1, 'full_duration': 1} -> FAIL
+
+fail.log: exit=1
+[stability] END minutes=19.7 reruns=32 rerun_bad=0 fail_lines=1 smoke_end=31 smoke_bad=0 cut=True crash=0 free=299936->299948 range=(299928, 299960) slope=+0.38B/cycle max_alloc=(249844, 249844) min_free_lowest=234664 checks={'no_crash_reset_wdt': 1, 'reruns_reach_overview': 1, 'no_FAIL_lines': 0, 'smoke_all_120': 1, 'heap_no_downtrend': 1, 'enough_reruns': 1, 'full_duration': 1} -> FAIL
+
+last_missing_end_with_mem.log: exit=1
+[stability] END minutes=19.6 reruns=32 rerun_bad=0 fail_lines=0 smoke_end=0 smoke_bad=31 cut=False crash=0 free=299936->299948 range=(299928, 299960) slope=+0.38B/cycle max_alloc=(249844, 249844) min_free_lowest=234664 checks={'no_crash_reset_wdt': 1, 'reruns_reach_overview': 1, 'no_FAIL_lines': 1, 'smoke_all_120': 0, 'heap_no_downtrend': 1, 'enough_reruns': 1, 'full_duration': 1} -> FAIL
+
+last_rerun_missing_overview.log: exit=1
+[stability] END minutes=19.6 reruns=31 rerun_bad=1 fail_lines=0 smoke_end=31 smoke_bad=0 cut=False crash=0 free=299936->299948 range=(299928, 299960) slope=+0.38B/cycle max_alloc=(249844, 249844) min_free_lowest=234664 checks={'no_crash_reset_wdt': 1, 'reruns_reach_overview': 0, 'no_FAIL_lines': 1, 'smoke_all_120': 1, 'heap_no_downtrend': 1, 'enough_reruns': 1, 'full_duration': 1} -> FAIL
+
+leak.log: exit=1
+[stability] END minutes=19.7 reruns=32 rerun_bad=0 fail_lines=0 smoke_end=31 smoke_bad=0 cut=True crash=0 free=299936->298016 range=(298016, 299936) slope=-64.00B/cycle max_alloc=(249844, 249844) min_free_lowest=234664 checks={'no_crash_reset_wdt': 1, 'reruns_reach_overview': 1, 'no_FAIL_lines': 1, 'smoke_all_120': 1, 'heap_no_downtrend': 0, 'enough_reruns': 1, 'full_duration': 1} -> FAIL
+
+middle_missing_end.log: exit=1
+[stability] END minutes=19.7 reruns=32 rerun_bad=0 fail_lines=0 smoke_end=30 smoke_bad=1 cut=True crash=0 free=299936->299948 range=(299928, 299960) slope=+0.38B/cycle max_alloc=(249844, 249844) min_free_lowest=234664 checks={'no_crash_reset_wdt': 1, 'reruns_reach_overview': 1, 'no_FAIL_lines': 1, 'smoke_all_120': 0, 'heap_no_downtrend': 1, 'enough_reruns': 1, 'full_duration': 1} -> FAIL
+
+missing_overview.log: exit=1
+[stability] END minutes=19.7 reruns=31 rerun_bad=1 fail_lines=0 smoke_end=31 smoke_bad=0 cut=True crash=0 free=299936->299948 range=(299928, 299960) slope=+0.38B/cycle max_alloc=(249844, 249844) min_free_lowest=234664 checks={'no_crash_reset_wdt': 1, 'reruns_reach_overview': 0, 'no_FAIL_lines': 1, 'smoke_all_120': 1, 'heap_no_downtrend': 1, 'enough_reruns': 1, 'full_duration': 1} -> FAIL
+
+normal_end_missing_rerun.log: exit=1
+[stability] END minutes=19.6 reruns=31 rerun_bad=1 fail_lines=0 smoke_end=31 smoke_bad=0 cut=False crash=0 free=299936->299948 range=(299928, 299960) slope=+0.38B/cycle max_alloc=(249844, 249844) min_free_lowest=234664 checks={'no_crash_reset_wdt': 1, 'reruns_reach_overview': 0, 'no_FAIL_lines': 1, 'smoke_all_120': 1, 'heap_no_downtrend': 1, 'enough_reruns': 1, 'full_duration': 1} -> FAIL
+
+normal_end_missing_smoke.log: exit=1
+[stability] END minutes=19.1 reruns=31 rerun_bad=0 fail_lines=0 smoke_end=30 smoke_bad=1 cut=False crash=0 free=299936->299948 range=(299928, 299960) slope=+0.38B/cycle max_alloc=(249844, 249844) min_free_lowest=234664 checks={'no_crash_reset_wdt': 1, 'reruns_reach_overview': 1, 'no_FAIL_lines': 1, 'smoke_all_120': 0, 'heap_no_downtrend': 1, 'enough_reruns': 1, 'full_duration': 1} -> FAIL
+
+original.log: exit=0
+[stability] END minutes=19.7 reruns=32 rerun_bad=0 fail_lines=0 smoke_end=31 smoke_bad=0 cut=True crash=0 free=299936->299948 range=(299928, 299960) slope=+0.38B/cycle max_alloc=(249844, 249844) min_free_lowest=234664 checks={'no_crash_reset_wdt': 1, 'reruns_reach_overview': 1, 'no_FAIL_lines': 1, 'smoke_all_120': 1, 'heap_no_downtrend': 1, 'enough_reruns': 1, 'full_duration': 1} -> PASS
+
+original15.log: exit=0
+[stability] END minutes=19.7 reruns=32 rerun_bad=0 fail_lines=0 smoke_end=31 smoke_bad=0 cut=True crash=0 free=299936->299948 range=(299928, 299960) slope=+0.38B/cycle max_alloc=(249844, 249844) min_free_lowest=234664 checks={'no_crash_reset_wdt': 1, 'reruns_reach_overview': 1, 'no_FAIL_lines': 1, 'smoke_all_120': 1, 'heap_no_downtrend': 1, 'enough_reruns': 1, 'full_duration': 1} -> PASS
+
+original60.log: exit=2
+[stability] END minutes=19.7 reruns=32 rerun_bad=0 fail_lines=0 smoke_end=31 smoke_bad=0 cut=True crash=0 free=299936->299948 range=(299928, 299960) slope=+0.38B/cycle max_alloc=(249844, 249844) min_free_lowest=234664 checks={'no_crash_reset_wdt': 1, 'reruns_reach_overview': 1, 'no_FAIL_lines': 1, 'smoke_all_120': 1, 'heap_no_downtrend': 1, 'enough_reruns': 1, 'full_duration': 0} -> PASS-SHORT
+
+smoke_fail.log: exit=1
+[stability] END minutes=19.7 reruns=32 rerun_bad=0 fail_lines=0 smoke_end=31 smoke_bad=1 cut=True crash=0 free=299936->299948 range=(299928, 299960) slope=+0.38B/cycle max_alloc=(249844, 249844) min_free_lowest=234664 checks={'no_crash_reset_wdt': 1, 'reruns_reach_overview': 1, 'no_FAIL_lines': 1, 'smoke_all_120': 0, 'heap_no_downtrend': 1, 'enough_reruns': 1, 'full_duration': 1} -> FAIL
+
+watchdog.log: exit=1
+[stability] END minutes=19.7 reruns=32 rerun_bad=0 fail_lines=0 smoke_end=31 smoke_bad=0 cut=True crash=2 free=299936->299948 range=(299928, 299960) slope=+0.38B/cycle max_alloc=(249844, 249844) min_free_lowest=234664 checks={'no_crash_reset_wdt': 0, 'reruns_reach_overview': 1, 'no_FAIL_lines': 1, 'smoke_all_120': 1, 'heap_no_downtrend': 1, 'enough_reruns': 1, 'full_duration': 1} -> FAIL
+
+zero_mem.log: exit=1
+[stability] END minutes=19.7 reruns=32 rerun_bad=0 fail_lines=0 smoke_end=31 smoke_bad=31 cut=True crash=0 free=0->0 range=(0, 0) slope=+0.00B/cycle max_alloc=(0, 0) min_free_lowest=0 checks={'no_crash_reset_wdt': 1, 'reruns_reach_overview': 1, 'no_FAIL_lines': 1, 'smoke_all_120': 0, 'heap_no_downtrend': 0, 'enough_reruns': 1, 'full_duration': 1} -> FAIL
+
+zero_smoke.log: exit=1
+[stability] END minutes=19.7 reruns=32 rerun_bad=0 fail_lines=0 smoke_end=0 smoke_bad=33 cut=False crash=0 free=299936->299948 range=(299928, 299960) slope=+0.38B/cycle max_alloc=(249844, 249844) min_free_lowest=234664 checks={'no_crash_reset_wdt': 1, 'reruns_reach_overview': 1, 'no_FAIL_lines': 1, 'smoke_all_120': 0, 'heap_no_downtrend': 1, 'enough_reruns': 1, 'full_duration': 1} -> FAIL
+
+REGRESSION exit=0
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.012s
+
+OK
+
+truncated_timeout: exit=1
+[stability] END minutes=19.7 reruns=32 rerun_bad=0 fail_lines=0 smoke_end=31 smoke_bad=1 cut=False crash=0 free=299936->299948 range=(299928, 299960) slope=+0.38B/cycle max_alloc=(249844, 249844) min_free_lowest=234664 checks={'no_crash_reset_wdt': 1, 'reruns_reach_overview': 1, 'no_FAIL_lines': 1, 'smoke_all_120': 0, 'heap_no_downtrend': 1, 'enough_reruns': 1, 'full_duration': 1} -> FAIL
+
+truncated_step120: exit=1
+[stability] END minutes=19.7 reruns=32 rerun_bad=0 fail_lines=0 smoke_end=31 smoke_bad=2 cut=False crash=0 free=299936->299948 range=(299928, 299960) slope=+0.38B/cycle max_alloc=(249844, 249844) min_free_lowest=234664 checks={'no_crash_reset_wdt': 1, 'reruns_reach_overview': 1, 'no_FAIL_lines': 1, 'smoke_all_120': 0, 'heap_no_downtrend': 1, 'enough_reruns': 1, 'full_duration': 1} -> FAIL
+
+complete_finalized: exit=0
+[stability] END minutes=19.1 reruns=31 rerun_bad=0 fail_lines=0 smoke_end=31 smoke_bad=0 cut=False crash=0 free=299936->299948 range=(299928, 299960) slope=+0.38B/cycle max_alloc=(249844, 249844) min_free_lowest=234664 checks={'no_crash_reset_wdt': 1, 'reruns_reach_overview': 1, 'no_FAIL_lines': 1, 'smoke_all_120': 1, 'heap_no_downtrend': 1, 'enough_reruns': 1, 'full_duration': 1} -> PASS
+
+Independent re-review 2026-12-06: PASS. All prior negative samples FAIL; original60 PASS-SHORT and original15 PASS. Repository regression 3 tests including 15 corruptions OK. No serial accessed.

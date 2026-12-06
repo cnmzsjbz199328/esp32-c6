@@ -133,39 +133,47 @@ HEAP_DROP_LIMIT = 1024    # bytes, last vs first "[MEM] now" free
 
 
 def evaluate(d, minutes_target, min_reruns):
-    host = re.findall(rb"\[host\] sent '(\w+)' at \+([\d.]+)s", d)
-    cmds = [h[0] for h in host]
-    elapsed = float(host[-1][1]) / 60 if host else 0.0
-    # Split the log at each rerun command; every chunk after an 'r' must hold
-    # an Overview line, a Summary and no [FAIL]. The final chunk may be cut
-    # short when a run is stopped by hand: that is reported, not failed.
-    tail_after_last_cmd = d.rsplit(b"[host] sent", 1)[-1] if host else d
+    host = list(re.finditer(rb"\[host\] sent '(\w+)' at \+([\d.]+)s", d))
+    elapsed = float(host[-1][2]) / 60 if host else 0.0
     cut = False
-    # Reruns: every 'r' chunk (up to the next host command) needs the Overview
-    # line and a Summary; only the very last chunk may be missing them, and
-    # only if the log simply ends there (run stopped by hand).
-    parts = re.split(rb"\[host\] sent 'r' at", d)[1:]
-    rerun_bad = 0
-    for i, p in enumerate(parts):
-        seg = p.split(b"[host] sent", 1)[0]
-        if b"overview after" in seg and b"=== Summary" in seg:
-            continue
-        if i == len(parts) - 1 and b"[host] sent" not in p:
-            cut = True
-        else:
-            rerun_bad += 1
-    # Any [FAIL] anywhere (boot tests, reruns, SD retry, Wi-Fi rescan) fails the run.
+    reruns = rerun_bad = smoke_bad = smoke_end = 0
+    # Validate each command independently: totals cannot prove event ordering.
+    # Only a final, started smoke without completion evidence may be truncated.
+    finalized = b"[stability] END" in d
+    for i, h in enumerate(host):
+        seg = d[h.end():host[i + 1].start() if i + 1 < len(host) else len(d)]
+        if h[1] == b"r":
+            summary = re.search(rb"=== Summary:[^\n]*===", seg)
+            overview = re.search(rb"overview after \d+ ms hold", seg)
+            if summary and overview and summary.end() <= overview.start():
+                reruns += 1
+            else:
+                rerun_bad += 1
+        elif h[1] == b"t":
+            begins = list(re.finditer(rb"\[SMOKE\] BEGIN rounds=4 steps=120", seg))
+            ends = list(re.finditer(rb"\[SMOKE\] END passed=(\d+) expected=(\d+)", seg))
+            memory = list(re.finditer(rb"\[MEM\] now", seg))
+            smoke_end += len(ends)
+            complete = (len(begins) == len(ends) == len(memory) == 1
+                        and begins[0].end() <= ends[0].start()
+                        and ends[0].end() <= memory[0].start()
+                        and ends[0][1] == ends[0][2] == b"120")
+            truncated = (i == len(host) - 1 and not finalized
+                         and len(begins) == 1 and not ends and not memory
+                         and b"[SMOKE] END" not in seg
+                         and b"[stability" not in seg)
+            if truncated:
+                cut = True
+            elif not complete:
+                smoke_bad += 1
+    # Reject orphaned, malformed, or extra smoke records outside command segments.
+    total_begins = len(re.findall(rb"\[SMOKE\] BEGIN", d))
+    total_ends = len(re.findall(rb"\[SMOKE\] END", d))
+    expected_begins = sum(h[1] == b"t" for h in host)
+    if total_begins != expected_begins or total_ends != smoke_end:
+        smoke_bad += 1
+    smoke_bad += len(re.findall(rb"\[SMOKE\] FAIL", d))
     fail_lines = len(re.findall(rb"\[FAIL\]", d))
-    # Smoke tests: every BEGIN needs a matching END at 120/120; a missing END
-    # is excused only for the last BEGIN when the log ends inside it.
-    begins = len(re.findall(rb"\[SMOKE\] BEGIN", d))
-    ends = re.findall(rb"\[SMOKE\] END passed=(\d+) expected=(\d+)", d)
-    smoke_bad = sum(1 for e in ends if e[0] != e[1])
-    missing = begins - len(ends)
-    if missing == 1 and cmds and cmds[-1] == b"t" and b"[SMOKE] END" not in tail_after_last_cmd:
-        cut = True
-        missing = 0
-    smoke_bad += max(0, missing)
     rerun_fail_lines = fail_lines
     mem = [tuple(map(int, m)) for m in re.findall(rb"\[MEM\] now\s+free=(\d+) max_alloc=(\d+) min_free=(\d+)", d)]
     slope = 0.0
@@ -177,19 +185,18 @@ def evaluate(d, minutes_target, min_reruns):
         slope = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / den if den else 0.0
     drop = (mem[0][0] - mem[-1][0]) if mem else 0
     crash = len(CRASH.search(d) and CRASH.findall(d) or [])
-    reruns = len(re.findall(rb"overview after \d+ ms hold", d))
     checks = {
         "no_crash_reset_wdt": crash == 0,
         "reruns_reach_overview": rerun_bad == 0,
         "no_FAIL_lines": rerun_fail_lines == 0,
-        "smoke_all_120": smoke_bad == 0 and len(ends) > 0,
+        "smoke_all_120": smoke_bad == 0 and smoke_end > 0,
         "heap_no_downtrend": len(mem) >= 2 and slope >= HEAP_SLOPE_LIMIT and drop <= HEAP_DROP_LIMIT,
         "enough_reruns": reruns >= min_reruns,
-        "full_duration": elapsed >= minutes_target * 0.98,
+        "full_duration": elapsed >= minutes_target,
     }
     return {
         "elapsed_min": elapsed, "reruns": reruns, "rerun_bad": rerun_bad, "fail_lines": rerun_fail_lines,
-        "smoke_end": len(ends), "smoke_bad": smoke_bad, "cut": cut, "crash": crash, "mem_n": len(mem),
+        "smoke_end": smoke_end, "smoke_bad": smoke_bad, "cut": cut, "crash": crash, "mem_n": len(mem),
         "free_first": mem[0][0] if mem else 0, "free_last": mem[-1][0] if mem else 0,
         "free_range": (min(m[0] for m in mem), max(m[0] for m in mem)) if mem else (0, 0),
         "max_alloc_range": (min(m[1] for m in mem), max(m[1] for m in mem)) if mem else (0, 0),

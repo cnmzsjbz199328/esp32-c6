@@ -282,3 +282,9 @@ SelfTest/
 日志：`logs/e3_stability_20261206_104117.log`（脚本被手动终止，所以日志里没有它自己写的 `END` 行）。判定：`python SelfTest/tools/stability_run.py --analyze logs/e3_stability_20261206_104117.log --minutes 60` → **`PASS-SHORT`**（6 项稳定性检查全过，只有时长不足）。
 
 E3 的独立核对（2026-12-06）确认上表数字都能从日志重算，但指出判定脚本过松：不看堆趋势、重跑没回到 Overview 不算失败、不查 `[FAIL]` 行、漏了不复位的看门狗告警。已修：判定改为对整份日志计算（运行结束时和 `--analyze` 用同一套标准），并用 6 份人为改坏的日志做了负面对照（看门狗、FAIL 行、冒烟 119/120、重跑未回 Overview、每轮泄漏 64 B、中途丢失 END），全部判为 FAIL；完整收尾的对照日志判为 PASS。没有覆盖：数小时以上的运行、`millis()` 回绕（约 49.7 天）、温度影响。
+
+
+2026-12-06 再次独立复核发现 `6fdd724` 仍会放过 119/119、`[SMOKE] FAIL`、END/BEGIN 顺序颠倒，以及保留 MEM 或正常收尾记录的伪截断。现已按命令段验证顺序，收紧豁免为最后一次已开始且无完成证据的冒烟；未完成的重跑一律失败，并去掉时长 98% 容差。E1 回归：`stability_run_test.py` 包含原日志、15 种破坏和时长边界；`host tests: 117 checks, 0 failed`，`theme check: 6 files clean`。原日志摘录仍为 `minutes=19.7 reruns=32 smoke_end=31 cut=True ... slope=+0.38B/cycle`，60 分钟目标为 PASS-SHORT，15 分钟目标为 PASS。本次只做主机复核，未打开串口、未重跑真机 E3。独立复验记录见下。
+
+
+独立复验通过（2026-12-06，E1 主机日志回放）：上述缺陷的破坏样本全部 FAIL，另测超时诊断和畸形 END 均 FAIL；完整冒烟并正常收尾的正面对照为 `PASS, cut=False`。原日志 60/15 分钟目标分别为 `PASS-SHORT` / `PASS`，§11.7 数字一致。输出存于 `logs/e3_verdict_review_20261206.txt`；回归 3 个测试方法（含 15 种破坏）全部通过。本次未新增 E2/E3 运行。
