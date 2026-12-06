@@ -1,0 +1,20 @@
+parse:20     install=True base_free=29328 after_free=26588 reset=usb uptime=14 ok=True last=probe.parse20: probe ok 1
+[MEM] now free=206020 max_alloc=188404 min_free=187220 loop_stack_free=29328
+
+[MEM] now free=180720 max_alloc=159732 min_free=175932 loop_stack_free=26588
+
+parse:300    install=True base_free=29344 after_free=25808 reset=usb uptime=14 ok=False last=probe.parse300: FAILED (syntax): C stack overflow
+[MEM] now free=205656 max_alloc=188404 min_free=187076 loop_stack_free=29344
+
+[MEM] now free=206056 max_alloc=188404 min_free=176640 loop_stack_free=25808
+
+pcall:200    install=True base_free=29296 after_free=14928 reset=usb uptime=14 ok=False last=	main.lua:
+[MEM] now free=206016 max_alloc=188404 min_free=187216 loop_stack_free=29296
+
+[MEM] now free=206044 max_alloc=188404 min_free=175120 loop_stack_free=14928
+
+gsub:200     install=True base_free=29344 after_free=9648 reset=usb uptime=14 ok=False last=probe.gsub200: FAILED (runtime): error in error handling
+[MEM] now free=205680 max_alloc=188404 min_free=187220 loop_stack_free=29344
+
+[MEM] now free=206044 max_alloc=188404 min_free=171088 loop_stack_free=9648
+

@@ -1,0 +1,30 @@
+[api_test] host 192.168.0.104 fw 0.1.0 uptime 250 s reset 'usb'
+--- bad_scripts
+[PASS] install bad_syntax 200 installed
+[PASS] bad_syntax -> error page (syntax) 0.1 s; 1.0.0 syntax: main.lua:2: ')' expected near 'this'
+[PASS] bad_syntax message mentions 'main.lua:' 
+[PASS] bad_syntax: B leaves the error page 
+[PASS] install bad_runtime 200 installed
+[PASS] bad_runtime -> error page (runtime) 0.3 s; 1.0.0 runtime: main.lua:4: attempt to index a nil value (local 't') stack traceback: 	main.lua:4: in function 'update' 	[C]: in ?
+[PASS] bad_runtime message mentions 'main.lua:4' 
+[PASS] bad_runtime: B leaves the error page 
+[PASS] install bad_loop 200 installed
+[PASS] bad_loop -> error page (timeout) 0.4 s; 1.0.0 timeout: killed: update exceeded its 250 ms time budget
+[PASS] bad_loop message mentions 'time budget' 
+[PASS] bad_loop: B leaves the error page 
+[PASS] install bad_pcall_loop 200 installed
+[PASS] bad_pcall_loop -> error page (timeout) 0.4 s; 1.0.0 timeout: killed: update exceeded its 250 ms time budget
+[PASS] bad_pcall_loop message mentions 'time budget' 
+[PASS] bad_pcall_loop: B leaves the error page 
+[PASS] install bad_memory 200 installed
+[PASS] bad_memory -> error page (memory) 0.1 s; 1.0.0 memory: not enough memory
+[PASS] bad_memory: B leaves the error page 
+[PASS] install bad_bigstring 200 installed
+[PASS] bad_bigstring -> error page (memory) 0.1 s; 1.0.0 memory: not enough memory
+[PASS] bad_bigstring: B leaves the error page 
+[PASS] install bad_pattern 200 installed
+[PASS] bad_pattern -> error page (('runtime', 'timeout')) 0.4 s; 1.0.0 timeout: killed: update exceeded its 250 ms time budget
+[PASS] bad_pattern message mentions '('pattern too complex', 'time budget')' 
+[PASS] bad_pattern: B leaves the error page 
+[PASS] device did not restart during the run uptime 250 -> 261
+[api_test] END passed=27 expected=27

@@ -152,6 +152,8 @@ def t_counter_cycle():
 
 
 def run_bad(app, want_fail, want_text, timeout=8):
+    fail_kinds = (want_fail,) if isinstance(want_fail, str) else want_fail
+    messages = (want_text,) if isinstance(want_text, str) else want_text
     data = build(app)
     m, _ = mapk.parse(data) if want_fail != "install" else (None, None)
     c, j, _ = install(data)
@@ -170,10 +172,10 @@ def run_bad(app, want_fail, want_text, timeout=8):
     dt = time.time() - t0
     time.sleep(0.3)
     s = status()
-    check("%s -> error page (%s)" % (app, want_fail), s["screen"] == "error" and want_fail in err,
+    check("%s -> error page (%s)" % (app, want_fail), s["screen"] == "error" and any(k in err for k in fail_kinds),
           "%.1f s; %s" % (dt, err.strip().splitlines()[-1] if err else "no error recorded"))
     if want_text:
-        check("%s message mentions '%s'" % (app, want_text), want_text in err)
+        check("%s message mentions '%s'" % (app, want_text), any(m in err for m in messages))
     key("b", "c")  # leave the error page
     time.sleep(0.4)
     check("%s: B leaves the error page" % app, status()["screen"] != "error")
@@ -187,7 +189,8 @@ def t_bad_scripts():
     run_bad("bad_pcall_loop", "timeout", "time budget")
     run_bad("bad_memory", "memory", "")
     run_bad("bad_bigstring", "memory", "")
-    run_bad("bad_pattern", "runtime", "pattern too complex")
+    # Either the bounded matcher or the stricter wall-time budget may win.
+    run_bad("bad_pattern", ("runtime", "timeout"), ("pattern too complex", "time budget"))
 
 
 def t_bad_packages():

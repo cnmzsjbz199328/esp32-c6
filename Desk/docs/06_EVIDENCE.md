@@ -158,3 +158,15 @@ Lua 5.4（`LUA_32BITS`）保留为运行时，API v1 冻结为 `02_APP_API.md`�
 用户新指示每阶段上限 1 小时，超时记录遗留并推进。A 已超时，停止追加排查；A6 原指标仍未通过，API v1 不宣称完成原 A-GATE 冻结。遗留见 `16_TIMEBOX_AND_RISKS.md`，提交是带风险的阶段交付。
 
 最新代码候选：有界三角约减（主机 2471236 checks / C6 299 对输入均最坏 1 ULP）；C binding 预算、IO/绘图配额、字符串元表包装、零 upvalue 快路径；保守 tick 快速检查有精确 VM/IO/完成检查兜底；测量短记录避免非阻塞 USB 的 64-byte 部分写。新代码仅编译/主机测试的部分按 E1，不冒充最新真机通过。最新构建 `a_timebox_build_20261206.txt`。此前 66/66 适用于早一候选，最新候选全套真机回归待 B/H。
+
+## 阶段 B 收口候选（2026-12-06）
+
+- 时间盒 10:29:39–11:29:39 UTC。使用 A 时间盒提交 e5664ba 的固件，应用区烧录，NVS/appfs 保留：`logs/b_candidate_boot_20261206_210030.log`。
+- B1（E2）：启动器、设置页、带 main.lua 行号的语法错误页均串口截屏；`docs/device/b_launcher.png`、`b_settings.png`、`b_error.png`；`logs/b1_ui_result_20261206.txt`。
+- B2（启动/退出 E2，暂停/恢复 E1）：最新固件 30 次生命周期检查 30/30，free 206496→206512 B，范围 206464–206520 B，斜率 +0.2 B/次；存档计数跨 30 次保持。`logs/b_api_result_20261206.txt`。暂停/恢复只有主机覆盖，留给 C 提醒覆盖层补实际路径，不将整项标为 E2 完成。
+- B3（E2）：私有存档不可跨应用读取、超配额拒绝、更新保留旧数据，见同一 API 日志 storage 段。
+- B5（E2，软件注入）：150 ms/frame 忙应用仍运行，B 长按退出；无限循环在预算截止后受控报错，B 可离开；见同一 API 日志 busy/bad_scripts。实体手感仍待用户。
+- 全套 API 首轮 64/66：仅 bad_pattern 旧断言要求 runtime/pattern too complex，而最新候选在 250 ms 截止后报告 timeout/time budget；不是设备复位或功能逃逸。原失败日志保留；测试接受这两种资源限制结果，仍不接受任意错误。负面单项复跑 `logs/b_negative_recheck_20261206.txt` 27/27，uptime 250→261，无复位。全套原串口 `logs/b_api_serial_20261206.log`，首轮 uptime 60→211。
+- 最新栈布局 E2：`logs/b_stack_result_20261206.txt`、`b_stack_20261206.log`；parse20 成功，parse300/pcall200/gsub200 受控拒绝，最低余量分别 25808/14928/9648 B。reset=usb 来自明确 RTS 操作，不是自发复位；这只覆盖所测路径，不是所有栈深度保证。
+- B6 沿用已回读分区表 E2，阶段内只写应用区，未改分区表。A6 仍未通过，不能据 B 功能回归替代并发性能验收。
+- B4 最新候选复测（E2）：`logs/b_crash_result_20261206.txt` **13/13**，原串口 `logs/b_crash_20261206.log`。实际 abort() 记录 panic/应用，不自动重开；三次崩溃后启动需确认；连续开机 30 s 内异常复位进入安全模式且 HTTP 关闭；显式 RTS 正常复位退出安全模式；重装清零崩溃计数。测试已清理 test.echo。

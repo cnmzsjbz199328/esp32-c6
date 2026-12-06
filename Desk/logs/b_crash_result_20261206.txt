@@ -1,0 +1,14 @@
+[PASS] install echo installed
+[PASS] serial shows forced abort 
+[PASS] reboot reason is panic [BOOT] C6 Desk 0.1.0, reset: panic, foreground app was test.echo, streak 1
+[PASS] after reboot: no app running 
+[PASS] after reboot: RECOVERED notice on screen notice
+[PASS] boot info names the app 
+[PASS] crash count 1 [1]
+[PASS] crash count 3 after three crashes [3]
+[PASS] 3 crashes: launching asks for confirmation confirm
+[PASS] third quick abnormal reset enters SAFE MODE [BOOT] C6 Desk 0.1.0, reset: panic, streak 3, SAFE MODE
+[PASS] safe mode: HTTP is off 
+[PASS] normal reset leaves safe mode {'reason': 'usb', 'crashed_app': '', 'safe_mode': False}
+[PASS] reinstall clears the crash count [0]
+[crash_test] END passed=13 expected=13
