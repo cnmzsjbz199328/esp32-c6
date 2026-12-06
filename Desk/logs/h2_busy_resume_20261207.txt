@@ -1,0 +1,6 @@
+[api_test] host 192.168.0.104 fw 0.1.0 uptime 6492 s reset 'usb'
+--- busy
+[PASS] 150 ms/frame app keeps running (under budget) running
+[PASS] B hold exits a busy app launcher
+[PASS] device did not restart during the run uptime 6492 -> 6504
+[api_test] END passed=3 expected=3

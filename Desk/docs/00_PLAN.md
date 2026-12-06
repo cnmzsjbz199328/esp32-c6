@@ -262,14 +262,14 @@ LittleFS 的 rename 是原子的、掉电安全的；整个流程不把整包读
 | F4 | F | 分阶段安装、更新失败保留旧版 | 故障注入 | E2 | E2（损坏更新）；主机 E1（日志恢复/空间） | 同日志：损坏的 1.0.3 更新返回 400 checksum，1.0.2 保持并能启动；安装中途断电的日志恢复只有主机 repo_test，断电属 H10 |
 | F5 | F | 中断上传、不兼容、校验错、空间不足、非法路径、卸载保留/删除存档、预装恢复 | API 测试 | E2 | E2（空间不足仅主机 E1） | A5：不兼容/校验/非法路径/超大/垃圾/中断；F（同日志）：降级拒绝（409 downgrade）、卸载保留数据后经 `install_builtin` 恢复且数据保留（run2 12→12 B；run1 为 13→13 B）、非内置 ID 400、删除数据卸载、设备商店恢复后数据为 0。run1 `f_store_result_run1_20261207.txt` 唯一失败是脚本把降级状态码写成 400，设备行为符合设计，原日志保留 |
 | F6 | F | 流式安装、不整包进 RAM、上限生效 | 堆测量 + 代码审 | E2 | E2（沿用 A5/A6）+ 代码审 | 安装会话每次 1 KB 写入、内置包同样 1 KB 分块（`appsvc.cpp installBuffer`）；超大上传读取前 413（A5）；上传期间堆曲线见 A6 日志。F 未改安装管线 |
-| G1 | G | 目录格式、签名工具、参考服务 | Python 测试 | E1 | TODO | |
-| G2 | G | 设备获取/验签/浏览/下载/安装（局域网目录） | 日志 | E2 | TODO | |
-| G3 | G | 手机与设备元数据一致 | API 对比 | E2 | TODO | |
-| G4 | G | 更新检查 | 日志 | E2 | TODO | |
-| G5 | G | 超时、断网、下载中断后安全重试 | 故障注入 | E2 | TODO | |
-| G6 | G | 错签名、错公钥、篡改包、目录回滚 | 主机 + 真机 | E2 | TODO | |
-| G7 | G | 公网部署 | 需用户许可 | — | TODO | |
-| H1 | H | 主机测试全部通过 | 脚本 | E1 | TODO | |
+| G1 | G | 目录格式、签名工具、参考服务 | Python 测试 | E1 | E1 | `tools/catalog.py`（keygen/publish/verify，ECDSA P-256，私钥只放 git 忽略的 build/）、`tools/catalog_server.py`（局域网参考服务，截断/断开/404/延迟注入）；`test/tools_test.py` 6/6（`logs/g_tools_test_20261206.txt`）；设备端解析器 `core/catalog.*` 主机 `catalog_test` 54/54（`logs/g_catalog_host_20261206.txt`） |
+| G2 | G | 设备获取/验签/浏览/下载/安装（局域网目录） | 日志 | E2 | E2（API 路径）；设备端浏览页仅编译 | `logs/g_catalog_result_20261207.txt` 13/13（修复镜像 sha256 见 `logs/g_app_hash_fix_20261207.txt`）：验签获取 2 个应用、新装 demo.counter（source=catalog）。设备端"Online catalog"浏览页 `ui/catalog_screen.cpp` 未在设备上操作/截屏 |
+| G3 | G | 手机与设备元数据一致 | API 对比 | E2 | E2 | 同日志：设备 `/api/catalog` 的 id/version/size 与签名的 catalog.json 一致（手机页读同一接口） |
+| G4 | G | 更新检查 | 日志 | E2 | E2 | 同日志：已装 1.0.0、目录 1.1.0 → state=update；故障后安装 1.1.0 成功 |
+| G5 | G | 超时、断网、下载中断后安全重试 | 故障注入 | E2 | E2 | 同日志：截断下载、断开连接、12 s 延迟（设备超时 8 s）三种情况都返回失败且 1.0.0 保持，随后正常服务下重试成功。"断网"用断开连接代替，未拔路由 |
+| G6 | G | 错签名、错公钥、篡改包、目录回滚 | 主机 + 真机 | E2 | E2 | 同日志：篡改包（checksum mismatch）、旧 seq（rollback refused）、他人私钥签名（NOT trusted）；篡改目录字节、非法 URL 等由主机 Python/C++ 测试覆盖 |
+| G7 | G | 公网部署 | 需用户许可 | — | TODO(用户) | 未经许可不做公网部署；目前只验证了局域网目录 |
+| H1 | H | 主机测试全部通过 | 脚本 | E1 | E1 | 接手复跑 `h1_host_resume_20261207.txt` 全过；工具 6/6；手机打包器 SHA256 与设备同源安装器通过 |
 | H2 | H | Web/API 集成测试（对真机） | `test/api_test.py` | E2 | TODO | |
 | H3 | H | 设备自动冒烟 `END passed=N expected=N` | 串口 | E2 | TODO | |
 | H4 | H | 真实手机配置与上传全流程 | 用户 | E2 | TODO | |
@@ -279,7 +279,7 @@ LittleFS 的 rename 是原子的、掉电安全的；整个流程不把整包读
 | H8 | H | 坏包/坏脚本/资源耗尽/安装中断 | 自动 | E3 | TODO | |
 | H9 | H | **正式连续 ≥ 60 min E3**（联网+计时+切换+游戏+安装更新） | `tools/e3_run.py` | E3 | TODO | |
 | H10 | H | 断电安装测试（用户断电） | 用户 + 日志 | E3 | TODO | |
-| H11 | H | 本地固件 OTA 与回滚 | 日志 | E2 | TODO | |
+| H11 | H | 本地固件 OTA 与回滚 | 日志 | E2 | E2（API） | `h11_ota_fixed_20261207.txt` 全过：错芯片/垃圾拒绝，pending 复位回滚，60 秒后 valid 跨复位保持，最终回 app0 valid；手机上传仍待用户 |
 
 ## 8. 需要用户协助的步骤（会提前、具体地提出；期间继续做不依赖它的工作）
 
@@ -306,3 +306,4 @@ LittleFS 的 rename 是原子的、掉电安全的；整个流程不把整包读
 - v1.4（2026-12-06）：阶段 C 时间盒收口（截止 22:12 Adelaide，最终长测 22:01 完成）。C2/C4 实体部分（LED 可见、完全断电）与 C3 真实游戏路径列为 DEFERRED，不写成通过。
 - v1.5（2026-12-06）：阶段 D 时间盒收口（截止 22:52 Adelaide）。D2/D7 E2，D6 E1，D8 部分；D1/D3/D4/D5 与 D6 真机列为 DEFERRED，不写成通过。
 - v1.6（2026-12-07）：板子恢复后在 G 候选镜像上完成 E 设备测试，E3（注入路径）–E8 由 BLOCKED 改为 E2；实体手感、上传并发、计时检查点仍为遗留。
+- v1.7（2026-12-07）：G 设备测试完成；首轮发现 netjob 8 KB 栈在目录安装时溢出（panic），改 16 KB 后 13/13。F 设备测试 19/19。

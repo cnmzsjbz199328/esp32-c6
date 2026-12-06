@@ -145,13 +145,17 @@ public:
             return;
         }
         drawList(g, rows_, right_, n_, sel_, busy_ ? 45 : 34, busy_ ? 3 : 4);
-        drawFooter(g, restore_[sel_] ? "A RESTORE  B NEXT" : "A DETAIL  B NEXT");
+        drawFooter(g, sel_ == 0 ? "A OPEN   B NEXT" : restore_[sel_] ? "A RESTORE  B NEXT" : "A DETAIL  B NEXT");
     }
 
 private:
     void rebuild() {
         gen_ = appsGeneration();
         n_ = 0;
+        snprintf(row_[n_], sizeof(row_[n_]), "Online catalog");
+        snprintf(rt_[n_], sizeof(rt_[n_]), ">");
+        id_[n_][0] = 0;
+        restore_[n_++] = false;
         for (int i = 0; i < appsCount() && n_ < kRowsMax; ++i, ++n_) {
             const AppEntry *a = appAt(i);
             snprintf(row_[n_], sizeof(row_[n_]), "%.16s", a->name);
@@ -171,6 +175,7 @@ private:
         if (sel_ >= n_) sel_ = n_ ? n_ - 1 : 0;
     }
     void open() {
+        if (sel_ == 0) return push(makeCatalogBrowse());
         if (!restore_[sel_]) return push(new AppDetail(id_[sel_]));
         if (sys::installBusy()) return toast("Install in progress");
         sys::InstallResult r;

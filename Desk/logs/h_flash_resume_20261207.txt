@@ -1,0 +1,12 @@
+a9484ed80f7519d30826d0865352a89c86b5968cfba9904c7c3b6f97dce6d066  build/DeskOS/DeskOS.ino.merged.bin
+9c125413850c6a90b8143fb3bc782442d7d38137af75e314b7199496067accf5  build/DeskOS/DeskOS.ino.bin
+Wrote 20720 bytes (13259 compressed) at 0x00000000 in 0.2 seconds (946.6 kbit/s).
+Hash of data verified.
+Wrote 3072 bytes (143 compressed) at 0x00008000 in 0.0 seconds (3555.1 kbit/s).
+Hash of data verified.
+Wrote 8192 bytes (47 compressed) at 0x0000e000 in 0.0 seconds (2010.7 kbit/s).
+Hash of data verified.
+Wrote 1841392 bytes (1118460 compressed) at 0x00010000 in 6.6 seconds (2229.1 kbit/s).
+Hash of data verified.
+[serial_capture] 1023 bytes in 1.0s, RTS reset, 0 port drop(s) -> Desk/logs/h_resume_boot_20261207_100430.log
+log: Desk/logs/h_resume_boot_20261207_100430.log

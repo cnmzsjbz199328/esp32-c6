@@ -1,0 +1,8 @@
+[api_test] host 192.168.0.104 fw 0.1.0 uptime 80 s reset 'software'
+--- auth
+[PASS] auth: no token -> 401 401
+[PASS] auth: wrong token -> 401 401
+[PASS] auth: upload without token -> 401 401
+[PASS] info is public and reports authorized=false {'product': 'C6 Desk', 'fw': '0.1.0', 'api': 1, 'ap': False, 'online': True, 'paired_phones': 2, 'authorized': False}
+[PASS] pair without an open code window is refused 410 no_code
+--- lifecycle

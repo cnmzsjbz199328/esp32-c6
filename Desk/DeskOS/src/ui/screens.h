@@ -17,6 +17,7 @@ Screen *makeResetRecovery();
 Screen *makeTimer();
 void showTimerAlarm();
 Screen *makeStore();
+Screen *makeCatalogBrowse();  // phase G: signed online catalog
 
 // Launches an installed app (checks the crash counter first) and pushes the
 // app screen, or an error screen if it fails to start.

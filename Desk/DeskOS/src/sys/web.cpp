@@ -9,9 +9,12 @@
 #include <stdarg.h>
 #include <string.h>
 
+#include <new>
+
 #include "../app/host.h"
 #include "../core/paths.h"
 #include "../core/timezone.h"
+#include "catalog.h"
 #include "../core/repo.h"
 #include "../hal/buttons.h"
 #include "../rt/runtime.h"
@@ -19,6 +22,7 @@
 #include "auth.h"
 #include "bus.h"
 #include "clock.h"
+#include "ota.h"
 #include "timer.h"
 #include "net.h"
 #include "settings.h"
@@ -212,6 +216,10 @@ esp_err_t hStatus(httpd_req_t *req) {
     j.raw("{");
     j.kstr("fw", kFirmwareVersion);
     j.kint("api", rt::kApiVersion);
+    j.key("ota"), j.raw("{");
+    j.kstr("slot", otaRunningSlot());
+    j.kstr("state", otaRunningState());
+    j.close('}'), j.raw(",");
     j.kint("uptime_s", s.uptime_s);
     j.key("heap"), j.f("{\"free\":%u,\"max_alloc\":%u,\"min_free\":%u},", (unsigned)s.free_heap,
                       (unsigned)s.max_alloc, (unsigned)s.min_free);
@@ -426,6 +434,73 @@ esp_err_t hInstallBuiltin(httpd_req_t *req) {
     char out[160];
     snprintf(out, sizeof(out), "{\"ok\":true,\"message\":\"Reinstalled %s %s\"}", r.id, r.version);
     return sendJson(req, "200 OK", out);
+}
+
+esp_err_t hCatalog(httpd_req_t *req) {
+    REQUIRE_AUTH(req);
+    const CatalogView v = catalogView();
+    desk::CatEntry *apps = new (std::nothrow) desk::CatEntry[desk::kCatalogAppsMax];
+    desk::Manifest *m = new (std::nothrow) desk::Manifest();
+    Json j(14 * 1024);
+    if (!apps || !m || !j.ok()) {
+        delete[] apps;
+        delete m;
+        return sendErr(req, "500 Internal Server Error", "memory", "out of memory");
+    }
+    const int n = catalogCopyApps(apps, desk::kCatalogAppsMax);
+    j.raw("{");
+    j.kbool("configured", v.configured);
+    j.kbool("verified", v.verified);
+    j.kbool("busy", v.busy);
+    j.kint("fetched", v.fetched);
+    j.kint("seq", v.seq);
+    j.kstr("url", v.url);
+    j.kstr("name", v.name);
+    j.kstr("message", v.message);
+    j.key("job"), j.raw("{");
+    j.kstr("id", v.job_id);
+    j.kint("got", v.job_got);
+    j.kint("total", v.job_total);
+    j.close('}'), j.raw(",");
+    j.key("apps"), j.raw("[");
+    for (int i = 0; i < n; ++i) {
+        const desk::CatEntry &e = apps[i];
+        desk::AppMeta meta;
+        const bool inst = desk::repoLoad(kFsRoot, e.id, m, &meta);
+        j.raw("{");
+        j.kstr("id", e.id);
+        j.kstr("name", e.name);
+        j.kstr("version", e.version);
+        j.kstr("category", e.category);
+        j.kstr("desc", e.desc);
+        j.kint("size", e.size);
+        j.kint("api", e.api);
+        j.kstr("installed", inst ? m->version : "");
+        j.kbool("compatible", e.api <= rt::kApiVersion);
+        j.kstr("state", !inst ? "new" : (e.vnum > m->vnum ? "update" : "installed"));
+        j.close('}'), j.raw(",");
+    }
+    j.close(']');
+    j.raw("}");
+    delete[] apps;
+    delete m;
+    return sendJson(req, "200 OK", j.c_str());
+}
+
+esp_err_t hCatalogRefresh(httpd_req_t *req) {
+    REQUIRE_AUTH(req);
+    if (!catalogRequestRefresh()) return sendErr(req, "409 Conflict", "busy", "the catalog service is busy or off");
+    return sendJson(req, "202 Accepted", "{\"ok\":true,\"message\":\"Fetching the catalog\"}");
+}
+
+esp_err_t hCatalogInstall(httpd_req_t *req) {
+    REQUIRE_AUTH(req);
+    char id[48];
+    if (!queryParam(req, "id", id, sizeof(id)) || !desk::validAppId(id))
+        return sendErr(req, "400 Bad Request", "bad_id", "missing or invalid id");
+    if (!catalogRequestInstall(id))
+        return sendErr(req, "409 Conflict", "busy", "not in the verified catalog, or another job is running");
+    return sendJson(req, "202 Accepted", "{\"ok\":true,\"message\":\"Downloading on the device\"}");
 }
 
 esp_err_t hLaunch(httpd_req_t *req) {
@@ -679,6 +754,36 @@ esp_err_t hFactoryReset(httpd_req_t *req) {
     return sendJson(req, "202 Accepted", "{\"ok\":true,\"message\":\"Restarting to erase settings and apps\"}");
 }
 
+esp_err_t hFirmware(httpd_req_t *req) {
+    REQUIRE_AUTH(req);
+    if (installBusy() || catalogView().busy)
+        return sendErr(req, "409 Conflict", "busy", "Wait for the app or catalog operation to finish");
+    OtaResult result;
+    OtaSession session;
+    if (!session.begin(req->content_len, &result))
+        return sendErr(req, "400 Bad Request", "firmware", result.msg);
+    char buf[2048];
+    size_t left = req->content_len;
+    while (left) {
+        const int n = httpd_req_recv(req, buf, left < sizeof(buf) ? left : sizeof(buf));
+        if (n <= 0) {
+            session.abort("upload interrupted");
+            return sendErr(req, "400 Bad Request", "firmware", "Upload interrupted; previous firmware kept");
+        }
+        if (!session.write(buf, n)) return sendErr(req, "400 Bad Request", "firmware", result.msg);
+        left -= n;
+    }
+    if (!session.finish()) return sendErr(req, "400 Bad Request", "firmware", result.msg);
+    Json j(256);
+    j.raw("{");
+    j.kbool("ok", true);
+    j.kstr("message", result.msg);
+    j.close('}');
+    const esp_err_t sent = sendJson(req, "200 OK", j.c_str());
+    busPost(Cmd::Reboot);
+    return sent;
+}
+
 struct Route {
     const char *uri;
     httpd_method_t method;
@@ -695,6 +800,9 @@ const Route kRoutes[] = {
     {"/api/apps/install", HTTP_POST, hInstall},
     {"/api/apps/uninstall", HTTP_POST, hUninstall},
     {"/api/apps/install_builtin", HTTP_POST, hInstallBuiltin},
+    {"/api/catalog", HTTP_GET, hCatalog},
+    {"/api/catalog/refresh", HTTP_POST, hCatalogRefresh},
+    {"/api/catalog/install", HTTP_POST, hCatalogInstall},
     {"/api/apps/launch", HTTP_POST, hLaunch},
     {"/api/apps/errors", HTTP_GET, hErrors},
     {"/api/log", HTTP_GET, hLog},
@@ -706,6 +814,7 @@ const Route kRoutes[] = {
     {"/api/wifi/scan", HTTP_GET, hWifiScan},
     {"/api/time", HTTP_POST, hTime},
     {"/api/reboot", HTTP_POST, hReboot},
+    {"/api/firmware", HTTP_POST, hFirmware},
     {"/api/timer", HTTP_POST, hTimer},
     {"/api/factory_reset", HTTP_POST, hFactoryReset},
 };

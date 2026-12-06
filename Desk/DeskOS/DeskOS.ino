@@ -23,7 +23,9 @@
 #include "src/sys/appsvc.h"
 #include "src/sys/auth.h"
 #include "src/sys/bus.h"
+#include "src/sys/catalog.h"
 #include "src/sys/clock.h"
+#include "src/sys/ota.h"
 #include "src/sys/timer.h"
 #include "src/sys/net.h"
 #include "src/sys/settings.h"
@@ -306,6 +308,7 @@ void setup() {
     safeModeHold();
     const bool force_safe = hal::buttonsHeldAtBoot(hal::KEY_A) && hal::buttonRawHeld(hal::KEY_A);
     sys::bootGuardBegin(force_safe);
+    sys::otaBootReport();
     const sys::BootInfo &bi = sys::bootInfo();
     Serial.printf("\n[BOOT] C6 Desk %s, reset: %s%s%s, streak %u%s\n", sys::kFirmwareVersion, bi.reason_name,
                   bi.crashed_app[0] ? ", foreground app was " : "", bi.crashed_app, bi.abnormal_streak,
@@ -338,6 +341,7 @@ void setup() {
 
     sys::netBegin(bi.safe_mode || s_reset_failed);
     if (!bi.safe_mode && !s_reset_failed) sys::webBegin();
+    if (!bi.safe_mode && !s_reset_failed) sys::catalogBegin();
 
     ui::push(s_reset_failed ? ui::makeResetRecovery() : ui::makeLauncher());
     if (!s_reset_failed) sys::timerBegin();
@@ -381,6 +385,8 @@ void loop() {
         s_healthy = true;
         sys::bootGuardHealthy();
     }
+    if (s_healthy && now > 60000 && !sys::bootInfo().safe_mode && !s_reset_failed)
+        sys::otaConfirmIfPending();
     const uint32_t background_ms = sys::installBusy() ? 2 : 5;
     const TickType_t ticks = pdMS_TO_TICKS(background_ms);
     vTaskDelay(ticks ? ticks : 1);

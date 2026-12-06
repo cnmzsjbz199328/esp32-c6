@@ -221,3 +221,25 @@ Lua 5.4（`LUA_32BITS`）保留为运行时，API v1 冻结为 `02_APP_API.md`�
 - 烧录 G 候选镜像（含 E/F/G，E 代码自审查后未变；app sha256 记录在 `logs/g_app_hash_20261207.txt`，`flash.sh` 只烧现有构建，不重新编译）：`logs/g_flash_result_20261207.txt`、启动 `g_boot_20261207_080619.log`（两款内置游戏首启安装，1272 ms ready）。
 - `test/e_games_test.py`（按审查 21 M1/M2/L5 修正：best 取最后一行启动日志、卸载只查 apps[].id、每款玩完立即检查日志）→ `logs/e_games_result_20261207.txt` 全部通过，串口 `logs/e_games_serial_*.log`。数字见 00 §7 E3–E8。
 - 未覆盖：实体按键手感（按住爬升/长跳）、游戏中上传安装（R-A6）、计时运行时 NVS 检查点卡顿（R-C-NVS）、C3 真实游戏中到时提醒。
+
+## 阶段 G（2026-12-06 23:23 起；设备测试 2026-12-07 08:12–08:15）
+
+- 目录格式 1：`catalog.json`（≤16 KB、≤32 应用，`seq` 单调）+ `catalog.json.sig`（对 catalog.json 字节的 DER ECDSA P-256/SHA-256 签名）+ `pkgs/*.mapk`；应用 `url` 必须是目录内相对路径。设备只信任用设置里公钥验签通过的目录；同一公钥下拒绝更小的 `seq`（NVS `cat_kh`/`cat_seq`）；下载的包以签名条目里的 SHA-256 作为安装管线的期望值（`InstallSession::begin("catalog", sha)`）。
+- 设备实现：`sys/catalog.*` 独立 netjob 任务（esp_http_client，8 s 超时，1 KB 分块写入安装会话），`/api/catalog`、`/api/catalog/refresh`、`/api/catalog/install`（手机页早已调用这些路径），商店首行 "Online catalog" 进入 `ui/catalog_screen.cpp`。固件从 1696352 B 增至 1833664 B（HTTP 客户端 + ECDSA，69% 槽位）。
+- 主机：见 00 §7 G1。
+- 设备 run1（`logs/g_catalog_result_run1_20261207.txt`、串口 `g_catalog_serial_run1_20261207.log`）：验签/列表/更新识别/篡改/回滚/错公钥均通过，但第一次目录安装时 netjob 任务 **栈保护故障重启**（8 KB 栈）。修复：栈改 16 KB、1 KB 读缓冲改为静态、每个作业后打印栈余量。run2 `logs/g_catalog_result_20261207.txt` 13/13，串口 `g_catalog_serial_20261207.log`：安装路径栈余量 8264 B（即约用 8.1 KB，原 8 KB 确实不够）。
+- 参考服务用 `/usr/bin/python3` 运行（已在 macOS 应用防火墙允许列表中；venv Python 不在，会弹窗）。只在局域网 192.168.0.105:8765 运行，测试结束即停止。私钥 `build/catalog_key.pem` 不入库。
+- 未覆盖：设备端浏览页的实际操作与截屏；真正拔网线/关路由的断网；手机页目录界面（真实手机）；公网部署（G7，需用户许可）。
+
+
+## 阶段 H 接手（2026-12-07 10:01 Adelaide 起）
+
+- 接手分支 `feat/miniapp-platform`，HEAD `a437326`（F）；G/H 工作区未提交。未发现 catalog_server、API 测试、串口捕获或 E3 后台进程。AGENTS.md 保持用户未跟踪文件。
+- H1 E1：`logs/h1_host_resume_20261207.txt` 全过（包括 runtime 157、budget 12002、catalog 54、float 2471236、games 24、gesture 19、pair 29、repo 191、timer 42、timezone 33）；工具 `h1_tools_resume_20261207.txt` 6/6。手机打包器正确命令重跑 `h1_page_resume_fixed_20261207.txt`，生成的包经 `/tmp/desk_host_build/repo_test --install build/resume_page.mapk` 接受。首次缺少输出路径的调用日志也保留，不当作产品缺陷。
+- 旧 H2 在 busy 路径 HTTP 超时，串口没有复位且忙脚本持续跑。相同旧固件单项复跑 `logs/h2_busy_resume_20261207.txt` 3/3，通过状态读取、B 长按退出、uptime 连续；尚不能解释前一轮超时，不抹除旧日志。
+- 接手发现 OTA 模块尚未接入路由与主循环；补 `/api/firmware`、状态中的独立 `ota` 字段、启动报告、60 秒后确认。手机页面已有固件上传入口，补槽/状态显示。镜像检查与烧录 app.bin 的 SHA256 均记录在 flash 日志，保留 NVS/appfs。
+- 首轮 OTA `logs/h11_ota_resume_20261207.txt` 失败：新镜像启动立即 valid，重置不回滚。定位 Arduino 3.3.11 的 `initArduino()` 默认确认；覆盖其 `extern "C" bool verifyRollbackLater()` 返回 true，把确认交回系统 60 秒健康窗口。首轮在已确定失败后中止，不能算完整运行。
+- 修复镜像 app 1841424 B（Chip13），`logs/h_build_rollback_fix_20261207.txt`，烧录与 SHA256 见 `logs/h_flash_rollback_fix_20261207.txt`。符号表确认强符号 `T verifyRollbackLater`。OTA 真机复验结果另行追加。
+- E3 脚本修复：独立 `test.e3counter`，不覆盖 demo.counter；到时必须同时满足 timer_alarm 页、对应游戏 paused；启动失败和无样本不能空通过；异常也保存结果并尽力清理。正式 ≥60 分钟结果未产生前 H9 保持 TODO。
+
+- H11 E2 复验：`logs/h11_ota_fixed_20261207.txt` 全部通过，含错芯片/随机数据拒绝无复位、app1 pending、RTS 重置回滚 app0（串口 `h11_ota_20261207_100615_rollback_reset.log`）、66 秒时 app1 valid、确认后复位仍 app1 valid（`h11_ota_20261207_100615_confirmed_reset.log`）、最终 app0 valid。不是手机实体操作，也不是拔电回滚。

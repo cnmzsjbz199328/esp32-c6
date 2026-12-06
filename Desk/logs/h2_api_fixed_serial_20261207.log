@@ -1,0 +1,14 @@
+immed: backlight 15%
+[STORE] uninstall test.echo (delete data): FAILED app 'test.echo' is not installed
+[W] B 81077
+[STORE] receiving package (local) t_ms=81077
+[W] E 81323 1
+[STORE] install test.echo 1.0.0: OK  (654 B, 252 ms, heap free=183508 min=164720) t_ms=81323
+[UI] 5 apps installed
+[UI] wake: backlight 80%
+[APP test.echo] echo init n=0
+[RT] start test.echo 1.0.0: ok init=28475 us mem=17829/65536 heap 181936 -> 153116
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
