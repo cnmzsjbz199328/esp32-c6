@@ -24,6 +24,7 @@
 #include "src/sys/auth.h"
 #include "src/sys/bus.h"
 #include "src/sys/clock.h"
+#include "src/sys/timer.h"
 #include "src/sys/net.h"
 #include "src/sys/settings.h"
 #include "src/sys/storage.h"
@@ -206,7 +207,8 @@ void handleBus() {
             case sys::Cmd::Toast: ui::toast(m.arg); break;
             case sys::Cmd::ShowPairCode: ui::showPairCode(); break;
             case sys::Cmd::NetChanged: ui::dirty(); break;
-            case sys::Cmd::SettingsChanged: ui::applySettings(); break;
+            case sys::Cmd::SettingsChanged: ui::applySettings(); sys::timerSettingsChanged(); break;
+            case sys::Cmd::TimerCmd: sys::timerCommand(m.arg); break;
             case sys::Cmd::Reboot:
                 Serial.println("[SYS] restart requested from the phone");
                 app::stop("restart");
@@ -255,6 +257,7 @@ void publishStatus(uint32_t now) {
     snprintf(s.screen, sizeof(s.screen), "%s", top ? top->name() : "");
     s.brightness = hal::backlightPercent();
     s.dimmed = ui::dimmed();
+    sys::timerStatus(s.timer_json, sizeof(s.timer_json));
     sys::statusPut(s);
 }
 
@@ -322,6 +325,7 @@ void setup() {
     if (!bi.safe_mode) sys::webBegin();
 
     ui::push(ui::makeLauncher());
+    sys::timerBegin();
     if (bi.safe_mode) {
         ui::push(ui::makeNotice("SAFE MODE", "Wi-Fi and the phone page are off. Apps are not started automatically. "
                                              "Restart to leave safe mode."));
@@ -344,6 +348,7 @@ void loop() {
     console();
     handleBus();
     sys::netLoop(now);
+    sys::timerLoop();
     ui::loop(now);
     hal::ledsShow();
     app::perfLog(now);

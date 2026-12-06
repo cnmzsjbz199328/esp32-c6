@@ -14,6 +14,7 @@ Screen *makeWifiInfo();
 Screen *makeAbout();
 Screen *makeClock();
 Screen *makeTimer();
+void showTimerAlarm();
 Screen *makeStore();
 
 // Launches an installed app (checks the crash counter first) and pushes the

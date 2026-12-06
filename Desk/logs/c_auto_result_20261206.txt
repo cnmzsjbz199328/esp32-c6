@@ -1,0 +1,5 @@
+
+[serial_capture] 238 bytes in 60.5s, no reset, 0 port drop(s) -> Desk/logs/c_auto_serial_20261206.log
+[PASS] focus -> long_break automatically; {'state': 'running', 'phase': 'long_break', 'remaining_ms': 58994, 'completed': 1, 'unknown_elapsed': False}
+saved Desk/docs/device/c_focus_alarm.png (128x128 x4)
+[PASS] dismiss keeps next phase running

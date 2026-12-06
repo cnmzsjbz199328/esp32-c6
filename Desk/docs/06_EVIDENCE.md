@@ -170,3 +170,20 @@ Lua 5.4（`LUA_32BITS`）保留为运行时，API v1 冻结为 `02_APP_API.md`�
 - 最新栈布局 E2：`logs/b_stack_result_20261206.txt`、`b_stack_20261206.log`；parse20 成功，parse300/pcall200/gsub200 受控拒绝，最低余量分别 25808/14928/9648 B。reset=usb 来自明确 RTS 操作，不是自发复位；这只覆盖所测路径，不是所有栈深度保证。
 - B6 沿用已回读分区表 E2，阶段内只写应用区，未改分区表。A6 仍未通过，不能据 B 功能回归替代并发性能验收。
 - B4 最新候选复测（E2）：`logs/b_crash_result_20261206.txt` **13/13**，原串口 `logs/b_crash_20261206.log`。实际 abort() 记录 panic/应用，不自动重开；三次崩溃后启动需确认；连续开机 30 s 内异常复位进入安全模式且 HTTP 关闭；显式 RTS 正常复位退出安全模式；重装清零崩溃计数。测试已清理 test.echo。
+
+## 阶段 C 候选（2026-12-06；时间盒进行中）
+
+- C 起点 10:42:15 UTC，截止 11:42:15 UTC。新增 core/timer.h 纯单调时间状态机；主机初轮37、边界修复后42项通过，见 `logs/c_host_20261206.txt`、`c_timer_host_fix_20261206.txt`。
+- （历史，已被下方"最终镜像结果"取代）首轮固件 app 1654336 B、Chip13，`logs/c_build_20261206.txt`、`c_flash_result_20261206.txt`。真机脚本 `test/timer_api_test.py`：未授权401、未知action400；echo运行时到时→paused；ack后回app/running；暂停剩余不变；HTTP软重启后运行计时继续，剩余28810→25109ms。结果 `logs/c_timer_result_20261206.txt`，串口 `c_timer_serial_20261206.log`。这补充 B2 所测全局提醒路径的暂停/恢复 E2，不代表所有应用回调无缺陷。
+- （历史）600 秒测量当时进行中；网页状态发布约1Hz，不单凭首次观察alarm判定<=1s误差。主机开始请求区间与串口due行观察另存 `logs/c_drift_observer_20261206.txt`；包含USB捕获/文件轮询延迟，不是实体像素/LED仪器测量。
+- 独立审查后修复：设置变更用于下一段且不改当前deadline；截止与pause同轮先处理到时；提醒保留完成阶段标题；未知断电耗时标志随RTC/NVS保存且日志明确恢复来源。TIM2候选格式不迁移开发期TIM1。修复后构建 `logs/c_final_build_20261206.txt`（`c_fix_build_20261206.txt` 1654640 B 是未烧录的中间构建），新镜像回归仍待完成，不能沿用旧镜像结果称为最终全验收。
+- LED ALERT 层提醒已实现，视觉可见效果待用户；完全断电恢复为暂停尚需实体断电，不以HTTP重启代替。运行时NVS检查点仍会写Flash，A6并发风险继续保留。
+
+### 阶段 C 最终镜像结果（2026-12-06 21:51–22:02，app 1654624 B，sha256 见 `logs/c_final_app_hash_20261206.txt`）
+
+- 烧录与启动：`logs/c_final_flash_result_20261206.txt`（Hash of data verified），启动日志 `c_final_20261206_215105.log`。之后到 22:02 板上一直是该镜像（auto 测试 mono 605 s 与长测同一次开机），D 只构建未烧录。
+- 回归（E2）：`logs/c_final_timer_result_20261206.txt` 6/6：未授权401、未知action拒绝、到时暂停前台应用、ack恢复、暂停剩余不变、软复位后继续（28811→25111 ms）。串口 `c_final_timer_serial_20261206.log`。
+- 10 分钟误差（E2）：`logs/c_final_drift_result_20261206.txt` passed，主机测得 599.956 s，在 ±1 s 内（单次样本、设备空载且已调暗、无应用负载）。设备单调 600.000042 s 是设备用自身时钟测自身 deadline，只表示约 42 µs 检测延迟，不是晶振漂移的独立证据。方法为 USB 串口记录到达时刻（100 ms 读超时），不是像素/LED 实体仪器；串口 `c_final_drift_serial_20261206.log` 期间 free 稳定在 206576–206640 B。
+- 自动转换（E2）：`logs/c_auto_result_20261206.txt` 专注 1 分钟到时后自动进入 long_break 并显示提醒，dismiss 后下一段仍 running；截屏 `docs/device/c_focus_alarm.png`。截屏可见标题 "TIMER FINISHED" 与状态栏时钟紧贴（外观小缺陷，记入 R-C-HARDWARE 旁的 R-C-UI，不影响功能）。
+- 计时参数：countdown_s=30 跨软复位保留（`c_final_timer_serial_20261206.log:50` `left_us=30000000`），断电后保存未测。
+- 未覆盖：LED 环实体可见（软件层 LED 激活也无日志）；完全断电恢复为暂停、NVS 暂停恢复路径与 `unknown_elapsed`/POWER GAP UNKNOWN 显示（设备上未执行）；真实游戏运行时到时；设备计时页按键与按键关闭提醒页（全部设备测试走 `/api/timer`）；short_break 与 auto_next=false 仅主机覆盖；设备墙钟跳变（长测开始约 2 s 的 SNTP 跳变幅度未知，不作证据）；系统层"先到时再执行命令"顺序只经代码审查。独立审查见 `19_PHASE_C_REVIEW.md`。

@@ -1,0 +1,12 @@
+settings keys ['brightness', 'dim_after_s', 'dim_level', 'led_max', 'tz', 'tz_name', 'clock_24h', 'focus_min', 'short_min', 'long_min', 'cycle_len', 'countdown_s', 'auto_next', 'catalog_url', 'catalog_key', 'wifi_ssid']
+[PASS] timer requires auth 
+[PASS] unknown action rejected 
+[PASS] alarm pauses foreground app {"state": "alarm", "phase": "countdown", "remaining_ms": 0, "completed": 0, "unknown_elapsed": false}
+[PASS] dismiss resumes foreground app 
+[PASS] paused time remains fixed 
+[PASS] RTC soft-reset continuity before=28810 after=25109
+[DRIFT] start host interval 318280.573746416 318280.600202916
+[DRIFT] alarm host observed 318880.762867708 elapsed bracket 600.1626647919766 600.1891212919727 status {"state": "alarm", "phase": "countdown", "remaining_ms": 0, "completed": 0, "unknown_elapsed": false}
+[PASS] 600-second countdown reached alarm 
+[DRIFT] <=1s acceptance requires serial deadline/host alignment; polling alone is insufficient
+[timer_api] END all requested checks passed

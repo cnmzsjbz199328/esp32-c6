@@ -18,6 +18,7 @@
 #include "auth.h"
 #include "bus.h"
 #include "clock.h"
+#include "timer.h"
 #include "net.h"
 #include "settings.h"
 #include "storage.h"
@@ -646,6 +647,16 @@ esp_err_t hReboot(httpd_req_t *req) {
     return sendJson(req, "200 OK", "{\"ok\":true}");
 }
 
+esp_err_t hTimer(httpd_req_t *req) {
+    REQUIRE_AUTH(req);
+    char action[24];
+    if (!queryParam(req, "action", action, sizeof(action)) || !timerActionValid(action))
+        return sendErr(req, "400 Bad Request", "bad_action", "unknown timer action");
+    if (!busPost(Cmd::TimerCmd, action))
+        return sendErr(req, "503 Service Unavailable", "busy", "command queue full");
+    return sendJson(req, "202 Accepted", "{\"ok\":true}");
+}
+
 struct Route {
     const char *uri;
     httpd_method_t method;
@@ -672,6 +683,7 @@ const Route kRoutes[] = {
     {"/api/wifi/scan", HTTP_GET, hWifiScan},
     {"/api/time", HTTP_POST, hTime},
     {"/api/reboot", HTTP_POST, hReboot},
+    {"/api/timer", HTTP_POST, hTimer},
 };
 
 }  // namespace

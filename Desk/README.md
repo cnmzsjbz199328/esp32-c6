@@ -69,3 +69,5 @@ writes bootloader, partitions and OTA selection data while retaining NVS and
 appfs; `FULL=1` writes the merged 8 MB image and destroys those settings/data.
 Do not use either mode as a routine update. After OTA changes the active slot,
 use the OTA flow rather than assuming app0 is active.
+
+阶段 C 候选新增设备计时页与全局提醒：A 开始/暂停，长按 A 取消；空闲时 B 切换倒计时/番茄钟，长按 B 返回。时长在管理网页 Settings 修改。提醒使前台 Lua 暂停，确认后恢复；启用 auto_next 时下一段计时立即运行。断电后按最近 NVS 检查点暂停恢复，断电期间时间未知。阶段证据/待验以 docs/00_PLAN.md 与 docs/06_EVIDENCE.md 为准。

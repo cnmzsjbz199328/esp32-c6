@@ -152,3 +152,15 @@ filesystem/driver operation cannot be preempted by Lua. Flash auto-suspend reduc
 cache stalls on supported hardware; actual longest stalls and input response must
 still be measured. Parser errors carry the original source/line error; callbacks
 include a traceback when the stack permits it.
+
+## 系统计时控制（阶段 C；不属于 Lua API）
+
+经配对授权的 `POST /api/timer?action=...` 接受 `start`（开始/暂停切换）、`pause`、`resume`、`cancel`、`ack`、`countdown`、`pomodoro`。返回 202 表示命令已排队；队列满返回 503，未知命令返回 400，未授权返回 401。模型只由 loop task 修改。
+
+`GET /api/status` 的 `timer` 给出 `state`（idle/running/paused/alarm）、`phase`（countdown/focus/short_break/long_break）、`remaining_ms`、`completed`、`unknown_elapsed`。状态快照约每秒更新，不是精密计时测量接口。
+
+时长通过原 `/api/settings` 的 `countdown_s`、`focus_min`、`short_min`、`long_min`、`cycle_len`、`auto_next` 设置。设置变更通知在 loop task 应用新参数，正在运行的一段不追溯改时长，下一段使用新参数。番茄钟 auto_next 在到时时启动下一段；提醒覆盖层保留至按键或 ack。关闭覆盖层恢复原应用。倒计时到时保持 alarm，确认后回 idle。
+
+RTC 快照持续更新；有校验且 RTC 连续的软复位扣除重启耗时。NVS 在控制命令、阶段到时及运行中每 60 s 保存。无有效连续 RTC 时，NVS 中运行状态恢复为暂停并给出 `unknown_elapsed=true`，不计算断电耗时。实际完全断电验收另行记录，不用软重启代替。
+
+阶段 C 开发候选快照格式由 TIM1 改为 TIM2（增加未知耗时标志）；TIM1 候选检查点不迁移，校验不匹配时安全回到 idle。正式发布前的开发格式不承诺兼容。
