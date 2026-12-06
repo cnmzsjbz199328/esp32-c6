@@ -1,0 +1,2 @@
+test.mathprobe: MATH_PROBE cases=299 worst_ulp=1
+[MATH_PROBE] PASS pairs=299 tolerance=2 ULP

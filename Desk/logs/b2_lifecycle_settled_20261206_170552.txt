@@ -1,0 +1,10 @@
+[api_test] host 192.168.0.104 fw 0.1.0 uptime 127 s reset 'usb'
+--- lifecycle
+[MEASURE] lifecycle free heap after exit: first 207792 last 207788 min 207764 max 207808 slope -0.1 B/cycle
+[MEASURE] series: 207792 207796 207784 207764 207800 207788 207808 207804 207808 207792 207788 207804 207804 207808 207808 207800 207804 207804 207808 207808 207800 207788 207808 207788 207792 207780 207780 207804 207780 207788
+[PASS] lifecycle: 30/30 launch+exit cycles completed 
+[PASS] lifecycle: free heap back to baseline (+-1 KB) 207792 -> 207788
+[PASS] lifecycle: no downward heap trend (slope > -8 B/cycle) -0.1
+[PASS] lifecycle: store kept across cycles test.echo: echo exit n=30
+[PASS] device did not restart during the run uptime 127 -> 224
+[api_test] END passed=5 expected=5

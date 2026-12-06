@@ -1,0 +1,251 @@
+[PERF] demo.counter fps=12.0 update avg=84 max=190 draw avg=1655 max=1982 flush avg=9402 max=9796 us key_lat_max=0 ms lua=15535/32768 peak=15535 heap free=200640 max_alloc=167924 min_free=186412
+[STORE] uninstall test.echo (delete data): FAILED app 'test.echo' is not installed
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 109 ms, heap free=200100 min=181408)
+[UI] 2 apps installed
+[RT] stop demo.counter (screen closed) heap 222508
+[UI] wake: backlight 80%
+[APP test.echo] echo init n=0
+[RT] start test.echo 1.0.0: ok init=19478 us mem=12227/65536 heap 224588 -> 204836
+[UI] idle, dimmed: backlight 15%
+[PERF] test.echo fps=0.0 update avg=84 max=84 draw avg=961 max=961 flush avg=9385 max=9385 us key_lat_max=0 ms lua=12273/65536 peak=13217 heap free=204748 max_alloc=172020 min_free=181408
+[UI] wake: backlight 80%
+[key] A down (wake only)
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B click (injected)
+[APP test.echo] key b click
+[key] B long
+[APP test.echo] echo exit n=3
+[RT] stop test.echo (user exit (B hold)) heap 224580
+[APP test.echo] echo init n=3
+[RT] start test.echo 1.0.0: ok init=60901 us mem=12243/65536 heap 223780 -> 204844
+[PERF] test.echo fps=0.0 update avg=67 max=67 draw avg=956 max=956 flush avg=9384 max=9384 us key_lat_max=0 ms lua=12289/65536 peak=13233 heap free=204740 max_alloc=184308 min_free=181408
+[key] B long
+[APP test.echo] echo exit n=3
+[RT] stop test.echo (user exit (B hold)) heap 224568
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed
+[STORE] receiving package (local)
+[STORE] install bad.syntax 1.0.0: OK  (262 B, 118 ms, heap free=224064 min=181408)
+[UI] 2 apps installed
+[APP bad.syntax] FAILED (syntax): main.lua:2: ')' expected near 'this'
+[RT] start bad.syntax 1.0.0: syntax init=0 us mem=0/65536 heap 220912 -> 220912
+[UI] idle, dimmed: backlight 15%
+[UI] wake: backlight 80%
+[key] B down (wake only)
+[STORE] uninstall bad.syntax (delete data): OK 
+[UI] 1 apps installed
+[STORE] receiving package (local)
+[STORE] install bad.runtime 1.0.0: OK  (380 B, 136 ms, heap free=223648 min=181408)
+[UI] 2 apps installed
+[RT] stop bad.syntax (launch another) after failure heap 223484
+[RT] start bad.runtime 1.0.0: ok init=68804 us mem=11594/65536 heap 220904 -> 202184
+[UI] idle, dimmed: backlight 15%
+[PERF] bad.runtime fps=0.0 update avg=183 max=183 draw avg=811 max=811 flush avg=13289 max=13289 us key_lat_max=0 ms lua=11630/65536 peak=12085 heap free=202152 max_alloc=184308 min_free=181408
+[UI] wake: backlight 80%
+[key] B down (wake only)
+[APP bad.runtime] FAILED (runtime): main.lua:4: attempt to index a nil value (local 't')
+stack traceback:
+	main.lua:4: in function 'update'
+	[C]: in ?
+[RT] stop bad.runtime (failed) after failure heap 224556
+[STORE] uninstall bad.runtime (delete data): OK 
+[UI] 1 apps installed
+[STORE] receiving package (local)
+[STORE] install bad.loop 1.0.0: OK  (263 B, 137 ms, heap free=223668 min=181408)
+[UI] 2 apps installed
+[RT] stop bad.runtime (launch another) after failure heap 222500
+[RT] start bad.loop 1.0.0: ok init=69212 us mem=10599/65536 heap 222528 -> 205008
+[UI] idle, dimmed: backlight 15%
+[APP bad.loop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+stack traceback:
+	main.lua:1: in function 'update'
+	[C]: in ?
+[PERF] bad.loop fps=0.0 update avg=0 max=0 draw avg=0 max=0 flush avg=12801 max=12801 us key_lat_max=0 ms lua=0/65536 peak=10997 heap free=224548 max_alloc=196596 min_free=181408
+[RT] stop bad.loop (failed) after failure heap 224548
+[UI] wake: backlight 80%
+[key] B down (wake only)
+[STORE] uninstall bad.loop (delete data): OK 
+[UI] 1 apps installed
+[STORE] receiving package (local)
+[STORE] install bad.pcallloop 1.0.0: OK  (312 B, 151 ms, heap free=223656 min=181408)
+[UI] 2 apps installed
+[RT] stop bad.loop (launch another) after failure heap 222476
+[RT] start bad.pcallloop 1.0.0: ok init=70195 us mem=10737/65536 heap 222504 -> 204712
+[UI] idle, dimmed: backlight 15%
+[APP bad.pcallloop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+stack traceback:
+	[C]: in function 'pcall'
+	main.lua:2: in function 'update'
+	[C]: in ?
+[PERF] bad.pcallloop fps=0.0 update avg=0 max=0 draw avg=0 max=0 flush avg=9438 max=9438 us key_lat_max=0 ms lua=0/65536 peak=11271 heap free=224584 max_alloc=188404 min_free=181408
+[UI] wake: backlight 80%
+[key] B down (wake only)
+[RT] stop bad.pcallloop (failed) after failure heap 224584
+[STORE] uninstall bad.pcallloop (delete data): OK 
+[STORE] receiving package (local)
+[UI] 1 apps installed
+[STORE] install bad.memory 1.0.0: OK  (343 B, 147 ms, heap free=223664 min=181408)
+[UI] 2 apps installed
+[RT] stop bad.pcallloop (launch another) after failure heap 220920
+[RT] start bad.memory 1.0.0: ok init=74834 us mem=11073/65536 heap 223764 -> 205996
+[UI] idle, dimmed: backlight 15%
+[APP bad.memory] FAILED (memory): not enough memory
+[PERF] bad.memory fps=0.0 update avg=0 max=0 draw avg=0 max=0 flush avg=9397 max=9397 us key_lat_max=0 ms lua=0/65536 peak=65333 heap free=224552 max_alloc=196596 min_free=147324
+[UI] wake: backlight 80%
+[key] B down (wake only)
+[RT] stop bad.memory (failed) after failure heap 224552
+[STORE] uninstall bad.memory (delete data): OK 
+[UI] 1 apps installed
+[STORE] receiving package (local)
+[STORE] install bad.bigstring 1.0.0: OK  (287 B, 130 ms, heap free=223676 min=147324)
+[UI] 2 apps installed
+[RT] stop bad.memory (launch another) after failure heap 220936
+[APP bad.bigstring] FAILED (memory): not enough memory
+[RT] start bad.bigstring 1.0.0: memory init=0 us mem=0/65536 heap 220928 -> 223760
+[UI] idle, dimmed: backlight 15%
+[UI] wake: backlight 80%
+[key] B down (wake only)
+[STORE] uninstall bad.bigstring (delete data): OK 
+[STORE] receiving package (local)
+[UI] 1 apps installed
+[STORE] install bad.pattern 1.0.0: OK  (298 B, 148 ms, heap free=223676 min=147324)
+[UI] 2 apps installed
+[RT] stop bad.bigstring (launch another) after failure heap 223780
+[RT] start bad.pattern 1.0.0: ok init=83460 us mem=10709/65536 heap 222512 -> 206112
+[UI] idle, dimmed: backlight 15%
+[APP bad.pattern] FAILED (runtime): main.lua:2: pattern too complex (step limit)
+stack traceback:
+	[C]: in function 'string.find'
+	main.lua:2: in function 'update'
+	[C]: in ?
+[PERF] bad.pattern fps=0.0 update avg=0 max=0 draw avg=0 max=0 flush avg=9443 max=9443 us key_lat_max=0 ms lua=0/65536 peak=50937 heap free=224088 max_alloc=184308 min_free=147324
+[UI] wake: backlight 80%
+[key] B down (wake only)
+[RT] stop bad.pattern (failed) after failure heap 224088
+[STORE] uninstall bad.pattern (delete data): OK 
+[STORE] receiving package (local)
+[STORE] install bad.api 1.0.0: incompatible_api needs API 2, this device supports API 1 (255 B, 19 ms, heap free=212600 min=147324)
+[UI] 1 apps installed
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: checksum package checksum mismatch (654 B, 22 ms, heap free=223676 min=147324)
+[STORE] receiving package (local)
+[STORE] install t.path 1.0.0: bad_manifest files[1]: illegal path (325 B, 66 ms, heap free=222116 min=147324)
+[STORE] rejected upload of 307200 bytes (limit 262144)
+[STORE] receiving package (local)
+[STORE] install ? : bad_header not a MAPK package (bad magic) (700 B, 18 ms, heap free=222124 min=147324)
+[STORE] receiving package (local)
+[STORE] install 2.168.0.104
+User-Agent: Python-urllib/3  bc719ce9589540: bad_header manifest size 8000 out of range (max 4096) (1536 B, 21 ms, heap free=212432 min=147324)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: aborted upload interrupted (connection closed or timed out) (327 B, 516 ms, heap free=222120 min=147324)
+[MEM] periodic free=224240 max_alloc=196596 min_free=147324 loop_stack_free=15600
+[STORE] receiving package (local)
+[STORE] install test.busy 1.0.0: OK  (487 B, 149 ms, heap free=223692 min=147324)
+[UI] 2 apps installed
+[RT] stop bad.pattern (launch another) after failure heap 223796
+[RT] start test.busy 1.0.0: ok init=26173 us mem=11940/65536 heap 222536 -> 205552
+[UI] idle, dimmed: backlight 15%
+[PERF] test.busy fps=0.0 update avg=149987 max=149987 draw avg=928 max=928 flush avg=9404 max=9404 us key_lat_max=0 ms lua=11976/65536 peak=12431 heap free=205484 max_alloc=184308 min_free=147324
+[PERF] test.busy fps=6.0 update avg=149362 max=150218 draw avg=841 max=974 flush avg=9516 max=12737 us key_lat_max=0 ms lua=11976/65536 peak=12431 heap free=205516 max_alloc=184308 min_free=147324
+[UI] wake: backlight 80%
+[key] B down (wake only)
+[PERF] test.busy fps=6.0 update avg=151819 max=169486 draw avg=928 max=1156 flush avg=10180 max=14274 us key_lat_max=0 ms lua=11976/65536 peak=12431 heap free=205480 max_alloc=184308 min_free=147324
+[RT] stop test.busy (app is being updated or removed) heap 224124
+[STORE] uninstall test.busy (delete data): OK 
+[STORE] receiving package (local)
+[UI] 1 apps installed
+[STORE] install demo.counter 1.0.0: OK  (1906 B, 260 ms, heap free=224108 min=147324)
+[UI] 1 apps installed
+[RT] start demo.counter 1.0.0: ok init=37679 us mem=15391/32768 heap 222560 -> 200952
+[UI] idle, dimmed: backlight 15%
+[PERF] demo.counter fps=0.0 update avg=78 max=78 draw avg=1869 max=1869 flush avg=9386 max=9386 us key_lat_max=0 ms lua=15450/32768 peak=15547 heap free=200836 max_alloc=180212 min_free=147324
+[UI] wake: backlight 80%
+[key] A down (wake only)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 186 ms, heap free=200336 min=147324)
+[UI] 2 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 180 ms, heap free=200196 min=147324)
+[UI] 2 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 148 ms, heap free=200104 min=147324)
+[UI] 2 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 146 ms, heap free=200020 min=147324)
+[UI] 2 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 155 ms, heap free=199944 min=147324)
+[UI] 2 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 173 ms, heap free=199860 min=147324)
+[UI] 2 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 137 ms, heap free=199788 min=147324)
+[UI] 2 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 162 ms, heap free=199692 min=147324)
+[UI] 2 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 176 ms, heap free=199624 min=147324)
+[UI] 2 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[PERF] demo.counter fps=13.7 update avg=138 max=203 draw avg=7197 max=75188 flush avg=32219 max=117478 us key_lat_max=146 ms lua=15858/32768 peak=15858 heap free=192760 max_alloc=167924 min_free=147324
+[STORE] install test.echo 1.0.0: OK  (654 B, 143 ms, heap free=199532 min=147324)
+[UI] 2 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed
+[PERF] demo.counter fps=29.3 update avg=74 max=200 draw avg=1826 max=21094 flush avg=10105 max=59003 us key_lat_max=0 ms lua=15858/32768 peak=15858 heap free=200060 max_alloc=180212 min_free=147324
+[key] B long
+[RT] stop demo.counter (user exit (B hold)) heap 224604
+[MEM] periodic free=224648 max_alloc=196596 min_free=147324 loop_stack_free=15600
+[UI] idle, dimmed: backlight 15%
+[UI] wake: backlight 80%
+[key] A down (wake only)
+[key] A click
+[UI] launcher -> CLOCK
+[key] A click
+[key] B click
+[UI] launcher -> TIMER
+[key] B click
+[UI] launcher -> GAMES
+[key] A click
+[UI] launcher -> GAMES

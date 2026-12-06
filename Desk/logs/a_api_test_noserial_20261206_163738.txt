@@ -1,0 +1,65 @@
+[api_test] host 192.168.0.104 fw 0.1.0 uptime 8 s reset 'usb'
+--- auth
+[PASS] auth: no token -> 401 401
+[PASS] auth: wrong token -> 401 401
+[PASS] auth: upload without token -> 401 401
+[PASS] info is public and reports authorized=false {'product': 'C6 Desk', 'fw': '0.1.0', 'api': 1, 'ap': False, 'online': True, 'paired_phones': 1, 'authorized': False}
+[PASS] pair without an open code window is refused 410 no_code
+--- cycle
+[PASS] install echo app (no reflash) 200 installed 264 ms
+[PASS] echo launches running
+[PASS] A click reaches the app (on_key a click) 3 clicks logged
+[PASS] A down/up reach the app around each click 
+[PASS] B click reaches the app 
+[PASS] B hold exits to the launcher launcher
+[PASS] on_exit ran and saved test.echo: echo exit n=3
+[PASS] B hold did not deliver a B click first 1
+[PASS] store persisted across launches (n=3) 
+[PASS] app listed with data bytes > 0 11
+[PASS] uninstall (delete data) {'ok': True}
+[PASS] launching a removed app -> 404 404
+--- bad_scripts
+[PASS] install bad_syntax 200 installed
+[PASS] bad_syntax -> error page (syntax) 0.3 s; 1.0.0 syntax: main.lua:2: ')' expected near 'this'
+[PASS] bad_syntax message mentions 'main.lua:' 
+[PASS] bad_syntax: B leaves the error page 
+[PASS] install bad_runtime 200 installed
+[PASS] bad_runtime -> error page (runtime) 0.3 s; 1.0.0 runtime: main.lua:4: attempt to index a nil value (local 't') stack traceback: 	main.lua:4: in function 'update' 	[C]: in ?
+[PASS] bad_runtime message mentions 'main.lua:4' 
+[PASS] bad_runtime: B leaves the error page 
+[PASS] install bad_loop 200 installed
+[PASS] bad_loop -> error page (timeout) 0.5 s; 1.0.0 timeout: killed: update exceeded its 250 ms time budget stack traceback: 	main.lua:1: in function 'update' 	[C]: in ?
+[PASS] bad_loop message mentions 'time budget' 
+[PASS] bad_loop: B leaves the error page 
+[PASS] install bad_pcall_loop 200 installed
+[PASS] bad_pcall_loop -> error page (timeout) 0.6 s; 1.0.0 timeout: killed: update exceeded its 250 ms time budget stack traceback: 	[C]: in function 'pcall' 	main.lua:2: in function 'update' 	[C]: in ?
+[PASS] bad_pcall_loop message mentions 'time budget' 
+[PASS] bad_pcall_loop: B leaves the error page 
+[PASS] install bad_memory 200 installed
+[PASS] bad_memory -> error page (memory) 0.3 s; 1.0.0 memory: not enough memory
+[PASS] bad_memory: B leaves the error page 
+[PASS] install bad_bigstring 200 installed
+[PASS] bad_bigstring -> error page (memory) 0.3 s; 1.0.0 memory: not enough memory
+[PASS] bad_bigstring: B leaves the error page 
+[PASS] install bad_pattern 200 installed
+[PASS] bad_pattern -> error page (runtime) 0.8 s; 1.0.0 runtime: main.lua:2: pattern too complex (step limit) stack traceback: 	[C]: in function 'string.find' 	main.lua:2: in function 'update' 	[C]: in ?
+[PASS] bad_pattern message mentions 'pattern too complex' 
+[PASS] bad_pattern: B leaves the error page 
+--- bad_packages
+[PASS] API 2 package rejected 400 needs API 2, this device supports API 1
+[PASS] checksum error rejected 400 checksum
+[PASS] illegal path rejected 400 files[1]: illegal path
+[PASS] oversize upload (300 KB) rejected before reading 413 package is 307200 bytes, the limit is 262144
+[PASS] garbage rejected 400 bad_header
+[FAIL] oversized manifest rejected 400 None
+[PASS] interrupted upload leaves nothing installed ['demo.counter', 'test.bench']
+[PASS] device still serves after an interrupted upload 
+--- busy
+[PASS] 150 ms/frame app keeps running (under budget) running
+[FAIL] B hold exits a busy app app
+--- concurrent
+[PASS] counter still running after 10 uploads 
+[MEASURE] uploads: avg 354 ms max 424 ms; worst heap free=188700 max_alloc=163828 min_free=145392; app fps=26.2 update=102 us draw=2244 us flush=13032 us
+[PASS] heap during upload+run: free >= 60 KB and max_alloc >= 32 KB 
+[PASS] device did not restart during the run uptime 8 -> 70
+[api_test] END passed=54 expected=56

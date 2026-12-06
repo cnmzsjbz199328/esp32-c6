@@ -1,0 +1,25 @@
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40870820
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40875730,len:0x1278
+load:0x4086b910,len:0xc58
+load:0x4086e610,len:0x31c0
+entry 0x4086b910
+
+[BOOT] C6 Desk 0.1.0, reset: usb, streak 0
+[BOOT] running from app0 @0x010000
+[MEM] boot free=305568 max_alloc=278516 min_free=305496 loop_stack_free=18528
+[FS] total=3014656 used=90112
+[TIME] kept across reset: 1796537062
+[UI] 2 apps installed
+[NET] connecting to 'Laban'
+[WEB] listening on :80
+[MEM] ready free=231968 max_alloc=217076 min_free=231968 loop_stack_free=17040
+[BOOT] ready in 575 ms
+[help] keys: a/b click, A/B long, d/u = A down/up, D/U = B down/up
+[help] s screenshot, m memory, l list apps, p perf now, h help
+[help] :launch <id>  :stop  :home  :uninstall <id> [keep]  :addtoken <sha256hex>
+[help] :wifi <hexssid> <hexpass>  :panic  :hang (boot-guard tests)  :fs

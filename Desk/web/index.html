@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>C6 Desk</title>
+<style>
+:root{--bg:#0d1020;--card:#171b31;--line:#2a3050;--fg:#eef0f8;--mut:#9aa3c0;--acc:#ffd452;--ok:#6fd38a;--bad:#ff6b5e;--btn:#2b3561}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 -apple-system,system-ui,sans-serif;padding:0 0 env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 16px 0;border-bottom:1px solid var(--line)}
+h1{font-size:20px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.chip{font-size:12px;padding:2px 8px;border-radius:10px;background:var(--btn);color:var(--mut)}
+.chip.ok{color:var(--ok)} .chip.bad{color:var(--bad)}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:1;min-height:44px;background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);font-size:15px}
+nav button.on{color:var(--fg);border-color:var(--acc)}
+main{padding:12px 16px 40px;max-width:640px;margin:0 auto}
+section{display:none} section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:16px;margin:0 0 10px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;min-height:44px;font-size:16px;color:var(--fg);background:#0b0e1c;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+textarea{font:13px/1.35 ui-monospace,Menlo,monospace;min-height:280px}
+button.b{min-height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--btn);color:var(--fg);font-size:15px;margin:6px 6px 0 0}
+button.p{background:var(--acc);color:#1a1a1a;font-weight:600}
+button.d{background:#4a2230;color:#ffb3ab}
+button:disabled{opacity:.5}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.app{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding:10px 0}
+.app:first-child{border-top:0}
+.tile{width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex:none}
+.grow{flex:1;min-width:0}
+.mut{color:var(--mut);font-size:13px}
+.err{color:var(--bad);font-size:13px;white-space:pre-wrap;word-break:break-word}
+.okt{color:var(--ok);font-size:13px}
+pre{white-space:pre-wrap;word-break:break-word;font-size:12px;background:#0b0e1c;padding:8px;border-radius:8px;max-height:260px;overflow:auto}
+.bar{height:8px;background:#0b0e1c;border-radius:4px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--acc);width:0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}
+.kv b{color:var(--mut);font-weight:400}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;background:#222a4d;border:1px solid var(--line);padding:12px;border-radius:10px;display:none;z-index:5}
+.code{font-size:28px;letter-spacing:6px;text-align:center}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+#modal .card{max-width:420px;width:100%}
+</style>
+</head>
+<body>
+<header>
+  <h1>C6 Desk <span id="netchip" class="chip">…</span></h1>
+  <nav id="tabs">
+    <button data-t="apps" class="on">Apps</button>
+    <button data-t="store">Store</button>
+    <button data-t="new">New app</button>
+    <button data-t="settings">Settings</button>
+    <button data-t="device">Device</button>
+  </nav>
+</header>
+<main>
+<section id="pair">
+  <div class="card">
+    <h2>Pair this phone</h2>
+    <p class="mut">Tap the button, then type the 6-digit code shown on the device screen.</p>
+    <button class="b p" id="pairStart">Show code on device</button>
+    <label for="pairCode">Code</label>
+    <input id="pairCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" class="code" placeholder="••••••">
+    <button class="b p" id="pairGo">Pair</button>
+    <div id="pairMsg" class="mut"></div>
+  </div>
+</section>
+
+<section id="apps" class="on">
+  <div class="card">
+    <h2>Installed apps</h2>
+    <div id="space" class="mut"></div>
+    <div class="bar"><i id="spaceBar"></i></div>
+    <div id="appList"></div>
+  </div>
+  <div class="card">
+    <h2>Install or update a package</h2>
+    <p class="mut">Choose a <b>.mapk</b> file. Updates keep the app's saved data; a failed update keeps the old version.</p>
+    <input type="file" id="pkgFile" accept=".mapk,application/octet-stream">
+    <button class="b p" id="pkgUpload">Upload</button>
+    <div class="bar"><i id="upBar"></i></div>
+    <div id="upMsg" class="mut"></div>
+  </div>
+  <div class="card" id="builtinCard" style="display:none">
+    <h2>Built-in apps</h2>
+    <div id="builtinList"></div>
+  </div>
+</section>
+
+<section id="store">
+  <div class="card">
+    <h2>Online catalog</h2>
+    <p class="mut" id="catInfo">The device downloads and verifies the catalog itself. Set its address and key under Settings.</p>
+    <button class="b" id="catRefresh">Refresh catalog</button>
+    <div id="catMsg" class="mut"></div>
+    <div id="catList"></div>
+  </div>
+</section>
+
+<section id="new">
+  <div class="card">
+    <h2>New app</h2>
+    <p class="mut">Write a Lua app here. The phone builds the package and installs it — no flashing needed.</p>
+    <div class="row">
+      <div class="grow"><label for="naName">Name</label><input id="naName" value="My Counter" maxlength="16"></div>
+      <div class="grow"><label for="naVer">Version</label><input id="naVer" value="1.0.0" maxlength="11"></div>
+    </div>
+    <label for="naId">App id</label><input id="naId" value="my.counter" maxlength="40" autocapitalize="off" autocorrect="off">
+    <div class="row">
+      <div class="grow"><label for="naCat">Category</label><select id="naCat"><option>tool</option><option>game</option></select></div>
+      <div class="grow"><label for="naColor">Colour</label><input id="naColor" type="color" value="#3a7bd5"></div>
+    </div>
+    <label><input type="checkbox" id="naLed" checked style="width:auto;min-height:0"> Uses the LED ring</label>
+    <label for="naTpl">Template</label>
+    <select id="naTpl"><option value="counter">Counter</option><option value="blank">Blank</option><option value="bounce">Bouncing ball</option></select>
+    <label for="naCode">main.lua</label>
+    <textarea id="naCode" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+    <button class="b p" id="naBuild">Build &amp; install</button>
+    <button class="b" id="naSave">Download .mapk</button>
+    <div id="naMsg" class="mut"></div>
+  </div>
+</section>
+
+<section id="settings">
+  <div class="card">
+    <h2>Wi-Fi</h2>
+    <div id="wifiNow" class="mut"></div>
+    <button class="b" id="wifiScan">Scan</button>
+    <label for="wifiSsid">Network</label>
+    <input id="wifiSsid" list="wifiList" autocapitalize="off" autocorrect="off"><datalist id="wifiList"></datalist>
+    <label for="wifiPass">Password</label>
+    <input id="wifiPass" type="password" autocomplete="off">
+    <button class="b p" id="wifiGo">Connect</button>
+    <button class="b d" id="wifiForget">Forget Wi-Fi</button>
+    <div id="wifiMsg" class="mut"></div>
+  </div>
+  <div class="card">
+    <h2>Time</h2>
+    <div id="timeNow" class="mut"></div>
+    <label for="tzSel">Time zone (daylight saving included)</label>
+    <select id="tzSel"></select>
+    <label for="tzPosix">POSIX TZ rule</label>
+    <input id="tzPosix" autocapitalize="off" autocorrect="off">
+    <button class="b p" id="tzSave">Save time zone</button>
+    <button class="b" id="timeSync">Set time from this phone</button>
+    <div id="timeMsg" class="mut"></div>
+  </div>
+  <div class="card">
+    <h2>Display</h2>
+    <label for="stBright">Brightness <span id="stBrightV"></span>%</label>
+    <input id="stBright" type="range" min="5" max="100" step="5">
+    <label for="stDim">Dim after (seconds, 0 = never)</label>
+    <input id="stDim" type="number" min="0" max="3600">
+    <label for="stLed">LED ring max brightness (0-255)</label>
+    <input id="stLed" type="number" min="0" max="255">
+    <label><input type="checkbox" id="st24" style="width:auto;min-height:0"> 24-hour clock</label>
+  </div>
+  <div class="card">
+    <h2>Timer</h2>
+    <div class="row">
+      <div class="grow"><label for="stFocus">Focus min</label><input id="stFocus" type="number" min="1" max="120"></div>
+      <div class="grow"><label for="stShort">Short break</label><input id="stShort" type="number" min="1" max="60"></div>
+    </div>
+    <div class="row">
+      <div class="grow"><label for="stLong">Long break</label><input id="stLong" type="number" min="1" max="90"></div>
+      <div class="grow"><label for="stCycle">Focus rounds</label><input id="stCycle" type="number" min="1" max="12"></div>
+    </div>
+    <label for="stCount">Default countdown (seconds)</label>
+    <input id="stCount" type="number" min="5" max="6000">
+    <label><input type="checkbox" id="stAuto" style="width:auto;min-height:0"> Start the next phase automatically</label>
+  </div>
+  <div class="card">
+    <h2>Catalog</h2>
+    <label for="stCatUrl">Catalog URL (http://…/catalog.json)</label>
+    <input id="stCatUrl" autocapitalize="off" autocorrect="off" placeholder="http://192.168.1.10:8765/catalog.json">
+    <label for="stCatKey">Publisher public key (hex, 130 chars)</label>
+    <input id="stCatKey" autocapitalize="off" autocorrect="off">
+  </div>
+  <button class="b p" id="stSave">Save settings</button>
+  <div id="stMsg" class="mut"></div>
+</section>
+
+<section id="device">
+  <div class="card"><h2>Status</h2><div id="devKv" class="kv"></div></div>
+  <div class="card"><h2>Timer</h2><div id="devTimer" class="mut">—</div>
+    <button class="b" data-tm="start">Start/Pause</button><button class="b" data-tm="cancel">Cancel</button></div>
+  <div class="card"><h2>Recent app log</h2><pre id="devLog"></pre></div>
+  <div class="card"><h2>Firmware</h2>
+    <p class="mut">System firmware update (separate from apps). The device keeps the previous firmware and rolls back if the new one does not start.</p>
+    <input type="file" id="fwFile" accept=".bin">
+    <button class="b" id="fwUpload">Upload firmware</button>
+    <div class="bar"><i id="fwBar"></i></div><div id="fwMsg" class="mut"></div>
+  </div>
+  <div class="card"><h2>Maintenance</h2>
+    <button class="b" id="devReboot">Restart device</button>
+    <button class="b d" id="devUnpair">Forget this phone</button>
+    <button class="b d" id="devReset">Factory reset</button>
+  </div>
+</section>
+</main>
+<div id="toast"></div>
+<div id="modal"><div class="card"><p id="modalText"></p><div id="modalBtns" class="row"></div></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let TOKEN=localStorage.getItem("deskToken")||"";
+const TZ=[["UTC","UTC0"],["Asia/Shanghai","CST-8"],["Asia/Hong_Kong","HKT-8"],["Asia/Taipei","CST-8"],["Asia/Singapore","<+08>-8"],["Asia/Tokyo","JST-9"],["Asia/Seoul","KST-9"],["Asia/Kolkata","IST-5:30"],["Australia/Adelaide","ACST-9:30ACDT,M10.1.0,M4.1.0/3"],["Australia/Darwin","ACST-9:30"],["Australia/Sydney","AEST-10AEDT,M10.1.0,M4.1.0/3"],["Australia/Melbourne","AEST-10AEDT,M10.1.0,M4.1.0/3"],["Australia/Brisbane","AEST-10"],["Australia/Perth","AWST-8"],["Pacific/Auckland","NZST-12NZDT,M9.5.0,M4.1.0/3"],["Europe/London","GMT0BST,M3.5.0/1,M10.5.0"],["Europe/Berlin","CET-1CEST,M3.5.0,M10.5.0/3"],["Europe/Paris","CET-1CEST,M3.5.0,M10.5.0/3"],["America/New_York","EST5EDT,M3.2.0,M11.1.0"],["America/Chicago","CST6CDT,M3.2.0,M11.1.0"],["America/Denver","MST7MDT,M3.2.0,M11.1.0"],["America/Los_Angeles","PST8PDT,M3.2.0,M11.1.0"],["Custom",""]];
+function ask(text,buttons){return new Promise(res=>{$("#modalText").textContent=text;$("#modalBtns").innerHTML=buttons.map((b,i)=>`<button class="b ${b[2]||""}" data-i="${i}">${esc(b[0])}</button>`).join("");$$("#modalBtns button").forEach(el=>el.onclick=()=>{$("#modal").style.display="none";res(buttons[+el.dataset.i][1])});$("#modal").style.display="flex"})}
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",3500)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function api(path,opt={}){
+  opt.headers=Object.assign({"X-Desk-Token":TOKEN},opt.headers||{});
+  if(opt.json!==undefined){opt.body=JSON.stringify(opt.json);opt.headers["Content-Type"]="application/json";opt.method=opt.method||"POST"}
+  const r=await fetch(path,opt);let j={};try{j=await r.json()}catch(e){}
+  if(r.status===401){showPair();throw new Error("not paired")}
+  if(!r.ok)throw new Error(j.message||("HTTP "+r.status));
+  return j;
+}
+function tab(t){$$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));$$("main section").forEach(s=>s.classList.toggle("on",s.id===t));(LOAD[t]||(()=>{}))()}
+function showPair(){$$("main section").forEach(s=>s.classList.toggle("on",s.id==="pair"));$("#tabs").style.display="none"}
+$$("#tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
+$("#pairStart").onclick=async()=>{try{const r=await fetch("/api/pair/start",{method:"POST"});const j=await r.json();$("#pairMsg").textContent=r.ok?"Code shown on the device for 2 minutes.":j.message}catch(e){$("#pairMsg").textContent=e.message}};
+$("#pairGo").onclick=async()=>{const code=$("#pairCode").value.trim();const r=await fetch("/api/pair",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code})});const j=await r.json().catch(()=>({}));if(r.ok&&j.token){TOKEN=j.token;localStorage.setItem("deskToken",TOKEN);$("#tabs").style.display="";tab("apps");toast("Paired")}else $("#pairMsg").textContent=j.message||"failed"};
+function kb(n){return n>=1048576?(n/1048576).toFixed(2)+" MB":n>=1024?(n/1024).toFixed(1)+" KB":n+" B"}
+const LOAD={
+ apps:async()=>{const j=await api("/api/apps");const fs=j.fs;$("#space").textContent=`Storage: ${kb(fs.used)} used of ${kb(fs.total)} · ${kb(fs.total-fs.used)} free · max package ${kb(j.limits.pkg_max)}, ${j.limits.apps_max} apps`;$("#spaceBar").style.width=(100*fs.used/fs.total).toFixed(1)+"%";
+  $("#appList").innerHTML=j.apps.length?j.apps.map(a=>`<div class="app"><div class="tile" style="background:${a.category==="game"?"#c0503a":"#3a7bd5"}">${esc(a.name[0]||"?")}</div><div class="grow"><b>${esc(a.name)}</b> <span class="mut">${esc(a.version)} · ${esc(a.category)} · ${esc(a.source)}${a.running?" · running":""}</span><div class="mut">${esc(a.id)} · program ${kb(a.program_bytes)} · data ${kb(a.data_bytes)}${a.crashes?` · <span class="err">${a.crashes} crash(es)</span>`:""}</div>${a.desc?`<div class="mut">${esc(a.desc)}</div>`:""}<div class="row"><button class="b" data-open="${esc(a.id)}">Open</button><button class="b" data-err="${esc(a.id)}">${a.has_errors?"Errors (!)":"Errors"}</button><button class="b d" data-del="${esc(a.id)}">Uninstall</button></div><div class="err" id="err_${esc(a.id)}"></div></div></div>`).join(""):'<p class="mut">No apps yet. Upload one or make one under "New app".</p>';
+  $$("[data-open]").forEach(b=>b.onclick=async()=>{await api("/api/apps/launch?id="+encodeURIComponent(b.dataset.open),{method:"POST"});toast("Opening on the device")});
+  $$("[data-err]").forEach(b=>b.onclick=async()=>{const r=await api("/api/apps/errors?id="+encodeURIComponent(b.dataset.err));$("#err_"+CSS.escape(b.dataset.err)).textContent=r.errors||"No errors recorded."});
+  $$("[data-del]").forEach(b=>b.onclick=async()=>{const id=b.dataset.del;const c=await ask("Uninstall "+id+"? Its saved data (high scores, settings) can be kept for a later reinstall.",[["Keep data","keep"],["Delete data","purge","d"],["Cancel",""]]);if(!c)return;const keep=c==="keep";try{await api(`/api/apps/uninstall?id=${encodeURIComponent(id)}&keep_data=${keep?1:0}`,{method:"POST"});toast("Uninstalled");LOAD.apps()}catch(e){toast(e.message)}});
+  const bi=j.builtin.filter(id=>!j.apps.some(a=>a.id===id));$("#builtinCard").style.display=bi.length?"":"none";$("#builtinList").innerHTML=bi.map(id=>`<div class="row"><span class="grow">${esc(id)}</span><button class="b" data-bi="${esc(id)}">Reinstall</button></div>`).join("");
+  $$("[data-bi]").forEach(b=>b.onclick=async()=>{try{const r=await api("/api/apps/install_builtin?id="+encodeURIComponent(b.dataset.bi),{method:"POST"});toast(r.message);LOAD.apps()}catch(e){toast(e.message)}});
+ },
+ store:async()=>{try{const j=await api("/api/catalog");renderCat(j)}catch(e){$("#catMsg").textContent=e.message}},
+ settings:async()=>{const s=await api("/api/settings");const st=await api("/api/status");SET=s;
+  $("#wifiNow").textContent=`State: ${st.net.state}${st.net.ssid?" · "+st.net.ssid:""}${st.net.ip?" · "+st.net.ip:""}${st.net.error?" · "+st.net.error:""}${st.net.ap_on?` · AP ${st.net.ap_ssid} (${st.net.ap_ip})`:""}`;
+  $("#wifiSsid").value=s.wifi_ssid||"";
+  $("#timeNow").textContent=st.time.valid?`Device time: ${new Date(st.time.unix*1000).toLocaleString()} (source: ${st.time.source})`:"Device time not set";
+  const sel=$("#tzSel");sel.innerHTML=TZ.map(([n,p])=>`<option value="${esc(p)}">${esc(n)}</option>`).join("");const found=TZ.find(t=>t[1]===s.tz&&t[0]===s.tz_name)||TZ.find(t=>t[1]===s.tz);sel.value=found?found[1]:"";$("#tzPosix").value=s.tz;
+  if(s.tz==="UTC0"&&s.tz_name==="UTC"){const z=Intl.DateTimeFormat().resolvedOptions().timeZone;const m=TZ.find(t=>t[0]===z);if(m){sel.value=m[1];$("#tzPosix").value=m[1];$("#timeMsg").textContent="Detected "+z+" from this phone — tap Save."}}
+  $("#stBright").value=s.brightness;$("#stBrightV").textContent=s.brightness;$("#stDim").value=s.dim_after_s;$("#stLed").value=s.led_max;$("#st24").checked=s.clock_24h;
+  $("#stFocus").value=s.focus_min;$("#stShort").value=s.short_min;$("#stLong").value=s.long_min;$("#stCycle").value=s.cycle_len;$("#stCount").value=s.countdown_s;$("#stAuto").checked=s.auto_next;
+  $("#stCatUrl").value=s.catalog_url;$("#stCatKey").value=s.catalog_key;
+ },
+ device:async()=>{const s=await api("/api/status");const kv=[["Firmware",s.fw+" · API "+s.api],["Uptime",Math.floor(s.uptime_s/60)+" min"],["Heap",`free ${kb(s.heap.free)} · largest ${kb(s.heap.max_alloc)} · lowest ${kb(s.heap.min_free)}`],["Storage",`${kb(s.fs.used)} / ${kb(s.fs.total)}`],["Network",`${s.net.state} ${s.net.ssid} ${s.net.ip} ${s.net.rssi?s.net.rssi+" dBm":""}`],["Time",s.time.valid?new Date(s.time.unix*1000).toLocaleString()+" ("+s.time.source+")":"not set"],["Screen",s.screen+(s.dimmed?" (dimmed)":"")],["App",s.app.id?`${s.app.id} ${s.app.state} · ${(s.app.fps10/10).toFixed(1)} fps · update ${(s.app.update_us/1000).toFixed(1)} ms · draw ${(s.app.draw_us/1000).toFixed(1)} ms · flush ${(s.app.flush_us/1000).toFixed(1)} ms · Lua ${kb(s.app.mem)}/${kb(s.app.mem_limit)}`:"—"],["Last reset",s.boot.reason+(s.boot.crashed_app?" (app "+s.boot.crashed_app+")":"")+(s.boot.safe_mode?" · SAFE MODE":"")]];
+  $("#devKv").innerHTML=kv.map(([k,v])=>`<b>${esc(k)}</b><span>${esc(v)}</span>`).join("");
+  $("#devTimer").textContent=s.timer?JSON.stringify(s.timer):"—";
+  const l=await api("/api/log");$("#devLog").textContent=l.log||"(empty)"},
+};
+let SET={};
+function upload(url,blob,bar,msg){return new Promise(res=>{const x=new XMLHttpRequest();x.open("POST",url);x.setRequestHeader("X-Desk-Token",TOKEN);x.setRequestHeader("Content-Type","application/octet-stream");x.upload.onprogress=e=>{if(e.lengthComputable)bar.style.width=(100*e.loaded/e.total).toFixed(0)+"%"};x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(e){}if(x.status===401){showPair()}msg.className=j.ok?"okt":"err";msg.textContent=j.ok?(j.message||"done")+(j.id?` — ${j.name||j.id} ${j.version}${j.replaced?` (was ${j.old_version})`:""}`:""):`${j.error||"error"}: ${j.message||x.status}`;res(j)};x.onerror=()=>{msg.className="err";msg.textContent="Upload interrupted (connection lost). The device kept its previous state.";res({})};x.send(blob)})}
+$("#pkgUpload").onclick=async()=>{const f=$("#pkgFile").files[0];if(!f)return toast("Choose a file first");$("#upBar").style.width="0";await upload("/api/apps/install",f,$("#upBar"),$("#upMsg"));LOAD.apps()};
+// ---- SHA-256 (crypto.subtle is unavailable on plain http) ----
+const K=new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+function sha256(b){const l=b.length,n=((l+9+63)>>6)<<6,m=new Uint8Array(n);m.set(b);m[l]=0x80;const dv=new DataView(m.buffer);dv.setUint32(n-4,(l*8)>>>0);dv.setUint32(n-8,Math.floor(l/0x20000000));const h=new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]),w=new Uint32Array(64),r=(x,k)=>(x>>>k)|(x<<(32-k));for(let o=0;o<n;o+=64){for(let i=0;i<16;i++)w[i]=dv.getUint32(o+i*4);for(let i=16;i<64;i++){const s0=r(w[i-15],7)^r(w[i-15],18)^(w[i-15]>>>3),s1=r(w[i-2],17)^r(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0}let[a,b2,c,d,e,f,g,hh]=h;for(let i=0;i<64;i++){const t1=(hh+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[i]+w[i])>>>0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&b2)^(a&c)^(b2&c)))>>>0;hh=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b2;b2=a;a=(t1+t2)>>>0}h[0]+=a;h[1]+=b2;h[2]+=c;h[3]+=d;h[4]+=e;h[5]+=f;h[6]+=g;h[7]+=hh}const out=new Uint8Array(32),ov=new DataView(out.buffer);for(let i=0;i<8;i++)ov.setUint32(i*4,h[i]);return out}
+const hex=b=>[...b].map(x=>x.toString(16).padStart(2,"0")).join("");
+function buildMapk(man,files){const enc=new TextEncoder();man.files=files.map(([p,d])=>({path:p,size:d.length,sha256:hex(sha256(d))}));const keys=Object.keys(man).sort(),sorted={};keys.forEach(k=>sorted[k]=man[k]);const mj=enc.encode(JSON.stringify(sorted));const total=12+mj.length+files.reduce((s,[,d])=>s+d.length,0);const body=new Uint8Array(total);body.set(enc.encode("MAPK"));const dv=new DataView(body.buffer);dv.setUint16(4,1,true);dv.setUint16(6,0,true);dv.setUint32(8,mj.length,true);body.set(mj,12);let o=12+mj.length;for(const[,d]of files){body.set(d,o);o+=d.length}const out=new Uint8Array(total+32);out.set(body);out.set(sha256(body),total);return out}
+const TPL={counter:`-- Counter (API 1). A click: +1, A hold: reset, B click: -1, B hold 1 s: exit
+local n = 0
+function init() n = store.get("n", 0) end
+function on_key(k, kind)
+  if k == "a" and kind == "click" then n = n + 1
+  elseif k == "a" and kind == "long" then n = 0
+  elseif k == "b" and kind == "click" and n > 0 then n = n - 1 end
+  if led then led.clear() for i = 0, n % 8 do led.set(i, 40, 10, 0) end end
+end
+function draw()
+  gfx.clear(gfx.rgb(20, 10, 30))
+  gfx.text("MY COUNTER", 4, 6, gfx.rgb(255, 210, 80), 2)
+  local s = tostring(n)
+  gfx.text(s, 64 - gfx.text_width(s, 4) // 2, 48, gfx.rgb(255, 255, 255), 4)
+  gfx.text("A +1   B -1", 34, 106, gfx.rgb(150, 150, 170))
+  gfx.text("hold B: exit", 28, 117, gfx.rgb(150, 150, 170))
+end
+function on_exit() store.set("n", n) if led then led.clear() end end
+`,blank:`function init() end
+function update(dt) end
+function draw()
+  gfx.clear(0)
+  gfx.text("Hello!", 30, 56, gfx.rgb(255, 255, 255), 2)
+end
+function on_key(key, kind) end
+`,bounce:`local x, y, vx, vy = 64, 64, 1.3, 0.9
+function update(dt)
+  x = x + vx * dt / 16; y = y + vy * dt / 16
+  if x < 6 or x > 121 then vx = -vx end
+  if y < 6 or y > 121 then vy = -vy end
+  if input.held("a") then vx, vy = vx * 1.01, vy * 1.01 end
+end
+function draw()
+  gfx.clear(gfx.rgb(0, 20, 40))
+  gfx.fill_circle(x, y, 6, gfx.rgb(255, 120, 60))
+  gfx.text("hold A: faster", 22, 2, gfx.rgb(140, 160, 200))
+end
+`};
+$("#naTpl").onchange=()=>{$("#naCode").value=TPL[$("#naTpl").value]};$("#naCode").value=TPL.counter;
+function makePkg(){const id=$("#naId").value.trim(),name=$("#naName").value.trim(),ver=$("#naVer").value.trim();if(!/^[a-z][a-z0-9_.-]{2,39}$/.test(id))throw new Error("App id: lower case, 3-40 chars, e.g. my.counter");if(!/^\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(ver))throw new Error("Version must look like 1.0.0");if(!name||name.length>16)throw new Error("Name: 1-16 characters");const man={id,name,version:ver,api:1,category:$("#naCat").value,color:$("#naColor").value.toUpperCase(),caps:$("#naLed").checked?["led"]:[],mem_kb:48,storage_kb:2};return buildMapk(man,[["main.lua",new TextEncoder().encode($("#naCode").value)]])}
+$("#naBuild").onclick=async()=>{try{const p=makePkg();$("#naMsg").className="mut";$("#naMsg").textContent="Uploading "+p.length+" bytes…";const j=await upload("/api/apps/install",new Blob([p]),{style:{}},$("#naMsg"));if(j.ok){await api("/api/apps/launch?id="+encodeURIComponent(j.id),{method:"POST"});toast("Installed and opened on the device")}}catch(e){$("#naMsg").className="err";$("#naMsg").textContent=e.message}};
+$("#naSave").onclick=()=>{try{const p=makePkg();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([p]));a.download=$("#naId").value+".mapk";a.click()}catch(e){toast(e.message)}};
+$("#wifiScan").onclick=async()=>{$("#wifiMsg").textContent="Scanning…";const j=await api("/api/wifi/scan");$("#wifiList").innerHTML=j.networks.map(n=>`<option value="${esc(n.ssid)}">${n.rssi} dBm${n.open?" open":""}</option>`).join("");$("#wifiMsg").textContent=j.networks.length+" networks found"};
+$("#wifiGo").onclick=async()=>{try{await api("/api/wifi",{json:{ssid:$("#wifiSsid").value,pass:$("#wifiPass").value}});$("#wifiPass").value="";$("#wifiMsg").textContent="Connecting… If the phone was on the device's own Wi-Fi, reconnect the phone to your home Wi-Fi and open http://c6desk.local or the IP shown on the device.";setTimeout(LOAD.settings,8000)}catch(e){$("#wifiMsg").textContent=e.message}};
+$("#wifiForget").onclick=async()=>{if(!await ask("Forget the saved Wi-Fi? The device will start its own access point.",[["Forget","y","d"],["Cancel",""]]))return;await api("/api/wifi/forget",{method:"POST"});toast("Wi-Fi forgotten")};
+$("#tzSel").onchange=()=>{if($("#tzSel").value)$("#tzPosix").value=$("#tzSel").value};
+$("#tzSave").onclick=async()=>{const opt=$("#tzSel").selectedOptions[0];try{await api("/api/settings",{json:{tz:$("#tzPosix").value.trim(),tz_name:opt&&opt.value?opt.textContent:"Custom"}});$("#timeMsg").textContent="Saved"}catch(e){$("#timeMsg").textContent=e.message}};
+$("#timeSync").onclick=async()=>{try{await api("/api/time",{json:{epoch_ms:Date.now()}});$("#timeMsg").textContent="Device time set from this phone";LOAD.settings()}catch(e){$("#timeMsg").textContent=e.message}};
+$("#stBright").oninput=()=>$("#stBrightV").textContent=$("#stBright").value;
+$("#stSave").onclick=async()=>{const n=s=>parseInt($(s).value,10);try{await api("/api/settings",{json:{brightness:n("#stBright"),dim_after_s:n("#stDim"),led_max:n("#stLed"),clock_24h:$("#st24").checked,focus_min:n("#stFocus"),short_min:n("#stShort"),long_min:n("#stLong"),cycle_len:n("#stCycle"),countdown_s:n("#stCount"),auto_next:$("#stAuto").checked,catalog_url:$("#stCatUrl").value.trim(),catalog_key:$("#stCatKey").value.trim()}});$("#stMsg").className="okt";$("#stMsg").textContent="Saved"}catch(e){$("#stMsg").className="err";$("#stMsg").textContent=e.message}};
+function renderCat(j){$("#catMsg").textContent=j.message||"";$("#catInfo").textContent=j.url?`${j.name||"Catalog"} · ${j.url} · ${j.verified?"signature verified":"NOT verified"}${j.fetched?" · fetched "+new Date(j.fetched*1000).toLocaleString():""}`:"No catalog configured (Settings → Catalog).";$("#catList").innerHTML=(j.apps||[]).map(a=>`<div class="app"><div class="tile" style="background:${a.category==="game"?"#c0503a":"#3a7bd5"}">${esc(a.name[0])}</div><div class="grow"><b>${esc(a.name)}</b> <span class="mut">${esc(a.version)} · ${kb(a.size)}</span><div class="mut">${esc(a.id)}${a.installed?" · installed "+esc(a.installed):""}</div><div class="mut">${esc(a.desc||"")}</div>${a.compatible?(a.state==="installed"?'<span class="okt">Up to date</span>':`<button class="b p" data-cat="${esc(a.id)}">${a.state==="update"?"Update":"Install"}</button>`):'<span class="err">Needs a newer device API</span>'}</div></div>`).join("");$$("[data-cat]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{const r=await api("/api/catalog/install?id="+encodeURIComponent(b.dataset.cat),{method:"POST"});toast(r.message||"Downloading on the device…");setTimeout(LOAD.store,4000)}catch(e){toast(e.message)}finally{b.disabled=false}})}
+$("#catRefresh").onclick=async()=>{$("#catMsg").textContent="Device is fetching the catalog…";try{const j=await api("/api/catalog/refresh",{method:"POST"});setTimeout(LOAD.store,2500)}catch(e){$("#catMsg").textContent=e.message}};
+$$("[data-tm]").forEach(b=>b.onclick=async()=>{try{await api("/api/timer?action="+b.dataset.tm,{method:"POST"});setTimeout(LOAD.device,500)}catch(e){toast(e.message)}});
+$("#fwUpload").onclick=async()=>{const f=$("#fwFile").files[0];if(!f)return toast("Choose a firmware .bin");if(!await ask("Install this firmware? The device restarts afterwards.",[["Install","y","p"],["Cancel",""]]))return;await upload("/api/firmware",f,$("#fwBar"),$("#fwMsg"))};
+$("#devReboot").onclick=async()=>{if(await ask("Restart the device?",[["Restart","y"],["Cancel",""]])){await api("/api/reboot",{method:"POST"});toast("Restarting")}};
+$("#devUnpair").onclick=()=>{localStorage.removeItem("deskToken");TOKEN="";showPair()};
+$("#devReset").onclick=async()=>{if(!await ask("Factory reset: erase Wi-Fi, settings, paired phones, all apps and their data?",[["Erase everything","y","d"],["Cancel",""]]))return;if(!await ask("Really erase everything? This cannot be undone.",[["Yes, erase","y","d"],["Cancel",""]]))return;try{await api("/api/factory_reset",{method:"POST"});toast("Resetting…")}catch(e){toast(e.message)}};
+async function statusChip(){try{const r=await fetch("/api/info",{headers:{"X-Desk-Token":TOKEN}});const j=await r.json();const c=$("#netchip");c.textContent=j.online?"online":j.ap?"setup AP":"offline";c.className="chip "+(j.online?"ok":"bad");return j}catch(e){$("#netchip").textContent="no connection";$("#netchip").className="chip bad"}}
+(async()=>{const info=await statusChip();if(!info||!info.authorized){showPair()}else tab("apps");setInterval(statusChip,10000)})();
+</script>
+</body>
+</html>

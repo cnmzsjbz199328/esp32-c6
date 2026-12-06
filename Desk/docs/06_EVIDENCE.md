@@ -1,0 +1,160 @@
+# 06 · 证据记录（按阶段）
+
+每条记录：日期、固件/提交、结果、命令、日志路径、关键摘录。日志在 `Desk/logs/`（随提交保存，已扫描不含 Wi-Fi 密码、AP 密码、令牌、配对码）。证据等级见 `00_PLAN.md`。
+
+## 阶段 A（2026-12-06，固件 0.1.0，分支 `feat/miniapp-platform`）
+
+### 环境
+
+| 项 | 值 |
+|---|---|
+| 板子 | ESP32-C6FH8，8 MB Flash，端口 `/dev/cu.usbmodem21201` |
+| 首次烧录前备份 | `build/backup/flash_before_desk_20261206.bin`（板上原为 SelfTest，8 MB，SHA-256 `b9bf47cc6f434859c4ed1a735028816b66af9096cfe1c3c9044341f2b5fa6cbf`；gitignored，未提交）。更早的 hub 固件备份 `flash_before_selftest_20261206.bin` 未动 |
+| 构建 | `bash Desk/tools/build.sh`：程序 1 524 544 B（单个 OTA 槽的 58 %），全局变量 59 076 B，Chip ID 13，本项目源码 `--warnings all` 零警告 |
+| 烧录 | 首次 `FULL=1`（整片 8 MB，NVS 与 appfs 清空）；之后 `bash Desk/tools/flash.sh`（只写 bootloader/分区表/otadata/app0，保留 NVS 与已安装应用） |
+| 网络 | 板子 STA 连 `Laban`，IP 192.168.0.104；Mac 192.168.0.105 同网段 |
+
+### A1 Lua 引入（E1）
+
+- `lua-5.4.9.tar.gz`，SHA-256 `2335b6c582a52654f94612bf10d2f4672805d05329aa6568b1d8cd9e5c6fb8e6`，与 lua.org 下载页公布值一致；MIT 许可，版权声明在 `DeskOS/src/lua/LICENSE_LUA.txt`。
+- 不编译：`lua.c luac.c linit.c liolib.c loslib.c loadlib.c ldblib.c`。
+- 改动（全部标 `DeskOS`）：`luaconf.h` 开 `LUA_32BITS`；本地配置区定义 `LUAI_MAXCCALLS 24`、`MAXCCALLS 64`、`LUA_MAXMATCHSTEPS 500000`、`LUA_MAXFINDWORK 16M`；`lstrlib.c` 模式匹配步数计数（`gmatch` 每次迭代清零）和普通查找工作量上限。
+
+### A2 运行时主机测试（E1）
+
+`bash Desk/test/run_host_tests.sh` → `rt_test: 129 checks, 0 failed`、`gesture_test: 19 checks, 0 failed`、`repo_test: 191 checks, 0 failed`（UBSan，硬超时）。覆盖：语法错误、运行时错误（带行号）、非字符串错误对象、`update`/`init`/顶层死循环、`pcall` 与 `xpcall` 吞错死循环、内存耗尽（含 `pcall` 吞 OOM 循环）、`string.rep` 超大、模式匹配炸弹、普通查找炸弹、300 层括号嵌套、深递归、坐标越界、字节码拒绝、`__gc` 被拒、`__close` 死循环被终止、API 2 拒绝、入口缺失、140 KB 脚本拒绝、沙箱（`io/os/debug/load/dofile/package/string.dump/coroutine` 不存在，`require` 只能读本应用）、LED 能力开关、按键事件、存档配额与转义、失败后存档仍保存、`on_exit` 死循环 600 ms 内结束、系统堆保底、`sys.exit`、日志限速、R565 图片、暂停/恢复。
+
+主机测试中途发现并修复：**`__gc` 终结器运行时 Lua 关闭调试钩子**（`lgc.c` GCTM 设 `allowhook = 0`），死循环的 `__gc` 无法被预算终止 → 沙箱版 `setmetatable` 拒绝带 `__gc` 的元表。
+
+其他 E1：`~/.venvs/esp32-c6/bin/python Desk/test/tools_test.py`（3 项：Python 打包的应用能被设备安装代码接受，6 种坏包两边都拒绝）；`node Desk/test/page_pack_test.js <out>`（手机页的纯 JS SHA-256 与 Node crypto 在 9 种长度上一致，生成的包通过 `mapk.py verify` 与设备安装代码）。
+
+### A3 真机资源测量（E2）
+
+| 场景 | 结果 | 证据 |
+|---|---|---|
+| 计数器类应用 | 30 FPS；update 0.07 ms、draw 1.6 ms、flush 9.3 ms；Lua 堆 15.4 KB / 32 KB | `logs/a6_upload_measure_20261206_163055.log` |
+| 模拟最重游戏帧（`test/fixtures/apps/bench`：64 列地形每列 7 次三角函数、18 物体、20 粒子、HUD） | 29.9 FPS；update 2.1 ms、draw 20.5 ms、flush 9.3 ms；Lua 堆 24 KB | `logs/a3_bench_upload_20261206_163229.log` |
+| 启动一个应用 | 新建 VM + 加载 + init 19–35 ms；系统空闲堆下降约 20 KB，退出后回到原值（224 588 → 204 836 → 224 580） | `logs/a_api_test_20261206_162717.log` 的 `[RT] start/stop` |
+| C 栈（loop 任务 32 KB） | 纯 Lua 递归 200 层只用约 1 KB；解析嵌套约 125 B/层；`pcall` 约 700 B/层；`gsub` 回调约 900 B/层。上限 24 时最坏（gsub 200 层请求）仍剩 8.8 KB，所有超限都变成应用错误，无重启 | `logs/a_stack_probe3_20261206_165510.log`（之前两轮：`a_stack_probe_*`、`a_stack_probe2_*`） |
+
+### A4 上传闭环（E2；**电脑浏览器，非真实手机**）
+
+用户要求用电脑代替手机操作网页（2026-12-06）。Mac 只有 Wi-Fi 一条上网通道，不能去连板子热点，所以配网改走 USB：`Desk/tools/devtool.py wifi --ssid Laban`（用户在对话里给出密码，经 stdin 直接写串口，不写文件/日志），板子日志 `[NET] connected, ip 192.168.0.104 rssi -53`。随后在 Mac 的 Chrome 里打开 `http://192.168.0.104/`：
+
+1. 点 "Show code on device" → 设备显示 6 位码（串口截屏读取）→ 输入 → 配对成功，进入 Apps 页。
+2. "New app" → 计数器模板，把标题改成 "WEB APP" → "Build & install"：浏览器内打包 1053 B，`[STORE] install my.counter 1.0.0: OK (1053 B, 258 ms)`，`[RT] start my.counter 1.0.0: ok init=26348 us`，页面提示 "Installed and opened on the device"。
+3. 两次 A 单击（按键 API，与实体键同一路径）→ 屏幕显示 "WEB APP / 2"（`docs/device/a4_web_built_app.png`）。
+4. B 长按 → 回到启动器；Apps 页 "Uninstall" → 页内对话框 "Delete data" → 列表消失，存储回到 88.0 KB。
+5. 同一页面 Settings 自动识别 `Australia/Adelaide`，保存后设备时钟 16:44 与 Mac（ACDT）一致。
+
+日志 `logs/a4_browser_upload_20261206_164308.log`。**仍缺：真实手机上的同一流程（A4 的"手机"部分、D1 的 SoftAP 配网），保留为待验。**
+
+### A5 负面测试（E2）
+
+`DESK_HOST=192.168.0.104 ~/.venvs/esp32-c6/bin/python Desk/test/api_test.py` → `END passed=56 expected=56`（`logs/a_final_api_result_20261206_164546.txt`，同时串口 `logs/a_final_api_serial_20261206_164540.log`：0 个复位/崩溃特征）。无串口读取方时同样 56/56（`logs/a_api_test_noserial_20261206_163953.txt`）。
+
+| 类别 | 结果（设备未重启，回到错误页，B 可离开） |
+|---|---|
+| 语法错误 | `syntax: main.lua:2: ')' expected near 'this'`，0.4 s |
+| 运行时异常 | `runtime: main.lua:4: attempt to index a nil value (local 't')` |
+| 死循环 / pcall 吞错死循环 | `timeout: killed: update exceeded its 250 ms time budget`，0.5 s |
+| 内存耗尽 / 1e8 字节字符串 | `memory: not enough memory` |
+| 模式匹配炸弹 | `pattern too complex (step limit)` |
+| 超大输入 | 300 KB 上传 413（不读包体）；8000 B 清单 400 `bad_header`；垃圾 400；坏校验 400 `checksum`；非法路径 400 `bad_manifest`；中途断开的上传不留下任何东西 |
+| 不支持的 API 版本 | 400 `incompatible_api`：`needs API 2, this device supports API 1` |
+| 授权 | 无令牌 / 错令牌 401；未开配对窗口时 `/api/pair` 被拒 |
+| 合法但重的应用（150 ms/帧） | 继续运行（6 FPS），B 长按能退出 |
+
+### A6 联网 + 上传 + 运行同时（E2）
+
+`Desk/tools/measure_upload.py`：串口在上传前后各关闭一次 `[PERF]` 窗口，只统计上传期间。
+
+| 前台 | 上传期间 | 证据 |
+|---|---|---|
+| 计数器类 | 25.9–27.4 FPS；flush 平均 15.5–18 ms、最大 33 ms；按键到画面最大 41 ms；上传平均 286 ms | `logs/a6_upload_measure_20261206_163055.log` |
+| 最重游戏帧（bench） | **12.1–13.3 FPS**（空闲时 29.9）；按键最大 73–88 ms | `logs/a3_bench_upload_20261206_163229.log`、`a3_bench_upload_hwsha_20261206_163430.log` |
+| 堆 | 上传 + 运行时最差 free 182–188 KB、最大连续块 160–164 KB、开机以来最低 144 KB | `a_final_api_result_*`、`[MEASURE]` 行 |
+
+指标核对：free ≥ 60 KB ✓、最大块 ≥ 32 KB ✓、计数器类 update+draw ≤ 10 ms ✓、按键 ≤ 100 ms ✓、上传期间 ≥ 15 FPS：计数器类 ✓，**最重游戏帧 ✗（12–13 FPS）**。原因：安装（接收、SHA、写 Flash）与前台共享 CPU，Flash 擦写期间整个芯片暂停；已做两项改进（httpd 优先级 5→1 后计数器类从 12.5 升到 26 FPS；设备端 SHA 改用硬件加速，最重场景 12.1→13.3）。**未达标项如实保留**，阶段 E 在真实游戏上复测（真实游戏的地形逐列缓存后 draw 预计远低于 bench）。
+
+### A7 运行时关口（E2）
+
+Lua 5.4（`LUA_32BITS`）保留为运行时，API v1 冻结为 `02_APP_API.md`。依据：上面 A3/A5/A6 的数据；最终修复后的负面测试由运行时自身处理（此前深栈看门狗复位见问题 #6）；内存与时间可以精确配额。替代方案（WAMR）未实施：Lua 已满足需求，WAMR 需要另一套工具链和更大的 RAM/Flash，没有收益。已知限制：最重的帧在上传期间降到约 13 FPS。
+
+### 阶段 A 期间在真机上发现并修复的问题
+
+| # | 问题 | 修复 | 复测 |
+|---|---|---|---|
+| 1 | 屏幕一唤醒就立刻变暗：`wake()` 写入的 `millis()` 比本轮 `now` 新，无符号相减下溢 | 有符号时间差；注入的按键（串口/网页）唤醒并执行，实体键仍"第一下只唤醒" | api_test 56/56 |
+| 2 | 没人读 USB 串口时，日志写入每次阻塞 100 ms，loop 变慢，按键与停止请求超时 | 4 KB 发送缓冲 + 发送超时 0（满了丢日志）；截屏时临时阻塞 | 无串口读取方 56/56 |
+| 3 | 安装在清单解析前被拒时，响应 `id` 带出**未初始化的堆内存** | `begin()` 清零清单；主机测试覆盖 | 主机 + 真机 |
+| 4 | 被中途拒绝的上传在请求体没读完时就回复，客户端常读不到错误信息 | 先读完丢弃（≤ 256 KB）再回复 | 真机 |
+| 5 | 慢帧应用里 B 长按可能变成"松开"而不触发退出 | 处理松开边沿前按其时间戳判断长按 | 主机测试 + 真机（busy 应用可退出） |
+| 6 | 合法的深嵌套脚本（55 层 pcall）**耗尽 C 栈导致整机复位**（复位原因 watchdog，启动保护正确记录 `crashed_app=test.deep` 且未自动重启该应用） | 栈 20→32 KB、`LUAI_MAXCCALLS` 64→24、匹配递归 200→64，按实测每层成本定 | stack_probe 3 轮 |
+| 7 | 管理页用原生 `confirm()`：手机体验差、自动化会卡 | 页内对话框；卸载一步选"保留/删除存档" | 浏览器实测 |
+| 8 | 软 AP 名称显示 `C6Desk-0000`（Wi-Fi 启动前读 MAC） | `esp_read_mac` | 开机日志 `C6Desk-CEDD` |
+| 9 | `AppSpec.entry` 只有 40 字节，清单允许 64 字符入口路径 | 改为 65 字节 | 编译零警告 |
+
+### 未解释的现象（如实记录）
+
+- 16:35 左右一次复位，原因记为 `usb`，发生在测量工具结束后、api_test 期间，当时还没有修复 #2。之后打开/关闭串口各 1 次均未复位（uptime 连续），两轮完整 api_test 也未再出现。推测与串口发送缓冲长时间满有关，**未证实**，作为 H 阶段 E3 的观察项。
+
+## 阶段 B（进行中，2026-12-06，固件 0.1.0）
+
+| 项 | 结果 | 命令 / 证据 |
+|---|---|---|
+| B2 生命周期 | 30/30 次启动→按键→B 长按退出；设备稳定后退出时空闲堆 207 792 → 207 788，最小 207 764、最大 207 808，斜率 −0.1 B/次；存档跨次保留。开机后 14 s 开始的那一轮斜率 −19.3 B/次（首尾差 540 B）判为失败并保留，原因推断为开机后 Wi-Fi/DHCP/mDNS/NTP 仍在分配内存，未单独证实 | `api_test.py --only lifecycle`；`logs/b2_lifecycle_settled_*.txt`、`logs/b2_lifecycle_2*.txt` |
+| B4 启动保护 | 13/13：前台运行 test.echo 时串口 `:panic`（真实 abort）→ 复位原因 panic、日志点名前台应用、重启后不重开、显示 RECOVERED、崩溃计数 1；3 次后启动需确认；开机 30 s 内连续 3 次异常复位进入 SAFE MODE（HTTP 关闭）；正常复位退出安全模式；重新安装清零计数 | `tools/crash_test.py`；`logs/b4_crash_test_*.log` |
+| B6 分区 | 读回 0x8000 分区表：nvs 20K、otadata 8K、app0/app1 各 2560K、appfs 2944K、coredump 64K，与 `partitions.csv` 一致 | `esptool read-flash 0x8000 0xc00` + `gen_esp32part.py`；`logs/b6_partition_table_readback_*.txt` |
+| B1/B3/B5 | 已实现（启动器、设置、错误页、存档配额、B 长按退出含忙碌应用），有 A 阶段测试覆盖，尚未单独整理成 B 阶段证据 | — |
+
+
+## 阶段 A 独立初审与修复（2026-12-06，尚未验收通过）
+
+独立 agent 只审查 `/tmp/c6desk-review.KCuF7m` 快照并跑离线测试，未打开串口、未烧录、未向设备发 HTTP 请求。结论 **NOT ACCEPTED**，报告 `07_PHASE_A_REVIEW.md`。本节覆盖原 A7 与“阶段 A 完成/API 冻结”的结论，A-GATE 仍待复验，不放宽 15 FPS 指标。
+
+- 修复图片 userdata 元表暴露：设置受保护 `__metatable`，测试验证元表不可见、正常加载/绘图/GC/关闭。
+- 配对窗口限次提取为 core 纯逻辑：重复 start 不换码、不延长期限、不清零错误次数；第五次锁定 60 s；覆盖过期与 uint32 回绕。
+- Lua 宿主参数边界：随机区间采用无符号跨度与 64 位加法，颜色拒绝 NaN/Inf，GC step 限制为 0–64 KB。
+- 主机测试 `logs/a_review_fix_host_20261206.txt`：runtime 131 / gesture 19 / pair_window 29 / repo 191，零失败（E1）。`tools_test.py` 3 项通过。
+- 性能窗口不再使用 `now+600000` 魔法时间戳；明确 force 参数、零帧/短于 1 s 的窗口不输出，64 位帧率分子，并记录 frames/window_ms。新验收只纳入上传开始/结束间的完整窗口，历史异常零帧与短窗不作证据。
+- 试验 loopTask 持续 priority 2：`logs/a6_review_priority2_20261206.log`。前台短时改善，但 654 B 安装耗时 9–10 s，HTTP 响应劣化；测量由操作者中止。该试验已撤回，不作为通过证据。后续试验采用安装期间完整前台帧 + 有界后台时间。
+- flash.sh 去掉 esptool 失败的 `|| true`，刷写失败必须返回错误。默认脚本实际写 bootloader/分区表/otadata/app0，保留 NVS/appfs，不能称其只写 app 区。
+
+
+### A 候选固件真机复测（2026-12-06，独立终审前）
+
+- 最终候选构建：`logs/a_review_final2_build_20261206.txt`，app 1,525,344 B，Chip ID 13；merged SHA-256 `67afed50d36ecdfc6805e94b46446f307ecfb5db3d8ed2fcd16fa60c0aa3d5ed`；源码/应用镜像 SHA-256 在 `logs/a_candidate_hashes_20261206.txt`。烧录日志 `logs/a_review_final2_20261206_172424.log`。NVS、appfs 保留。
+- 调度修复：loopTask priority 2，输入 priority 3，HTTP priority 1；每轮至少让出 5 ms。持续 priority 2 + 1 tick 的试验导致 HTTP 进度差；动态切优先级 + 2 ticks 的试验帧率达标但按键最差 124 ms，亦判失败，保留 `a6_review_balanced_20261206.log`。最终方案不改 benchmark、不降低指标。
+- 同一最重脚本（初审快照与候选 `main.lua` SHA-256 均为 `51a3c02fbbfb1872cb35d8e2a905db6bc0588bae823c065af60ddee0c5611f72`），10 次上传+卸载，31.7 s：上传完整窗口 **19.4–26.2 FPS**，按键样本最大 **51 ms**；free 最低 152,100 B、max_alloc 最低 124,916 B、开机 min_free 140,424 B。上传平均 1,771 ms、最大 2,117 ms。原始 `logs/a6_candidate_bench_20261206.log`。
+- 最重脚本有一次 flush 最大 **118,591 us**（同窗 FPS 19.5），如实保留，不能据按键样本 51 ms 推断所有时刻都无长帧；H 的连续测试需要继续观察 Flash 写入期间长帧。当前按键证据是固件注入边沿→flush，并非实体键电气边沿的外部仪器测量。
+- 计数器同样 10 次上传+卸载，7.1 s：上传窗口 **23.7–24.5 FPS**，update+draw 平均 **1.87–1.92 ms**，按键最大 **28 ms**，free 最低 170,928 B、max_alloc 139,252 B。上传平均 395 ms、最大 476 ms。`logs/a6_candidate_counter_20261206.log`。
+- 采样规则：`p` 关闭旧窗口，保留原始串口与主机上传开始/结束标记；评估上传期间的 ≥1 s、frames>0 窗口，排除前置 idle 窗口。周期窗约 5 s，末窗可不足 5 s。输出异步到达使边界最多存在一个前台帧的延迟，不能据此宣称逐包瞬时最低 FPS。
+- 补充修复：顶层/解析和 init 共用 1 s 启动预算（主机覆盖 600 ms 顶层 + 600 ms init 被截断）；store.get 缺失键无默认值返回 nil，避免内部表成为意外返回值。主机测试现在 runtime 135 / gesture 19 / pair 29 / repo 191，零失败。
+
+
+### A6 贯穿上传的输入任务测量（失败，2026-12-06）
+
+独立复审 `09_PHASE_A_CANDIDATE_REVIEW.md` 指出：旧测量顺序为 key→install，且在 loop 消费 HTTP 消息后才打边沿时间戳；不能用其 51 ms 声称覆盖上传期间。旧值保留，仅作有限样本。
+
+- 新设施：经认证 `/api/key?period_ms=25&count=400`，输入 priority-3 任务按预先确定的单调时间生成 A 点击；计划 due 时间戳保留至 flush，保守计入输入任务延迟、队列、脚本、绘图和 flush。`measure_stop=1` 停止；每轮独立 ID；`INPUT_TEST` 输出入队/丢失，`KEYLAT` 输出已 flush 的批次。它是**软件计划边沿→flush**，不冒充实体去抖/物理像素测量。
+- 工具对账：逐 session queued 等于全部 KEYLAT count、唯一 summary、零 dropped、逐上传输入覆盖，跨 receiving/done 边界批次保守计入最坏值；首尾覆盖与持续时间检查，安装/卸载响应必须成功。缺证据即失败。离线 `test/measurement_test.py` 六项通过；独立方法审查在 `10_INPUT_MEASUREMENT_REVIEW.md`、`11_INPUT_MEASUREMENT_RECHECK.md`。
+- 真机：`measure_upload.py ... --app test.bench --uploads 10 --input-stress`；`logs/a6_input_bench_20261206.log` 与 `a6_input_bench_result_20261206.txt`。10 轮完整安装与卸载，所有 session 发送/消费计数相符，无丢事件；**最坏响应 258 ms**，多轮超过 100 ms，A6 明确失败。FPS 仍高于 15，但不能抵销按键失败。A7 仍 DOING，不提交。
+- 深栈复测：`logs/a_input_stack_result_20261206.txt` + `a_input_stack_20261206.log`。parse20 成功；parse300/pcall200/gsub200 分别由运行时拒绝；最低 loop 剩余栈 25,792 / 14,128 / 8,848 B，无意外复位。
+- 同版本 API 全套曾跑 64/66，`logs/a_candidate_api_result_20261206.txt`：两个失败是 cycle 计数混入先前 lifecycle 的旧按键日志，测试已改为从当前 echo init n=0 后计数，待复跑；存档隔离/配额/更新保留均通过。不得把 64/66 写成通过。
+- 只读器件确认：`logs/a_chip_revision_20261206.txt` 为 C6 v0.2；`a_flash_id_20261206.txt` 为 JEDEC 0x204017；`a_flash_sfdp_20261206.txt` 的 SFDP[0x32]=0xf9。IDF v5.5.5 `spi_flash_chip_generic_get_caps()` 在厂商 0x20 且该字节 bit3=1 时声明 suspend 能力，不需要 FORCE_ENABLE_XMC_C_SUSPEND。所有 esptool 读取后的 USB 复位均为工具明确触发。
+- 当前 Arduino SDK 的 `sdkconfig` 明确未开启 CONFIG_SPI_FLASH_AUTO_SUSPEND；正于忽略目录 `build/toolchains`（实际 `/tmp/c6desk-toolchains`，避开工程路径空格）准备隔离定制 SDK，尚未烧入 auto-suspend 固件、尚无改善证据。源码固定 lib-builder ee57070、IDF v5.5.5 b774170f、Arduino 0d7a8614、TinyUSB 53f8c53c2；配置候选 `tools/sdkconfig.desk` 禁止强制绕过芯片/Flash 能力检查。
+
+官方依据（仅用于判断试验方向，不等于器件可靠性验收）：
+- [Flash 并发与 auto-suspend](https://docs.espressif.com/projects/esp-idf/en/v5.5.1/esp32c6/api-reference/peripherals/spi_flash/spi_flash_concurrency.html)
+- [C6 SPI-304 缺陷，v0.2 修复](https://docs.espressif.com/projects/esp-chip-errata/en/latest/esp32c6/03-errata-description/esp32c6/spi-auto-suspend.html)
+
+- 上述 API 日志计数修复后复跑：`logs/a_input_api_result_20261206.txt` **66/66**，同时串口 `a_input_api_serial_20261206.log`，uptime 160→327 s，无意外重启；主机 `a_input_host_20261206.txt` 135/19/29/191 全过。仍不抵销 A6 输入失败。
+- SFDP 实际结果 0xf9 的 bit3 为 1，对应 IDF 对支持 suspend 的 XMC-D 的识别分支；不启用 XMC-C 或早期 C6 的 FORCE 配置。SDK 构建依赖锁候选在 `tools/sdk.dependencies.lock`。
+
+
+## 阶段 A 时间盒收口（2026-12-06）
+
+用户新指示每阶段上限 1 小时，超时记录遗留并推进。A 已超时，停止追加排查；A6 原指标仍未通过，API v1 不宣称完成原 A-GATE 冻结。遗留见 `16_TIMEBOX_AND_RISKS.md`，提交是带风险的阶段交付。
+
+最新代码候选：有界三角约减（主机 2471236 checks / C6 299 对输入均最坏 1 ULP）；C binding 预算、IO/绘图配额、字符串元表包装、零 upvalue 快路径；保守 tick 快速检查有精确 VM/IO/完成检查兜底；测量短记录避免非阻塞 USB 的 64-byte 部分写。新代码仅编译/主机测试的部分按 E1，不冒充最新真机通过。最新构建 `a_timebox_build_20261206.txt`。此前 66/66 适用于早一候选，最新候选全套真机回归待 B/H。

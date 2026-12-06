@@ -1,0 +1,6 @@
+DeskOS/src/sys/web_page.h: 30746 -> 10867 bytes gzip
+Sketch uses 1526712 bytes (9%) of program storage space. Maximum is 16777216 bytes.
+Global variables use 59140 bytes (18%) of dynamic memory, leaving 268540 bytes for local variables. Maximum is 327680 bytes.
+app image: 1526864 bytes of 2621440 (58% of one OTA slot)
+Chip ID: 13 (ESP32-C6)
+Validation hash: b2ba3d7beaa2d33e0251f850b25ebedbdbbe16eb42d4a6d90a71640524bccf4d (valid)

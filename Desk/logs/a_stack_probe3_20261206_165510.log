@@ -1,0 +1,48 @@
+parse:20     install=True base_free=29328 after_free=26828 reset=usb uptime=14 ok=True last=probe.parse20: probe ok 1
+[UI] 3 apps installed
+[MEM] now free=208240 max_alloc=188404 min_free=189032 loop_stack_free=29328
+
+[MEM] now free=189504 max_alloc=167924 min_free=185160 loop_stack_free=26828
+
+pcall:20     install=True base_free=29328 after_free=15968 reset=usb uptime=14 ok=True last=probe.pcall20: probe ok 1
+[UI] 3 apps installed
+[MEM] now free=207756 max_alloc=184308 min_free=188548 loop_stack_free=29328
+
+[MEM] now free=186188 max_alloc=167924 min_free=183380 loop_stack_free=15968
+
+gsub:200     install=True base_free=29376 after_free=8848 reset=usb uptime=14 ok=False last=probe.gsub200: FAILED (runtime): error in error handling
+[UI] 3 apps installed
+[MEM] now free=208304 max_alloc=188404 min_free=189028 loop_stack_free=29376
+
+[MEM] now free=207880 max_alloc=188404 min_free=181472 loop_stack_free=8848
+
+sort:200     install=True base_free=29328 after_free=21872 reset=usb uptime=14 ok=False last=probe.sort200: FAILED (runtime): error in error handling
+[UI] 3 apps installed
+[MEM] now free=208248 max_alloc=188404 min_free=189000 loop_stack_free=29328
+
+[MEM] now free=207860 max_alloc=188404 min_free=179580 loop_stack_free=21872
+
+tostring:500 install=True base_free=29328 after_free=22880 reset=usb uptime=14 ok=False last=probe.tostring500: FAILED (runtime): error in error handling
+[UI] 3 apps installed
+[MEM] now free=207648 max_alloc=188404 min_free=188392 loop_stack_free=29328
+
+[MEM] now free=207216 max_alloc=188404 min_free=183704 loop_stack_free=22880
+
+match:60     install=True base_free=29328 after_free=24880 reset=usb uptime=14 ok=False last=	main.lu
+[UI] 3 apps installed
+[MEM] now free=208228 max_alloc=188404 min_free=189032 loop_stack_free=29328
+
+[MEM] now free=207848 max_alloc=188404 min_free=184912 loop_stack_free=24880
+
+match:30     install=True base_free=29376 after_free=26368 reset=usb uptime=14 ok=False last=	main.lu
+[UI] 3 apps installed
+[MEM] now free=208260 max_alloc=188404 min_free=188984 loop_stack_free=29376
+
+[MEM] now free=207844 max_alloc=188404 min_free=184900 loop_stack_free=26368
+
+pcall:500    install=True base_free=29328 after_free=14128 reset=usb uptime=14 ok=False last=	main.lua:
+[UI] 3 apps installed
+[MEM] now free=208280 max_alloc=188404 min_free=189040 loop_stack_free=29328
+
+[MEM] now free=207860 max_alloc=188404 min_free=184392 loop_stack_free=14128
+

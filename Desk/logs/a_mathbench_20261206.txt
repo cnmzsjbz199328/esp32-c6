@@ -1,0 +1,7 @@
+[MATH] cpu_mhz=160
+[MATH] base=0.1 sincos256_us=5108 result=225.219
+[MATH] base=10.0 sincos256_us=6610 result=-131.327
+[MATH] base=100.0 sincos256_us=7038 result=270.737
+[MATH] base=1000.0 sincos256_us=68269 result=29.116
+[MATH] base=10000.0 sincos256_us=74175 result=-188.749
+[MATH] END

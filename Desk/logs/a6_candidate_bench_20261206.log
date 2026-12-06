@@ -1,0 +1,82 @@
+[RT] start test.bench 1.0.0: ok init=40399 us mem=24339/65536 heap 207924 -> 173652
+
+[host] window: idle before uploads
+[PERF] test.bench fps=27.2 update avg=2019 max=2221 draw avg=20517 max=22787 flush avg=9269 max=10715 us key_lat_max=0 ms lua=21440/65536 peak=24830 heap free=176824 max_alloc=155636 min_free=171036 frames=81 window_ms=2976
+[APP test.bench] bench: update avg 2.00 ms, draw avg 20.59 ms over 150 frames, lua mem 23058
+
+[host] window: uploads start
+[PERF] test.bench fps=26.9 update avg=2055 max=2285 draw avg=20914 max=23109 flush avg=9269 max=10656 us key_lat_max=0 ms lua=23771/65536 peak=24830 heap free=173224 max_alloc=151540 min_free=170772 frames=135 window_ms=5016
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 1822 ms, heap free=171188 min=152776)
+[UI] 3 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+[key] A click (injected)
+[APP test.bench] bench: update avg 2.01 ms, draw avg 21.09 ms over 150 frames, lua mem 24622
+[STORE] receiving package (local)
+[PERF] test.bench fps=26.2 update avg=2172 max=3878 draw avg=21068 max=25915 flush avg=9293 max=11963 us key_lat_max=40 ms lua=25110/65536 peak=25110 heap free=162996 max_alloc=135156 min_free=151276 frames=131 window_ms=5000
+[STORE] install test.echo 1.0.0: OK  (654 B, 1828 ms, heap free=169696 min=151276)
+[UI] 3 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 1966 ms, heap free=168508 min=150016)
+[UI] 3 apps installed
+[APP test.bench] bench: update avg 2.34 ms, draw avg 24.60 ms over 150 frames, lua mem 26034
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+[PERF] test.bench fps=21.9 update avg=2535 max=4252 draw avg=26520 max=37198 flush avg=9291 max=10630 us key_lat_max=43 ms lua=26170/65536 peak=26170 heap free=164972 max_alloc=139252 min_free=150016 frames=110 window_ms=5011
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 1752 ms, heap free=167196 min=148740)
+[UI] 3 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 272 ms, heap free=166712 min=148016)
+[UI] 3 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[PERF] test.bench fps=19.5 update avg=2924 max=4653 draw avg=30852 max=76234 flush avg=10424 max=118591 us key_lat_max=51 ms lua=27050/65536 peak=27050 heap free=154540 max_alloc=131060 min_free=148016 frames=98 window_ms=5010
+[STORE] install test.echo 1.0.0: OK  (654 B, 1905 ms, heap free=165660 min=147204)
+[UI] 3 apps installed
+[APP test.bench] bench: update avg 3.05 ms, draw avg 30.44 ms over 150 frames, lua mem 27446
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[PERF] test.bench fps=20.8 update avg=2877 max=4237 draw avg=30048 max=37681 flush avg=9312 max=10856 us key_lat_max=51 ms lua=28066/65536 peak=28066 heap free=157616 max_alloc=131060 min_free=145936 frames=105 window_ms=5039
+[STORE] install test.echo 1.0.0: OK  (654 B, 1772 ms, heap free=164356 min=145936)
+[UI] 3 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 2053 ms, heap free=163164 min=144740)
+[UI] 3 apps installed
+[APP test.bench] bench: update avg 3.02 ms, draw avg 30.02 ms over 150 frames, lua mem 28858
+[PERF] test.bench fps=20.4 update avg=2903 max=4696 draw avg=30152 max=37298 flush avg=9331 max=11396 us key_lat_max=45 ms lua=31108/65536 peak=31108 heap free=160456 max_alloc=135156 min_free=144740 frames=103 window_ms=5030
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 1635 ms, heap free=159940 min=141444)
+[UI] 3 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[PERF] test.bench fps=20.5 update avg=2895 max=3695 draw avg=30266 max=37946 flush avg=9308 max=10615 us key_lat_max=51 ms lua=32010/65536 peak=32010 heap free=152100 max_alloc=124916 min_free=140424 frames=103 window_ms=5013
+[STORE] install test.echo 1.0.0: OK  (654 B, 1849 ms, heap free=158880 min=140424)
+[UI] 3 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+
+[host] window: uploads end (10 uploads in 31.7 s, upload avg 1771 ms max 2117 ms)
+[UI] 2 apps installed
+[PERF] test.bench fps=19.4 update avg=2969 max=3902 draw avg=30224 max=32945 flush avg=9314 max=9854 us key_lat_max=0 ms lua=32230/65536 peak=32230 heap free=158588 max_alloc=131060 min_free=140424 frames=26 window_ms=1338
+[APP test.bench] bench: update avg 3.01 ms, draw avg 30.16 ms over 150 frames, lua mem 32318

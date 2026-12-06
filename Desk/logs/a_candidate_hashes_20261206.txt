@@ -1,0 +1,6 @@
+95e24a7aeda68e7e099f867f524010ccc5a3c6d53ce45234e465eb01d03186d5  build/DeskOS/DeskOS.ino.bin
+8960f46a0934791cbfd08e8230bfae155fe1fa92a3b9e37f23c4e0205964208a  Desk/DeskOS/DeskOS.ino
+3a88743480bb154dc895cd6160e6a6d14b827c0e756c89f9f09206525b869c17  Desk/DeskOS/src/rt/runtime.cpp
+143346d497e758903197c299eef75eb0b5848a45a5048ee4d0972a5af1590a64  Desk/DeskOS/src/sys/auth.cpp
+bd117f1bc15b5e343f689d4e96cb531fdd26ffd1e18537d7f150b43b74d0c1c2  Desk/DeskOS/src/core/pair_window.h
+51a3c02fbbfb1872cb35d8e2a905db6bc0588bae823c065af60ddee0c5611f72  Desk/test/fixtures/apps/bench/main.lua

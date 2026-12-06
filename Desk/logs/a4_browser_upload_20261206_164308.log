@@ -1,0 +1,8 @@
+[STORE] receiving package (local)
+[STORE] install my.counter 1.0.0: OK  (1053 B, 258 ms, heap free=219572 min=195756)
+[UI] 3 apps installed
+[RT] start my.counter 1.0.0: ok init=26348 us mem=13731/49152 heap 216668 -> 195404
+[PERF] my.counter fps=30.4 update avg=37 max=133 draw avg=1215 max=1467 flush avg=9387 max=11045 us key_lat_max=0 ms lua=13772/49152 peak=14099 heap free=198476 max_alloc=172020 min_free=190952
+[key] A click (injected)
+[key] A click (injected)
+[PERF] my.counter fps=30.3 update avg=39 max=129 draw avg=1229 max=3115 flush avg=9447 max=17593 us key_lat_max=24 ms lua=13848/49152 peak=14099 heap free=198324 max_alloc=172020 min_free=190952

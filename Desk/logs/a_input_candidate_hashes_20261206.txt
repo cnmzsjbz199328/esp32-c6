@@ -1,0 +1,4 @@
+d06f2460feb2df41c2ef4e4e12414d6bb64c563390876c5a5c6f57df554fc760  build/DeskOS/DeskOS.ino.bin
+8960f46a0934791cbfd08e8230bfae155fe1fa92a3b9e37f23c4e0205964208a  Desk/DeskOS/DeskOS.ino
+d8bdbe4e47cd25e5ba264fd0ec37e79627a3b60f2eb901f314baa125a2f8adc4  Desk/DeskOS/src/hal/buttons.cpp
+4d608957f10a3237b201a828cd6adf46a0b1500ba40701c81f97806cc6915a41  Desk/DeskOS/src/app/host.cpp

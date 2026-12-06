@@ -1,0 +1,60 @@
+parse:30     install=True base_free=29328 after_free=24720 reset=usb uptime=14 ok=False last=probe.parse30: FAILED (syntax): C stack overflow
+[UI] 3 apps installed
+[MEM] now free=207756 max_alloc=188404 min_free=188504 loop_stack_free=29328
+
+[MEM] now free=207348 max_alloc=188404 min_free=185620 loop_stack_free=24720
+
+pcall:30     install=True base_free=29328 after_free=8432 reset=usb uptime=14 ok=False last=	main.lua:2
+[UI] 3 apps installed
+[MEM] now free=208236 max_alloc=188404 min_free=188996 loop_stack_free=29328
+
+[MEM] now free=207832 max_alloc=188404 min_free=184376 loop_stack_free=8432
+
+gsub:15      install=True base_free=29328 after_free=15760 reset=usb uptime=14 ok=True last=probe.gsub15: probe ok 1
+[UI] 3 apps installed
+[MEM] now free=208156 max_alloc=188404 min_free=188896 loop_stack_free=29328
+
+[MEM] now free=184448 max_alloc=167924 min_free=181964 loop_stack_free=15760
+
+sort:15      install=True base_free=29376 after_free=24640 reset=usb uptime=14 ok=True last=probe.sort15: probe ok 1
+[UI] 3 apps installed
+[MEM] now free=208252 max_alloc=188404 min_free=189000 loop_stack_free=29376
+
+[MEM] now free=181928 max_alloc=163828 min_free=179288 loop_stack_free=24640
+
+tostring:29  install=True base_free=29328 after_free=21184 reset=usb uptime=14 ok=True last=probe.tostring29: probe ok x
+[UI] 3 apps installed
+[MEM] now free=208236 max_alloc=188404 min_free=189028 loop_stack_free=29328
+
+[MEM] now free=184388 max_alloc=167924 min_free=181904 loop_stack_free=21184
+
+pcall:500    install=True base_free=29296 after_free=8496 reset=usb uptime=14 ok=False last=	main.lua:
+[UI] 3 apps installed
+[MEM] now free=208272 max_alloc=188404 min_free=188980 loop_stack_free=29296
+
+[MEM] now free=207832 max_alloc=188404 min_free=184372 loop_stack_free=8496
+
+gsub:200     install=True base_free=29328 after_free=1296 reset=usb uptime=14 ok=False last=probe.gsub200: FAILED (runtime): error in error handling
+[UI] 3 apps installed
+[MEM] now free=208236 max_alloc=188404 min_free=188996 loop_stack_free=29328
+
+[MEM] now free=207832 max_alloc=188404 min_free=179232 loop_stack_free=1296
+
+sort:200     install=True base_free=29328 after_free=19056 reset=usb uptime=14 ok=False last=probe.sort200: FAILED (runtime): error in error handling
+[UI] 3 apps installed
+[MEM] now free=207752 max_alloc=188404 min_free=188504 loop_stack_free=29328
+
+[MEM] now free=207308 max_alloc=184308 min_free=173740 loop_stack_free=19056
+
+tostring:500 install=True base_free=29376 after_free=20448 reset=usb uptime=14 ok=False last=probe.tostring500: FAILED (runtime): error in error handling
+[UI] 3 apps installed
+[MEM] now free=208152 max_alloc=188404 min_free=188892 loop_stack_free=29376
+
+[MEM] now free=207768 max_alloc=184308 min_free=184108 loop_stack_free=20448
+
+parse:300    install=True base_free=29376 after_free=24720 reset=usb uptime=14 ok=False last=probe.parse300: FAILED (syntax): C stack overflow
+[UI] 3 apps installed
+[MEM] now free=208228 max_alloc=188404 min_free=188992 loop_stack_free=29376
+
+[MEM] now free=207844 max_alloc=188404 min_free=186108 loop_stack_free=24720
+

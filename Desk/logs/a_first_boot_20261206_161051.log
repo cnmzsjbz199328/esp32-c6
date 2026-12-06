@@ -1,0 +1,28 @@
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40870820
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40875730,len:0x1278
+load:0x4086b910,len:0xc58
+load:0x4086e610,len:0x31c0
+entry 0x4086b910
+
+[BOOT] C6 Desk 0.1.0, reset: usb, streak 0
+[BOOT] running from app0 @0x010000
+[MEM] boot free=306192 max_alloc=278516 min_free=306192 loop_stack_free=18528
+E (711) esp_littlefs: ./managed_components/joltwallet__littlefs/src/littlefs/lfs.c:1383:error: Corrupted dir pair at {0x0, 0x1}
+
+E (712) esp_littlefs: mount failed,  (-84)
+E (716) esp_littlefs: Failed to initialize LittleFS
+[FS] total=3014656 used=49152
+[UI] 0 apps installed
+[NET] AP C6Desk-0000 up at 192.168.4.1
+[WEB] listening on :80
+[MEM] ready free=225152 max_alloc=208884 min_free=225152 loop_stack_free=17328
+[BOOT] ready in 617 ms
+[help] keys: a/b click, A/B long, d/u = A down/up, D/U = B down/up
+[help] s screenshot, m memory, l list apps, p perf now, h help
+[help] :launch <id>  :stop  :home  :uninstall <id> [keep]  :addtoken <sha256hex>
+[help] :panic  :hang (boot-guard tests)  :fs

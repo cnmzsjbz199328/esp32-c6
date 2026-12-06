@@ -1,0 +1,367 @@
+// C6 Desk system firmware for the Waveshare ESP32-C6-LCD-0.85.
+// Launcher, clock, timer, settings, app store and a sandboxed Lua runtime for
+// installable mini-apps. See Desk/README.md and Desk/docs/.
+//
+// This file only wires the parts together; the loop task owns the display,
+// the LED ring and the Lua VM. HTTP and network work run in their own tasks
+// and talk to the loop through sys::bus.
+
+#include <Arduino.h>
+#include <esp_heap_caps.h>
+#include <esp_ota_ops.h>
+#include <math.h>
+#include <freertos/FreeRTOS.h>
+#include <freertos/task.h>
+
+#include "src/app/host.h"
+#include "src/core/repo.h"
+#include "src/core/sha256.h"
+#include "src/core/float_math.h"
+#include "src/hal/buttons.h"
+#include "src/hal/display.h"
+#include "src/hal/leds.h"
+#include "src/sys/appsvc.h"
+#include "src/sys/auth.h"
+#include "src/sys/bus.h"
+#include "src/sys/clock.h"
+#include "src/sys/net.h"
+#include "src/sys/settings.h"
+#include "src/sys/storage.h"
+#include "src/sys/web.h"
+#include "src/ui/screens.h"
+#include "src/ui/ui.h"
+
+// The Lua parser and nested pcalls need more than the default 8 KB; sized with
+// LUAI_MAXCCALLS (24) at ~700-900 B per level, measured with tools/stack_probe.py.
+SET_LOOP_TASK_STACK_SIZE(32 * 1024);
+
+const char *sys::kFirmwareVersion = "0.1.0";
+
+namespace {
+uint32_t s_last_status = 0, s_last_mem = 0;
+bool s_healthy = false;
+bool s_reload_apps = false;
+char s_line[256];
+size_t s_line_len = 0;
+bool s_in_line = false;
+
+void printMem(const char *tag) {
+    Serial.printf("[MEM] %s free=%u max_alloc=%u min_free=%u loop_stack_free=%u\n", tag,
+                  (unsigned)heap_caps_get_free_size(MALLOC_CAP_DEFAULT),
+                  (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_DEFAULT),
+                  (unsigned)heap_caps_get_minimum_free_size(MALLOC_CAP_DEFAULT),
+                  (unsigned)uxTaskGetStackHighWaterMark(nullptr));
+}
+
+void help() {
+    Serial.println(
+        "[help] keys: a/b click, A/B long, d/u = A down/up, D/U = B down/up\n"
+        "[help] s screenshot, m memory, l list apps, p perf now, h help\n"
+        "[help] :launch <id>  :stop  :home  :uninstall <id> [keep]  :addtoken <sha256hex>\n"
+        "[help] :wifi <hexssid> <hexpass>  :panic  :hang (boot-guard tests)  :fs");
+}
+
+void listApps() {
+    for (int i = 0; i < ui::appsCount(); ++i) {
+        const ui::AppEntry *a = ui::appAt(i);
+        Serial.printf("[APPS] %s %s \"%s\" %s crashes=%u\n", a->id, a->version, a->name, a->category, a->crashes);
+    }
+    Serial.printf("[APPS] %d installed, fs %llu/%llu\n", ui::appsCount(), (unsigned long long)sys::fsUsed(),
+                  (unsigned long long)sys::fsTotal());
+}
+
+void lineCommand(char *cmd) {
+    char *arg = strchr(cmd, ' ');
+    if (arg) *arg++ = 0;
+    if (strcmp(cmd, "launch") == 0 && arg) {
+        ui::home();
+        ui::launchApp(arg);
+    } else if (strcmp(cmd, "stop") == 0) {
+        app::stop("serial :stop");
+        ui::home();
+    } else if (strcmp(cmd, "home") == 0) {
+        ui::home();
+    } else if (strcmp(cmd, "uninstall") == 0 && arg) {
+        char *keep = strchr(arg, ' ');
+        if (keep) *keep++ = 0;
+        char err[96];
+        if (!sys::uninstallApp(arg, keep && strcmp(keep, "keep") == 0, err, sizeof(err)))
+            Serial.printf("[STORE] uninstall failed: %s\n", err);
+    } else if (strcmp(cmd, "addtoken") == 0 && arg) {
+        Serial.printf("[AUTH] token hash %s\n", sys::authAddHash(arg) ? "added" : "rejected");
+    } else if (strcmp(cmd, "wifi") == 0 && arg) {
+        // USB provisioning (physical access): ":wifi <hex ssid> <hex password>".
+        // Hex keeps spaces and symbols intact; the password is never printed.
+        char *hp = strchr(arg, ' ');
+        if (hp) *hp++ = 0;
+        char ssid[33] = {}, pass[65] = {};
+        const size_t ls = strlen(arg) / 2, lp = hp ? strlen(hp) / 2 : 0;
+        const bool ok = ls >= 1 && ls <= 32 && lp <= 63 && desk::fromHex(arg, (uint8_t *)ssid, ls) &&
+                        (lp == 0 || desk::fromHex(hp, (uint8_t *)pass, lp));
+        if (hp) memset(hp, 0, strlen(hp));
+        if (!ok) {
+            Serial.println("[NET] :wifi rejected (expects hex ssid, hex password)");
+        } else {
+            Serial.printf("[NET] credentials for '%s' received over USB\n", ssid);
+            sys::netRequestConnect(ssid, pass);
+        }
+        memset(pass, 0, sizeof(pass));
+    } else if (strcmp(cmd, "panic") == 0) {
+        Serial.printf("[TEST] forced abort() while app '%s' is in the foreground\n", app::activeId());
+        Serial.flush();
+        abort();
+    } else if (strcmp(cmd, "hang") == 0) {
+        Serial.println("[TEST] spinning the loop task without yielding (task watchdog test)");
+        Serial.flush();
+        for (;;) {
+        }
+    } else if (strcmp(cmd, "mathbench") == 0) {
+        Serial.printf("[MATH] cpu_mhz=%u\n", (unsigned)getCpuFrequencyMhz());
+        const float inputs[] = {0.1f, 10.0f, 100.0f, 1000.0f, 10000.0f};
+        for (float base : inputs) {
+            volatile float result = 0;
+            const uint32_t start = micros();
+            for (int i = 0; i < 256; ++i) {
+                const float x = base + (float)i * 0.01f;
+                result = result + sinf(x) + cosf(x);
+            }
+            Serial.printf("[MATH] base=%.1f sincos256_us=%u result=%.3f\n", (double)base,
+                          (unsigned)(micros() - start), (double)result);
+            result = 0;
+            const uint32_t fast_start = micros();
+            for (int i = 0; i < 256; ++i) {
+                const float x = base + (float)i * 0.01f;
+                result = result + desk_sinf(x) + desk_cosf(x);
+            }
+            Serial.printf("[MATH] fast_base=%.1f sincos256_us=%u result=%.3f\n", (double)base,
+                          (unsigned)(micros() - fast_start), (double)result);
+        }
+        Serial.println("[MATH] END");
+    } else if (strcmp(cmd, "net") == 0) {
+        const sys::NetStatus n = sys::netStatus();
+        Serial.printf("[NET] state %s ip %s ssid '%s' ap %s err '%s'\n", sys::netStateName(n.state), n.ip, n.ssid,
+                      n.ap_on ? n.ap_ssid : "off", n.last_error);
+    } else if (strcmp(cmd, "fs") == 0) {
+        Serial.printf("[FS] total=%llu used=%llu free=%llu\n", (unsigned long long)sys::fsTotal(),
+                      (unsigned long long)sys::fsUsed(), (unsigned long long)sys::fsFree());
+    } else {
+        Serial.printf("[help] unknown command ':%s'\n", cmd);
+    }
+}
+
+void console() {
+    while (Serial.available()) {
+        const int c = Serial.read();
+        if (s_in_line) {
+            if (c == '\n' || c == '\r') {
+                s_line[s_line_len] = 0;
+                s_in_line = false;
+                lineCommand(s_line);
+            } else if (s_line_len < sizeof(s_line) - 1) {
+                s_line[s_line_len++] = (char)c;
+            }
+            continue;
+        }
+        switch (c) {
+            case ':': s_in_line = true, s_line_len = 0; break;
+            case 'a': ui::injectKey('a', 'c'); break;
+            case 'b': ui::injectKey('b', 'c'); break;
+            case 'A': ui::injectKey('a', 'l'); break;
+            case 'B': ui::injectKey('b', 'l'); break;
+            case 'd': ui::injectKey('a', 'd'); break;
+            case 'u': ui::injectKey('a', 'u'); break;
+            case 'D': ui::injectKey('b', 'd'); break;
+            case 'U': ui::injectKey('b', 'u'); break;
+            case 's':  // the host asked for it and is reading: block instead of dropping
+                Serial.setTxTimeoutMs(250);
+                hal::screenshot(Serial);
+                Serial.flush();
+                Serial.setTxTimeoutMs(0);
+                break;
+            case 'm': printMem("now"); break;
+            case 'l': listApps(); break;
+            case 'p': app::perfLog(millis(), true); break;
+            case 'h': case '?': help(); break;
+            default: break;
+        }
+    }
+}
+
+void handleBus() {
+    sys::Message m;
+    while (sys::busPop(&m)) {
+        switch (m.cmd) {
+            case sys::Cmd::AppsChanged:
+                // Repository reads can wait on the filesystem lock held by an
+                // installer. Refresh the launcher cache when no app is drawing.
+                s_reload_apps = true;
+                ui::dirty();
+                break;
+            case sys::Cmd::Launch:
+                ui::home();
+                ui::wake();
+                ui::launchApp(m.arg);
+                break;
+            case sys::Cmd::Key: ui::injectKey(m.arg[0], m.arg[1] == 'L' ? 'l' : m.arg[1]); break;
+            case sys::Cmd::Toast: ui::toast(m.arg); break;
+            case sys::Cmd::ShowPairCode: ui::showPairCode(); break;
+            case sys::Cmd::NetChanged: ui::dirty(); break;
+            case sys::Cmd::SettingsChanged: ui::applySettings(); break;
+            case sys::Cmd::Reboot:
+                Serial.println("[SYS] restart requested from the phone");
+                app::stop("restart");
+                delay(200);
+                ESP.restart();
+                break;
+            default: break;
+        }
+    }
+    char id[41];
+    if (sys::busPendingStop(id)) {
+        if (app::active() && strcmp(app::activeId(), id) == 0) {
+            app::stop("app is being updated or removed");
+            ui::home();
+            ui::toast("App updated");
+        }
+        sys::busStopDone();
+    }
+    if (s_reload_apps && !app::active()) {
+        ui::appsReload();
+        s_reload_apps = false;
+    }
+}
+
+void publishStatus(uint32_t now) {
+    sys::DeviceStatus s = {};
+    s.uptime_s = now / 1000;
+    s.free_heap = heap_caps_get_free_size(MALLOC_CAP_DEFAULT);
+    s.max_alloc = heap_caps_get_largest_free_block(MALLOC_CAP_DEFAULT);
+    s.min_free = heap_caps_get_minimum_free_size(MALLOC_CAP_DEFAULT);
+    if (app::active() || app::runtime().state() == rt::State::Failed) {
+        rt::Runtime &r = app::runtime();
+        snprintf(s.app_id, sizeof(s.app_id), "%s", app::activeId());
+        const rt::State st = r.state();
+        snprintf(s.app_state, sizeof(s.app_state), "%s",
+                 st == rt::State::Running ? "running" : st == rt::State::Paused ? "paused" : st == rt::State::Failed ? "failed" : "idle");
+        const app::Perf &p = app::perf();
+        s.app_fps10 = p.fps10;
+        s.app_update_us = p.upd_avg;
+        s.app_draw_us = p.drw_avg;
+        s.app_flush_us = p.fl_avg;
+        s.app_mem = r.stats().mem_used;
+        s.app_mem_limit = r.stats().mem_limit;
+    }
+    ui::Screen *top = ui::top();
+    snprintf(s.screen, sizeof(s.screen), "%s", top ? top->name() : "");
+    s.brightness = hal::backlightPercent();
+    s.dimmed = ui::dimmed();
+    sys::statusPut(s);
+}
+
+void safeModeHold() {
+    // Holding PLUS (not BOOT: it is a strapping pin) for 3 s at power-up.
+    if (!hal::buttonsHeldAtBoot(hal::KEY_A)) return;
+    Arduino_GFX *g = hal::gfx();
+    const uint32_t t0 = millis();
+    while (hal::buttonRawHeld(hal::KEY_A) && millis() - t0 < 3000) {
+        g->fillScreen(ui::col::BG);
+        ui::textCenter(g, "SAFE MODE?", 40, ui::col::ACCENT, 2);
+        ui::textCenter(g, "keep holding PLUS", 66, ui::col::MUTED);
+        g->fillRect(14, 84, (int)(100 * (millis() - t0) / 3000), 6, ui::col::ACCENT);
+        hal::flush();
+        delay(50);
+    }
+}
+}  // namespace
+
+void setup() {
+    // Input remains priority 3. The foreground completes frames at priority 2;
+    // loop() reserves 2-5 ms for HTTP/background work every iteration.
+    vTaskPrioritySet(nullptr, 2);
+    // Logging must never stall the device when no host reads the USB port:
+    // a 4 KB buffer absorbs bursts, and a zero timeout drops what does not fit.
+    Serial.setTxBufferSize(4096);
+    Serial.begin(115200);
+    Serial.setTxTimeoutMs(0);
+    const uint32_t t0 = millis();
+    hal::displayBegin();
+    Arduino_GFX *g = hal::gfx();
+    g->fillScreen(ui::col::BG);
+    ui::textCenter(g, "C6 DESK", 50, ui::col::ACCENT, 2);
+    ui::textCenter(g, sys::kFirmwareVersion, 72, ui::col::MUTED);
+    hal::flush();
+
+    hal::buttonsBegin();
+    sys::settingsBegin();
+    safeModeHold();
+    const bool force_safe = hal::buttonsHeldAtBoot(hal::KEY_A) && hal::buttonRawHeld(hal::KEY_A);
+    sys::bootGuardBegin(force_safe);
+    const sys::BootInfo &bi = sys::bootInfo();
+    Serial.printf("\n[BOOT] C6 Desk %s, reset: %s%s%s, streak %u%s\n", sys::kFirmwareVersion, bi.reason_name,
+                  bi.crashed_app[0] ? ", foreground app was " : "", bi.crashed_app, bi.abnormal_streak,
+                  bi.safe_mode ? ", SAFE MODE" : "");
+    const esp_partition_t *run = esp_ota_get_running_partition();
+    Serial.printf("[BOOT] running from %s @0x%06x\n", run ? run->label : "?", run ? (unsigned)run->address : 0);
+    printMem("boot");
+
+    char log[160];
+    if (!sys::fsBegin(log, sizeof(log))) Serial.printf("[BOOT] %s\n", log);
+    else if (log[0]) Serial.printf("[STORE] recovery: %s\n", log);
+    Serial.printf("[FS] total=%llu used=%llu\n", (unsigned long long)sys::fsTotal(), (unsigned long long)sys::fsUsed());
+
+    sys::busBegin();
+    sys::appsvcBegin(xTaskGetCurrentTaskHandle());
+    sys::authBegin();
+    sys::clockBegin();
+    hal::ledsBegin();
+    ui::begin();
+    if (!bi.safe_mode) sys::installBuiltinsOnFirstBoot();
+    ui::appsReload();
+
+    sys::netBegin(bi.safe_mode);
+    if (!bi.safe_mode) sys::webBegin();
+
+    ui::push(ui::makeLauncher());
+    if (bi.safe_mode) {
+        ui::push(ui::makeNotice("SAFE MODE", "Wi-Fi and the phone page are off. Apps are not started automatically. "
+                                             "Restart to leave safe mode."));
+    } else if (sys::netStatus().state == sys::NetState::ApOnly) {
+        ui::push(ui::makeWifiInfo());  // first run: show how to connect a phone
+    }
+    if (!bi.safe_mode && bi.crashed_app[0]) {
+        char body[200];
+        snprintf(body, sizeof(body), "The device restarted (%s) while '%s' was open. It was not reopened.",
+                 bi.reason_name, bi.crashed_app);
+        ui::push(ui::makeNotice("RECOVERED", body));
+    }
+    printMem("ready");
+    Serial.printf("[BOOT] ready in %lu ms\n", (unsigned long)(millis() - t0));
+    help();
+}
+
+void loop() {
+    const uint32_t now = millis();
+    console();
+    handleBus();
+    sys::netLoop(now);
+    ui::loop(now);
+    hal::ledsShow();
+    app::perfLog(now);
+    static const ui::Screen *s_last_top = nullptr;
+    if (now - s_last_status >= 1000 || ui::top() != s_last_top) {  // immediately on screen changes
+        s_last_status = now;
+        s_last_top = ui::top();
+        publishStatus(now);
+    }
+    if (now - s_last_mem >= 60000) {
+        s_last_mem = now;
+        printMem("periodic");
+    }
+    if (!s_healthy && now > 30000) {
+        s_healthy = true;
+        sys::bootGuardHealthy();
+    }
+    const uint32_t background_ms = sys::installBusy() ? 2 : 5;
+    const TickType_t ticks = pdMS_TO_TICKS(background_ms);
+    vTaskDelay(ticks ? ticks : 1);
+}

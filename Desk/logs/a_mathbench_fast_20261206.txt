@@ -1,0 +1,12 @@
+[MATH] cpu_mhz=160
+[MATH] base=0.1 sincos256_us=5107 result=225.219
+[MATH] fast_base=0.1 sincos256_us=5099 result=225.219
+[MATH] base=10.0 sincos256_us=6641 result=-131.327
+[MATH] fast_base=10.0 sincos256_us=6677 result=-131.327
+[MATH] base=100.0 sincos256_us=7026 result=270.737
+[MATH] fast_base=100.0 sincos256_us=7085 result=270.737
+[MATH] base=1000.0 sincos256_us=68204 result=29.116
+[MATH] fast_base=1000.0 sincos256_us=5057 result=29.116
+[MATH] base=10000.0 sincos256_us=74182 result=-188.749
+[MATH] fast_base=10000.0 sincos256_us=5065 result=-188.749
+[MATH] END

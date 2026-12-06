@@ -1,0 +1,4 @@
+parse:20     install=True base_free=29328 after_free=26828 reset=usb uptime=14 ok=True last=probe.parse20: probe ok 1
+parse:300    install=True base_free=29328 after_free=25792 reset=usb uptime=14 ok=False last=probe.parse300: FAILED (syntax): C stack overflow
+pcall:200    install=True base_free=29376 after_free=14128 reset=usb uptime=14 ok=False last=	main.lua:
+gsub:200     install=True base_free=29328 after_free=8848 reset=usb uptime=14 ok=False last=probe.gsub200: FAILED (runtime): error in error handling

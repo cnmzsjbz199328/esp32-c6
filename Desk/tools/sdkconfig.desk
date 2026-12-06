@@ -1,0 +1,8 @@
+# Experimental SDK configuration for the phase-A concurrency gate.
+# Tested hardware must be C6 revision >= 0.2 and the flash driver must report
+# suspend support. Never bypass either hardware capability check.
+CONFIG_SPI_FLASH_AUTO_SUSPEND=y
+# CONFIG_SPI_FLASH_FORCE_ENABLE_XMC_C_SUSPEND is not set
+# CONFIG_SPI_FLASH_FORCE_ENABLE_C6_H2_SUSPEND is not set
+# CONFIG_SPI_FLASH_DISABLE_SCHEDULER_IN_SUSPEND is not set
+CONFIG_SPI_FLASH_SUSPEND_TSUS_VAL_US=50
