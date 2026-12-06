@@ -12,6 +12,8 @@ Opens the port without resetting the chip (DTR=1, RTS=0 first; see
 serial_capture.py) and always gives up after --timeout seconds.
 """
 import argparse
+import os
+import signal
 import struct
 import sys
 import time
@@ -61,6 +63,10 @@ def main():
     ap.add_argument("--timeout", type=float, default=10.0)
     a = ap.parse_args()
 
+    # Hard bound on the whole run, including a close() that waits on unsent
+    # output (see serial_capture.py hard_deadline).
+    signal.signal(signal.SIGALRM, lambda *_: (sys.stderr.write("[serial_screenshot] hard deadline hit\n"), os._exit(3)))
+    signal.alarm(int(a.timeout + len(a.keys) * 0.35 + a.settle) + 5)
     s = open_port(a.port)
     deadline = time.time() + a.timeout
     try:
@@ -83,6 +89,10 @@ def main():
             sys.exit(f"short frame: {len(data)}/{n} bytes")
         data = data[:n]
     finally:
+        try:
+            s.reset_output_buffer()  # nothing left for close() to drain
+        except Exception:
+            pass
         s.close()
 
     rows = []

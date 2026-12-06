@@ -15,10 +15,34 @@ and records it in the log as a "[host] sent ..." line; --until stops early
 once the given byte string has been seen.
 """
 import argparse
+import os
+import signal
 import sys
 import time
 
 import serial
+
+
+def hard_deadline(seconds):
+    """Last-resort bound on the whole run. On macOS, closing a tty with unsent
+    output can block until the device reads it; a 2 s capture once hung for
+    ~640 s that way (P2 re-review). If anything blocks past the deadline, exit."""
+    def bail(signum, frame):
+        sys.stderr.write(f"\n[serial_capture] hard deadline ({seconds} s) hit, exiting\n")
+        os._exit(3)
+    signal.signal(signal.SIGALRM, bail)
+    signal.alarm(int(seconds) + 1)
+
+
+def close_quietly(s):
+    try:
+        s.reset_output_buffer()  # drop unsent bytes so close() has nothing to drain
+    except Exception:
+        pass
+    try:
+        s.close()
+    except Exception:
+        pass
 
 
 def open_port(port, until):
@@ -55,6 +79,7 @@ def main():
     ap.add_argument("--until", default=None, help="stop early once this text has been received")
     ap.add_argument("--quiet", action="store_true", help="do not echo received data to stdout")
     a = ap.parse_args()
+    hard_deadline(a.seconds + 10)
 
     t0 = time.time()
     deadline = t0 + a.seconds
@@ -89,10 +114,7 @@ def main():
                 b = s.read(8192)
             except (serial.SerialException, OSError):
                 drops += 1
-                try:
-                    s.close()
-                except Exception:
-                    pass
+                close_quietly(s)
                 s = open_port(a.port, deadline)
                 if s is None:
                     break
@@ -109,7 +131,7 @@ def main():
                     if until in seen:
                         break
     if s:
-        s.close()
+        close_quietly(s)
     sys.stderr.write(
         f"\n[serial_capture] {total} bytes in {time.time() - t0:.1f}s, "
         f"{'no reset' if a.no_reset else 'RTS reset'}, {drops} port drop(s) -> {a.log}\n"

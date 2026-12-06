@@ -19,7 +19,7 @@ struct CardState {
     uint8_t lcd_pattern;
     uint8_t light_level;
     bool keys_test;             // Keys card: keys only displayed, no navigation
-    uint32_t keys_last_ms;      // last activity, for the 5 s auto exit
+    uint32_t keys_last_ms;      // last activity: auto exit after 10 s (no press yet) / 5 s (D8)
     uint16_t boot_presses, plus_presses;
     uint32_t last_press_ms;     // duration of the most recent press in test mode
     bool boot_down, plus_down;  // live levels while in test mode
