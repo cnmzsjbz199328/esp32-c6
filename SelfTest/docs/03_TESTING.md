@@ -76,5 +76,13 @@ bash SelfTest/tools/capture_ui_screens.sh <PORT>
 - 不碰板子 60 秒：日志 `[UI] idle after 60000 ms: backlight ... -> 25%`，屏幕变暗。
 - 变暗后第一次按键：日志 `[UI] wake` 和 `[key] ... (wake only)`，页面不变；第二次按键才生效。串口命令 `d` 可以立即调暗，方便复测。
 
-**稳定性（E3，未做）**
-- 连续运行 1 小时以上、反复重跑测试 30 次以上，`[MEM]` 不持续下降，没有看门狗复位。
+**稳定性（E3，自动化）**
+- 连续运行 1 小时以上、反复重跑测试 30 次以上，`[MEM]` 不持续下降，没有看门狗复位。不需要人：
+
+```sh
+python SelfTest/tools/stability_run.py <PORT> SelfTest/logs/e3_stability_$(date +%Y%m%d_%H%M%S).log --minutes 60 --min-reruns 30
+```
+
+2026-12-06 实际跑了缩短版：约 20 分钟、32 次重跑，结果见 02 号文档 §11.7。
+
+每轮依次做：SD 重试、Wi-Fi 重扫、LED chase、背光 50 %、回 Overview、完整重跑、120 步冒烟。全程检查有没有复位或崩溃的特征（`ESP-ROM`、`rst:0x`、`Guru Meditation`、`abort()`、`panic`、`Backtrace`），并记录每轮 `[MEM] now`。最后一行 `END ... -> PASS/FAIL`，退出码 0 表示通过。脚本不会主动复位芯片，并且有硬性超时。
