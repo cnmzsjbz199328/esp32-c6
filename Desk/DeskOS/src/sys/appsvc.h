@@ -60,5 +60,9 @@ const BuiltinPkg *builtinAt(int i);
 const BuiltinPkg *builtinFind(const char *id);
 // First boot: install built-ins that were never installed (and not uninstalled by the user).
 void installBuiltinsOnFirstBoot();
+// True when the user uninstalled built-in i (it stays uninstalled across reboots).
+bool builtinRemoved(int i);
+// Reinstalls a built-in from the firmware copy and clears its "removed" mark.
+bool restoreBuiltin(const char *id, InstallResult *res);
 
 }  // namespace sys

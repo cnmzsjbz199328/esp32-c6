@@ -62,6 +62,19 @@ class MapkTest(unittest.TestCase):
         good = pkg({}, [("main.lua", b"x")])
         cases["checksum"] = good[:-1] + bytes([good[-1] ^ 1])
         cases["truncated"] = good[:-10]
+        # Phase F additions (F1): every manifest/file rule the device enforces.
+        cases["bad id"] = pkg({"id": "Bad Id"}, [("main.lua", b"x")])
+        cases["bad version"] = pkg({"version": "1.0"}, [("main.lua", b"x")])
+        cases["mem_kb range"] = pkg({"mem_kb": 4096}, [("main.lua", b"x")])
+        cases["desc non-ascii"] = pkg({"desc": "café"}, [("main.lua", b"x")])
+        cases["duplicate path"] = pkg({}, [("main.lua", b"x"), ("main.lua", b"x")])
+        cases["too many files"] = pkg({}, [("main.lua", b"x")] + [("f%02d.txt" % i, b"y") for i in range(16)])
+        man = dict(base, files=[{"path": "main.lua", "size": 1, "sha256": hashlib.sha256(b"z").hexdigest()}])
+        cases["file checksum"] = mapk.assemble(man, [b"x"])
+        cases["trailing data"] = good + b"\0"
+        cases["bad magic"] = b"MAPX" + good[4:]
+        cases["oversized manifest"] = pkg({"desc": "x" * 80, "author": "y" * 32,
+                                          "pad": "z" * (mapk.MANIFEST_MAX + 16)}, [("main.lua", b"x")])
         for label, data in cases.items():
             with self.assertRaises(mapk.PkgError, msg=label):
                 mapk.parse(data)

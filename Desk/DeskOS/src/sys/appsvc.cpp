@@ -175,6 +175,23 @@ const BuiltinPkg *builtinFind(const char *id) {
     return nullptr;
 }
 
+bool builtinRemoved(int i) {
+    return i >= 0 && i < builtinCount() && (nvsGetU32("bi_removed", 0) & (1u << i)) != 0;
+}
+
+bool restoreBuiltin(const char *id, InstallResult *res) {
+    for (int i = 0; i < builtinCount(); ++i) {
+        if (strcmp(kBuiltinPkgs[i].id, id) != 0) continue;
+        if (!installBuffer(kBuiltinPkgs[i].data, kBuiltinPkgs[i].len, "builtin", res)) return false;
+        const uint32_t mask = nvsGetU32("bi_removed", 0);
+        if (mask & (1u << i)) nvsPutU32("bi_removed", mask & ~(1u << i));
+        Serial.printf("[STORE] restored built-in %s\n", id);
+        return true;
+    }
+    if (res) snprintf(res->msg, sizeof(res->msg), "%s is not a built-in app", id);
+    return false;
+}
+
 void installBuiltinsOnFirstBoot() {
     const uint32_t removed = nvsGetU32("bi_removed", 0);
     for (int i = 0; i < builtinCount(); ++i) {

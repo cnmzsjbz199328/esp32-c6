@@ -21,6 +21,14 @@ if [ -n "$SDK" ]; then
     fi
     echo "custom SDK: $SDK"
 fi
+# arduino-cli keeps copies/objects of sketch sources that were deleted; drop them
+# so a removed .cpp cannot still be linked (seen 2026-12-06 with placeholders.cpp).
+if [ -n "$SDK" ] && [ -d "$CACHE/sketch/src" ]; then
+    find "$CACHE/sketch/src" -type f \( -name '*.cpp' -o -name '*.c' -o -name '*.h' \) | while read -r f; do
+        rel=${f#"$CACHE/sketch/"}
+        [ -e "Desk/DeskOS/$rel" ] || { echo "pruning stale build copy: $rel"; rm -f "$f" "$f".*; }
+    done
+fi
 python3 Desk/tools/gen_web.py
 [ -f Desk/tools/gen_builtin.py ] && python3 Desk/tools/gen_builtin.py
 mkdir -p "$OUT"

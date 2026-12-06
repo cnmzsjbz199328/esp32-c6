@@ -207,7 +207,15 @@ Lua 5.4（`LUA_32BITS`）保留为运行时，API v1 冻结为 `02_APP_API.md`�
 - 原生参考（E1）：见 00 §7 E1。
 - 设备：23:09 烧录前发现板子从 USB 消失且 Wi-Fi 无响应（ping 100% 丢包），E 固件未烧录；`test/e_games_test.py` 已写好未运行。可能是拔线/断电或主机休眠时 USB 口断电，需用户重插（必要时按住 BOOT 插入）。
 
-### 阶段 E 设备结果（2026-12-07 08:06–08:12，板子重新插上后）
+## 阶段 F 进行中（2026-12-06 23:15 起）
+
+- 设备商店 `ui/store_screen.cpp` 取代占位页（删除 `ui/placeholders.cpp`）；`appsvc` 新增 `builtinRemoved()`/`restoreBuiltin()`；`web.cpp` 新增 `/api/apps/install_builtin`（手机页早已调用该路径，之前会得到 404）。商店在调用卸载/恢复前先查 `installBusy()`，避免 loop 在安装互斥锁上阻塞 2 s。
+- 构建 `logs/f_build_20261206.txt` app 1696352 B、Chip 13（含 E 两款内置游戏）。首次链接失败：arduino-cli 构建缓存保留了已删除的 `placeholders.cpp` 副本，导致 `makeStore` 重复定义；`tools/build.sh` 现在会清理缓存里源码已不存在的副本。
+- F1：`logs/f_tools_test_20261206.txt`，见 00 §7 F1。
+- （当时）板子离线，F3/F4/F5 真机项未运行；`test/f_store_test.py` 就绪（以 dino 为对象：1.0.2 更新、降级拒绝、损坏更新保留旧版、卸载保留数据后经 API 恢复内置、删除数据、设备商店列表/恢复/详情/确认页截屏）。
+- 2026-12-07 08:10–08:12 板子恢复后在 G 候选镜像上运行 `test/f_store_test.py`：run1 18/19，唯一失败是脚本预期降级返回 400、设备返回 409 + `downgrade`（错误类别正确，状态码是设计选择）；修正预期后 run2 19/19（`logs/f_store_result_20261207.txt`）。商店截屏 4 张见 00 §7 F3。详情/确认页截到的是 A 阶段遗留的测试应用 test.bench：恢复后列表按 id 重排，光标索引落在 Bench 上；脚本发出的 A 长按在设备上没有生效（0.3 s 后就发单击，松开早于 600 ms 阈值），所以"上一行"未在设备上验证。
+
+### 阶段 E 设备结果（2026-12-07 08:06–08:09，板子重新插上后）
 
 - 23:09–次日约 08:00 板子离线（USB 与 Wi-Fi 均无），原因未知（未见复位日志；可能是拔线或主机休眠断电）。
 - 烧录 G 候选镜像（含 E/F/G，E 代码自审查后未变；app sha256 记录在 `logs/g_app_hash_20261207.txt`，`flash.sh` 只烧现有构建，不重新编译）：`logs/g_flash_result_20261207.txt`、启动 `g_boot_20261207_080619.log`（两款内置游戏首启安装，1272 ms ready）。

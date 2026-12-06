@@ -416,6 +416,18 @@ esp_err_t hUninstall(httpd_req_t *req) {
     return sendJson(req, "200 OK", "{\"ok\":true}");
 }
 
+esp_err_t hInstallBuiltin(httpd_req_t *req) {
+    REQUIRE_AUTH(req);
+    char id[48];
+    if (!queryParam(req, "id", id, sizeof(id)) || !desk::validAppId(id) || !builtinFind(id))
+        return sendErr(req, "400 Bad Request", "bad_id", "not a built-in app");
+    InstallResult r;
+    if (!restoreBuiltin(id, &r)) return sendErr(req, "409 Conflict", "install_failed", r.msg[0] ? r.msg : "install failed");
+    char out[160];
+    snprintf(out, sizeof(out), "{\"ok\":true,\"message\":\"Reinstalled %s %s\"}", r.id, r.version);
+    return sendJson(req, "200 OK", out);
+}
+
 esp_err_t hLaunch(httpd_req_t *req) {
     REQUIRE_AUTH(req);
     char id[48];
@@ -682,6 +694,7 @@ const Route kRoutes[] = {
     {"/api/apps", HTTP_GET, hApps},
     {"/api/apps/install", HTTP_POST, hInstall},
     {"/api/apps/uninstall", HTTP_POST, hUninstall},
+    {"/api/apps/install_builtin", HTTP_POST, hInstallBuiltin},
     {"/api/apps/launch", HTTP_POST, hLaunch},
     {"/api/apps/errors", HTTP_GET, hErrors},
     {"/api/log", HTTP_GET, hLog},
