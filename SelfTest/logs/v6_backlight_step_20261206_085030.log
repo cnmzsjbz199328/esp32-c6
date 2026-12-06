@@ -1,0 +1,30 @@
+[V6] backlight 100%  duty=1023/1023  @5000 Hz
+[READY]
+[btn] PLUS
+[V6] backlight  50%  duty= 511/1023  @5000 Hz
+[btn] PLUS
+[V6] backlight  25%  duty= 255/1023  @5000 Hz
+[btn] PLUS
+[V6] backlight   0%  duty=   0/1023  @5000 Hz
+[btn] PLUS
+[V6] backlight 100%  duty=1023/1023  @5000 Hz
+[btn] PLUS
+[V6] backlight  50%  duty= 511/1023  @5000 Hz
+[btn] PLUS
+[V6] backlight  25%  duty= 255/1023  @5000 Hz
+[btn] PLUS
+[V6] backlight   0%  duty=   0/1023  @5000 Hz
+[btn] PLUS
+[V6] backlight 100%  duty=1023/1023  @5000 Hz
+[btn] PLUS
+[V6] backlight  50%  duty= 511/1023  @5000 Hz
+[btn] PLUS
+[V6] backlight  25%  duty= 255/1023  @5000 Hz
+[btn] PLUS
+[V6] backlight   0%  duty=   0/1023  @5000 Hz
+[btn] PLUS
+[V6] backlight 100%  duty=1023/1023  @5000 Hz
+[btn] PLUS
+[V6] backlight  50%  duty= 511/1023  @5000 Hz
+[btn] PLUS
+[V6] backlight  25%  duty= 255/1023  @5000 Hz

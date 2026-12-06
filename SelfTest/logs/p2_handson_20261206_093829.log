@@ -1,0 +1,150 @@
+
+[host] sent '0' at +0.0s
+[UI] card LCD
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LCD pattern 2/3
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LCD pattern 3/3
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LCD pattern 1/3
+Btn BOOT DOWN
+Btn BOOT UP
+[key] BOOT click
+[UI] card Light
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] backlight 50%
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] backlight 25%
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] backlight 0%
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] backlight 100%
+Btn BOOT DOWN
+Btn BOOT UP
+[key] BOOT click
+[UI] card Audio
+Btn BOOT DOWN
+Btn BOOT UP
+[key] BOOT click
+[UI] card Keys
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] keys test mode on (5 s idle exits)
+[UI] keys test mode off
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] keys test mode on (5 s idle exits)
+[UI] keys test mode off
+Btn BOOT DOWN
+Btn BOOT UP
+[key] BOOT click
+[UI] card SD
+Btn BOOT DOWN
+Btn BOOT UP
+[key] BOOT click
+[UI] card Wi-Fi
+Btn BOOT DOWN
+Btn BOOT UP
+[key] BOOT click
+[UI] card Batt
+Btn BOOT DOWN
+Btn BOOT UP
+[key] BOOT click
+[UI] card LED
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode chase
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode red
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode green
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode blue
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode status
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode chase
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode red
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode green
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode blue
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode status
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode chase
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode red
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode green
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode blue
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode status
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode chase
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode red
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode green
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode blue
+Btn PLUS DOWN
+Btn PLUS UP
+[key] PLUS click
+[UI] LED mode status
+[UI] idle after 60000 ms: backlight 100% -> 25%

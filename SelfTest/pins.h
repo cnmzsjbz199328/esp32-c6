@@ -20,6 +20,10 @@
 
 #pragma once
 
+// The core variant's pins_arduino.h must come first so the overrides below
+// (PIN_RGB_LED) win regardless of the including file's include order.
+#include <Arduino.h>
+
 // ============================================================================
 // LCD -- ST7735, 128x128, 4-wire SPI on the SHARED SPI2 bus (see "Shared
 // SPI2 bus" below the SD section; the SD card is the other device on it)
@@ -124,8 +128,23 @@ static_assert(PIN_SD_SCLK == PIN_LCD_SCLK && PIN_SD_MOSI == PIN_LCD_MOSI,
 // ============================================================================
 // WS2812B RGB LED strip
 // ============================================================================
+// The generic esp32c6 Arduino variant (core 3.3.11 pins_arduino.h) defines
+// PIN_RGB_LED 8 for the Espressif DevKit's LED, and LED_BUILTIN / RGB_BUILTIN
+// from it. On THIS board GPIO8 is I2C SDA: never use LED_BUILTIN, RGB_BUILTIN
+// or rgbLedWrite() here. Undefine first so 14 wins without a redefinition
+// warning, whatever the include order.
+#ifdef PIN_RGB_LED
+#undef PIN_RGB_LED
+#endif
 #define PIN_RGB_LED    14  // [REF]
 #define RGB_LED_COUNT  8   // [REF] Example/ESP-IDF/.../bsp_led.h WS2812_LED_COUNT
+// [OK] bench 2026-12-06: the ring's colour order is RGB, not the WS2812B
+// default GRB (with GRB, red showed green and green showed magenta-red).
+// Matches Example/Arduino/examples/03_ws2812b_example (COLOR_ORDER RGB) and
+// the official BSP's led_strip_set_pixel(strip, i, g, r, b) swap.
+#define RGB_LED_ORDER  RGB
+// [OK] bench 2026-12-06 (V5): with the screen upright, LED 0 sits at
+// 9 o'clock and the index grows clockwise, 45 deg apart.
 
 // ============================================================================
 // Buttons (BOOT + PLUS), both active LOW, need INPUT_PULLUP

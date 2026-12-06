@@ -1,0 +1,15 @@
+[V4] border shown: top=RED right=GREEN bottom=BLUE left=YELLOW, white frame at inset 3
+[V5] step mode done
+[READY]
+[V6] backlight steps 100/50/25/0 %, 3 s each, two rounds
+[V6] backlight 100%  duty=1023/1023  @5000 Hz
+[V6] backlight  50%  duty= 511/1023  @5000 Hz
+[V6] backlight  25%  duty= 255/1023  @5000 Hz
+[V6] backlight   0%  duty=   0/1023  @5000 Hz
+[V6] backlight 100%  duty=1023/1023  @5000 Hz
+[V6] backlight  50%  duty= 511/1023  @5000 Hz
+[V6] backlight  25%  duty= 255/1023  @5000 Hz
+[V6] backlight   0%  duty=   0/1023  @5000 Hz
+[V6] backlight 100%  duty=1023/1023  @5000 Hz
+[V6] done, back at 100%
+[READY]

@@ -16,14 +16,14 @@ ESP32-C6-LCD-0.85 是一款基于 ESP32-C6 的小型开发板，配备 0.85 英�
 ```text
 .
 ├── Example/         # Arduino 和 ESP-IDF 示例程序
-├── Firmware/        # 预编译的出厂及外设测试固件（.bin）
+├── firmware/        # 出厂固件和预编译示例
 ├── hardware/        # 硬件原理图（PDF）
 └── assets/          # README 文档使用的图片
 ```
 
 ## 快速开始
 
-[`Firmware/`](Firmware) 目录提供预编译固件，包括出厂测试、按键、WS2812B、SD 卡及 LVGL 示例；[`Example/`](Example) 目录提供对应的 Arduino 和 ESP-IDF 源码。
+出厂固件及烧录说明见 [`firmware/`](firmware/)。Arduino 和 ESP-IDF 示例源码位于 [`Example/`](Example)。
 
 开发环境配置、固件烧录步骤、引脚定义及详细配置请参考[产品文档](https://docs.waveshare.net/ESP32-C6-LCD-0.85)。
 

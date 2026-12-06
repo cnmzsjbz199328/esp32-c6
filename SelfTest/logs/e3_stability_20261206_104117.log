@@ -1,0 +1,2903 @@
+[stability +    0.0s] start, 60.0 min
+
+[host] sent 'o' at +0.0s
+[UI] wake: backlight 100%
+
+[host] sent '4e' at +1.0s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +5.0s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     4 networks, best -53 dBm
+
+[host] sent '7e' at +10.1s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +12.1s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +13.1s
+[UI] overview
+
+[host] sent 'r' at +13.7s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     4 networks, best -54 dBm
+[INFO] Bat      raw ADC=1415 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +18.6s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19897 ms
+[UIBENCH] anim   frames=537 avg_us=11407 max_us=11808
+[UIBENCH] static frames=120 avg_us=11086 max_us=11393
+[MEM] now                free=299936 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +38.5s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +42.6s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     4 networks, best -53 dBm
+
+[host] sent '7e' at +47.6s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +49.6s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +50.6s
+[UI] overview
+
+[host] sent 'r' at +51.2s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     4 networks, best -57 dBm
+[INFO] Bat      raw ADC=1414 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +56.1s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19896 ms
+[UIBENCH] anim   frames=537 avg_us=11407 max_us=11721
+[UIBENCH] static frames=120 avg_us=11087 max_us=11545
+[MEM] now                free=299936 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +76.0s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +80.0s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     4 networks, best -55 dBm
+
+[host] sent '7e' at +85.1s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +87.1s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +88.1s
+[UI] overview
+
+[host] sent 'r' at +88.7s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     3 networks, best -56 dBm
+[INFO] Bat      raw ADC=1416 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +93.6s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19896 ms
+[UIBENCH] anim   frames=537 avg_us=11408 max_us=11815
+[UIBENCH] static frames=120 avg_us=11087 max_us=11454
+[MEM] now                free=299936 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +113.6s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +117.6s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     4 networks, best -59 dBm
+
+[host] sent '7e' at +122.6s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +124.7s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +125.7s
+[UI] overview
+
+[host] sent 'r' at +126.2s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     4 networks, best -55 dBm
+[INFO] Bat      raw ADC=1414 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +131.2s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19900 ms
+[UIBENCH] anim   frames=537 avg_us=11407 max_us=11827
+[UIBENCH] static frames=120 avg_us=11090 max_us=11524
+[MEM] now                free=299944 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +151.1s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +155.2s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     4 networks, best -56 dBm
+
+[host] sent '7e' at +160.2s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +162.2s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +163.2s
+[UI] overview
+
+[host] sent 'r' at +163.8s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     3 networks, best -57 dBm
+[INFO] Bat      raw ADC=1414 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +168.7s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19902 ms
+[UIBENCH] anim   frames=537 avg_us=11407 max_us=11769
+[UIBENCH] static frames=120 avg_us=11097 max_us=11587
+[MEM] now                free=299944 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +188.7s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +192.7s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     4 networks, best -59 dBm
+
+[host] sent '7e' at +197.7s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +199.7s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +200.8s
+[UI] overview
+
+[host] sent 'r' at +201.3s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     4 networks, best -59 dBm
+[INFO] Bat      raw ADC=1415 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +206.3s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19898 ms
+[UIBENCH] anim   frames=537 avg_us=11407 max_us=11840
+[UIBENCH] static frames=120 avg_us=11091 max_us=11480
+[MEM] now                free=299936 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +226.2s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +230.2s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     3 networks, best -56 dBm
+
+[host] sent '7e' at +235.2s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +237.3s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +238.3s
+[UI] overview
+
+[host] sent 'r' at +238.8s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     4 networks, best -57 dBm
+[INFO] Bat      raw ADC=1414 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +243.7s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19901 ms
+[UIBENCH] anim   frames=537 avg_us=11407 max_us=11818
+[UIBENCH] static frames=120 avg_us=11095 max_us=11521
+[MEM] now                free=299936 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +263.7s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +267.7s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     5 networks, best -54 dBm
+
+[host] sent '7e' at +272.7s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +274.8s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +275.8s
+[UI] overview
+
+[host] sent 'r' at +276.3s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     4 networks, best -56 dBm
+[INFO] Bat      raw ADC=1413 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +281.3s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19899 ms
+[UIBENCH] anim   frames=537 avg_us=11407 max_us=11828
+[UIBENCH] static frames=120 avg_us=11091 max_us=11405
+[MEM] now                free=299948 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +301.2s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +305.2s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     4 networks, best -59 dBm
+
+[host] sent '7e' at +310.2s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +312.3s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +313.3s
+[UI] overview
+
+[host] sent 'r' at +313.9s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     4 networks, best -58 dBm
+[INFO] Bat      raw ADC=1414 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +318.8s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19900 ms
+[UIBENCH] anim   frames=537 avg_us=11408 max_us=11805
+[UIBENCH] static frames=120 avg_us=11093 max_us=11479
+[MEM] now                free=299948 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +338.7s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +342.7s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     4 networks, best -61 dBm
+
+[host] sent '7e' at +347.7s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +349.8s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +350.8s
+[UI] overview
+
+[host] sent 'r' at +351.3s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     4 networks, best -56 dBm
+[INFO] Bat      raw ADC=1413 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +356.3s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19899 ms
+[UIBENCH] anim   frames=537 avg_us=11407 max_us=11786
+[UIBENCH] static frames=120 avg_us=11094 max_us=11584
+[MEM] now                free=299948 max_alloc=249844 min_free=234664
+[stability +  376.2s] cycle 10: reruns=10 smoke ok/bad=10/0 mem(free,max,min)=(299948, 249844, 234664)
+
+[host] sent '4e' at +376.2s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +380.2s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     3 networks, best -64 dBm
+
+[host] sent '7e' at +385.2s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +387.2s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +388.3s
+[UI] overview
+
+[host] sent 'r' at +388.8s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     4 networks, best -57 dBm
+[INFO] Bat      raw ADC=1414 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +393.8s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19901 ms
+[UIBENCH] anim   frames=537 avg_us=11406 max_us=11644
+[UIBENCH] static frames=120 avg_us=11095 max_us=11511
+[MEM] now                free=299948 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +413.7s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +417.7s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     4 networks, best -56 dBm
+
+[host] sent '7e' at +422.8s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +424.8s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +425.8s
+[UI] overview
+
+[host] sent 'r' at +426.3s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     4 networks, best -55 dBm
+[INFO] Bat      raw ADC=1414 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +431.3s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19905 ms
+[UIBENCH] anim   frames=537 avg_us=11406 max_us=11645
+[UIBENCH] static frames=120 avg_us=11094 max_us=11585
+[MEM] now                free=299944 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +451.2s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +455.3s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     4 networks, best -54 dBm
+
+[host] sent '7e' at +460.3s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +462.4s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +463.4s
+[UI] overview
+
+[host] sent 'r' at +463.9s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     4 networks, best -55 dBm
+[INFO] Bat      raw ADC=1414 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +468.9s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19899 ms
+[UIBENCH] anim   frames=537 avg_us=11407 max_us=11807
+[UIBENCH] static frames=120 avg_us=11088 max_us=11444
+[MEM] now                free=299956 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +488.8s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +492.8s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     4 networks, best -55 dBm
+
+[host] sent '7e' at +497.9s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +499.9s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +500.9s
+[UI] overview
+
+[host] sent 'r' at +501.4s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     4 networks, best -54 dBm
+[INFO] Bat      raw ADC=1415 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +506.4s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19898 ms
+[UIBENCH] anim   frames=537 avg_us=11408 max_us=11849
+[UIBENCH] static frames=120 avg_us=11089 max_us=11415
+[MEM] now                free=299932 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +526.3s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +530.3s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     3 networks, best -58 dBm
+
+[host] sent '7e' at +535.4s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +537.4s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +538.4s
+[UI] overview
+
+[host] sent 'r' at +538.9s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     4 networks, best -56 dBm
+[INFO] Bat      raw ADC=1414 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +543.9s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19899 ms
+[UIBENCH] anim   frames=537 avg_us=11407 max_us=11752
+[UIBENCH] static frames=120 avg_us=11091 max_us=11600
+[MEM] now                free=299932 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +563.9s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +567.9s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     4 networks, best -53 dBm
+
+[host] sent '7e' at +572.9s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +574.9s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +575.9s
+[UI] overview
+
+[host] sent 'r' at +576.5s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     4 networks, best -60 dBm
+[INFO] Bat      raw ADC=1414 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +581.4s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19899 ms
+[UIBENCH] anim   frames=536 avg_us=11407 max_us=11829
+[UIBENCH] static frames=120 avg_us=11089 max_us=11582
+[MEM] now                free=299932 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +601.4s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +605.4s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     4 networks, best -61 dBm
+
+[host] sent '7e' at +610.4s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +612.4s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +613.4s
+[UI] overview
+
+[host] sent 'r' at +613.9s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     5 networks, best -61 dBm
+[INFO] Bat      raw ADC=1414 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +619.1s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19897 ms
+[UIBENCH] anim   frames=537 avg_us=11406 max_us=11821
+[UIBENCH] static frames=120 avg_us=11090 max_us=11589
+[MEM] now                free=299932 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +639.0s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +643.0s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     5 networks, best -60 dBm
+
+[host] sent '7e' at +648.1s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +650.1s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +651.2s
+[UI] overview
+
+[host] sent 'r' at +651.7s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     4 networks, best -61 dBm
+[INFO] Bat      raw ADC=1414 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +656.6s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19899 ms
+[UIBENCH] anim   frames=536 avg_us=11407 max_us=11823
+[UIBENCH] static frames=120 avg_us=11090 max_us=11611
+[MEM] now                free=299932 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +676.5s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +680.6s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     6 networks, best -61 dBm
+
+[host] sent '7e' at +685.6s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +687.6s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +688.7s
+[UI] overview
+
+[host] sent 'r' at +689.2s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     5 networks, best -61 dBm
+[INFO] Bat      raw ADC=1414 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +694.3s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19899 ms
+[UIBENCH] anim   frames=536 avg_us=11407 max_us=11824
+[UIBENCH] static frames=120 avg_us=11092 max_us=11550
+[MEM] now                free=299932 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +714.2s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +718.3s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     4 networks, best -54 dBm
+
+[host] sent '7e' at +723.3s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +725.3s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +726.4s
+[UI] overview
+
+[host] sent 'r' at +726.9s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     4 networks, best -60 dBm
+[INFO] Bat      raw ADC=1414 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +731.8s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19899 ms
+[UIBENCH] anim   frames=537 avg_us=11407 max_us=11757
+[UIBENCH] static frames=120 avg_us=11089 max_us=11522
+[MEM] now                free=299956 max_alloc=249844 min_free=234664
+[stability +  751.8s] cycle 20: reruns=20 smoke ok/bad=20/0 mem(free,max,min)=(299956, 249844, 234664)
+
+[host] sent '4e' at +751.8s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +755.8s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     4 networks, best -60 dBm
+
+[host] sent '7e' at +760.8s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +762.9s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +764.0s
+[UI] overview
+
+[host] sent 'r' at +764.5s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     4 networks, best -60 dBm
+[INFO] Bat      raw ADC=1414 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +769.4s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19898 ms
+[UIBENCH] anim   frames=537 avg_us=11406 max_us=11848
+[UIBENCH] static frames=120 avg_us=11090 max_us=11582
+[MEM] now                free=299928 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +789.3s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +793.4s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     5 networks, best -59 dBm
+
+[host] sent '7e' at +798.4s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +800.4s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +801.5s
+[UI] overview
+
+[host] sent 'r' at +802.0s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     4 networks, best -58 dBm
+[INFO] Bat      raw ADC=1413 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +806.9s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19908 ms
+[UIBENCH] anim   frames=537 avg_us=11408 max_us=11813
+[UIBENCH] static frames=120 avg_us=11090 max_us=11496
+[MEM] now                free=299936 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +826.9s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +830.9s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     4 networks, best -58 dBm
+
+[host] sent '7e' at +835.9s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +838.0s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +839.0s
+[UI] overview
+
+[host] sent 'r' at +839.5s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     4 networks, best -59 dBm
+[INFO] Bat      raw ADC=1414 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +844.4s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19898 ms
+[UIBENCH] anim   frames=536 avg_us=11406 max_us=11649
+[UIBENCH] static frames=120 avg_us=11087 max_us=11582
+[MEM] now                free=299940 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +864.4s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +868.4s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     3 networks, best -60 dBm
+
+[host] sent '7e' at +873.4s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +875.5s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +876.5s
+[UI] overview
+
+[host] sent 'r' at +877.0s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     4 networks, best -57 dBm
+[INFO] Bat      raw ADC=1413 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +882.0s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19898 ms
+[UIBENCH] anim   frames=537 avg_us=11406 max_us=11811
+[UIBENCH] static frames=120 avg_us=11088 max_us=11585
+[MEM] now                free=299960 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +901.9s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +905.9s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     4 networks, best -62 dBm
+
+[host] sent '7e' at +911.0s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +913.0s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +914.0s
+[UI] overview
+
+[host] sent 'r' at +914.5s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     5 networks, best -57 dBm
+[INFO] Bat      raw ADC=1414 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +919.7s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19905 ms
+[UIBENCH] anim   frames=537 avg_us=11406 max_us=11760
+[UIBENCH] static frames=120 avg_us=11099 max_us=11587
+[MEM] now                free=299960 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +939.6s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +943.7s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     3 networks, best -59 dBm
+
+[host] sent '7e' at +948.7s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +950.7s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +951.8s
+[UI] overview
+
+[host] sent 'r' at +952.3s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     3 networks, best -59 dBm
+[INFO] Bat      raw ADC=1413 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +957.2s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19901 ms
+[UIBENCH] anim   frames=537 avg_us=11407 max_us=11829
+[UIBENCH] static frames=120 avg_us=11094 max_us=11599
+[MEM] now                free=299956 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +977.2s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +981.2s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     4 networks, best -58 dBm
+
+[host] sent '7e' at +986.3s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +988.3s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +989.3s
+[UI] overview
+
+[host] sent 'r' at +989.8s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     4 networks, best -54 dBm
+[INFO] Bat      raw ADC=1414 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +994.8s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19901 ms
+[UIBENCH] anim   frames=537 avg_us=11407 max_us=11635
+[UIBENCH] static frames=120 avg_us=11093 max_us=11511
+[MEM] now                free=299952 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +1014.7s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +1018.8s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     4 networks, best -54 dBm
+
+[host] sent '7e' at +1023.8s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +1025.8s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +1026.9s
+[UI] overview
+
+[host] sent 'r' at +1027.4s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     7 networks, best -54 dBm
+[INFO] Bat      raw ADC=1414 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +1032.5s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19898 ms
+[UIBENCH] anim   frames=537 avg_us=11407 max_us=11832
+[UIBENCH] static frames=120 avg_us=11090 max_us=11524
+[MEM] now                free=299960 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +1052.5s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +1056.5s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     4 networks, best -56 dBm
+
+[host] sent '7e' at +1061.6s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +1063.6s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +1064.6s
+[UI] overview
+
+[host] sent 'r' at +1065.2s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     4 networks, best -57 dBm
+[INFO] Bat      raw ADC=1414 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +1070.1s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19897 ms
+[UIBENCH] anim   frames=536 avg_us=11408 max_us=11835
+[UIBENCH] static frames=120 avg_us=11089 max_us=11596
+[MEM] now                free=299940 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +1090.0s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +1094.1s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     3 networks, best -60 dBm
+
+[host] sent '7e' at +1099.1s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +1101.1s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +1102.2s
+[UI] overview
+
+[host] sent 'r' at +1102.7s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     3 networks, best -60 dBm
+[INFO] Bat      raw ADC=1413 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +1107.6s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19899 ms
+[UIBENCH] anim   frames=537 avg_us=11407 max_us=11827
+[UIBENCH] static frames=120 avg_us=11093 max_us=11580
+[MEM] now                free=299948 max_alloc=249844 min_free=234664
+[stability + 1127.6s] cycle 30: reruns=30 smoke ok/bad=30/0 mem(free,max,min)=(299948, 249844, 234664)
+
+[host] sent '4e' at +1127.6s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +1131.6s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     4 networks, best -58 dBm
+
+[host] sent '7e' at +1136.6s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +1138.7s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +1139.7s
+[UI] overview
+
+[host] sent 'r' at +1140.2s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     4 networks, best -56 dBm
+[INFO] Bat      raw ADC=1413 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +1145.2s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19901 ms
+[UIBENCH] anim   frames=537 avg_us=11406 max_us=11841
+[UIBENCH] static frames=120 avg_us=11092 max_us=11506
+[MEM] now                free=299948 max_alloc=249844 min_free=234664
+
+[host] sent '4e' at +1165.1s
+[UI] card SD
+[UI] SD retry
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+
+[host] sent '5e' at +1169.1s
+[UI] card Wi-Fi
+[UI] Wi-Fi rescan
+[PASS] WiFi     4 networks, best -61 dBm
+
+[host] sent '7e' at +1174.1s
+[UI] card LED
+[UI] LED mode chase
+
+[host] sent '1e' at +1176.2s
+[UI] card Light
+[UI] backlight 50%
+
+[host] sent 'o' at +1177.2s
+[UI] overview
+
+[host] sent 'r' at +1177.7s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     4 networks, best -56 dBm
+[INFO] Bat      raw ADC=1416 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
+
+[host] sent 't' at +1182.6s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview

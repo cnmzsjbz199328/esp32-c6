@@ -1,0 +1,8 @@
+[V6] backlight 100%  duty=1023/1023  @5000 Hz
+[V4] border shown: top=RED right=GREEN bottom=BLUE left=YELLOW, white frame at inset 3
+[V6] step mode done, back at 100%
+[READY]
+[V7] LCD SPI clock -> 40 MHz
+[V7] flush 128x128 RGB565 (32768 B) x100: mean=9.16 ms  min=9.15  max=9.31  -> 109.2 FPS max
+[V7] SPI clock requested 40 MHz, CPU 160 MHz
+[READY]

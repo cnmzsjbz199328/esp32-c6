@@ -1,0 +1,5 @@
+
+[host] sent '3e' at +0.0s
+[UI] card Keys
+[UI] keys test mode on (10 s for the first press, then 5 s idle exits)
+[UI] keys test mode off after 10000 ms idle (0 + 0 presses)

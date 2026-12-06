@@ -1,290 +1,547 @@
-// SelfTest.ino -- basic hardware bring-up test for Waveshare ESP32-C6-LCD-0.85.
+// SelfTest.ino -- hardware bring-up test with a graphical UI for the Waveshare
+// ESP32-C6-LCD-0.85. Not part of the official Waveshare Example/ tree.
 //
-// Not part of the official Waveshare Example/ tree. Test *design* (PASS/WARN/
-// FAIL reporting, I2C bus scan, button idle-state check, LED sweep, SD mount
-// attempt, button edge-monitor loop) is adapted from the ESP32-S3-LCD-0.85
-// BSP's boards/lcd_085/selftest.cpp + interactive_test.cpp in the sibling
-// esp32_test repo. Pin numbers and peripheral details are NOT shared between
-// the two boards -- see pins.h for this board's own, separately sourced pin
-// table and its [OK]/[REF]/[DOC] confidence tags. The Wi-Fi scan and the
-// ES7210 check were added 2026-12-05 after a cross-check against the
-// official schematic and docs. Also 2026-12-05 (user-approved fix O1): the
-// LCD and SD card now share ONE SPI2 bus object instead of the SD test
-// creating its own, which used to detach the LCD's pins (see spi_bus_begin).
+// This file only wires the layers together (docs/02_UI_REDESIGN_PLAN.md s.7):
+//   hw_tests    the eight tests: measure + serial report, never draw
+//   st_model    pure page/focus/animation state (host-tested, test/)
+//   input       debounce + click/long-press (host-tested)
+//   ui_render   Scan / Overview / Detail pages into a 32 KB canvas
+//   led_mirror  the 8-LED ring mirrors the on-screen ring
+// Test design (PASS/WARN/FAIL, I2C scan, idle keys, LED sweep, SD mount) is
+// adapted from the ESP32-S3-LCD-0.85 BSP; hardware details are this board's
+// own (pins.h). Layering and the device smoke test follow
+// Waveshare-wulu/desk-buddy. Bench facts this relies on (01 doc, 2026-12-06):
+// LCD SPI 40 MHz (V7), LED 0 at 9 o'clock clockwise (V5), 5 kHz backlight (V6).
+//
+// Keys: BOOT click = next, BOOT long = previous, PLUS click = open / card
+// action, PLUS long = back (on Overview: run all tests again).
+// Serial (115200): n p e b = the same four events, 0-7 = open card k,
+// o = back to Overview (never reruns), s = screenshot, r = rerun,
+// t = device smoke test, u = UI timing + heap, d = dim now, h = help.
+// After 60 s idle the backlight dims to 25 %; the next key press only wakes.
 //
 // Board settings (Arduino IDE / arduino-cli), matching the official repo's
 // Example/Arduino/ESP32-C6-LCD-0.85-Arduino-Setting.png:
 //   esp32:esp32:esp32c6:CDCOnBoot=cdc,FlashSize=8M,PartitionScheme=default_8MB
-// Requires (installed via Library Manager, NOT the bundled Example/Arduino/libraries/
-// copies -- see esp32-c6/CLAUDE.md for why the bundled GFX lib doesn't compile):
-//   GFX Library for Arduino, FastLED
+// Requires the Library Manager GFX Library for Arduino (1.6.7) and FastLED,
+// NOT the bundled Example/Arduino/libraries/ copies (see esp32-c6/CLAUDE.md).
 
 #include <Arduino_GFX_Library.h>
-#include <Wire.h>
 #include <SPI.h>
-#include <SD.h>
-#include <FastLED.h>
-#include <WiFi.h>
 
+#include "hw_tests.h"
+#include "input.h"
+#include "led_mirror.h"
 #include "pins.h"
+#include "st_model.h"
+#include "ui_render.h"
+#include "ui_theme.h"
 
-// ---- LCD --------------------------------------------------------------
-// On the shared SPI2 bus with the SD card -- see spi_bus_begin() for the rules.
+static constexpr uint32_t kLcdSpiHz = 40000000;  // V7: 9.16 ms per frame, pattern clean
+
+// On the shared SPI2 bus with the SD card -- see hw::spi_bus_begin() for the rules.
 Arduino_DataBus *bus = new Arduino_HWSPI(PIN_LCD_DC, PIN_LCD_CS, PIN_SPI_SCLK, PIN_SPI_MOSI, PIN_SPI_MISO,
                                          &SPI, true /* shared bus: transaction per write */);
 Arduino_GFX *gfx = new Arduino_ST7735(bus, PIN_LCD_RST, 0 /* rotation */, true /* IPS */,
                                       LCD_W, LCD_H, 2 /* col offset */, 3 /* row offset */);
 
-// ---- LED ----------------------------------------------------------------
-static CRGB s_leds[RGB_LED_COUNT];
+static st::Model g_model;
+static input::ButtonLogic g_boot, g_plus;
+static bool g_gfx_ok = false;
+static uint32_t g_last_frame_ms = 0;
 
-// ---- selftest report bookkeeping ----------------------------------------
-enum Status { S_PASS, S_WARN, S_FAIL, S_INFO };
-static int s_pass = 0, s_warn = 0, s_fail = 0;
-static int s_report_y = 0;
+// Frame timing, split by animated vs. static frames ('u' prints it).
+struct FrameStats {
+    uint32_t frames, sum_us, max_us;
+};
+static FrameStats g_anim_stats, g_static_stats;
 
-static const char *status_str(Status s) {
-    switch (s) {
-        case S_PASS: return "PASS";
-        case S_WARN: return "WARN";
-        case S_FAIL: return "FAIL";
-        default:     return "INFO";
+static void mem_report(const char *stage) {
+    Serial.printf("[MEM] %-18s free=%u max_alloc=%u min_free=%u\n", stage, (unsigned)ESP.getFreeHeap(),
+                  (unsigned)ESP.getMaxAllocHeap(), (unsigned)ESP.getMinFreeHeap());
+}
+
+static void draw_frame(uint32_t now) {
+    ui::render(g_model, hw::g_data, now);
+    g_model.dirty = false;
+    g_last_frame_ms = now;
+    FrameStats &fs = g_model.animating ? g_anim_stats : g_static_stats;
+    const uint32_t us = ui::last_frame_us();
+    fs.frames++;
+    fs.sum_us += us;
+    if (us > fs.max_us) fs.max_us = us;
+}
+
+static void stats_report() {
+    const FrameStats *all[2] = {&g_anim_stats, &g_static_stats};
+    const char *names[2] = {"anim", "static"};
+    for (int i = 0; i < 2; i++) {
+        const FrameStats &f = *all[i];
+        Serial.printf("[UIBENCH] %-6s frames=%lu avg_us=%lu max_us=%lu\n", names[i], (unsigned long)f.frames,
+                      (unsigned long)(f.frames ? f.sum_us / f.frames : 0), (unsigned long)f.max_us);
+    }
+    mem_report("now");
+}
+
+// Keep the screen and LEDs alive while a test blocks the loop (Wi-Fi scan).
+// Only the screenshot command is served here, so the Scan page can be captured.
+static void pump_ui(uint32_t now) {
+    led::update(g_model, now);
+    if (now - g_last_frame_ms >= theme::kFrameMs) draw_frame(now);
+    if (Serial.available() && Serial.peek() == 's') {
+        Serial.read();
+        ui::screenshot(Serial);
     }
 }
 
-static void report(Status s, const char *name, const char *fmt, ...) {
-    char msg[96];
-    va_list args;
-    va_start(args, fmt);
-    vsnprintf(msg, sizeof(msg), fmt, args);
-    va_end(args);
-
-    if (s == S_PASS) s_pass++;
-    else if (s == S_WARN) s_warn++;
-    else if (s == S_FAIL) s_fail++;
-
-    Serial.printf("[%-4s] %-8s %s\n", status_str(s), name, msg);
-
-    if (s_report_y < LCD_H - 8) {
-        uint16_t color = (s == S_PASS) ? RGB565_GREEN : (s == S_WARN) ? RGB565_YELLOW
-                        : (s == S_FAIL) ? RGB565_RED : RGB565_LIGHTGREY;
-        gfx->setCursor(0, s_report_y);
-        gfx->setTextColor(color);
-        gfx->printf("%-4s %.11s", status_str(s), name);
-        s_report_y += 8;
-    }
-}
-
-// ---- individual tests -----------------------------------------------------
-
-static void test_display(void) {
-    const bool ok = (gfx->width() == LCD_W && gfx->height() == LCD_H);
-    report(ok ? S_PASS : S_FAIL, "LCD", "%dx%d", gfx->width(), gfx->height());
-}
-
-static void test_i2c(void) {
-    Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL, I2C_FREQ);
-    int found = 0;
-    bool es8311 = false, es7210 = false;
-    char list[64] = {0};
-    size_t used = 0;
-
-    for (uint8_t addr = 0x08; addr < 0x78; addr++) {
-        Wire.beginTransmission(addr);
-        if (Wire.endTransmission() != 0) continue;
-        found++;
-        if (addr == ES8311_ADDR) es8311 = true;
-        if (addr == ES7210_ADDR) es7210 = true;
-        if (used < sizeof(list) - 6) used += snprintf(list + used, sizeof(list) - used, "%02X ", addr);
-    }
-
-    // Both audio chips sit on this bus: ES8311 = speaker DAC, ES7210 = the
-    // only mic capture path (see pins.h). Either one missing breaks audio.
-    if (found == 0) {
-        report(S_FAIL, "I2C", "no devices (SDA=%d SCL=%d)", PIN_I2C_SDA, PIN_I2C_SCL);
-    } else if (es8311 && es7210) {
-        report(S_PASS, "I2C", "%s(ES8311+ES7210 ok)", list);
-    } else {
-        report(S_WARN, "I2C", "%s(%s%s missing)", list,
-               es8311 ? "" : "ES8311@0x18 ", es7210 ? "" : "ES7210@0x40");
-    }
-}
-
-static void test_buttons_idle(void) {
-    pinMode(PIN_BTN_BOOT, INPUT_PULLUP);
-    pinMode(PIN_BTN_PLUS, INPUT_PULLUP);
-    delay(5); // let pull-ups settle
-    const int b = digitalRead(PIN_BTN_BOOT);
-    const int p = digitalRead(PIN_BTN_PLUS);
-    // Active-low: idle should read HIGH. A LOW here means either the button
-    // is physically held down right now, or the pin/pullup assumption is wrong.
-    report((b && p) ? S_PASS : S_WARN, "Btn", "idle BOOT=%d PLUS=%d", b, p);
-}
-
-static void test_led(void) {
-    FastLED.addLeds<WS2812B, PIN_RGB_LED, GRB>(s_leds, RGB_LED_COUNT);
-    FastLED.setBrightness(60);
-
-    for (int i = 0; i < RGB_LED_COUNT; i++) {
-        FastLED.clear();
-        s_leds[i] = CRGB::White;
-        FastLED.show();
-        delay(80);
-    }
-    const CRGB order[3] = {CRGB::Red, CRGB::Green, CRGB::Blue};
-    for (int c = 0; c < 3; c++) {
-        for (int i = 0; i < RGB_LED_COUNT; i++) s_leds[i] = order[c];
-        FastLED.show();
-        delay(250);
-    }
-    FastLED.clear();
-    FastLED.show();
-    // Visual-only test: driver ran without crashing, actual color/order needs eyeballing.
-    report(S_PASS, "LED", "%d x WS2812B swept, verify order visually", RGB_LED_COUNT);
-}
-
-// Pins and init frequency bench-confirmed 2026-08-24 (see pins.h): the
-// official bsp_spi.h pins are correct as-declared, and 400kHz mounts where
-// the Arduino SD library's 4MHz default fails.
-//
-// Mount reliability itself is UNRESOLVED and left as WARN, not FAIL: it
-// mounted successfully once (correct pins, 400kHz, 32GB card) but then
-// failed repeatedly afterward across both a soft reset and a full USB
-// unplug/replug power cycle, with 5 retries each time. Root cause is not
-// pinned down (card contact, card compatibility, and power-rail sequencing
-// were all considered but not conclusively confirmed or ruled out).
-//
-// Do NOT spend more time debugging this interface unless the user
-// explicitly asks -- further diagnosis needs hands-on hardware checks
-// (try the card in a PC reader, try a different card) that aren't
-// productive to keep iterating on blind from serial output alone.
-//
-// Bus: uses the shared global SPI started in spi_bus_begin() (fix O1,
-// 2026-12-05). The mount logic itself -- 5 attempts at 400kHz -- is unchanged.
-// SD.end() only unmounts; it does not stop the bus (core 3.3.11 sd_diskio).
-static void test_sdcard(void) {
-    const int kMaxAttempts = 5;
-    for (int attempt = 1; attempt <= kMaxAttempts; attempt++) {
-        if (SD.begin(PIN_SD_CS, SPI, PIN_SD_INIT_FREQ_HZ)) {
-            const uint64_t mb = SD.cardSize() / (1024ULL * 1024ULL);
-            report(S_PASS, "SD", "%llu MB @ %luHz (attempt %d/%d)",
-                   mb, (unsigned long)PIN_SD_INIT_FREQ_HZ, attempt, kMaxAttempts);
-            SD.end();
-            return;
+static st::Status run_one(int slot) {
+    switch (slot) {
+        case hw::kLcd: return hw::test_lcd(g_gfx_ok, ui::has_canvas(), kLcdSpiHz);
+        case hw::kLight: return hw::test_light();
+        case hw::kAudio: return hw::test_audio();
+        case hw::kKeys: return hw::test_keys();
+        case hw::kSd: return hw::test_sd();
+        case hw::kWifi: {
+            hw::wifi_scan_start();  // a failed start shows up as a scan error in poll
+            const uint32_t t0 = millis();
+            st::Status s;
+            while (!hw::wifi_scan_poll(&s, millis() - t0)) {
+                pump_ui(millis());
+                delay(5);
+            }
+            return s;
         }
-        SD.end();
-        delay(150);
-    }
-    report(S_WARN, "SD", "mount failed after %d attempts @ %luHz (SCLK=%d MOSI=%d MISO=%d CS=%d) -- "
-                        "unresolved flakiness, not a known pin/code bug, see comment above",
-           kMaxAttempts, (unsigned long)PIN_SD_INIT_FREQ_HZ, PIN_SD_SCLK, PIN_SD_MOSI, PIN_SD_MISO, PIN_SD_CS);
-}
-
-// Radio liveness: one 2.4GHz scan exercises the RF front end + chip antenna
-// that Wi-Fi 6, BLE 5 and 802.15.4 all share on the C6. A scan error is a
-// FAIL; zero networks is only a WARN, since the room may have none in range.
-static void test_wifi(void) {
-    WiFi.mode(WIFI_STA);
-    WiFi.disconnect();
-    const int n = WiFi.scanNetworks();
-    if (n < 0) {
-        report(S_FAIL, "WiFi", "scan error %d", n);
-    } else if (n == 0) {
-        report(S_WARN, "WiFi", "scan ok, 0 networks seen");
-    } else {
-        int best = -127;
-        for (int i = 0; i < n; i++) best = max(best, (int)WiFi.RSSI(i));
-        report(S_PASS, "WiFi", "%d networks, best %d dBm", n, best);
-    }
-    WiFi.scanDelete();
-    WiFi.mode(WIFI_OFF);
-}
-
-static void test_battery(void) {
-    const int raw = analogRead(PIN_BAT_ADC);
-    // No bench-calibrated mV ratio for this board yet -- report raw ADC only.
-    report(S_INFO, "Bat", "raw ADC=%d (no calibrated ratio yet)", raw);
-}
-
-static void test_backlight(void) {
-    pinMode(PIN_LCD_BL, OUTPUT);
-    digitalWrite(PIN_LCD_BL, HIGH);
-    report(S_PASS, "BL", "GPIO%d driven HIGH, verify screen is lit", PIN_LCD_BL);
-}
-
-// ---- interactive loop: live button edge monitor + LED heartbeat -----------
-
-static void poll_buttons(void) {
-    static bool boot_prev = false, plus_prev = false;
-    static uint32_t last = 0;
-    if (millis() - last < 20) return;
-    last = millis();
-
-    const bool boot_now = digitalRead(PIN_BTN_BOOT) == LOW;
-    const bool plus_now = digitalRead(PIN_BTN_PLUS) == LOW;
-    if (boot_now != boot_prev) {
-        boot_prev = boot_now;
-        Serial.printf("Btn BOOT %s\n", boot_now ? "DOWN" : "UP");
-    }
-    if (plus_now != plus_prev) {
-        plus_prev = plus_now;
-        Serial.printf("Btn PLUS %s\n", plus_now ? "DOWN" : "UP");
+        case hw::kBatt: return hw::test_battery();
+        case hw::kLed: return hw::test_led();
+        default: return st::Status::Fail;
     }
 }
 
-// ---- SPI2: one bus, two devices -------------------------------------------
-// The C6 has a single general-purpose SPI controller (SPI2/FSPI). The LCD
-// and the SD card are two devices on it with their own CS lines, as in the
-// official BSP (bsp_spi.c inits the bus once, then both attach). So:
-//   - the bus is started ONCE, here, with MISO=16 for the SD card;
-//   - the LCD driver and SD.begin() both use the global SPI object. Their own
-//     SPI.begin() calls return early once the bus is up (core 3.3.11);
-//   - Arduino_HWSPI is in shared mode, so every LCD write runs inside its own
-//     beginTransaction(), and the SD card's 400kHz doesn't stick to the LCD;
-//   - nothing may call SPI.end() or create a second SPIClass on FSPI. Its
-//     end() / destructor detaches GPIO1/2/16 and the LCD stops updating (the
-//     bug this replaced: test_sdcard() used a local SPIClass).
-// (Defined down here, not next to the LCD globals, because Arduino inserts
-// its auto-generated prototypes above the first function definition, and
-// those need `enum Status` to be declared already.)
-static void spi_bus_begin(void) {
-    // Deselect both devices before the first clock edge reaches the bus.
-    pinMode(PIN_LCD_CS, OUTPUT);
-    digitalWrite(PIN_LCD_CS, HIGH);
-    pinMode(PIN_SD_CS, OUTPUT);
-    digitalWrite(PIN_SD_CS, HIGH);
-    if (!SPI.begin(PIN_SPI_SCLK, PIN_SPI_MISO, PIN_SPI_MOSI)) {
-        Serial.println("SPI.begin() failed -- LCD and SD will not work");
+static void card_reset();
+static bool wake(uint32_t now);
+
+static void run_all_tests() {
+    // A rerun can start from a card (serial 'r'): undo card state first, or a
+    // Light card left at 0 % would keep the whole scan dark, and a pending
+    // Wi-Fi rescan would later report the deleted results as a scan error.
+    wake(millis());
+    card_reset();
+    ui::g_card.wifi_rescanning = false;
+    Serial.println("\n=== ESP32-C6-LCD-0.85 SelfTest ===");
+    hw::reset_data();
+    st::scan_begin(g_model, millis());
+    led::set_mode(led::Mode::Status);
+    draw_frame(millis());
+    for (int slot = 0; slot < st::kSlots; slot++) {
+        st::test_started(g_model, slot, millis());
+        pump_ui(millis());
+        draw_frame(millis());
+        const st::Status s = run_one(slot);
+        st::test_finished(g_model, slot, s, millis());
+        draw_frame(millis());
+    }
+    hw::print_summary();
+}
+
+// ---- detail cards (P2) ------------------------------------------------------------------
+
+static uint32_t g_wifi_rescan_t0 = 0;
+static uint32_t g_bat_next_ms = 0;
+static bool g_bat_sampled = false;  // no sentinel value in g_bat_next_ms (it broke after ~24.9 days)
+
+// Leaving or switching a card puts everything a card action changed back.
+static void card_reset() {
+    ui::CardState &c = ui::g_card;
+    c.lcd_pattern = 0;
+    if (c.light_level != 0) {
+        c.light_level = 0;
+        hw::backlight_set(ui::light_percent(0));
+    }
+    c.keys_test = false;
+    c.boot_down = c.plus_down = false;
+    c.boot_presses = c.plus_presses = 0;
+    c.last_press_ms = 0;
+    c.sd_retries = 0;
+    c.bat_n = 0;
+    g_bat_sampled = false;
+    led::set_mode(led::Mode::Status);
+}
+
+static void card_action(int slot, uint32_t now) {
+    ui::CardState &c = ui::g_card;
+    switch (slot) {
+        case hw::kLcd:
+            c.lcd_pattern = (uint8_t)((c.lcd_pattern + 1) % ui::kLcdPatterns);
+            Serial.printf("[UI] LCD pattern %u/%d\n", c.lcd_pattern + 1, ui::kLcdPatterns);
+            break;
+        case hw::kLight:
+            c.light_level = (uint8_t)((c.light_level + 1) % ui::kLightLevels);
+            hw::backlight_set(ui::light_percent(c.light_level));
+            Serial.printf("[UI] backlight %d%%\n", ui::light_percent(c.light_level));
+            break;
+        case hw::kKeys:
+            c.keys_test = true;
+            c.keys_last_ms = now;
+            c.boot_presses = c.plus_presses = 0;
+            c.last_press_ms = 0;
+            Serial.println("[UI] keys test mode on (10 s for the first press, then 5 s idle exits)");
+            break;
+        case hw::kSd:
+            if (c.sd_retrying) break;
+            // The same mount test as at boot (5 x 400 kHz, unchanged); no frames
+            // are drawn while it runs because SD and LCD share SPI2.
+            c.sd_retrying = true;
+            draw_frame(now);
+            Serial.println("[UI] SD retry");
+            st::test_started(g_model, hw::kSd, now);
+            st::test_finished(g_model, hw::kSd, hw::test_sd(), millis());
+            c.sd_retrying = false;
+            c.sd_retries++;
+            break;
+        case hw::kWifi:
+            if (c.wifi_rescanning) break;
+            Serial.println("[UI] Wi-Fi rescan");
+            hw::wifi_scan_start();
+            g_wifi_rescan_t0 = now;
+            c.wifi_rescanning = true;
+            st::test_started(g_model, hw::kWifi, now);
+            break;
+        case hw::kLed:
+            led::next_mode();
+            Serial.printf("[UI] LED mode %s\n", led::mode_name(led::mode()));
+            break;
+        default:  // Audio (I2S not tested, P3 skipped) and Batt have no action
+            Serial.printf("[UI] %s card has no action\n", hw::ui_name(slot));
+            break;
+    }
+    g_model.dirty = true;
+}
+
+// Background work for the cards; returns true while the open card animates.
+static bool card_tick(uint32_t now) {
+    ui::CardState &c = ui::g_card;
+    if (c.wifi_rescanning) {
+        st::Status s;
+        if (hw::wifi_scan_poll(&s, now - g_wifi_rescan_t0)) {
+            c.wifi_rescanning = false;
+            st::test_finished(g_model, hw::kWifi, s, millis());
+        }
+    }
+    const bool detail = g_model.page == st::Page::Detail;
+    if (detail && g_model.focus == hw::kBatt && (!g_bat_sampled || (int32_t)(now - g_bat_next_ms) >= 0)) {
+        g_bat_sampled = true;
+        const int v = hw::battery_sample();
+        hw::g_data.bat_raw = v;
+        if (c.bat_n == ui::kBatHist) memmove(c.bat_hist, c.bat_hist + 1, sizeof(c.bat_hist) - sizeof(c.bat_hist[0]));
+        else c.bat_n++;
+        c.bat_hist[c.bat_n - 1] = (int16_t)v;
+        g_bat_next_ms = now + 1000;  // at most 1 Hz (02 doc section 6.3)
+        g_model.dirty = true;
+    }
+    // D8: 10 s to make the first press (5 s timed out in 3 of 4 bench tries),
+    // then the planned 5 s of inactivity ends the test mode.
+    const uint32_t keys_window = (c.boot_presses || c.plus_presses) ? ui::kKeysTestIdleMs : ui::kKeysTestFirstMs;
+    if (c.keys_test && now - c.keys_last_ms >= keys_window) {
+        c.keys_test = false;
+        c.boot_down = c.plus_down = false;
+        g_model.dirty = true;
+        Serial.printf("[UI] keys test mode off after %lu ms idle (%u + %u presses)\n",
+                      (unsigned long)(now - c.keys_last_ms), c.boot_presses, c.plus_presses);
+    }
+    for (int k = 0; k < st::kSlots; k++) c.led_slot_rgb[k] = led::slot_rgb(g_model, k, now);
+    c.led_mode = (uint8_t)led::mode();
+    c.led_modes = (uint8_t)led::Mode::kCount;
+    c.led_mode_name = led::mode_name(led::mode());
+    if (!detail) return false;
+    return (g_model.focus == hw::kLed && led::mode() == led::Mode::Chase) ||
+           (g_model.focus == hw::kWifi && c.wifi_rescanning) || (g_model.focus == hw::kKeys && c.keys_test);
+}
+
+// ---- events ----------------------------------------------------------------------
+
+// A rerun waits until both keys are up: PLUS long fires while PLUS is still
+// held, and the Keys test (4th) would otherwise read it as stuck (P1 review).
+static bool g_rerun_pending = false;
+
+static void handle_action(st::Action a) {
+    switch (a) {
+        case st::Action::RerunAll:
+            g_rerun_pending = true;
+            Serial.println("[UI] rerun when keys are released");
+            break;
+        case st::Action::OverviewShown:
+            // The hold is the time the finished scan stays visible (02 s.5.1: 600 ms).
+            Serial.printf("[UI] overview after %lu ms hold, focus %s\n",
+                          (unsigned long)(millis() - g_model.scan_complete_ms), hw::ui_name(g_model.focus));
+            break;
+        case st::Action::CardOpened:
+            card_reset();
+            Serial.printf("[UI] card %s\n", hw::ui_name(g_model.focus));
+            break;
+        case st::Action::CardClosed:
+            card_reset();
+            Serial.println("[UI] overview");
+            break;
+        case st::Action::CardAction: card_action(g_model.focus, millis()); break;
+        default: break;
+    }
+}
+
+static void handle_event(st::Event e, uint32_t now) { handle_action(st::on_event(g_model, e, now)); }
+
+static bool smoke_running();
+
+// ---- idle dim (P4) -----------------------------------------------------------------------
+// After 60 s without input the backlight drops to 25 % (a V6-verified level).
+// While dimmed, the first key press only wakes the screen and is otherwise
+// swallowed, so a press meant to "see the screen" never changes it
+// (pattern from desk-buddy's power service). Serial input also wakes.
+static constexpr uint32_t kIdleDimMs = 60000;
+static constexpr int kIdleDimPercent = 25;
+static uint32_t g_last_input_ms = 0;
+static bool g_dimmed = false;
+static int g_pre_dim_percent = 100;
+
+static void note_input(uint32_t now) { g_last_input_ms = now; }
+
+static bool wake(uint32_t now) {
+    note_input(now);
+    if (!g_dimmed) return false;
+    g_dimmed = false;
+    hw::backlight_set(g_pre_dim_percent);
+    Serial.printf("[UI] wake: backlight %d%%\n", g_pre_dim_percent);
+    return true;
+}
+
+static void dim_now(uint32_t now, const char *why) {
+    if (g_dimmed || hw::g_data.bl_percent <= kIdleDimPercent) return;
+    g_pre_dim_percent = hw::g_data.bl_percent;
+    hw::backlight_set(kIdleDimPercent);
+    g_dimmed = true;
+    Serial.printf("[UI] %s after %lu ms: backlight %d%% -> %d%%\n", why, (unsigned long)(now - g_last_input_ms),
+                  g_pre_dim_percent, kIdleDimPercent);
+}
+
+static void idle_tick(uint32_t now) {
+    const ui::CardState &c = ui::g_card;
+    // Things that are "busy" count as activity: tests, scripted runs, a
+    // running rescan, the keys test.
+    if (g_model.page == st::Page::Scan || smoke_running() || c.wifi_rescanning || c.keys_test) {
+        if (!g_dimmed) note_input(now);
+        return;
+    }
+    if (!g_dimmed && now - g_last_input_ms >= kIdleDimMs) dim_now(now, "idle");
+}
+
+static void poll_keys(uint32_t now) {
+    struct K {
+        input::ButtonLogic *b;
+        input::Key key;
+        uint8_t pin;
+        const char *name;
+        bool was;
+        uint32_t down_ms;
+        bool swallow;  // this press only woke the screen
+    };
+    static K keys[2] = {{&g_boot, input::Key::Boot, PIN_BTN_BOOT, "BOOT", false, 0, false},
+                        {&g_plus, input::Key::Plus, PIN_BTN_PLUS, "PLUS", false, 0, false}};
+    ui::CardState &c = ui::g_card;
+    // Keys card test mode: the buttons are only displayed, never navigate,
+    // which resolves "the keys both navigate and are under test" (02 s.5.3).
+    const bool keys_test = c.keys_test && g_model.page == st::Page::Detail && g_model.focus == hw::kKeys;
+    for (K &k : keys) {
+        const input::Gesture g = k.b->update(digitalRead(k.pin) == LOW, now);
+        bool swallow = k.swallow;
+        if (k.b->pressed() != k.was) {  // debounced edges, as the old monitor printed
+            k.was = k.b->pressed();
+            Serial.printf("Btn %s %s\n", k.name, k.was ? "DOWN" : "UP");
+            if (k.was) {
+                if (wake(now)) swallow = k.swallow = true;
+            } else {
+                note_input(now);
+                k.swallow = false;  // the gesture of this release (if any) is still swallowed
+            }
+            if (keys_test && !swallow) {
+                const bool boot = k.key == input::Key::Boot;
+                (boot ? c.boot_down : c.plus_down) = k.was;
+                if (k.was) {
+                    k.down_ms = now;
+                } else {
+                    (boot ? c.boot_presses : c.plus_presses)++;
+                    c.last_press_ms = now - k.down_ms;
+                }
+                c.keys_last_ms = now;
+                g_model.dirty = true;
+            }
+        }
+        if (g != input::Gesture::None) {
+            const bool ignore = smoke_running() || keys_test || swallow;
+            Serial.printf("[key] %s %s%s\n", k.name, g == input::Gesture::Click ? "click" : "long",
+                          swallow           ? " (wake only)"
+                          : smoke_running() ? " (ignored: smoke test running)"
+                          : keys_test       ? " (keys test mode)"
+                                            : "");
+            if (!ignore) handle_event(input::to_event(k.key, g), now);
+        }
+    }
+}
+
+// ---- device smoke test ('t') ----------------------------------------------------------
+// Drives the UI through the same event path as the keys, checks page and
+// focus after every step, and ends with "[SMOKE] END passed=N expected=N"
+// (pattern from desk-buddy's DESK_BUDDY_DEVICE_SMOKE run).
+struct SmokeStep {
+    st::Event e;
+    uint8_t burst;   // events injected at once (exercises the queue)
+    st::Page page;   // expected page afterwards
+    int8_t delta;    // expected focus change
+};
+static const SmokeStep kSmokeRound[] = {
+    {st::Event::Next, 1, st::Page::Overview, 1}, {st::Event::Next, 1, st::Page::Overview, 1},
+    {st::Event::Next, 1, st::Page::Overview, 1}, {st::Event::Next, 1, st::Page::Overview, 1},
+    {st::Event::Next, 1, st::Page::Overview, 1}, {st::Event::Next, 1, st::Page::Overview, 1},
+    {st::Event::Next, 1, st::Page::Overview, 1}, {st::Event::Next, 1, st::Page::Overview, 1},
+    {st::Event::Next, 3, st::Page::Overview, 3}, {st::Event::Prev, 3, st::Page::Overview, -3},
+    {st::Event::Prev, 1, st::Page::Overview, -1}, {st::Event::Prev, 1, st::Page::Overview, -1},
+    {st::Event::Prev, 1, st::Page::Overview, -1}, {st::Event::Prev, 1, st::Page::Overview, -1},
+    {st::Event::Prev, 1, st::Page::Overview, -1}, {st::Event::Prev, 1, st::Page::Overview, -1},
+    {st::Event::Prev, 1, st::Page::Overview, -1}, {st::Event::Prev, 1, st::Page::Overview, -1},
+    {st::Event::Enter, 1, st::Page::Detail, 0},   {st::Event::Next, 1, st::Page::Detail, 1},
+    {st::Event::Next, 1, st::Page::Detail, 1},    {st::Event::Next, 1, st::Page::Detail, 1},
+    {st::Event::Next, 1, st::Page::Detail, 1},    {st::Event::Next, 1, st::Page::Detail, 1},
+    {st::Event::Next, 1, st::Page::Detail, 1},    {st::Event::Next, 1, st::Page::Detail, 1},
+    {st::Event::Next, 1, st::Page::Detail, 1},    {st::Event::Prev, 1, st::Page::Detail, -1},
+    {st::Event::Next, 1, st::Page::Detail, 1},    {st::Event::Back, 1, st::Page::Overview, 0},
+};
+static constexpr int kSmokeSteps = sizeof(kSmokeRound) / sizeof(kSmokeRound[0]);
+static constexpr int kSmokeRounds = 4;
+
+static struct {
+    bool active, waiting;
+    int index, passed;
+    uint8_t focus_before;
+    uint32_t started_ms;
+} g_smoke;
+
+static bool smoke_running() { return g_smoke.active; }
+
+static void smoke_start(uint32_t now) {
+    if (g_model.page != st::Page::Overview) {
+        Serial.println("[SMOKE] start from the Overview page (press b to go back)");
+        return;
+    }
+    g_smoke = {};
+    g_smoke.active = true;
+    g_smoke.started_ms = now;
+    g_anim_stats = {};
+    g_static_stats = {};
+    Serial.printf("[SMOKE] BEGIN rounds=%d steps=%d\n", kSmokeRounds, kSmokeRounds * kSmokeSteps);
+}
+
+static void smoke_step(uint32_t now) {
+    if (!g_smoke.active || !st::settled(g_model) || g_model.dirty) return;  // let the frame land first
+    const int total = kSmokeRounds * kSmokeSteps;
+    if (g_smoke.waiting) {
+        const SmokeStep &s = kSmokeRound[g_smoke.index % kSmokeSteps];
+        const uint8_t want = (uint8_t)((g_smoke.focus_before + st::kSlots * 4 + s.delta) % st::kSlots);
+        if (g_model.page == s.page && g_model.focus == want) {
+            g_smoke.passed++;
+        } else {
+            Serial.printf("[SMOKE] FAIL step %d: page=%d focus=%d, want page=%d focus=%d\n", g_smoke.index,
+                          (int)g_model.page, g_model.focus, (int)s.page, want);
+        }
+        g_smoke.waiting = false;
+        g_smoke.index++;
+    }
+    if (g_smoke.index >= total) {
+        g_smoke.active = false;
+        Serial.printf("[SMOKE] END passed=%d expected=%d in %lu ms\n", g_smoke.passed, total,
+                      (unsigned long)(now - g_smoke.started_ms));
+        stats_report();
+        return;
+    }
+    const SmokeStep &s = kSmokeRound[g_smoke.index % kSmokeSteps];
+    g_smoke.focus_before = g_model.focus;
+    for (int i = 0; i < s.burst; i++) handle_event(s.e, now);
+    g_smoke.waiting = true;
+}
+
+// ---- serial commands -----------------------------------------------------------------
+
+static void help() {
+    Serial.println("[cmd] n=next p=prev e=enter b=back 0-7=open card o=overview s=screenshot r=rerun "
+                   "t=smoke test u=UI timing+heap d=dim now h=help");
+}
+
+static void handle_serial(uint32_t now) {
+    while (Serial.available()) {
+        const int c = Serial.read();
+        if (c != 'd' && c != 's' && c != 'u') wake(now);  // serial input wakes, and still runs
+        switch (c) {
+            case 'd': dim_now(now, "dim command"); break;
+            case 'n': handle_event(st::Event::Next, now); break;
+            case 'p': handle_event(st::Event::Prev, now); break;
+            case 'e': handle_event(st::Event::Enter, now); break;
+            case 'b': handle_event(st::Event::Back, now); break;
+            case 's':
+                if (g_model.dirty) draw_frame(now);  // shoot what is current
+                ui::screenshot(Serial);
+                break;
+            case 'r': g_rerun_pending = true; break;
+            case 'o': handle_action(st::to_overview(g_model)); break;
+            case '0': case '1': case '2': case '3': case '4': case '5': case '6': case '7':
+                handle_action(st::open_card(g_model, c - '0'));
+                break;
+            case 't': smoke_start(now); break;
+            case 'u': stats_report(); break;
+            case 'h': help(); break;
+            default: break;
+        }
     }
 }
 
 void setup(void) {
     Serial.begin(115200);
     delay(300);
-    Serial.println("\n=== ESP32-C6-LCD-0.85 SelfTest ===");
+    mem_report("boot");
 
-    spi_bus_begin(); // before gfx->begin(): the bus must come up with MISO=16
-    if (!gfx->begin()) {
-        Serial.println("gfx->begin() failed!");
-    }
-    gfx->fillScreen(RGB565_BLACK);
-    gfx->setTextSize(1);
+    hw::spi_bus_begin();  // before gfx->begin(): the bus must come up with MISO=16
+    g_gfx_ok = gfx->begin(kLcdSpiHz);
+    if (!g_gfx_ok) Serial.println("gfx->begin() failed!");
+    hw::backlight_begin();
+    gfx->fillScreen(theme::kBg);
+    const bool canvas_ok = ui::begin(gfx);
+    mem_report(canvas_ok ? "after canvas" : "NO canvas");
+    led::begin();
 
-    test_display();
-    test_backlight();
-    test_i2c();
-    test_buttons_idle();
-    test_sdcard();
-    test_wifi();
-    test_battery();
-    test_led(); // last: takes ~1.5s and repaints nothing on-screen while running
+    st::init(g_model, canvas_ok);
+    g_boot.init(digitalRead(PIN_BTN_BOOT) == LOW, millis());
+    g_plus.init(digitalRead(PIN_BTN_PLUS) == LOW, millis());
 
-    Serial.printf("\n=== Summary: %d PASS, %d WARN, %d FAIL ===\n", s_pass, s_warn, s_fail);
-    gfx->setCursor(0, LCD_H - 8);
-    gfx->setTextColor(RGB565_WHITE);
-    gfx->printf("%dP %dW %dF", s_pass, s_warn, s_fail);
+    run_all_tests();
+    mem_report("after tests");
+    help();
 }
 
 void loop(void) {
-    poll_buttons();
+    uint32_t now = millis();
+    handle_serial(now);
+    poll_keys(now);
+    if (g_rerun_pending && !g_boot.pressed() && !g_plus.pressed()) {
+        g_rerun_pending = false;
+        run_all_tests();
+    }
+    // The calls above can block (rerun ~6 s, SD retry ~1 s): never tick or
+    // pace frames with a time taken before them (P1 review, stale-now bug).
+    now = millis();
+    handle_action(st::tick(g_model, now));
+    const bool card_live = card_tick(now);
+    idle_tick(now);
+    led::update(g_model, now);
+    if (g_model.animating || card_live) {
+        if (now - g_last_frame_ms >= theme::kFrameMs) draw_frame(now);
+    } else if (g_model.dirty) {
+        draw_frame(now);
+    }
+    smoke_step(now);
 }

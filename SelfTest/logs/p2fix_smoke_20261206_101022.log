@@ -1,0 +1,55 @@
+
+[host] sent 't' at +0.0s
+[SMOKE] BEGIN rounds=4 steps=120
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[UI] card LCD
+[UI] card Light
+[UI] card Audio
+[UI] card Keys
+[UI] card SD
+[UI] card Wi-Fi
+[UI] card Batt
+[UI] card LED
+[UI] card LCD
+[UI] card LED
+[UI] card LCD
+[UI] overview
+[SMOKE] END passed=120 expected=120 in 19898 ms
+[UIBENCH] anim   frames=537 avg_us=11407 max_us=11675
+[UIBENCH] static frames=120 avg_us=11090 max_us=11585
+[MEM] now                free=299936 max_alloc=249844 min_free=261980

@@ -1,0 +1,22 @@
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40020872
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40875730,len:0x1278
+load:0x4086b910,len:0xc58
+load:0x4086e610,len:0x31c0
+entry 0x4086b910
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[PASS] LCD      128x128
+[PASS] BL       GPIO6 driven HIGH, verify screen is lit
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[WARN] SD       mount failed after 5 attempts @ 400000Hz (SCLK=1 MOSI=2 MISO=16 CS=17) -- unresolved flakiness,
+[PASS] WiFi     4 networks, best -51 dBm
+[INFO] Bat      raw ADC=1412 (no calibrated ratio yet)
+[PASS] LED      8 x WS2812B swept, verify order visually
+
+=== Summary: 6 PASS, 1 WARN, 0 FAIL ===

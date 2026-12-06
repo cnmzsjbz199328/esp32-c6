@@ -1,0 +1,15 @@
+
+[host] sent 'r' at +0.0s
+
+=== ESP32-C6-LCD-0.85 SelfTest ===
+[INFO] LCD      128x128 ST7735 @40 MHz, offsets 2/3, canvas ok -- panel not self-checkable, verify the pattern on the LCD card
+[PASS] BL       GPIO6 LEDC 5000 Hz 10-bit, 100%, verify levels on the Light card
+[PASS] I2C      18 40 (ES8311+ES7210 ok)
+[PASS] Btn      idle BOOT=1 PLUS=1
+[PASS] SD       29819 MB @ 400000Hz (attempt 1/5)
+[PASS] WiFi     5 networks, best -59 dBm
+[INFO] Bat      raw ADC=1415 (no calibrated ratio yet)
+[INFO] LED      8 x WS2812B swept (driver has no feedback), verify order/colour on the LED card
+
+=== Summary: 5 PASS, 0 WARN, 0 FAIL ===
+[UI] overview after 600 ms hold, focus LCD
