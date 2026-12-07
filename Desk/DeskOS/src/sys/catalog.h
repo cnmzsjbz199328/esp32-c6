@@ -24,6 +24,7 @@ struct CatalogView {
 };
 
 void catalogBegin();
+bool catalogRunning();  // the netjob task exists (false in safe mode / failed reset)
 CatalogView catalogView();
 // Copies up to max entries of the verified catalog; returns the count.
 int catalogCopyApps(desk::CatEntry *out, int max);

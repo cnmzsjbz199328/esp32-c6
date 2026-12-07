@@ -1,0 +1,62 @@
+test_reference_server_faults (__main__.CatalogTest) ... [catalog_server] 127.0.0.1 "GET /catalog.json HTTP/1.1" 200 -
+/Users/tangjiang/My project/esp32-c6/Desk/test/tools_test.py:174: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/58/5423sm950yvclhntmf4bp24r0000gn/T/tmp965k51md/www/catalog.json'>
+  self.assertEqual(raw, open(os.path.join(self.www, "catalog.json"), "rb").read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+[catalog_server] 127.0.0.1 code 404, message missing (fault injection)
+[catalog_server] 127.0.0.1 "GET /catalog.json.sig HTTP/1.1" 404 -
+/Users/tangjiang/My project/esp32-c6/Desk/tools/catalog_server.py:43: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/58/5423sm950yvclhntmf4bp24r0000gn/T/tmp965k51md/www/pkgs/desk.dino-1.0.0.mapk'>
+  data = open(full, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+[catalog_server] 127.0.0.1 "GET /pkgs/desk.dino-1.0.0.mapk HTTP/1.1" 200 -
+[catalog_server] 127.0.0.1 TRUNCATED pkgs/desk.dino-1.0.0.mapk at 6022 of 12044 bytes
+[catalog_server] 127.0.0.1 DROP drop.me
+ok
+test_rejections (__main__.CatalogTest) ... /Users/tangjiang/My project/esp32-c6/Desk/tools/catalog.py:122: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/58/5423sm950yvclhntmf4bp24r0000gn/T/tmp965k51md/www/catalog.json'>
+  raw = open(os.path.join(d, "catalog.json"), "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/tangjiang/My project/esp32-c6/Desk/tools/catalog.py:123: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/58/5423sm950yvclhntmf4bp24r0000gn/T/tmp965k51md/www/catalog.json.sig'>
+  sig = open(os.path.join(d, "catalog.json.sig"), "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/tangjiang/My project/esp32-c6/Desk/test/tools_test.py:136: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/58/5423sm950yvclhntmf4bp24r0000gn/T/tmp965k51md/tmpapvf0ie7/catalog.json'>
+  raw = open(os.path.join(d, "catalog.json"), "rb").read().replace(b'"seq":5', b'"seq":9')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/tangjiang/My project/esp32-c6/Desk/test/tools_test.py:137: ResourceWarning: unclosed file <_io.BufferedWriter name='/var/folders/58/5423sm950yvclhntmf4bp24r0000gn/T/tmp965k51md/tmpapvf0ie7/catalog.json'>
+  open(os.path.join(d, "catalog.json"), "wb").write(raw)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/tangjiang/My project/esp32-c6/Desk/tools/catalog.py:122: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/58/5423sm950yvclhntmf4bp24r0000gn/T/tmp965k51md/tmpapvf0ie7/catalog.json'>
+  raw = open(os.path.join(d, "catalog.json"), "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/tangjiang/My project/esp32-c6/Desk/tools/catalog.py:123: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/58/5423sm950yvclhntmf4bp24r0000gn/T/tmp965k51md/tmpapvf0ie7/catalog.json.sig'>
+  sig = open(os.path.join(d, "catalog.json.sig"), "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/tangjiang/My project/esp32-c6/Desk/test/tools_test.py:142: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/58/5423sm950yvclhntmf4bp24r0000gn/T/tmp965k51md/tmpiqutzrbi/pkgs/desk.dino-1.0.0.mapk'>
+  b = bytearray(open(p, "rb").read()); b[-1] ^= 1
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/tangjiang/My project/esp32-c6/Desk/test/tools_test.py:143: ResourceWarning: unclosed file <_io.BufferedWriter name='/var/folders/58/5423sm950yvclhntmf4bp24r0000gn/T/tmp965k51md/tmpiqutzrbi/pkgs/desk.dino-1.0.0.mapk'>
+  open(p, "wb").write(bytes(b))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/tangjiang/My project/esp32-c6/Desk/tools/catalog.py:122: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/58/5423sm950yvclhntmf4bp24r0000gn/T/tmp965k51md/tmpiqutzrbi/catalog.json'>
+  raw = open(os.path.join(d, "catalog.json"), "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/tangjiang/My project/esp32-c6/Desk/tools/catalog.py:123: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/58/5423sm950yvclhntmf4bp24r0000gn/T/tmp965k51md/tmpiqutzrbi/catalog.json.sig'>
+  sig = open(os.path.join(d, "catalog.json.sig"), "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/tangjiang/My project/esp32-c6/Desk/tools/catalog.py:132: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/58/5423sm950yvclhntmf4bp24r0000gn/T/tmp965k51md/tmpiqutzrbi/pkgs/desk.dino-1.0.0.mapk'>
+  data = open(os.path.join(d, a["url"]), "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_valid_catalog_verifies (__main__.CatalogTest) ... /Users/tangjiang/My project/esp32-c6/Desk/tools/catalog.py:132: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/58/5423sm950yvclhntmf4bp24r0000gn/T/tmp965k51md/www/pkgs/desk.dino-1.0.0.mapk'>
+  data = open(os.path.join(d, a["url"]), "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/tangjiang/My project/esp32-c6/Desk/tools/catalog.py:132: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/58/5423sm950yvclhntmf4bp24r0000gn/T/tmp965k51md/www/pkgs/demo.counter-1.0.0.mapk'>
+  data = open(os.path.join(d, a["url"]), "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_build_all_apps_and_cross_install (__main__.MapkTest) ... ok
+test_build_rejects_bad_names (__main__.MapkTest) ... ok
+test_negative_packages_rejected_by_both (__main__.MapkTest) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.780s
+
+OK

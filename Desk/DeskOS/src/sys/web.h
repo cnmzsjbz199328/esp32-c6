@@ -5,6 +5,7 @@
 namespace sys {
 
 void webBegin();
+bool webRunning();  // the HTTP server started (false in safe mode or if httpd_start failed)
 extern const char *kFirmwareVersion;
 
 }  // namespace sys

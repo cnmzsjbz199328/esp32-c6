@@ -261,6 +261,8 @@ void catalogBegin() {
     xTaskCreate(task, "netjob", 16384, nullptr, 1, &s_task);
 }
 
+bool catalogRunning() { return s_task != nullptr && s_mu != nullptr; }
+
 CatalogView catalogView() {
     if (!s_mu) {  // service not started (safe mode / failed reset)
         CatalogView v = {};

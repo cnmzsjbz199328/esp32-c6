@@ -10,6 +10,7 @@
 #include <esp_heap_caps.h>
 #include <esp_ota_ops.h>
 #include <math.h>
+#include <stdarg.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
 
@@ -62,7 +63,7 @@ void help() {
         "[help] keys: a/b click, A/B long, d/u = A down/up, D/U = B down/up\n"
         "[help] s screenshot, m memory, l list apps, p perf now, h help\n"
         "[help] :launch <id>  :stop  :home  :uninstall <id> [keep]  :addtoken <sha256hex>\n"
-        "[help] :wifi <hexssid> <hexpass>  :panic  :hang (boot-guard tests)  :fs");
+        "[help] :wifi <hexssid> <hexpass>  :panic  :hang (boot-guard tests)  :fs  :smoke (H3 self-check)");
 }
 
 void listApps() {
@@ -74,10 +75,150 @@ void listApps() {
                   (unsigned long long)sys::fsTotal());
 }
 
+// ":smoke" (H3): read-only device self-check plus one self-cleaning runtime
+// cycle. Prints "[SMOKE] PASS|FAIL <name> <detail>" per check and
+// "[SMOKE] END passed=N expected=N". Refuses to run while an app is open.
+struct SmokeTally {
+    int passed = 0, total = 0;
+};
+
+void smokeCheck(SmokeTally &t, const char *name, bool ok, const char *fmt, ...) {
+    char detail[160];
+    va_list ap;
+    va_start(ap, fmt);
+    vsnprintf(detail, sizeof(detail), fmt, ap);
+    va_end(ap);
+    ++t.total;
+    t.passed += ok ? 1 : 0;
+    Serial.printf("[SMOKE] %s %s %s\n", ok ? "PASS" : "FAIL", name, detail);
+}
+
+void smoke() {
+    // The host is reading: block briefly instead of dropping result lines.
+    Serial.setTxTimeoutMs(250);
+    SmokeTally t;
+    Serial.printf("[SMOKE] BEGIN fw=%s uptime_s=%lu\n", sys::kFirmwareVersion, (unsigned long)(millis() / 1000));
+
+    const sys::BootInfo &bi = sys::bootInfo();
+    smokeCheck(t, "boot", !bi.safe_mode && !s_reset_failed, "reset=%s streak=%u safe_mode=%d reset_failed=%d",
+               bi.reason_name, bi.abnormal_streak, bi.safe_mode, s_reset_failed);
+
+    const uint64_t fs_total = sys::fsTotal(), fs_free = sys::fsFree();
+    smokeCheck(t, "appfs", fs_total > 0 && fs_free >= 64 * 1024, "total=%llu used=%llu free=%llu (need >= 65536 free)",
+               (unsigned long long)fs_total, (unsigned long long)sys::fsUsed(), (unsigned long long)fs_free);
+
+    const sys::Settings st = sys::settingsGet();
+    smokeCheck(t, "settings", st.schema == 1 && st.brightness >= 5 && st.brightness <= 100 && st.tz[0],
+               "schema=%u brightness=%u countdown_s=%u tz_name=%s", st.schema, st.brightness, st.countdown_s,
+               st.tz_name);
+
+    {
+        desk::Manifest *m = new desk::Manifest();
+        desk::AppMeta meta;
+        char ver[2][24] = {"missing", "missing"};
+        const char *ids[2] = {"desk.dino", "desk.plane"};
+        bool ok = m != nullptr;
+        for (int i = 0; i < 2 && m; ++i) {
+            if (desk::repoLoad(sys::kFsRoot, ids[i], m, &meta)) snprintf(ver[i], sizeof(ver[i]), "%s", m->version);
+            else ok = false;
+        }
+        delete m;
+        smokeCheck(t, "builtins", ok, "desk.dino=%s desk.plane=%s", ver[0], ver[1]);
+    }
+
+    {
+        // Launch a built-in game through the normal UI path, drive ~30 frames
+        // here, leave with home() (the app screen's destructor stops the VM).
+        const char *id = "desk.dino";
+        if (sys::timerAlert()) {
+            smokeCheck(t, "runtime", false, "timer alert open; acknowledge it before smoke");
+        } else if (app::active()) {
+            smokeCheck(t, "runtime", false, "app '%s' is open; exit it first", app::activeId());
+        } else {
+            ui::home();
+            const uint32_t heap0 = heap_caps_get_free_size(MALLOC_CAP_DEFAULT);
+            ui::launchApp(id);
+            const bool started = app::active() && app::runtime().state() == rt::State::Running;
+            int frames = 0;
+            const uint32_t t0 = millis();
+            while (started && frames < 30 && millis() - t0 < 5000 &&
+                   app::runtime().state() == rt::State::Running) {
+                const uint32_t now = millis();
+                if (app::frameDue(now)) {
+                    app::runFrame(now);
+                    hal::flush();
+                    ++frames;
+                }
+                vTaskDelay(1);
+            }
+            const uint32_t ms = millis() - t0;
+            const bool ran = started && frames == 30 && app::runtime().state() == rt::State::Running;
+            const uint32_t peak = app::runtime().stats().mem_peak;
+            ui::home();
+            // A failed VM is not "active", so the screen destructor leaves it; clean up here.
+            if (app::runtime().state() != rt::State::Idle) app::stop("smoke cleanup");
+            const bool stopped = !app::active() && app::runtime().state() == rt::State::Idle;
+            const uint32_t heap1 = heap_caps_get_free_size(MALLOC_CAP_DEFAULT);
+            const int32_t delta = (int32_t)heap1 - (int32_t)heap0;
+            smokeCheck(t, "runtime", ran && stopped && delta >= -1024 && delta <= 1024,
+                       "%s started=%d frames=%d in %lu ms lua_peak=%u stopped=%d heap %u -> %u (%+ld, limit +-1024)",
+                       id, started, frames, (unsigned long)ms, (unsigned)peak, stopped, (unsigned)heap0,
+                       (unsigned)heap1, (long)delta);
+            ui::dirty();
+        }
+    }
+
+    {
+        char tj[200];
+        sys::timerStatus(tj, sizeof(tj));
+        const char *s = strstr(tj, "\"state\":\"");
+        char state[16] = "?";
+        if (s) {
+            s += 9;
+            size_t n = 0;
+            while (s[n] && s[n] != '"' && n < sizeof(state) - 1) ++n;
+            memcpy(state, s, n);
+            state[n] = 0;
+        }
+        smokeCheck(t, "timer", s != nullptr, "state=%s", state);
+    }
+
+    const sys::NetStatus n = sys::netStatus();
+    smokeCheck(t, "wifi", n.state == sys::NetState::Connected && n.ip[0], "state=%s ip=%s rssi=%d ap=%s",
+               sys::netStateName(n.state), n.ip, n.rssi, n.ap_on ? "on" : "off");
+
+    smokeCheck(t, "web", sys::webRunning(), "http server %s", sys::webRunning() ? "listening on :80" : "not started");
+
+    const sys::CatalogView cv = sys::catalogView();
+    smokeCheck(t, "catalog", sys::catalogRunning(), "service=%s configured=%d verified=%d busy=%d",
+               sys::catalogRunning() ? "running" : "off", cv.configured, cv.verified, cv.busy);
+
+    // "undefined" = image written over USB (esptool), not by OTA: nothing is
+    // pending and the bootloader will not roll it back. Pending/invalid fail.
+    const char *ota_state = sys::otaRunningState();
+    smokeCheck(t, "ota", !strcmp(ota_state, "valid") || !strcmp(ota_state, "undefined"), "slot=%s state=%s",
+               sys::otaRunningSlot(), ota_state);
+
+    const uint32_t free_now = heap_caps_get_free_size(MALLOC_CAP_DEFAULT);
+    const uint32_t max_alloc = heap_caps_get_largest_free_block(MALLOC_CAP_DEFAULT);
+    const uint32_t min_free = heap_caps_get_minimum_free_size(MALLOC_CAP_DEFAULT);
+    smokeCheck(t, "heap", free_now >= 60 * 1024 && max_alloc >= 32 * 1024 && min_free >= 60 * 1024,
+               "free=%u max_alloc=%u min_free=%u (need free/min_free >= 61440, max_alloc >= 32768)",
+               (unsigned)free_now, (unsigned)max_alloc, (unsigned)min_free);
+
+    Serial.printf("[SMOKE] END passed=%d expected=%d\n", t.passed, t.total);
+    Serial.flush();
+    Serial.setTxTimeoutMs(0);
+}
+
 void lineCommand(char *cmd) {
     char *arg = strchr(cmd, ' ');
     if (arg) *arg++ = 0;
-    if (strcmp(cmd, "launch") == 0 && arg) {
+    if (strcmp(cmd, "smoke-exit-app") == 0) {
+        if (app::active() && !sys::timerAlert()) ui::home();
+    } else if (strcmp(cmd, "smoke") == 0) {
+        smoke();
+    } else if (strcmp(cmd, "launch") == 0 && arg) {
         ui::home();
         ui::launchApp(arg);
     } else if (strcmp(cmd, "stop") == 0) {

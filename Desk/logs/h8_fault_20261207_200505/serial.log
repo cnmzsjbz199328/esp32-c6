@@ -1,0 +1,3054 @@
+[W] B 462536
+[STORE] receiving package (local) t_ms=462536
+[W] E 462824 1
+[STORE] install bad.syntax 1.0.0: OK  (262 B, 296 ms, heap free=183528 min=106040) t_ms=462824
+[UI] 5 apps installed
+[UI] wake: backlight 80%
+[APP bad.syntax] FAILED (syntax): main.lua:2: ')' expected near 'this'
+[RT] start bad.syntax 1.0.0: syntax init=0 us mem=0/65536 heap 183140 -> 180640
+[key] B click (injected)
+[STORE] uninstall bad.syntax (delete data): OK 
+[UI] 4 apps installed
+[W] B 464297
+[STORE] receiving package (local) t_ms=464297
+[W] E 464586 1
+[STORE] install bad.runtime 1.0.0: OK  (380 B, 296 ms, heap free=183540 min=106040) t_ms=464586
+[UI] 5 apps installed
+[RT] stop bad.syntax (launch another) after failure heap 180380
+[RT] start bad.runtime 1.0.0: ok init=26752 us mem=16483/65536 heap 183140 -> 154948
+[APP bad.runtime] FAILED (runtime): main.lua:4: attempt to index a nil value (local 't')
+stack traceback:
+	main.lua:4: in function 'update'
+	[C]: in ?
+[RT] stop bad.runtime (failed) after failure heap 184040
+[key] B click (injected)
+[STORE] uninstall bad.runtime (delete data): OK 
+[UI] 4 apps installed
+[W] B 466214
+[STORE] receiving package (local) t_ms=466214
+[W] E 466470 1
+[STORE] install bad.loop 1.0.0: OK  (263 B, 262 ms, heap free=183540 min=106040) t_ms=466470
+[UI] 5 apps installed
+[RT] stop bad.runtime (launch another) after failure heap 181920
+[RT] start bad.loop 1.0.0: ok init=25260 us mem=15488/65536 heap 181920 -> 157500
+[APP bad.loop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.loop (failed) after failure heap 180648
+[key] B click (injected)
+[STORE] uninstall bad.loop (delete data): OK 
+[UI] 4 apps installed
+[W] B 468165
+[STORE] receiving package (local) t_ms=468165
+[W] E 468462 1
+[STORE] install bad.pcallloop 1.0.0: OK  (312 B, 306 ms, heap free=183548 min=106040) t_ms=468462
+[UI] 5 apps installed
+[RT] stop bad.loop (launch another) after failure heap 181896
+[RT] start bad.pcallloop 1.0.0: ok init=25915 us mem=15626/65536 heap 183476 -> 158760
+[APP bad.pcallloop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pcallloop (failed) after failure heap 180276
+[key] B click (injected)
+[STORE] uninstall bad.pcallloop (delete data): OK 
+[UI] 4 apps installed
+[W] B 470171
+[STORE] receiving package (local) t_ms=470171
+[W] E 470507 1
+[STORE] install bad.memory 1.0.0: OK  (343 B, 343 ms, heap free=183540 min=106040) t_ms=470507
+[UI] 5 apps installed
+[RT] stop bad.pcallloop (launch another) after failure heap 180400
+[RT] start bad.memory 1.0.0: ok init=25944 us mem=15962/65536 heap 180648 -> 155560
+[APP bad.memory] FAILED (memory): not enough memory
+[RT] stop bad.memory (failed) after failure heap 177748
+[key] B click (injected)
+[STORE] uninstall bad.memory (delete data): OK 
+[UI] 4 apps installed
+[W] B 471988
+[STORE] receiving package (local) t_ms=471988
+[W] E 472271 1
+[STORE] install bad.bigstring 1.0.0: OK  (287 B, 290 ms, heap free=183540 min=103612) t_ms=472271
+[UI] 5 apps installed
+[RT] stop bad.memory (launch another) after failure heap 181892
+[APP bad.bigstring] FAILED (memory): not enough memory
+[RT] start bad.bigstring 1.0.0: memory init=0 us mem=0/65536 heap 183468 -> 183468
+[key] B click (injected)
+[STORE] uninstall bad.bigstring (delete data): OK 
+[UI] 4 apps installed
+[W] B 473779
+[STORE] receiving package (local) t_ms=473779
+[W] E 474059 1
+[STORE] install bad.pattern 1.0.0: OK  (298 B, 286 ms, heap free=183552 min=103612) t_ms=474059
+[UI] 5 apps installed
+[RT] stop bad.bigstring (launch another) after failure heap 180392
+[RT] start bad.pattern 1.0.0: ok init=27337 us mem=15598/65536 heap 183152 -> 156060
+[APP bad.pattern] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pattern (failed) after failure heap 177784
+[key] B click (injected)
+[STORE] uninstall bad.pattern (delete data): OK 
+[UI] 4 apps installed
+[W] B 475797
+[STORE] receiving package (local) t_ms=475797
+[W] E 475809 0
+[STORE] install bad.api 1.0.0: incompatible_api needs API 2, this device supports API 1 (255 B, 19 ms, heap free=183576 min=103612) t_ms=475809
+[W] B 475843
+[STORE] receiving package (local) t_ms=475843
+[W] E 475880 0
+[STORE] install test.echo 1.0.0: checksum package checksum mismatch (654 B, 45 ms, heap free=183576 min=103612) t_ms=475880
+[W] B 475919
+[STORE] receiving package (local) t_ms=475919
+[W] E 475934 0
+[STORE] install t.path 1.0.0: bad_manifest files[1]: illegal path (325 B, 23 ms, heap free=182024 min=103612) t_ms=475934
+[STORE] rejected upload of 307200 bytes (limit 262144)
+[W] B 476894
+[STORE] receiving package (local) t_ms=476894
+[W] E 476932 0
+[STORE] install ? : bad_header not a MAPK package (bad magic) (700 B, 47 ms, heap free=182024 min=103612) t_ms=476932
+[W] B 476965
+[STORE] receiving package (local) t_ms=476965
+[W] E 477020 0
+[STORE] install ? : bad_header manifest size 8000 out of range (max 4096) (1536 B, 63 ms, heap free=172344 min=103612) t_ms=477020
+[W] B 477138
+[STORE] receiving package (local) t_ms=477138
+[W] E 477639 0
+[STORE] install test.echo 1.0.0: aborted upload interrupted (connection closed or timed out) (327 B, 508 ms, heap free=182024 min=103612) t_ms=477639
+[MEM] periodic free=184108 max_alloc=163828 min_free=103612 loop_stack_free=26112
+[STORE] uninstall test.storealpha (delete data): FAILED app 'test.storealpha' is not installed
+[STORE] uninstall test.storebeta (delete data): FAILED app 'test.storebeta' is not installed
+[W] B 490270
+[STORE] receiving package (local) t_ms=490270
+[W] E 490538 1
+[STORE] install test.storealpha 1.0.0: OK  (536 B, 275 ms, heap free=183560 min=103612) t_ms=490538
+[UI] 5 apps installed
+[RT] stop bad.pattern (launch another) after failure heap 180432
+[APP test.storealpha] storage quota ok test.storealpha
+[RT] start test.storealpha 1.0.0: ok init=46522 us mem=18326/65536 heap 180432 -> 154348
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184076
+[W] B 492183
+[STORE] receiving package (local) t_ms=492183
+[W] E 492492 1
+[STORE] install test.storebeta 1.0.0: OK  (533 B, 315 ms, heap free=183540 min=103612) t_ms=492492
+[UI] 6 apps installed
+[APP test.storebeta] storage quota ok test.storebeta
+[RT] start test.storebeta 1.0.0: ok init=47686 us mem=18324/65536 heap 183556 -> 155488
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184032
+[W] B 494168
+[STORE] receiving package (local) t_ms=494168
+[W] E 494512 1
+[STORE] install test.storealpha 1.0.1: OK  (390 B, 350 ms, heap free=183544 min=103612) t_ms=494512
+[UI] 6 apps installed
+[APP test.storealpha] private persisted test.storealpha
+[RT] start test.storealpha 1.0.1: ok init=26892 us mem=16535/65536 heap 183560 -> 157884
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184072
+[W] B 496035
+[STORE] receiving package (local) t_ms=496035
+[W] E 496301 1
+[STORE] install test.storebeta 1.0.1: OK  (387 B, 274 ms, heap free=183544 min=103612) t_ms=496301
+[UI] 6 apps installed
+[APP test.storebeta] private persisted test.storebeta
+[RT] start test.storebeta 1.0.1: ok init=27722 us mem=16533/65536 heap 183572 -> 157876
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184084
+[STORE] uninstall test.storealpha (delete data): OK 
+[UI] 5 apps installed
+[STORE] uninstall test.storebeta (delete data): OK 
+[UI] 4 apps installed
+[W] B 499981
+[STORE] receiving package (local) t_ms=499981
+[W] E 500226 1
+[STORE] install bad.syntax 1.0.0: OK  (262 B, 252 ms, heap free=183552 min=103612) t_ms=500226
+[UI] 5 apps installed
+[APP bad.syntax] FAILED (syntax): main.lua:2: ')' expected near 'this'
+[RT] start bad.syntax 1.0.0: syntax init=0 us mem=0/65536 heap 183164 -> 180664
+[key] B click (injected)
+[STORE] uninstall bad.syntax (delete data): OK 
+[UI] 4 apps installed
+[W] B 501565
+[STORE] receiving package (local) t_ms=501565
+[W] E 501803 1
+[STORE] install bad.runtime 1.0.0: OK  (380 B, 244 ms, heap free=183544 min=103612) t_ms=501803
+[UI] 5 apps installed
+[RT] stop bad.syntax (launch another) after failure heap 180440
+[RT] start bad.runtime 1.0.0: ok init=25111 us mem=16483/65536 heap 183188 -> 154996
+[APP bad.runtime] FAILED (runtime): main.lua:4: attempt to index a nil value (local 't')
+stack traceback:
+	main.lua:4: in function 'update'
+	[C]: in ?
+[RT] stop bad.runtime (failed) after failure heap 184036
+[key] B click (injected)
+[STORE] uninstall bad.runtime (delete data): OK 
+[UI] 4 apps installed
+[W] B 503444
+[STORE] receiving package (local) t_ms=503444
+[W] E 503730 1
+[STORE] install bad.loop 1.0.0: OK  (263 B, 293 ms, heap free=183524 min=103612) t_ms=503730
+[UI] 5 apps installed
+[RT] stop bad.runtime (launch another) after failure heap 181864
+[RT] start bad.loop 1.0.0: ok init=23013 us mem=15488/65536 heap 181864 -> 157444
+[APP bad.loop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.loop (failed) after failure heap 177736
+[key] B click (injected)
+[STORE] uninstall bad.loop (delete data): OK 
+[UI] 4 apps installed
+[W] B 505383
+[STORE] receiving package (local) t_ms=505383
+[W] E 505612 1
+[STORE] install bad.pcallloop 1.0.0: OK  (312 B, 236 ms, heap free=183552 min=103612) t_ms=505612
+[UI] 5 apps installed
+[RT] stop bad.loop (launch another) after failure heap 181904
+[RT] start bad.pcallloop 1.0.0: ok init=25420 us mem=15626/65536 heap 183480 -> 158784
+[APP bad.pcallloop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pcallloop (failed) after failure heap 180292
+[key] B click (injected)
+[STORE] uninstall bad.pcallloop (delete data): OK 
+[UI] 4 apps installed
+[W] B 507341
+[STORE] receiving package (local) t_ms=507341
+[W] E 507586 1
+[STORE] install bad.memory 1.0.0: OK  (343 B, 252 ms, heap free=183564 min=103612) t_ms=507586
+[UI] 5 apps installed
+[RT] stop bad.pcallloop (launch another) after failure heap 183488
+[RT] start bad.memory 1.0.0: ok init=25248 us mem=15962/65536 heap 183488 -> 158408
+[APP bad.memory] FAILED (memory): not enough memory
+[RT] stop bad.memory (failed) after failure heap 181984
+[key] B click (injected)
+[STORE] uninstall bad.memory (delete data): OK 
+[UI] 4 apps installed
+[W] B 509109
+[STORE] receiving package (local) t_ms=509110
+[W] E 509366 1
+[STORE] install bad.bigstring 1.0.0: OK  (287 B, 264 ms, heap free=183556 min=103612) t_ms=509366
+[UI] 5 apps installed
+[RT] stop bad.memory (launch another) after failure heap 180420
+[APP bad.bigstring] FAILED (memory): not enough memory
+[RT] start bad.bigstring 1.0.0: memory init=0 us mem=0/65536 heap 180664 -> 180664
+[key] B click (injected)
+[STORE] uninstall bad.bigstring (delete data): OK 
+[UI] 4 apps installed
+[W] B 510859
+[STORE] receiving package (local) t_ms=510859
+[W] E 511091 1
+[STORE] install bad.pattern 1.0.0: OK  (298 B, 239 ms, heap free=183564 min=103612) t_ms=511091
+[UI] 5 apps installed
+[RT] stop bad.bigstring (launch another) after failure heap 180416
+[RT] start bad.pattern 1.0.0: ok init=23846 us mem=15598/65536 heap 183576 -> 158976
+[APP bad.pattern] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pattern (failed) after failure heap 183148
+[key] B click (injected)
+[STORE] uninstall bad.pattern (delete data): OK 
+[UI] 4 apps installed
+[W] B 512769
+[STORE] receiving package (local) t_ms=512769
+[W] E 512782 0
+[STORE] install bad.api 1.0.0: incompatible_api needs API 2, this device supports API 1 (255 B, 21 ms, heap free=183552 min=103612) t_ms=512782
+[W] B 512816
+[STORE] receiving package (local) t_ms=512816
+[W] E 512862 0
+[STORE] install test.echo 1.0.0: checksum package checksum mismatch (654 B, 53 ms, heap free=183556 min=103612) t_ms=512862
+[W] B 512897
+[STORE] receiving package (local) t_ms=512897
+[W] E 512912 0
+[STORE] install t.path 1.0.0: bad_manifest files[1]: illegal path (325 B, 21 ms, heap free=182004 min=103612) t_ms=512912
+[STORE] rejected upload of 307200 bytes (limit 262144)
+[W] B 513875
+[STORE] receiving package (local) t_ms=513875
+[W] E 513914 0
+[STORE] install ? : bad_header not a MAPK package (bad magic) (700 B, 48 ms, heap free=182000 min=103612) t_ms=513914
+[W] B 513951
+[STORE] receiving package (local) t_ms=513951
+[W] E 514011 0
+[STORE] install ? : bad_header manifest size 8000 out of range (max 4096) (1536 B, 67 ms, heap free=172320 min=103612) t_ms=514011
+[W] B 514112
+[STORE] receiving package (local) t_ms=514112
+[W] E 514625 0
+[STORE] install test.echo 1.0.0: aborted upload interrupted (connection closed or timed out) (327 B, 518 ms, heap free=181992 min=103612) t_ms=514625
+[STORE] uninstall test.storealpha (delete data): FAILED app 'test.storealpha' is not installed
+[STORE] uninstall test.storebeta (delete data): FAILED app 'test.storebeta' is not installed
+[W] B 527190
+[STORE] receiving package (local) t_ms=527190
+[W] E 527466 1
+[STORE] install test.storealpha 1.0.0: OK  (536 B, 282 ms, heap free=183556 min=103612) t_ms=527466
+[UI] 5 apps installed
+[RT] stop bad.pattern (launch another) after failure heap 180404
+[APP test.storealpha] storage quota ok test.storealpha
+[RT] start test.storealpha 1.0.0: ok init=41550 us mem=18326/65536 heap 180668 -> 153484
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184076
+[W] B 529045
+[STORE] receiving package (local) t_ms=529045
+[W] E 529337 1
+[STORE] install test.storebeta 1.0.0: OK  (533 B, 299 ms, heap free=183560 min=103612) t_ms=529338
+[UI] 6 apps installed
+[APP test.storebeta] storage quota ok test.storebeta
+[RT] start test.storebeta 1.0.0: ok init=41969 us mem=18324/65536 heap 179460 -> 153716
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184080
+[W] B 530976
+[STORE] receiving package (local) t_ms=530976
+[W] E 531263 1
+[STORE] install test.storealpha 1.0.1: OK  (390 B, 293 ms, heap free=183528 min=103612) t_ms=531263
+[UI] 6 apps installed
+[APP test.storealpha] private persisted test.storealpha
+[RT] start test.storealpha 1.0.1: ok init=31953 us mem=16535/65536 heap 180644 -> 154960
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184044
+[W] B 532907
+[STORE] receiving package (local) t_ms=532907
+[W] E 533217 1
+[STORE] install test.storebeta 1.0.1: OK  (387 B, 318 ms, heap free=183556 min=103612) t_ms=533217
+[UI] 6 apps installed
+[APP test.storebeta] private persisted test.storebeta
+[RT] start test.storebeta 1.0.1: ok init=31302 us mem=16533/65536 heap 183144 -> 154944
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184036
+[STORE] uninstall test.storealpha (delete data): OK 
+[UI] 5 apps installed
+[STORE] uninstall test.storebeta (delete data): OK 
+[UI] 4 apps installed
+[W] B 537175
+[STORE] receiving package (local) t_ms=537176
+[W] E 537480 1
+[STORE] install bad.syntax 1.0.0: OK  (262 B, 312 ms, heap free=183516 min=103612) t_ms=537480
+[UI] 5 apps installed
+[APP bad.syntax] FAILED (syntax): main.lua:2: ')' expected near 'this'
+[RT] start bad.syntax 1.0.0: syntax init=0 us mem=0/65536 heap 181864 -> 181872
+[key] B click (injected)
+[STORE] uninstall bad.syntax (delete data): OK 
+[UI] 4 apps installed
+[W] B 538983
+[STORE] receiving package (local) t_ms=538983
+[W] E 539276 1
+[STORE] install bad.runtime 1.0.0: OK  (380 B, 301 ms, heap free=183556 min=103612) t_ms=539276
+[UI] 5 apps installed
+[RT] stop bad.syntax (launch another) after failure heap 180404
+[RT] start bad.runtime 1.0.0: ok init=27484 us mem=16483/65536 heap 180652 -> 154988
+[APP bad.runtime] FAILED (runtime): main.lua:4: attempt to index a nil value (local 't')
+stack traceback:
+	main.lua:4: in function 'update'
+	[C]: in ?
+[RT] stop bad.runtime (failed) after failure heap 184052
+[MEM] periodic free=181720 max_alloc=135156 min_free=103612 loop_stack_free=26112
+[key] B click (injected)
+[STORE] uninstall bad.runtime (delete data): OK 
+[UI] 4 apps installed
+[W] B 541014
+[STORE] receiving package (local) t_ms=541014
+[W] E 541232 1
+[STORE] install bad.loop 1.0.0: OK  (263 B, 226 ms, heap free=183548 min=103612) t_ms=541232
+[UI] 5 apps installed
+[RT] stop bad.runtime (launch another) after failure heap 180412
+[RT] start bad.loop 1.0.0: ok init=21733 us mem=15488/65536 heap 183160 -> 156212
+[APP bad.loop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.loop (failed) after failure heap 179316
+[key] B click (injected)
+[STORE] uninstall bad.loop (delete data): OK 
+[UI] 4 apps installed
+[W] B 542827
+[STORE] receiving package (local) t_ms=542827
+[W] E 543065 1
+[STORE] install bad.pcallloop 1.0.0: OK  (312 B, 244 ms, heap free=183548 min=103612) t_ms=543065
+[UI] 5 apps installed
+[RT] stop bad.loop (launch another) after failure heap 180400
+[RT] start bad.pcallloop 1.0.0: ok init=22061 us mem=15626/65536 heap 183148 -> 155912
+[APP bad.pcallloop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pcallloop (failed) after failure heap 180664
+[key] B click (injected)
+[STORE] uninstall bad.pcallloop (delete data): OK 
+[UI] 4 apps installed
+[W] B 544730
+[STORE] receiving package (local) t_ms=544730
+[W] E 544969 1
+[STORE] install bad.memory 1.0.0: OK  (343 B, 247 ms, heap free=183536 min=103612) t_ms=544970
+[UI] 5 apps installed
+[RT] stop bad.pcallloop (launch another) after failure heap 180400
+[RT] start bad.memory 1.0.0: ok init=25584 us mem=15962/65536 heap 183148 -> 155592
+[APP bad.memory] FAILED (memory): not enough memory
+[RT] stop bad.memory (failed) after failure heap 176276
+[key] B click (injected)
+[STORE] uninstall bad.memory (delete data): OK 
+[UI] 4 apps installed
+[W] B 546404
+[STORE] receiving package (local) t_ms=546404
+[W] E 546687 1
+[STORE] install bad.bigstring 1.0.0: OK  (287 B, 290 ms, heap free=183540 min=103612) t_ms=546687
+[UI] 5 apps installed
+[RT] stop bad.memory (launch another) after failure heap 180436
+[APP bad.bigstring] FAILED (memory): not enough memory
+[RT] start bad.bigstring 1.0.0: memory init=0 us mem=0/65536 heap 180688 -> 180688
+[key] B click (injected)
+[STORE] uninstall bad.bigstring (delete data): OK 
+[UI] 4 apps installed
+[W] B 548191
+[STORE] receiving package (local) t_ms=548191
+[W] E 548457 1
+[STORE] install bad.pattern 1.0.0: OK  (298 B, 272 ms, heap free=183428 min=103612) t_ms=548457
+[UI] 5 apps installed
+[RT] stop bad.bigstring (launch another) after failure heap 180412
+[RT] start bad.pattern 1.0.0: ok init=23518 us mem=15598/65536 heap 180656 -> 156064
+[APP bad.pattern] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pattern (failed) after failure heap 180384
+[key] B click (injected)
+[STORE] uninstall bad.pattern (delete data): OK 
+[UI] 4 apps installed
+[W] B 550153
+[STORE] receiving package (local) t_ms=550153
+[W] E 550165 0
+[STORE] install bad.api 1.0.0: incompatible_api needs API 2, this device supports API 1 (255 B, 19 ms, heap free=183544 min=103612) t_ms=550165
+[W] B 550201
+[STORE] receiving package (local) t_ms=550201
+[W] E 550237 0
+[STORE] install test.echo 1.0.0: checksum package checksum mismatch (654 B, 42 ms, heap free=183548 min=103612) t_ms=550237
+[W] B 550269
+[STORE] receiving package (local) t_ms=550269
+[W] E 550283 0
+[STORE] install t.path 1.0.0: bad_manifest files[1]: illegal path (325 B, 21 ms, heap free=181984 min=103612) t_ms=550283
+[STORE] rejected upload of 307200 bytes (limit 262144)
+[W] B 551247
+[STORE] receiving package (local) t_ms=551247
+[W] E 551282 0
+[STORE] install ? : bad_header not a MAPK package (bad magic) (700 B, 43 ms, heap free=181992 min=103612) t_ms=551282
+[W] B 551314
+[STORE] receiving package (local) t_ms=551314
+[W] E 551371 0
+[STORE] install ? : bad_header manifest size 8000 out of range (max 4096) (1536 B, 65 ms, heap free=172304 min=103612) t_ms=551371
+[W] B 551480
+[STORE] receiving package (local) t_ms=551480
+[W] E 551991 0
+[STORE] install test.echo 1.0.0: aborted upload interrupted (connection closed or timed out) (327 B, 518 ms, heap free=181996 min=103612) t_ms=551991
+[STORE] uninstall test.storealpha (delete data): FAILED app 'test.storealpha' is not installed
+[STORE] uninstall test.storebeta (delete data): FAILED app 'test.storebeta' is not installed
+[W] B 564569
+[STORE] receiving package (local) t_ms=564569
+[W] E 564828 1
+[STORE] install test.storealpha 1.0.0: OK  (536 B, 267 ms, heap free=183540 min=103612) t_ms=564828
+[UI] 5 apps installed
+[RT] stop bad.pattern (launch another) after failure heap 181896
+[APP test.storealpha] storage quota ok test.storealpha
+[RT] start test.storealpha 1.0.0: ok init=50159 us mem=18326/65536 heap 183476 -> 155488
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184024
+[W] B 566459
+[STORE] receiving package (local) t_ms=566459
+[W] E 566808 1
+[STORE] install test.storebeta 1.0.0: OK  (533 B, 355 ms, heap free=183528 min=103612) t_ms=566808
+[UI] 6 apps installed
+[APP test.storebeta] storage quota ok test.storebeta
+[RT] start test.storebeta 1.0.0: ok init=36497 us mem=18324/65536 heap 181860 -> 152716
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184064
+[W] B 568357
+[STORE] receiving package (local) t_ms=568357
+[W] E 568633 1
+[STORE] install test.storealpha 1.0.1: OK  (390 B, 282 ms, heap free=183556 min=103612) t_ms=568633
+[UI] 6 apps installed
+[APP test.storealpha] private persisted test.storealpha
+[RT] start test.storealpha 1.0.1: ok init=28124 us mem=16535/65536 heap 183572 -> 157884
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184044
+[W] B 570255
+[STORE] receiving package (local) t_ms=570255
+[W] E 570549 1
+[STORE] install test.storebeta 1.0.1: OK  (387 B, 302 ms, heap free=183568 min=103612) t_ms=570549
+[UI] 6 apps installed
+[APP test.storebeta] private persisted test.storebeta
+[RT] start test.storebeta 1.0.1: ok init=28065 us mem=16533/65536 heap 183496 -> 157800
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184080
+[STORE] uninstall test.storealpha (delete data): OK 
+[UI] 5 apps installed
+[STORE] uninstall test.storebeta (delete data): OK 
+[UI] 4 apps installed
+[W] B 574293
+[STORE] receiving package (local) t_ms=574293
+[W] E 574622 1
+[STORE] install bad.syntax 1.0.0: OK  (262 B, 336 ms, heap free=183532 min=103612) t_ms=574622
+[UI] 5 apps installed
+[APP bad.syntax] FAILED (syntax): main.lua:2: ')' expected near 'this'
+[RT] start bad.syntax 1.0.0: syntax init=0 us mem=0/65536 heap 183468 -> 183468
+[key] B click (injected)
+[STORE] uninstall bad.syntax (delete data): OK 
+[UI] 4 apps installed
+[W] B 576068
+[STORE] receiving package (local) t_ms=576068
+[W] E 576329 1
+[STORE] install bad.runtime 1.0.0: OK  (380 B, 267 ms, heap free=183536 min=103612) t_ms=576329
+[UI] 5 apps installed
+[RT] stop bad.syntax (launch another) after failure heap 181892
+[RT] start bad.runtime 1.0.0: ok init=25856 us mem=16483/65536 heap 183476 -> 157792
+[APP bad.runtime] FAILED (runtime): main.lua:4: attempt to index a nil value (local 't')
+stack traceback:
+	main.lua:4: in function 'update'
+	[C]: in ?
+[RT] stop bad.runtime (failed) after failure heap 184028
+[key] B click (injected)
+[STORE] uninstall bad.runtime (delete data): OK 
+[UI] 4 apps installed
+[W] B 578014
+[STORE] receiving package (local) t_ms=578014
+[W] E 578307 1
+[STORE] install bad.loop 1.0.0: OK  (263 B, 300 ms, heap free=183524 min=103612) t_ms=578307
+[UI] 5 apps installed
+[RT] stop bad.runtime (launch another) after failure heap 180376
+[RT] start bad.loop 1.0.0: ok init=25438 us mem=15488/65536 heap 180636 -> 156176
+[APP bad.loop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.loop (failed) after failure heap 180672
+[key] B click (injected)
+[STORE] uninstall bad.loop (delete data): OK 
+[UI] 4 apps installed
+[W] B 580056
+[STORE] receiving package (local) t_ms=580056
+[W] E 580310 1
+[STORE] install bad.pcallloop 1.0.0: OK  (312 B, 261 ms, heap free=183520 min=103612) t_ms=580311
+[UI] 5 apps installed
+[RT] stop bad.loop (launch another) after failure heap 180388
+[RT] start bad.pcallloop 1.0.0: ok init=26107 us mem=15626/65536 heap 180624 -> 155916
+[APP bad.pcallloop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pcallloop (failed) after failure heap 177732
+[key] B click (injected)
+[STORE] uninstall bad.pcallloop (delete data): OK 
+[UI] 4 apps installed
+[W] B 582041
+[STORE] receiving package (local) t_ms=582041
+[W] E 582314 1
+[STORE] install bad.memory 1.0.0: OK  (343 B, 280 ms, heap free=183548 min=103612) t_ms=582314
+[UI] 5 apps installed
+[RT] stop bad.pcallloop (launch another) after failure heap 181892
+[RT] start bad.memory 1.0.0: ok init=27496 us mem=15962/65536 heap 183476 -> 158396
+[APP bad.memory] FAILED (memory): not enough memory
+[RT] stop bad.memory (failed) after failure heap 183552
+[key] B click (injected)
+[STORE] uninstall bad.memory (delete data): OK 
+[UI] 4 apps installed
+[W] B 583867
+[STORE] receiving package (local) t_ms=583867
+[W] E 584214 1
+[STORE] install bad.bigstring 1.0.0: OK  (287 B, 354 ms, heap free=183544 min=103612) t_ms=584214
+[UI] 5 apps installed
+[RT] stop bad.memory (launch another) after failure heap 180408
+[APP bad.bigstring] FAILED (memory): not enough memory
+[RT] start bad.bigstring 1.0.0: memory init=0 us mem=0/65536 heap 180656 -> 180656
+[key] B click (injected)
+[STORE] uninstall bad.bigstring (delete data): OK 
+[UI] 4 apps installed
+[W] B 585720
+[STORE] receiving package (local) t_ms=585720
+[W] E 586071 1
+[STORE] install bad.pattern 1.0.0: OK  (298 B, 356 ms, heap free=183552 min=103612) t_ms=586071
+[UI] 5 apps installed
+[RT] stop bad.bigstring (launch another) after failure heap 181932
+[RT] start bad.pattern 1.0.0: ok init=21951 us mem=15598/65536 heap 181932 -> 157368
+[APP bad.pattern] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pattern (failed) after failure heap 179984
+[key] B click (injected)
+[STORE] uninstall bad.pattern (delete data): OK 
+[UI] 4 apps installed
+[W] B 587676
+[STORE] receiving package (local) t_ms=587676
+[W] E 587690 0
+[STORE] install bad.api 1.0.0: incompatible_api needs API 2, this device supports API 1 (255 B, 20 ms, heap free=183540 min=103612) t_ms=587690
+[W] B 587723
+[STORE] receiving package (local) t_ms=587723
+[W] E 587764 0
+[STORE] install test.echo 1.0.0: checksum package checksum mismatch (654 B, 48 ms, heap free=183528 min=103612) t_ms=587764
+[W] B 587801
+[STORE] receiving package (local) t_ms=587801
+[W] E 587816 0
+[STORE] install t.path 1.0.0: bad_manifest files[1]: illegal path (325 B, 23 ms, heap free=181988 min=103612) t_ms=587816
+[STORE] rejected upload of 307200 bytes (limit 262144)
+[W] B 588787
+[STORE] receiving package (local) t_ms=588787
+[W] E 588825 0
+[STORE] install ? : bad_header not a MAPK package (bad magic) (700 B, 45 ms, heap free=181988 min=103612) t_ms=588825
+[W] B 588861
+[STORE] receiving package (local) t_ms=588861
+[W] E 588918 0
+[STORE] install ? : bad_header manifest size 8000 out of range (max 4096) (1536 B, 64 ms, heap free=172296 min=103612) t_ms=588918
+[W] B 589030
+[STORE] receiving package (local) t_ms=589030
+[W] E 589537 0
+[STORE] install test.echo 1.0.0: aborted upload interrupted (connection closed or timed out) (327 B, 513 ms, heap free=181988 min=103612) t_ms=589537
+[MEM] periodic free=184072 max_alloc=163828 min_free=103612 loop_stack_free=26112
+[STORE] uninstall test.storealpha (delete data): FAILED app 'test.storealpha' is not installed
+[STORE] uninstall test.storebeta (delete data): FAILED app 'test.storebeta' is not installed
+[W] B 602020
+[STORE] receiving package (local) t_ms=602020
+[W] E 602286 1
+[STORE] install test.storealpha 1.0.0: OK  (536 B, 273 ms, heap free=183540 min=103612) t_ms=602286
+[UI] 5 apps installed
+[RT] stop bad.pattern (launch another) after failure heap 180404
+[APP test.storealpha] storage quota ok test.storealpha
+[RT] start test.storealpha 1.0.0: ok init=44346 us mem=18326/65536 heap 183152 -> 154448
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184072
+[W] B 604183
+[STORE] receiving package (local) t_ms=604183
+[W] E 604464 1
+[STORE] install test.storebeta 1.0.0: OK  (533 B, 287 ms, heap free=183512 min=103612) t_ms=604464
+[UI] 6 apps installed
+[APP test.storebeta] storage quota ok test.storebeta
+[RT] start test.storebeta 1.0.0: ok init=45189 us mem=18324/65536 heap 180624 -> 153500
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184032
+[W] B 606075
+[STORE] receiving package (local) t_ms=606075
+[W] E 606459 1
+[STORE] install test.storealpha 1.0.1: OK  (390 B, 390 ms, heap free=183540 min=103612) t_ms=606459
+[UI] 6 apps installed
+[APP test.storealpha] private persisted test.storealpha
+[RT] start test.storealpha 1.0.1: ok init=30217 us mem=16535/65536 heap 180648 -> 154956
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184064
+[W] B 608061
+[STORE] receiving package (local) t_ms=608061
+[W] E 608322 1
+[STORE] install test.storebeta 1.0.1: OK  (387 B, 268 ms, heap free=183528 min=103612) t_ms=608322
+[UI] 6 apps installed
+[APP test.storebeta] private persisted test.storebeta
+[RT] start test.storebeta 1.0.1: ok init=33344 us mem=16533/65536 heap 182016 -> 155000
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184044
+[STORE] uninstall test.storealpha (delete data): OK 
+[UI] 5 apps installed
+[STORE] uninstall test.storebeta (delete data): OK 
+[UI] 4 apps installed
+[W] B 612065
+[STORE] receiving package (local) t_ms=612065
+[W] E 612326 1
+[STORE] install bad.syntax 1.0.0: OK  (262 B, 268 ms, heap free=183520 min=103612) t_ms=612326
+[UI] 5 apps installed
+[APP bad.syntax] FAILED (syntax): main.lua:2: ')' expected near 'this'
+[RT] start bad.syntax 1.0.0: syntax init=0 us mem=0/65536 heap 183544 -> 183544
+[key] B click (injected)
+[STORE] uninstall bad.syntax (delete data): OK 
+[UI] 4 apps installed
+[W] B 613802
+[STORE] receiving package (local) t_ms=613802
+[W] E 614041 1
+[STORE] install bad.runtime 1.0.0: OK  (380 B, 245 ms, heap free=183536 min=103612) t_ms=614042
+[UI] 5 apps installed
+[RT] stop bad.syntax (launch another) after failure heap 180404
+[RT] start bad.runtime 1.0.0: ok init=24119 us mem=16483/65536 heap 180648 -> 154980
+[APP bad.runtime] FAILED (runtime): main.lua:4: attempt to index a nil value (local 't')
+stack traceback:
+	main.lua:4: in function 'update'
+	[C]: in ?
+[RT] stop bad.runtime (failed) after failure heap 184080
+[key] B click (injected)
+[STORE] uninstall bad.runtime (delete data): OK 
+[UI] 4 apps installed
+[W] B 615631
+[STORE] receiving package (local) t_ms=615631
+[W] E 615877 1
+[STORE] install bad.loop 1.0.0: OK  (263 B, 253 ms, heap free=183544 min=103612) t_ms=615877
+[UI] 5 apps installed
+[RT] stop bad.runtime (launch another) after failure heap 180408
+[RT] start bad.loop 1.0.0: ok init=23258 us mem=15488/65536 heap 183560 -> 159128
+[APP bad.loop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.loop (failed) after failure heap 180680
+[key] B click (injected)
+[STORE] uninstall bad.loop (delete data): OK 
+[UI] 4 apps installed
+[W] B 617593
+[STORE] receiving package (local) t_ms=617593
+[W] E 617852 1
+[STORE] install bad.pcallloop 1.0.0: OK  (312 B, 266 ms, heap free=183548 min=103612) t_ms=617852
+[UI] 5 apps installed
+[RT] stop bad.loop (launch another) after failure heap 180412
+[RT] start bad.pcallloop 1.0.0: ok init=25391 us mem=15626/65536 heap 183160 -> 155960
+[APP bad.pcallloop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pcallloop (failed) after failure heap 180280
+[key] B click (injected)
+[STORE] uninstall bad.pcallloop (delete data): OK 
+[UI] 4 apps installed
+[W] B 619566
+[STORE] receiving package (local) t_ms=619566
+[W] E 619872 1
+[STORE] install bad.memory 1.0.0: OK  (343 B, 313 ms, heap free=183528 min=103612) t_ms=619872
+[UI] 5 apps installed
+[RT] stop bad.pcallloop (launch another) after failure heap 180624
+[RT] start bad.memory 1.0.0: ok init=26609 us mem=15962/65536 heap 183368 -> 155776
+[APP bad.memory] FAILED (memory): not enough memory
+[RT] stop bad.memory (failed) after failure heap 177432
+[key] B click (injected)
+[STORE] uninstall bad.memory (delete data): OK 
+[UI] 4 apps installed
+[W] B 621344
+[STORE] receiving package (local) t_ms=621344
+[W] E 621616 1
+[STORE] install bad.bigstring 1.0.0: OK  (287 B, 279 ms, heap free=183560 min=103612) t_ms=621616
+[UI] 5 apps installed
+[RT] stop bad.memory (launch another) after failure heap 180424
+[APP bad.bigstring] FAILED (memory): not enough memory
+[RT] start bad.bigstring 1.0.0: memory init=0 us mem=0/65536 heap 183172 -> 180672
+[key] B click (injected)
+[STORE] uninstall bad.bigstring (delete data): OK 
+[UI] 4 apps installed
+[W] B 623064
+[STORE] receiving package (local) t_ms=623064
+[W] E 623321 1
+[STORE] install bad.pattern 1.0.0: OK  (298 B, 262 ms, heap free=183536 min=103612) t_ms=623321
+[UI] 5 apps installed
+[RT] stop bad.bigstring (launch another) after failure heap 181692
+[RT] start bad.pattern 1.0.0: ok init=27094 us mem=15598/65536 heap 180648 -> 156072
+[APP bad.pattern] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pattern (failed) after failure heap 180656
+[key] B click (injected)
+[STORE] uninstall bad.pattern (delete data): OK 
+[UI] 4 apps installed
+[W] B 625083
+[STORE] receiving package (local) t_ms=625083
+[W] E 625095 0
+[STORE] install bad.api 1.0.0: incompatible_api needs API 2, this device supports API 1 (255 B, 17 ms, heap free=183568 min=103612) t_ms=625095
+[W] B 625128
+[STORE] receiving package (local) t_ms=625128
+[W] E 625165 0
+[STORE] install test.echo 1.0.0: checksum package checksum mismatch (654 B, 43 ms, heap free=183568 min=103612) t_ms=625165
+[W] B 625204
+[STORE] receiving package (local) t_ms=625204
+[W] E 625218 0
+[STORE] install t.path 1.0.0: bad_manifest files[1]: illegal path (325 B, 20 ms, heap free=182024 min=103612) t_ms=625218
+[STORE] rejected upload of 307200 bytes (limit 262144)
+[W] B 626189
+[STORE] receiving package (local) t_ms=626189
+[W] E 626230 0
+[STORE] install ? : bad_header not a MAPK package (bad magic) (700 B, 51 ms, heap free=182024 min=103612) t_ms=626230
+[W] B 626265
+[STORE] receiving package (local) t_ms=626265
+[W] E 626321 0
+[STORE] install ? : bad_header manifest size 8000 out of range (max 4096) (1536 B, 63 ms, heap free=172344 min=103612) t_ms=626321
+[W] B 626433
+[STORE] receiving package (local) t_ms=626433
+[W] E 626952 0
+[STORE] install test.echo 1.0.0: aborted upload interrupted (connection closed or timed out) (327 B, 525 ms, heap free=182024 min=103612) t_ms=626952
+[STORE] uninstall test.storealpha (delete data): FAILED app 'test.storealpha' is not installed
+[STORE] uninstall test.storebeta (delete data): FAILED app 'test.storebeta' is not installed
+[W] B 639587
+[STORE] receiving package (local) t_ms=639587
+[W] E 639877 1
+[STORE] install test.storealpha 1.0.0: OK  (536 B, 297 ms, heap free=183460 min=103612) t_ms=639877
+[UI] 5 apps installed
+[RT] stop bad.pattern (launch another) after failure heap 180428
+[APP test.storealpha] storage quota ok test.storealpha
+[RT] start test.storealpha 1.0.0: ok init=47459 us mem=18326/65536 heap 180684 -> 154484
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184056
+[W] B 641940
+[STORE] receiving package (local) t_ms=641940
+[W] E 642245 1
+[STORE] install test.storebeta 1.0.0: OK  (533 B, 310 ms, heap free=183556 min=103612) t_ms=642245
+[UI] 6 apps installed
+[APP test.storebeta] storage quota ok test.storebeta
+[RT] start test.storebeta 1.0.0: ok init=50305 us mem=18324/65536 heap 183484 -> 155892
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184040
+[W] B 643953
+[STORE] receiving package (local) t_ms=643953
+[W] E 644269 1
+[STORE] install test.storealpha 1.0.1: OK  (390 B, 323 ms, heap free=183564 min=103612) t_ms=644269
+[UI] 6 apps installed
+[APP test.storealpha] private persisted test.storealpha
+[RT] start test.storealpha 1.0.1: ok init=33571 us mem=16535/65536 heap 183160 -> 154968
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184048
+[W] B 645995
+[STORE] receiving package (local) t_ms=645995
+[W] E 646333 1
+[STORE] install test.storebeta 1.0.1: OK  (387 B, 345 ms, heap free=183532 min=103612) t_ms=646333
+[UI] 6 apps installed
+[APP test.storebeta] private persisted test.storebeta
+[RT] start test.storebeta 1.0.1: ok init=33552 us mem=16533/65536 heap 180652 -> 154960
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184036
+[STORE] uninstall test.storealpha (delete data): OK 
+[UI] 5 apps installed
+[STORE] uninstall test.storebeta (delete data): OK 
+[UI] 4 apps installed
+[W] B 650324
+[STORE] receiving package (local) t_ms=650324
+[W] E 650595 1
+[STORE] install bad.syntax 1.0.0: OK  (262 B, 278 ms, heap free=183524 min=103612) t_ms=650595
+[UI] 5 apps installed
+[APP bad.syntax] FAILED (syntax): main.lua:2: ')' expected near 'this'
+[RT] start bad.syntax 1.0.0: syntax init=0 us mem=0/65536 heap 183120 -> 180628
+[key] B click (injected)
+[STORE] uninstall bad.syntax (delete data): OK 
+[UI] 4 apps installed
+[W] B 652009
+[STORE] receiving package (local) t_ms=652009
+[W] E 652223 1
+[STORE] install bad.runtime 1.0.0: OK  (380 B, 221 ms, heap free=183528 min=103612) t_ms=652223
+[UI] 5 apps installed
+[RT] stop bad.syntax (launch another) after failure heap 180392
+[RT] start bad.runtime 1.0.0: ok init=23541 us mem=16483/65536 heap 181968 -> 157868
+[APP bad.runtime] FAILED (runtime): main.lua:4: attempt to index a nil value (local 't')
+stack traceback:
+	main.lua:4: in function 'update'
+	[C]: in ?
+[RT] stop bad.runtime (failed) after failure heap 184040
+[key] B click (injected)
+[STORE] uninstall bad.runtime (delete data): OK 
+[UI] 4 apps installed
+[W] B 653822
+[STORE] receiving package (local) t_ms=653822
+[W] E 654125 1
+[STORE] install bad.loop 1.0.0: OK  (263 B, 308 ms, heap free=183552 min=103612) t_ms=654126
+[UI] 5 apps installed
+[RT] stop bad.runtime (launch another) after failure heap 180416
+[RT] start bad.loop 1.0.0: ok init=22305 us mem=15488/65536 heap 183164 -> 156220
+[APP bad.loop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.loop (failed) after failure heap 180660
+[key] B click (injected)
+[STORE] uninstall bad.loop (delete data): OK 
+[UI] 4 apps installed
+[W] B 655723
+[STORE] receiving package (local) t_ms=655723
+[W] E 655983 1
+[STORE] install bad.pcallloop 1.0.0: OK  (312 B, 267 ms, heap free=183560 min=103612) t_ms=655983
+[UI] 5 apps installed
+[RT] stop bad.loop (launch another) after failure heap 180404
+[RT] start bad.pcallloop 1.0.0: ok init=22222 us mem=15626/65536 heap 180784 -> 155940
+[APP bad.pcallloop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pcallloop (failed) after failure heap 176296
+[key] B click (injected)
+[STORE] uninstall bad.pcallloop (delete data): OK 
+[UI] 4 apps installed
+[W] B 657603
+[STORE] receiving package (local) t_ms=657603
+[W] E 657836 1
+[STORE] install bad.memory 1.0.0: OK  (343 B, 241 ms, heap free=183444 min=103612) t_ms=657836
+[UI] 5 apps installed
+[RT] stop bad.pcallloop (launch another) after failure heap 180416
+[RT] start bad.memory 1.0.0: ok init=24497 us mem=15962/65536 heap 183164 -> 155604
+[APP bad.memory] FAILED (memory): not enough memory
+[RT] stop bad.memory (failed) after failure heap 177736
+[key] B click (injected)
+[STORE] uninstall bad.memory (delete data): OK 
+[UI] 4 apps installed
+[W] B 659256
+[STORE] receiving package (local) t_ms=659257
+[W] E 659530 1
+[STORE] install bad.bigstring 1.0.0: OK  (287 B, 281 ms, heap free=183544 min=103612) t_ms=659530
+[UI] 5 apps installed
+[RT] stop bad.memory (launch another) after failure heap 180404
+[APP bad.bigstring] FAILED (memory): not enough memory
+[RT] start bad.bigstring 1.0.0: memory init=0 us mem=0/65536 heap 183160 -> 180656
+[MEM] periodic free=181712 max_alloc=163828 min_free=103612 loop_stack_free=26112
+[key] B click (injected)
+[STORE] uninstall bad.bigstring (delete data): OK 
+[UI] 4 apps installed
+[W] B 660999
+[STORE] receiving package (local) t_ms=660999
+[W] E 661246 1
+[STORE] install bad.pattern 1.0.0: OK  (298 B, 252 ms, heap free=183540 min=103612) t_ms=661246
+[UI] 5 apps installed
+[RT] stop bad.bigstring (launch another) after failure heap 180396
+[RT] start bad.pattern 1.0.0: ok init=24804 us mem=15598/65536 heap 183152 -> 156044
+[APP bad.pattern] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pattern (failed) after failure heap 177764
+[key] B click (injected)
+[STORE] uninstall bad.pattern (delete data): OK 
+[UI] 4 apps installed
+[W] B 662955
+[STORE] receiving package (local) t_ms=662955
+[W] E 662967 0
+[STORE] install bad.api 1.0.0: incompatible_api needs API 2, this device supports API 1 (255 B, 20 ms, heap free=183496 min=103612) t_ms=662967
+[W] B 663002
+[STORE] receiving package (local) t_ms=663002
+[W] E 663038 0
+[STORE] install test.echo 1.0.0: checksum package checksum mismatch (654 B, 42 ms, heap free=183508 min=103612) t_ms=663038
+[W] B 663074
+[STORE] receiving package (local) t_ms=663074
+[W] E 663089 0
+[STORE] install t.path 1.0.0: bad_manifest files[1]: illegal path (325 B, 22 ms, heap free=181952 min=103612) t_ms=663089
+[STORE] rejected upload of 307200 bytes (limit 262144)
+[W] B 664111
+[STORE] receiving package (local) t_ms=664111
+[W] E 664151 0
+[STORE] install ? : bad_header not a MAPK package (bad magic) (700 B, 47 ms, heap free=181992 min=103612) t_ms=664151
+[W] B 664184
+[STORE] receiving package (local) t_ms=664184
+[W] E 664242 0
+[STORE] install ? : bad_header manifest size 8000 out of range (max 4096) (1536 B, 66 ms, heap free=172196 min=103612) t_ms=664242
+[W] B 664352
+[STORE] receiving package (local) t_ms=664352
+[W] E 664855 0
+[STORE] install test.echo 1.0.0: aborted upload interrupted (connection closed or timed out) (327 B, 509 ms, heap free=181988 min=103612) t_ms=664856
+[STORE] uninstall test.storealpha (delete data): FAILED app 'test.storealpha' is not installed
+[STORE] uninstall test.storebeta (delete data): FAILED app 'test.storebeta' is not installed
+[W] B 677414
+[STORE] receiving package (local) t_ms=677414
+[W] E 677669 1
+[STORE] install test.storealpha 1.0.0: OK  (536 B, 260 ms, heap free=183544 min=103612) t_ms=677669
+[UI] 5 apps installed
+[RT] stop bad.pattern (launch another) after failure heap 181892
+[APP test.storealpha] storage quota ok test.storealpha
+[RT] start test.storealpha 1.0.0: ok init=45092 us mem=18326/65536 heap 183472 -> 154356
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184060
+[W] B 679255
+[STORE] receiving package (local) t_ms=679255
+[W] E 679531 1
+[STORE] install test.storebeta 1.0.0: OK  (533 B, 282 ms, heap free=183492 min=103612) t_ms=679531
+[UI] 6 apps installed
+[APP test.storebeta] storage quota ok test.storebeta
+[RT] start test.storebeta 1.0.0: ok init=42998 us mem=18324/65536 heap 180644 -> 153664
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184032
+[W] B 681152
+[STORE] receiving package (local) t_ms=681152
+[W] E 681413 1
+[STORE] install test.storealpha 1.0.1: OK  (390 B, 266 ms, heap free=183532 min=103612) t_ms=681413
+[UI] 6 apps installed
+[APP test.storealpha] private persisted test.storealpha
+[RT] start test.storealpha 1.0.1: ok init=31124 us mem=16535/65536 heap 183448 -> 157756
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184036
+[W] B 683072
+[STORE] receiving package (local) t_ms=683072
+[W] E 683373 1
+[STORE] install test.storebeta 1.0.1: OK  (387 B, 308 ms, heap free=183532 min=103612) t_ms=683373
+[UI] 6 apps installed
+[APP test.storebeta] private persisted test.storebeta
+[RT] start test.storebeta 1.0.1: ok init=31107 us mem=16533/65536 heap 180644 -> 154948
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184028
+[STORE] uninstall test.storealpha (delete data): OK 
+[UI] 5 apps installed
+[STORE] uninstall test.storebeta (delete data): OK 
+[UI] 4 apps installed
+[W] B 687338
+[STORE] receiving package (local) t_ms=687338
+[W] E 687637 1
+[STORE] install bad.syntax 1.0.0: OK  (262 B, 306 ms, heap free=183544 min=103612) t_ms=687637
+[UI] 5 apps installed
+[APP bad.syntax] FAILED (syntax): main.lua:2: ')' expected near 'this'
+[RT] start bad.syntax 1.0.0: syntax init=0 us mem=0/65536 heap 183556 -> 183556
+[key] B click (injected)
+[STORE] uninstall bad.syntax (delete data): OK 
+[UI] 4 apps installed
+[W] B 689102
+[STORE] receiving package (local) t_ms=689102
+[W] E 689385 1
+[STORE] install bad.runtime 1.0.0: OK  (380 B, 291 ms, heap free=183528 min=103612) t_ms=689385
+[UI] 5 apps installed
+[RT] stop bad.syntax (launch another) after failure heap 180392
+[RT] start bad.runtime 1.0.0: ok init=27590 us mem=16483/65536 heap 180628 -> 154968
+[APP bad.runtime] FAILED (runtime): main.lua:4: attempt to index a nil value (local 't')
+stack traceback:
+	main.lua:4: in function 'update'
+	[C]: in ?
+[RT] stop bad.runtime (failed) after failure heap 184060
+[key] B click (injected)
+[STORE] uninstall bad.runtime (delete data): OK 
+[UI] 4 apps installed
+[W] B 691166
+[STORE] receiving package (local) t_ms=691166
+[W] E 691477 1
+[STORE] install bad.loop 1.0.0: OK  (263 B, 318 ms, heap free=183536 min=103612) t_ms=691477
+[UI] 5 apps installed
+[RT] stop bad.runtime (launch another) after failure heap 180392
+[RT] start bad.loop 1.0.0: ok init=27769 us mem=15488/65536 heap 183128 -> 156196
+[APP bad.loop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.loop (failed) after failure heap 177744
+[key] B click (injected)
+[STORE] uninstall bad.loop (delete data): OK 
+[UI] 4 apps installed
+[W] B 693315
+[STORE] receiving package (local) t_ms=693315
+[W] E 693572 1
+[STORE] install bad.pcallloop 1.0.0: OK  (312 B, 263 ms, heap free=183536 min=103612) t_ms=693572
+[UI] 5 apps installed
+[RT] stop bad.loop (launch another) after failure heap 180408
+[RT] start bad.pcallloop 1.0.0: ok init=27514 us mem=15626/65536 heap 180656 -> 155948
+[APP bad.pcallloop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pcallloop (failed) after failure heap 179440
+[key] B click (injected)
+[STORE] uninstall bad.pcallloop (delete data): OK 
+[UI] 4 apps installed
+[W] B 695424
+[STORE] receiving package (local) t_ms=695424
+[W] E 695770 1
+[STORE] install bad.memory 1.0.0: OK  (343 B, 354 ms, heap free=183524 min=103612) t_ms=695770
+[UI] 5 apps installed
+[RT] stop bad.pcallloop (launch another) after failure heap 181884
+[RT] start bad.memory 1.0.0: ok init=21755 us mem=15962/65536 heap 181884 -> 156816
+[APP bad.memory] FAILED (memory): not enough memory
+[RT] stop bad.memory (failed) after failure heap 180296
+[key] B click (injected)
+[STORE] uninstall bad.memory (delete data): OK 
+[UI] 4 apps installed
+[W] B 697137
+[STORE] receiving package (local) t_ms=697137
+[W] E 697369 1
+[STORE] install bad.bigstring 1.0.0: OK  (287 B, 241 ms, heap free=183536 min=103612) t_ms=697369
+[UI] 5 apps installed
+[RT] stop bad.memory (launch another) after failure heap 181884
+[APP bad.bigstring] FAILED (memory): not enough memory
+[RT] start bad.bigstring 1.0.0: memory init=0 us mem=0/65536 heap 183464 -> 183464
+[key] B click (injected)
+[STORE] uninstall bad.bigstring (delete data): OK 
+[UI] 4 apps installed
+[W] B 698705
+[STORE] receiving package (local) t_ms=698705
+[W] E 698920 1
+[STORE] install bad.pattern 1.0.0: OK  (298 B, 221 ms, heap free=183536 min=103612) t_ms=698920
+[UI] 5 apps installed
+[RT] stop bad.bigstring (launch another) after failure heap 180388
+[RT] start bad.pattern 1.0.0: ok init=21678 us mem=15598/65536 heap 183540 -> 158964
+[APP bad.pattern] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pattern (failed) after failure heap 183208
+[key] B click (injected)
+[STORE] uninstall bad.pattern (delete data): OK 
+[UI] 4 apps installed
+[W] B 700556
+[STORE] receiving package (local) t_ms=700556
+[W] E 700569 0
+[STORE] install bad.api 1.0.0: incompatible_api needs API 2, this device supports API 1 (255 B, 20 ms, heap free=183544 min=103612) t_ms=700569
+[W] B 700600
+[STORE] receiving package (local) t_ms=700600
+[W] E 700634 0
+[STORE] install test.echo 1.0.0: checksum package checksum mismatch (654 B, 40 ms, heap free=183544 min=103612) t_ms=700635
+[W] B 700674
+[STORE] receiving package (local) t_ms=700674
+[W] E 700690 0
+[STORE] install t.path 1.0.0: bad_manifest files[1]: illegal path (325 B, 24 ms, heap free=181992 min=103612) t_ms=700690
+[STORE] rejected upload of 307200 bytes (limit 262144)
+[W] B 701657
+[STORE] receiving package (local) t_ms=701657
+[W] E 701696 0
+[STORE] install ? : bad_header not a MAPK package (bad magic) (700 B, 47 ms, heap free=181992 min=103612) t_ms=701696
+[W] B 701729
+[STORE] receiving package (local) t_ms=701729
+[W] E 701791 0
+[STORE] install ? : bad_header manifest size 8000 out of range (max 4096) (1536 B, 69 ms, heap free=172312 min=103612) t_ms=701791
+[W] B 701892
+[STORE] receiving package (local) t_ms=701892
+[W] E 702403 0
+[STORE] install test.echo 1.0.0: aborted upload interrupted (connection closed or timed out) (327 B, 518 ms, heap free=181992 min=103612) t_ms=702403
+[STORE] uninstall test.storealpha (delete data): FAILED app 'test.storealpha' is not installed
+[STORE] uninstall test.storebeta (delete data): FAILED app 'test.storebeta' is not installed
+[W] B 714875
+[STORE] receiving package (local) t_ms=714875
+[W] E 715128 1
+[STORE] install test.storealpha 1.0.0: OK  (536 B, 261 ms, heap free=183544 min=103612) t_ms=715128
+[UI] 5 apps installed
+[RT] stop bad.pattern (launch another) after failure heap 180408
+[APP test.storealpha] storage quota ok test.storealpha
+[RT] start test.storealpha 1.0.0: ok init=39768 us mem=18326/65536 heap 183152 -> 153484
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184068
+[W] B 716634
+[STORE] receiving package (local) t_ms=716634
+[W] E 716967 1
+[STORE] install test.storebeta 1.0.0: OK  (533 B, 339 ms, heap free=183540 min=103612) t_ms=716967
+[UI] 6 apps installed
+[APP test.storebeta] storage quota ok test.storebeta
+[RT] start test.storebeta 1.0.0: ok init=41014 us mem=18324/65536 heap 183132 -> 153432
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184068
+[W] B 718533
+[STORE] receiving package (local) t_ms=718533
+[W] E 718833 1
+[STORE] install test.storealpha 1.0.1: OK  (390 B, 307 ms, heap free=183536 min=103612) t_ms=718833
+[UI] 6 apps installed
+[APP test.storealpha] private persisted test.storealpha
+[RT] start test.storealpha 1.0.1: ok init=29608 us mem=16535/65536 heap 183156 -> 154944
+[MEM] periodic free=158276 max_alloc=135156 min_free=103612 loop_stack_free=26112
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184060
+[W] B 720393
+[STORE] receiving package (local) t_ms=720393
+[W] E 720743 1
+[STORE] install test.storebeta 1.0.1: OK  (387 B, 357 ms, heap free=183540 min=103612) t_ms=720743
+[UI] 6 apps installed
+[APP test.storebeta] private persisted test.storebeta
+[RT] start test.storebeta 1.0.1: ok init=30800 us mem=16533/65536 heap 183468 -> 157776
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184064
+[STORE] uninstall test.storealpha (delete data): OK 
+[UI] 5 apps installed
+[STORE] uninstall test.storebeta (delete data): OK 
+[UI] 4 apps installed
+[W] B 724442
+[STORE] receiving package (local) t_ms=724442
+[W] E 724702 1
+[STORE] install bad.syntax 1.0.0: OK  (262 B, 267 ms, heap free=183544 min=103612) t_ms=724702
+[UI] 5 apps installed
+[APP bad.syntax] FAILED (syntax): main.lua:2: ')' expected near 'this'
+[RT] start bad.syntax 1.0.0: syntax init=0 us mem=0/65536 heap 183560 -> 180656
+[key] B click (injected)
+[STORE] uninstall bad.syntax (delete data): OK 
+[UI] 4 apps installed
+[W] B 726116
+[STORE] receiving package (local) t_ms=726116
+[W] E 726396 1
+[STORE] install bad.runtime 1.0.0: OK  (380 B, 285 ms, heap free=183552 min=103612) t_ms=726396
+[UI] 5 apps installed
+[RT] stop bad.syntax (launch another) after failure heap 180408
+[RT] start bad.runtime 1.0.0: ok init=25455 us mem=16483/65536 heap 183564 -> 157896
+[APP bad.runtime] FAILED (runtime): main.lua:4: attempt to index a nil value (local 't')
+stack traceback:
+	main.lua:4: in function 'update'
+	[C]: in ?
+[RT] stop bad.runtime (failed) after failure heap 184036
+[key] B click (injected)
+[STORE] uninstall bad.runtime (delete data): OK 
+[UI] 4 apps installed
+[W] B 728086
+[STORE] receiving package (local) t_ms=728086
+[W] E 728342 1
+[STORE] install bad.loop 1.0.0: OK  (263 B, 263 ms, heap free=183544 min=103612) t_ms=728342
+[UI] 5 apps installed
+[RT] stop bad.runtime (launch another) after failure heap 181896
+[RT] start bad.loop 1.0.0: ok init=24881 us mem=15488/65536 heap 183472 -> 159044
+[APP bad.loop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.loop (failed) after failure heap 180956
+[key] B click (injected)
+[STORE] uninstall bad.loop (delete data): OK 
+[UI] 4 apps installed
+[W] B 730075
+[STORE] receiving package (local) t_ms=730075
+[W] E 730356 1
+[STORE] install bad.pcallloop 1.0.0: OK  (312 B, 289 ms, heap free=183544 min=103612) t_ms=730356
+[UI] 5 apps installed
+[RT] stop bad.loop (launch another) after failure heap 180448
+[RT] start bad.pcallloop 1.0.0: ok init=26940 us mem=15626/65536 heap 183196 -> 155984
+[APP bad.pcallloop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pcallloop (failed) after failure heap 180672
+[key] B click (injected)
+[STORE] uninstall bad.pcallloop (delete data): OK 
+[UI] 4 apps installed
+[W] B 732140
+[STORE] receiving package (local) t_ms=732140
+[W] E 732428 1
+[STORE] install bad.memory 1.0.0: OK  (343 B, 296 ms, heap free=183560 min=103612) t_ms=732428
+[UI] 5 apps installed
+[RT] stop bad.pcallloop (launch another) after failure heap 180456
+[RT] start bad.memory 1.0.0: ok init=26871 us mem=15962/65536 heap 180700 -> 155616
+[APP bad.memory] FAILED (memory): not enough memory
+[RT] stop bad.memory (failed) after failure heap 177432
+[key] B click (injected)
+[STORE] uninstall bad.memory (delete data): OK 
+[UI] 4 apps installed
+[W] B 733973
+[STORE] receiving package (local) t_ms=733973
+[W] E 734316 1
+[STORE] install bad.bigstring 1.0.0: OK  (287 B, 351 ms, heap free=183556 min=103612) t_ms=734316
+[UI] 5 apps installed
+[RT] stop bad.memory (launch another) after failure heap 181900
+[APP bad.bigstring] FAILED (memory): not enough memory
+[RT] start bad.bigstring 1.0.0: memory init=0 us mem=0/65536 heap 183484 -> 183484
+[key] B click (injected)
+[STORE] uninstall bad.bigstring (delete data): OK 
+[UI] 4 apps installed
+[W] B 735865
+[STORE] receiving package (local) t_ms=735865
+[W] E 736112 1
+[STORE] install bad.pattern 1.0.0: OK  (298 B, 253 ms, heap free=183548 min=103612) t_ms=736112
+[UI] 5 apps installed
+[RT] stop bad.bigstring (launch another) after failure heap 181988
+[RT] start bad.pattern 1.0.0: ok init=25602 us mem=15598/65536 heap 180660 -> 156092
+[APP bad.pattern] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pattern (failed) after failure heap 180368
+[key] B click (injected)
+[STORE] uninstall bad.pattern (delete data): OK 
+[UI] 4 apps installed
+[W] B 737879
+[STORE] receiving package (local) t_ms=737879
+[W] E 737892 0
+[STORE] install bad.api 1.0.0: incompatible_api needs API 2, this device supports API 1 (255 B, 19 ms, heap free=183544 min=103612) t_ms=737892
+[W] B 737930
+[STORE] receiving package (local) t_ms=737930
+[W] E 737965 0
+[STORE] install test.echo 1.0.0: checksum package checksum mismatch (654 B, 42 ms, heap free=183532 min=103612) t_ms=737965
+[W] B 737998
+[STORE] receiving package (local) t_ms=737998
+[W] E 738012 0
+[STORE] install t.path 1.0.0: bad_manifest files[1]: illegal path (325 B, 22 ms, heap free=181980 min=103612) t_ms=738012
+[STORE] rejected upload of 307200 bytes (limit 262144)
+[W] B 738974
+[STORE] receiving package (local) t_ms=738974
+[W] E 739009 0
+[STORE] install ? : bad_header not a MAPK package (bad magic) (700 B, 44 ms, heap free=181992 min=103612) t_ms=739009
+[W] B 739047
+[STORE] receiving package (local) t_ms=739047
+[W] E 739101 0
+[STORE] install ? : bad_header manifest size 8000 out of range (max 4096) (1536 B, 62 ms, heap free=172308 min=103612) t_ms=739101
+[W] B 739210
+[STORE] receiving package (local) t_ms=739210
+[W] E 739710 0
+[STORE] install test.echo 1.0.0: aborted upload interrupted (connection closed or timed out) (327 B, 506 ms, heap free=181980 min=103612) t_ms=739710
+[STORE] uninstall test.storealpha (delete data): FAILED app 'test.storealpha' is not installed
+[STORE] uninstall test.storebeta (delete data): FAILED app 'test.storebeta' is not installed
+[W] B 752334
+[STORE] receiving package (local) t_ms=752334
+[W] E 752617 1
+[STORE] install test.storealpha 1.0.0: OK  (536 B, 289 ms, heap free=183544 min=103612) t_ms=752617
+[UI] 5 apps installed
+[RT] stop bad.pattern (launch another) after failure heap 180392
+[APP test.storealpha] storage quota ok test.storealpha
+[RT] start test.storealpha 1.0.0: ok init=42028 us mem=18326/65536 heap 180644 -> 153476
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184084
+[W] B 754223
+[STORE] receiving package (local) t_ms=754223
+[W] E 754524 1
+[STORE] install test.storebeta 1.0.0: OK  (533 B, 307 ms, heap free=183528 min=103612) t_ms=754524
+[UI] 6 apps installed
+[APP test.storebeta] storage quota ok test.storebeta
+[RT] start test.storebeta 1.0.0: ok init=43812 us mem=18324/65536 heap 181872 -> 154312
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184076
+[W] B 756199
+[STORE] receiving package (local) t_ms=756199
+[W] E 756576 1
+[STORE] install test.storealpha 1.0.1: OK  (390 B, 384 ms, heap free=183548 min=103612) t_ms=756576
+[UI] 6 apps installed
+[APP test.storealpha] private persisted test.storealpha
+[RT] start test.storealpha 1.0.1: ok init=26334 us mem=16535/65536 heap 180660 -> 154956
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184076
+[W] B 758056
+[STORE] receiving package (local) t_ms=758056
+[W] E 758341 1
+[STORE] install test.storebeta 1.0.1: OK  (387 B, 293 ms, heap free=183528 min=103612) t_ms=758341
+[UI] 6 apps installed
+[APP test.storebeta] private persisted test.storebeta
+[RT] start test.storebeta 1.0.1: ok init=27076 us mem=16533/65536 heap 183556 -> 157864
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184032
+[STORE] uninstall test.storealpha (delete data): OK 
+[UI] 5 apps installed
+[STORE] uninstall test.storebeta (delete data): OK 
+[UI] 4 apps installed
+[W] B 762054
+[STORE] receiving package (local) t_ms=762054
+[W] E 762354 1
+[STORE] install bad.syntax 1.0.0: OK  (262 B, 307 ms, heap free=183544 min=103612) t_ms=762354
+[UI] 5 apps installed
+[APP bad.syntax] FAILED (syntax): main.lua:2: ')' expected near 'this'
+[RT] start bad.syntax 1.0.0: syntax init=0 us mem=0/65536 heap 183156 -> 180652
+[key] B click (injected)
+[STORE] uninstall bad.syntax (delete data): OK 
+[UI] 4 apps installed
+[W] B 763721
+[STORE] receiving package (local) t_ms=763721
+[W] E 763997 1
+[STORE] install bad.runtime 1.0.0: OK  (380 B, 282 ms, heap free=183540 min=103612) t_ms=763997
+[UI] 5 apps installed
+[RT] stop bad.syntax (launch another) after failure heap 180400
+[RT] start bad.runtime 1.0.0: ok init=24703 us mem=16483/65536 heap 183148 -> 154964
+[APP bad.runtime] FAILED (runtime): main.lua:4: attempt to index a nil value (local 't')
+stack traceback:
+	main.lua:4: in function 'update'
+	[C]: in ?
+[RT] stop bad.runtime (failed) after failure heap 184036
+[key] B click (injected)
+[STORE] uninstall bad.runtime (delete data): OK 
+[UI] 4 apps installed
+[W] B 765581
+[STORE] receiving package (local) t_ms=765581
+[W] E 765807 1
+[STORE] install bad.loop 1.0.0: OK  (263 B, 232 ms, heap free=183552 min=103612) t_ms=765807
+[UI] 5 apps installed
+[RT] stop bad.runtime (launch another) after failure heap 181896
+[RT] start bad.loop 1.0.0: ok init=25293 us mem=15488/65536 heap 183476 -> 159052
+[APP bad.loop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.loop (failed) after failure heap 183072
+[key] B click (injected)
+[STORE] uninstall bad.loop (delete data): OK 
+[UI] 4 apps installed
+[W] B 767489
+[STORE] receiving package (local) t_ms=767489
+[W] E 767728 1
+[STORE] install bad.pcallloop 1.0.0: OK  (312 B, 245 ms, heap free=183548 min=103612) t_ms=767728
+[UI] 5 apps installed
+[RT] stop bad.loop (launch another) after failure heap 180408
+[RT] start bad.pcallloop 1.0.0: ok init=23793 us mem=15626/65536 heap 183564 -> 158828
+[APP bad.pcallloop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pcallloop (failed) after failure heap 183128
+[key] B click (injected)
+[STORE] uninstall bad.pcallloop (delete data): OK 
+[UI] 4 apps installed
+[W] B 769412
+[STORE] receiving package (local) t_ms=769412
+[W] E 769647 1
+[STORE] install bad.memory 1.0.0: OK  (343 B, 242 ms, heap free=183512 min=103612) t_ms=769647
+[UI] 5 apps installed
+[RT] stop bad.pcallloop (launch another) after failure heap 180376
+[RT] start bad.memory 1.0.0: ok init=26304 us mem=15962/65536 heap 180624 -> 155544
+[APP bad.memory] FAILED (memory): not enough memory
+[RT] stop bad.memory (failed) after failure heap 180676
+[key] B click (injected)
+[STORE] uninstall bad.memory (delete data): OK 
+[UI] 4 apps installed
+[W] B 771110
+[STORE] receiving package (local) t_ms=771110
+[W] E 771434 1
+[STORE] install bad.bigstring 1.0.0: OK  (287 B, 331 ms, heap free=183528 min=103596) t_ms=771434
+[UI] 5 apps installed
+[RT] stop bad.memory (launch another) after failure heap 180392
+[APP bad.bigstring] FAILED (memory): not enough memory
+[RT] start bad.bigstring 1.0.0: memory init=0 us mem=0/65536 heap 183132 -> 180640
+[key] B click (injected)
+[STORE] uninstall bad.bigstring (delete data): OK 
+[UI] 4 apps installed
+[W] B 772877
+[STORE] receiving package (local) t_ms=772877
+[W] E 773122 1
+[STORE] install bad.pattern 1.0.0: OK  (298 B, 251 ms, heap free=183548 min=103596) t_ms=773122
+[UI] 5 apps installed
+[RT] stop bad.bigstring (launch another) after failure heap 181876
+[RT] start bad.pattern 1.0.0: ok init=25047 us mem=15598/65536 heap 181876 -> 157296
+[APP bad.pattern] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pattern (failed) after failure heap 180676
+[key] B click (injected)
+[STORE] uninstall bad.pattern (delete data): OK 
+[UI] 4 apps installed
+[W] B 774853
+[STORE] receiving package (local) t_ms=774853
+[W] E 774865 0
+[STORE] install bad.api 1.0.0: incompatible_api needs API 2, this device supports API 1 (255 B, 21 ms, heap free=183528 min=103596) t_ms=774865
+[W] B 774899
+[STORE] receiving package (local) t_ms=774899
+[W] E 774935 0
+[STORE] install test.echo 1.0.0: checksum package checksum mismatch (654 B, 43 ms, heap free=183528 min=103596) t_ms=774935
+[W] B 774970
+[STORE] receiving package (local) t_ms=774970
+[W] E 774986 0
+[STORE] install t.path 1.0.0: bad_manifest files[1]: illegal path (325 B, 22 ms, heap free=181952 min=103596) t_ms=774986
+[STORE] rejected upload of 307200 bytes (limit 262144)
+[W] B 775952
+[STORE] receiving package (local) t_ms=775952
+[W] E 775988 0
+[STORE] install ? : bad_header not a MAPK package (bad magic) (700 B, 45 ms, heap free=181984 min=103596) t_ms=775988
+[W] B 776026
+[STORE] receiving package (local) t_ms=776026
+[W] E 776081 0
+[STORE] install ? : bad_header manifest size 8000 out of range (max 4096) (1536 B, 62 ms, heap free=172296 min=103596) t_ms=776082
+[W] B 776201
+[STORE] receiving package (local) t_ms=776201
+[W] E 776711 0
+[STORE] install test.echo 1.0.0: aborted upload interrupted (connection closed or timed out) (327 B, 516 ms, heap free=181976 min=103596) t_ms=776711
+[MEM] periodic free=184072 max_alloc=163828 min_free=103596 loop_stack_free=26112
+[STORE] uninstall test.storealpha (delete data): FAILED app 'test.storealpha' is not installed
+[STORE] uninstall test.storebeta (delete data): FAILED app 'test.storebeta' is not installed
+[W] B 789363
+[STORE] receiving package (local) t_ms=789363
+[W] E 789743 1
+[STORE] install test.storealpha 1.0.0: OK  (536 B, 386 ms, heap free=183496 min=103596) t_ms=789743
+[UI] 5 apps installed
+[RT] stop bad.pattern (launch another) after failure heap 180364
+[APP test.storealpha] storage quota ok test.storealpha
+[RT] start test.storealpha 1.0.0: ok init=39386 us mem=18326/65536 heap 180616 -> 153660
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184004
+[W] B 791302
+[STORE] receiving package (local) t_ms=791302
+[W] E 791634 1
+[STORE] install test.storebeta 1.0.0: OK  (533 B, 340 ms, heap free=183504 min=103596) t_ms=791634
+[UI] 6 apps installed
+[APP test.storebeta] storage quota ok test.storebeta
+[RT] start test.storebeta 1.0.0: ok init=40830 us mem=18324/65536 heap 183108 -> 153672
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184036
+[W] B 793270
+[STORE] receiving package (local) t_ms=793270
+[W] E 793579 1
+[STORE] install test.storealpha 1.0.1: OK  (390 B, 316 ms, heap free=183496 min=103596) t_ms=793579
+[UI] 6 apps installed
+[APP test.storealpha] private persisted test.storealpha
+[RT] start test.storealpha 1.0.1: ok init=29877 us mem=16535/65536 heap 180592 -> 154932
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184076
+[W] B 795210
+[STORE] receiving package (local) t_ms=795210
+[W] E 795491 1
+[STORE] install test.storebeta 1.0.1: OK  (387 B, 289 ms, heap free=183540 min=103596) t_ms=795491
+[UI] 6 apps installed
+[APP test.storebeta] private persisted test.storebeta
+[RT] start test.storebeta 1.0.1: ok init=29755 us mem=16533/65536 heap 183468 -> 157780
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184052
+[STORE] uninstall test.storealpha (delete data): OK 
+[UI] 5 apps installed
+[STORE] uninstall test.storebeta (delete data): OK 
+[UI] 4 apps installed
+[W] B 799210
+[STORE] receiving package (local) t_ms=799210
+[W] E 799507 1
+[STORE] install bad.syntax 1.0.0: OK  (262 B, 304 ms, heap free=183560 min=103596) t_ms=799507
+[UI] 5 apps installed
+[APP bad.syntax] FAILED (syntax): main.lua:2: ')' expected near 'this'
+[RT] start bad.syntax 1.0.0: syntax init=0 us mem=0/65536 heap 183084 -> 180664
+[key] B click (injected)
+[STORE] uninstall bad.syntax (delete data): OK 
+[UI] 4 apps installed
+[W] B 801012
+[STORE] receiving package (local) t_ms=801012
+[W] E 801287 1
+[STORE] install bad.runtime 1.0.0: OK  (380 B, 280 ms, heap free=183568 min=103596) t_ms=801287
+[UI] 5 apps installed
+[RT] stop bad.syntax (launch another) after failure heap 180424
+[RT] start bad.runtime 1.0.0: ok init=27700 us mem=16483/65536 heap 180680 -> 155000
+[APP bad.runtime] FAILED (runtime): main.lua:4: attempt to index a nil value (local 't')
+stack traceback:
+	main.lua:4: in function 'update'
+	[C]: in ?
+[RT] stop bad.runtime (failed) after failure heap 184084
+[key] B click (injected)
+[STORE] uninstall bad.runtime (delete data): OK 
+[UI] 4 apps installed
+[W] B 803018
+[STORE] receiving package (local) t_ms=803018
+[W] E 803367 1
+[STORE] install bad.loop 1.0.0: OK  (263 B, 356 ms, heap free=183540 min=103596) t_ms=803367
+[UI] 5 apps installed
+[RT] stop bad.runtime (launch another) after failure heap 180408
+[RT] start bad.loop 1.0.0: ok init=21236 us mem=15488/65536 heap 183156 -> 156228
+[APP bad.loop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.loop (failed) after failure heap 177772
+[key] B click (injected)
+[STORE] uninstall bad.loop (delete data): OK 
+[UI] 4 apps installed
+[W] B 804974
+[STORE] receiving package (local) t_ms=804974
+[W] E 805207 1
+[STORE] install bad.pcallloop 1.0.0: OK  (312 B, 240 ms, heap free=183436 min=103596) t_ms=805207
+[UI] 5 apps installed
+[RT] stop bad.loop (launch another) after failure heap 180400
+[RT] start bad.pcallloop 1.0.0: ok init=21470 us mem=15626/65536 heap 183144 -> 155904
+[APP bad.pcallloop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pcallloop (failed) after failure heap 180660
+[key] B click (injected)
+[STORE] uninstall bad.pcallloop (delete data): OK 
+[UI] 4 apps installed
+[W] B 806884
+[STORE] receiving package (local) t_ms=806884
+[W] E 807134 1
+[STORE] install bad.memory 1.0.0: OK  (343 B, 256 ms, heap free=183524 min=103596) t_ms=807134
+[UI] 5 apps installed
+[RT] stop bad.pcallloop (launch another) after failure heap 180388
+[RT] start bad.memory 1.0.0: ok init=22955 us mem=15962/65536 heap 180636 -> 155540
+[APP bad.memory] FAILED (memory): not enough memory
+[RT] stop bad.memory (failed) after failure heap 176252
+[key] B click (injected)
+[STORE] uninstall bad.memory (delete data): OK 
+[UI] 4 apps installed
+[W] B 808508
+[STORE] receiving package (local) t_ms=808509
+[W] E 808760 1
+[STORE] install bad.bigstring 1.0.0: OK  (287 B, 259 ms, heap free=183544 min=103596) t_ms=808760
+[UI] 5 apps installed
+[RT] stop bad.memory (launch another) after failure heap 180404
+[APP bad.bigstring] FAILED (memory): not enough memory
+[RT] start bad.bigstring 1.0.0: memory init=0 us mem=0/65536 heap 183160 -> 180652
+[key] B click (injected)
+[STORE] uninstall bad.bigstring (delete data): OK 
+[UI] 4 apps installed
+[W] B 810151
+[STORE] receiving package (local) t_ms=810151
+[W] E 810386 1
+[STORE] install bad.pattern 1.0.0: OK  (298 B, 241 ms, heap free=183552 min=103596) t_ms=810386
+[UI] 5 apps installed
+[RT] stop bad.bigstring (launch another) after failure heap 180644
+[RT] start bad.pattern 1.0.0: ok init=23275 us mem=15598/65536 heap 183392 -> 156316
+[APP bad.pattern] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pattern (failed) after failure heap 180676
+[key] B click (injected)
+[STORE] uninstall bad.pattern (delete data): OK 
+[UI] 4 apps installed
+[W] B 812096
+[STORE] receiving package (local) t_ms=812096
+[W] E 812109 0
+[STORE] install bad.api 1.0.0: incompatible_api needs API 2, this device supports API 1 (255 B, 19 ms, heap free=183548 min=103596) t_ms=812109
+[W] B 812144
+[STORE] receiving package (local) t_ms=812144
+[W] E 812179 0
+[STORE] install test.echo 1.0.0: checksum package checksum mismatch (654 B, 43 ms, heap free=183540 min=103596) t_ms=812179
+[W] B 812213
+[STORE] receiving package (local) t_ms=812213
+[W] E 812227 0
+[STORE] install t.path 1.0.0: bad_manifest files[1]: illegal path (325 B, 22 ms, heap free=182000 min=103596) t_ms=812227
+[STORE] rejected upload of 307200 bytes (limit 262144)
+[W] B 813191
+[STORE] receiving package (local) t_ms=813191
+[W] E 813226 0
+[STORE] install ? : bad_header not a MAPK package (bad magic) (700 B, 43 ms, heap free=182008 min=103596) t_ms=813226
+[W] B 813261
+[STORE] receiving package (local) t_ms=813261
+[W] E 813315 0
+[STORE] install ? : bad_header manifest size 8000 out of range (max 4096) (1536 B, 62 ms, heap free=172328 min=103596) t_ms=813315
+[W] B 813423
+[STORE] receiving package (local) t_ms=813423
+[W] E 813929 0
+[STORE] install test.echo 1.0.0: aborted upload interrupted (connection closed or timed out) (327 B, 513 ms, heap free=181996 min=103596) t_ms=813929
+[STORE] uninstall test.storealpha (delete data): FAILED app 'test.storealpha' is not installed
+[STORE] uninstall test.storebeta (delete data): FAILED app 'test.storebeta' is not installed
+[W] B 826501
+[STORE] receiving package (local) t_ms=826501
+[W] E 826761 1
+[STORE] install test.storealpha 1.0.0: OK  (536 B, 265 ms, heap free=183436 min=103596) t_ms=826761
+[UI] 5 apps installed
+[RT] stop bad.pattern (launch another) after failure heap 180444
+[APP test.storealpha] storage quota ok test.storealpha
+[RT] start test.storealpha 1.0.0: ok init=47675 us mem=18326/65536 heap 183204 -> 154416
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184080
+[W] B 828706
+[STORE] receiving package (local) t_ms=828706
+[W] E 828986 1
+[STORE] install test.storebeta 1.0.0: OK  (533 B, 287 ms, heap free=183532 min=103596) t_ms=828986
+[UI] 6 apps installed
+[APP test.storebeta] storage quota ok test.storebeta
+[RT] start test.storebeta 1.0.0: ok init=46960 us mem=18324/65536 heap 183560 -> 154308
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184072
+[W] B 830639
+[STORE] receiving package (local) t_ms=830639
+[W] E 830947 1
+[STORE] install test.storealpha 1.0.1: OK  (390 B, 314 ms, heap free=183500 min=103596) t_ms=830947
+[UI] 6 apps installed
+[APP test.storealpha] private persisted test.storealpha
+[RT] start test.storealpha 1.0.1: ok init=31569 us mem=16535/65536 heap 183476 -> 157780
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184028
+[W] B 832589
+[STORE] receiving package (local) t_ms=832589
+[W] E 832919 1
+[STORE] install test.storebeta 1.0.1: OK  (387 B, 337 ms, heap free=183536 min=103596) t_ms=832919
+[UI] 6 apps installed
+[APP test.storebeta] private persisted test.storebeta
+[RT] start test.storebeta 1.0.1: ok init=33236 us mem=16533/65536 heap 183160 -> 154972
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184020
+[STORE] uninstall test.storealpha (delete data): OK 
+[UI] 5 apps installed
+[STORE] uninstall test.storebeta (delete data): OK 
+[UI] 4 apps installed
+[W] B 836778
+[STORE] receiving package (local) t_ms=836778
+[W] E 837132 1
+[STORE] install bad.syntax 1.0.0: OK  (262 B, 362 ms, heap free=183508 min=103596) t_ms=837132
+[UI] 5 apps installed
+[APP bad.syntax] FAILED (syntax): main.lua:2: ')' expected near 'this'
+[RT] start bad.syntax 1.0.0: syntax init=0 us mem=0/65536 heap 183424 -> 183424
+[key] B click (injected)
+[STORE] uninstall bad.syntax (delete data): OK 
+[UI] 4 apps installed
+[W] B 838593
+[STORE] receiving package (local) t_ms=838593
+[W] E 838805 1
+[STORE] install bad.runtime 1.0.0: OK  (380 B, 219 ms, heap free=183556 min=103596) t_ms=838805
+[UI] 5 apps installed
+[RT] stop bad.syntax (launch another) after failure heap 180456
+[RT] start bad.runtime 1.0.0: ok init=25738 us mem=16483/65536 heap 183200 -> 155040
+[APP bad.runtime] FAILED (runtime): main.lua:4: attempt to index a nil value (local 't')
+stack traceback:
+	main.lua:4: in function 'update'
+	[C]: in ?
+[RT] stop bad.runtime (failed) after failure heap 184044
+[key] B click (injected)
+[MEM] periodic free=182112 max_alloc=163828 min_free=103596 loop_stack_free=26112
+[STORE] uninstall bad.runtime (delete data): OK 
+[UI] 4 apps installed
+[W] B 840464
+[STORE] receiving package (local) t_ms=840464
+[W] E 840700 1
+[STORE] install bad.loop 1.0.0: OK  (263 B, 243 ms, heap free=183536 min=103596) t_ms=840700
+[UI] 5 apps installed
+[RT] stop bad.runtime (launch another) after failure heap 180396
+[RT] start bad.loop 1.0.0: ok init=24752 us mem=15488/65536 heap 183548 -> 159104
+[APP bad.loop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.loop (failed) after failure heap 180644
+[key] B click (injected)
+[STORE] uninstall bad.loop (delete data): OK 
+[UI] 4 apps installed
+[W] B 842436
+[STORE] receiving package (local) t_ms=842436
+[W] E 842729 1
+[STORE] install bad.pcallloop 1.0.0: OK  (312 B, 299 ms, heap free=183528 min=103596) t_ms=842729
+[UI] 5 apps installed
+[RT] stop bad.loop (launch another) after failure heap 181884
+[RT] start bad.pcallloop 1.0.0: ok init=25757 us mem=15626/65536 heap 183460 -> 158752
+[APP bad.pcallloop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pcallloop (failed) after failure heap 181984
+[key] B click (injected)
+[STORE] uninstall bad.pcallloop (delete data): OK 
+[UI] 4 apps installed
+[W] B 844487
+[STORE] receiving package (local) t_ms=844487
+[W] E 844731 1
+[STORE] install bad.memory 1.0.0: OK  (343 B, 252 ms, heap free=183536 min=103596) t_ms=844731
+[UI] 5 apps installed
+[RT] stop bad.pcallloop (launch another) after failure heap 180400
+[RT] start bad.memory 1.0.0: ok init=28023 us mem=15962/65536 heap 183148 -> 155548
+[APP bad.memory] FAILED (memory): not enough memory
+[RT] stop bad.memory (failed) after failure heap 177820
+[key] B click (injected)
+[STORE] uninstall bad.memory (delete data): OK 
+[UI] 4 apps installed
+[W] B 846266
+[STORE] receiving package (local) t_ms=846267
+[W] E 846582 1
+[STORE] install bad.bigstring 1.0.0: OK  (287 B, 324 ms, heap free=183552 min=103596) t_ms=846582
+[UI] 5 apps installed
+[RT] stop bad.memory (launch another) after failure heap 180404
+[APP bad.bigstring] FAILED (memory): not enough memory
+[RT] start bad.bigstring 1.0.0: memory init=0 us mem=0/65536 heap 180652 -> 180652
+[key] B click (injected)
+[STORE] uninstall bad.bigstring (delete data): OK 
+[UI] 4 apps installed
+[W] B 848140
+[STORE] receiving package (local) t_ms=848140
+[W] E 848414 1
+[STORE] install bad.pattern 1.0.0: OK  (298 B, 281 ms, heap free=183572 min=103596) t_ms=848414
+[UI] 5 apps installed
+[RT] stop bad.bigstring (launch another) after failure heap 183496
+[RT] start bad.pattern 1.0.0: ok init=28189 us mem=15598/65536 heap 183496 -> 158916
+[APP bad.pattern] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pattern (failed) after failure heap 182612
+[key] B click (injected)
+[STORE] uninstall bad.pattern (delete data): OK 
+[UI] 4 apps installed
+[W] B 850165
+[STORE] receiving package (local) t_ms=850165
+[W] E 850177 0
+[STORE] install bad.api 1.0.0: incompatible_api needs API 2, this device supports API 1 (255 B, 20 ms, heap free=183560 min=103596) t_ms=850177
+[W] B 850213
+[STORE] receiving package (local) t_ms=850213
+[W] E 850233 0
+[STORE] install test.echo 1.0.0: checksum package checksum mismatch (654 B, 27 ms, heap free=183544 min=103596) t_ms=850234
+[W] B 850267
+[STORE] receiving package (local) t_ms=850267
+[W] E 850281 0
+[STORE] install t.path 1.0.0: bad_manifest files[1]: illegal path (325 B, 22 ms, heap free=182008 min=103596) t_ms=850281
+[STORE] rejected upload of 307200 bytes (limit 262144)
+[W] B 851271
+[STORE] receiving package (local) t_ms=851271
+[W] E 851307 0
+[STORE] install ? : bad_header not a MAPK package (bad magic) (700 B, 44 ms, heap free=182008 min=103596) t_ms=851308
+[W] B 851339
+[STORE] receiving package (local) t_ms=851339
+[W] E 851396 0
+[STORE] install ? : bad_header manifest size 8000 out of range (max 4096) (1536 B, 64 ms, heap free=172328 min=103596) t_ms=851396
+[W] B 851499
+[STORE] receiving package (local) t_ms=851499
+[W] E 852010 0
+[STORE] install test.echo 1.0.0: aborted upload interrupted (connection closed or timed out) (327 B, 518 ms, heap free=181996 min=103596) t_ms=852011
+[STORE] uninstall test.storealpha (delete data): FAILED app 'test.storealpha' is not installed
+[STORE] uninstall test.storebeta (delete data): FAILED app 'test.storebeta' is not installed
+[W] B 864468
+[STORE] receiving package (local) t_ms=864468
+[W] E 864682 1
+[STORE] install test.storealpha 1.0.0: OK  (536 B, 220 ms, heap free=183560 min=103596) t_ms=864682
+[UI] 5 apps installed
+[RT] stop bad.pattern (launch another) after failure heap 181904
+[APP test.storealpha] storage quota ok test.storealpha
+[RT] start test.storealpha 1.0.0: ok init=45579 us mem=18326/65536 heap 183484 -> 155508
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184076
+[W] B 866186
+[STORE] receiving package (local) t_ms=866186
+[W] E 866416 1
+[STORE] install test.storebeta 1.0.0: OK  (533 B, 236 ms, heap free=183508 min=103596) t_ms=866416
+[UI] 6 apps installed
+[APP test.storebeta] storage quota ok test.storebeta
+[RT] start test.storebeta 1.0.0: ok init=45957 us mem=18324/65536 heap 180624 -> 154380
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184076
+[W] B 868355
+[STORE] receiving package (local) t_ms=868355
+[W] E 868616 1
+[STORE] install test.storealpha 1.0.1: OK  (390 B, 269 ms, heap free=183540 min=103596) t_ms=868616
+[UI] 6 apps installed
+[APP test.storealpha] private persisted test.storealpha
+[RT] start test.storealpha 1.0.1: ok init=30736 us mem=16535/65536 heap 182884 -> 154972
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184008
+[W] B 870228
+[STORE] receiving package (local) t_ms=870228
+[W] E 870503 1
+[STORE] install test.storebeta 1.0.1: OK  (387 B, 282 ms, heap free=183540 min=103596) t_ms=870503
+[UI] 6 apps installed
+[APP test.storebeta] private persisted test.storebeta
+[RT] start test.storebeta 1.0.1: ok init=30931 us mem=16533/65536 heap 183152 -> 154948
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184028
+[STORE] uninstall test.storealpha (delete data): OK 
+[UI] 5 apps installed
+[STORE] uninstall test.storebeta (delete data): OK 
+[UI] 4 apps installed
+[W] B 874388
+[STORE] receiving package (local) t_ms=874389
+[W] E 874660 1
+[STORE] install bad.syntax 1.0.0: OK  (262 B, 279 ms, heap free=183524 min=103596) t_ms=874660
+[UI] 5 apps installed
+[APP bad.syntax] FAILED (syntax): main.lua:2: ')' expected near 'this'
+[RT] start bad.syntax 1.0.0: syntax init=0 us mem=0/65536 heap 183132 -> 180628
+[key] B click (injected)
+[STORE] uninstall bad.syntax (delete data): OK 
+[UI] 4 apps installed
+[W] B 876066
+[STORE] receiving package (local) t_ms=876066
+[W] E 876294 1
+[STORE] install bad.runtime 1.0.0: OK  (380 B, 233 ms, heap free=183420 min=103596) t_ms=876294
+[UI] 5 apps installed
+[RT] stop bad.syntax (launch another) after failure heap 180384
+[RT] start bad.runtime 1.0.0: ok init=26341 us mem=16483/65536 heap 183136 -> 154956
+[APP bad.runtime] FAILED (runtime): main.lua:4: attempt to index a nil value (local 't')
+stack traceback:
+	main.lua:4: in function 'update'
+	[C]: in ?
+[RT] stop bad.runtime (failed) after failure heap 184016
+[key] B click (injected)
+[STORE] uninstall bad.runtime (delete data): OK 
+[UI] 4 apps installed
+[W] B 878048
+[STORE] receiving package (local) t_ms=878048
+[W] E 878296 1
+[STORE] install bad.loop 1.0.0: OK  (263 B, 255 ms, heap free=183544 min=103596) t_ms=878297
+[UI] 5 apps installed
+[RT] stop bad.runtime (launch another) after failure heap 180400
+[RT] start bad.loop 1.0.0: ok init=23857 us mem=15488/65536 heap 183148 -> 156228
+[APP bad.loop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.loop (failed) after failure heap 177416
+[key] B click (injected)
+[STORE] uninstall bad.loop (delete data): OK 
+[UI] 4 apps installed
+[W] B 879943
+[STORE] receiving package (local) t_ms=879943
+[W] E 880173 1
+[STORE] install bad.pcallloop 1.0.0: OK  (312 B, 236 ms, heap free=183568 min=103596) t_ms=880173
+[UI] 5 apps installed
+[RT] stop bad.loop (launch another) after failure heap 180412
+[RT] start bad.pcallloop 1.0.0: ok init=26254 us mem=15626/65536 heap 183172 -> 155960
+[APP bad.pcallloop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pcallloop (failed) after failure heap 177268
+[key] B click (injected)
+[STORE] uninstall bad.pcallloop (delete data): OK 
+[UI] 4 apps installed
+[W] B 881856
+[STORE] receiving package (local) t_ms=881856
+[W] E 882068 1
+[STORE] install bad.memory 1.0.0: OK  (343 B, 219 ms, heap free=183536 min=103596) t_ms=882068
+[UI] 5 apps installed
+[RT] stop bad.pcallloop (launch another) after failure heap 180396
+[RT] start bad.memory 1.0.0: ok init=25145 us mem=15962/65536 heap 183548 -> 158476
+[APP bad.memory] FAILED (memory): not enough memory
+[RT] stop bad.memory (failed) after failure heap 181960
+[key] B click (injected)
+[STORE] uninstall bad.memory (delete data): OK 
+[UI] 4 apps installed
+[W] B 883568
+[STORE] receiving package (local) t_ms=883568
+[W] E 883808 1
+[STORE] install bad.bigstring 1.0.0: OK  (287 B, 249 ms, heap free=183548 min=103596) t_ms=883808
+[UI] 5 apps installed
+[RT] stop bad.memory (launch another) after failure heap 180404
+[APP bad.bigstring] FAILED (memory): not enough memory
+[RT] start bad.bigstring 1.0.0: memory init=0 us mem=0/65536 heap 180672 -> 180672
+[key] B click (injected)
+[STORE] uninstall bad.bigstring (delete data): OK 
+[UI] 4 apps installed
+[W] B 885232
+[STORE] receiving package (local) t_ms=885232
+[W] E 885513 1
+[STORE] install bad.pattern 1.0.0: OK  (298 B, 288 ms, heap free=183556 min=103596) t_ms=885513
+[UI] 5 apps installed
+[RT] stop bad.bigstring (launch another) after failure heap 180452
+[RT] start bad.pattern 1.0.0: ok init=26095 us mem=15598/65536 heap 183204 -> 156104
+[APP bad.pattern] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pattern (failed) after failure heap 180668
+[key] B click (injected)
+[STORE] uninstall bad.pattern (delete data): OK 
+[UI] 4 apps installed
+[W] B 887264
+[STORE] receiving package (local) t_ms=887264
+[W] E 887277 0
+[STORE] install bad.api 1.0.0: incompatible_api needs API 2, this device supports API 1 (255 B, 21 ms, heap free=183428 min=103596) t_ms=887277
+[W] B 887310
+[STORE] receiving package (local) t_ms=887310
+[W] E 887351 0
+[STORE] install test.echo 1.0.0: checksum package checksum mismatch (654 B, 49 ms, heap free=183544 min=103596) t_ms=887351
+[W] B 887385
+[STORE] receiving package (local) t_ms=887385
+[W] E 887401 0
+[STORE] install t.path 1.0.0: bad_manifest files[1]: illegal path (325 B, 24 ms, heap free=182004 min=103596) t_ms=887401
+[STORE] rejected upload of 307200 bytes (limit 262144)
+[W] B 888369
+[STORE] receiving package (local) t_ms=888369
+[W] E 888411 0
+[STORE] install ? : bad_header not a MAPK package (bad magic) (700 B, 50 ms, heap free=182004 min=103596) t_ms=888411
+[W] B 888451
+[STORE] receiving package (local) t_ms=888451
+[W] E 888493 0
+[STORE] install ? : bad_header manifest size 8000 out of range (max 4096) (1536 B, 52 ms, heap free=172312 min=103596) t_ms=888493
+[W] B 888628
+[STORE] receiving package (local) t_ms=888628
+[W] E 889142 0
+[STORE] install test.echo 1.0.0: aborted upload interrupted (connection closed or timed out) (327 B, 520 ms, heap free=182004 min=103596) t_ms=889142
+[MEM] periodic free=184088 max_alloc=163828 min_free=103596 loop_stack_free=26112
+[STORE] uninstall test.storealpha (delete data): FAILED app 'test.storealpha' is not installed
+[STORE] uninstall test.storebeta (delete data): FAILED app 'test.storebeta' is not installed
+[W] B 901827
+[STORE] receiving package (local) t_ms=901827
+[W] E 902091 1
+[STORE] install test.storealpha 1.0.0: OK  (536 B, 271 ms, heap free=183552 min=103596) t_ms=902091
+[UI] 5 apps installed
+[RT] stop bad.pattern (launch another) after failure heap 181904
+[APP test.storealpha] storage quota ok test.storealpha
+[RT] start test.storealpha 1.0.0: ok init=46770 us mem=18326/65536 heap 180932 -> 154328
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184088
+[W] B 903738
+[STORE] receiving package (local) t_ms=903738
+[W] E 904125 1
+[STORE] install test.storebeta 1.0.0: OK  (533 B, 394 ms, heap free=183540 min=103596) t_ms=904125
+[UI] 6 apps installed
+[APP test.storebeta] storage quota ok test.storebeta
+[RT] start test.storebeta 1.0.0: ok init=44049 us mem=18324/65536 heap 183456 -> 155876
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184044
+[W] B 905831
+[STORE] receiving package (local) t_ms=905831
+[W] E 906194 1
+[STORE] install test.storealpha 1.0.1: OK  (390 B, 371 ms, heap free=183548 min=103596) t_ms=906194
+[UI] 6 apps installed
+[APP test.storealpha] private persisted test.storealpha
+[RT] start test.storealpha 1.0.1: ok init=32787 us mem=16535/65536 heap 180688 -> 155000
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184048
+[W] B 907881
+[STORE] receiving package (local) t_ms=907881
+[W] E 908170 1
+[STORE] install test.storebeta 1.0.1: OK  (387 B, 296 ms, heap free=183560 min=103596) t_ms=908170
+[UI] 6 apps installed
+[APP test.storebeta] private persisted test.storebeta
+[RT] start test.storebeta 1.0.1: ok init=32943 us mem=16533/65536 heap 180672 -> 154988
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184048
+[STORE] uninstall test.storealpha (delete data): OK 
+[UI] 5 apps installed
+[STORE] uninstall test.storebeta (delete data): OK 
+[UI] 4 apps installed
+[W] B 912094
+[STORE] receiving package (local) t_ms=912094
+[W] E 912474 1
+[STORE] install bad.syntax 1.0.0: OK  (262 B, 387 ms, heap free=183540 min=103596) t_ms=912474
+[UI] 5 apps installed
+[APP bad.syntax] FAILED (syntax): main.lua:2: ')' expected near 'this'
+[RT] start bad.syntax 1.0.0: syntax init=0 us mem=0/65536 heap 181872 -> 181872
+[key] B click (injected)
+[STORE] uninstall bad.syntax (delete data): OK 
+[UI] 4 apps installed
+[W] B 913828
+[STORE] receiving package (local) t_ms=913828
+[W] E 914081 1
+[STORE] install bad.runtime 1.0.0: OK  (380 B, 259 ms, heap free=183508 min=103596) t_ms=914081
+[UI] 5 apps installed
+[RT] stop bad.syntax (launch another) after failure heap 180368
+[RT] start bad.runtime 1.0.0: ok init=23120 us mem=16483/65536 heap 183116 -> 154956
+[APP bad.runtime] FAILED (runtime): main.lua:4: attempt to index a nil value (local 't')
+stack traceback:
+	main.lua:4: in function 'update'
+	[C]: in ?
+[RT] stop bad.runtime (failed) after failure heap 184020
+[key] B click (injected)
+[STORE] uninstall bad.runtime (delete data): OK 
+[UI] 4 apps installed
+[W] B 915690
+[STORE] receiving package (local) t_ms=915690
+[W] E 915922 1
+[STORE] install bad.loop 1.0.0: OK  (263 B, 240 ms, heap free=183544 min=103596) t_ms=915922
+[UI] 5 apps installed
+[RT] stop bad.runtime (launch another) after failure heap 180396
+[RT] start bad.loop 1.0.0: ok init=23543 us mem=15488/65536 heap 183148 -> 156196
+[APP bad.loop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.loop (failed) after failure heap 180240
+[key] B click (injected)
+[STORE] uninstall bad.loop (delete data): OK 
+[UI] 4 apps installed
+[W] B 917590
+[STORE] receiving package (local) t_ms=917590
+[W] E 917844 1
+[STORE] install bad.pcallloop 1.0.0: OK  (312 B, 260 ms, heap free=183520 min=103596) t_ms=917844
+[UI] 5 apps installed
+[RT] stop bad.loop (launch another) after failure heap 180384
+[RT] start bad.pcallloop 1.0.0: ok init=24317 us mem=15626/65536 heap 183132 -> 155928
+[APP bad.pcallloop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pcallloop (failed) after failure heap 180660
+[key] B click (injected)
+[STORE] uninstall bad.pcallloop (delete data): OK 
+[UI] 4 apps installed
+[W] B 919643
+[STORE] receiving package (local) t_ms=919643
+[W] E 919883 1
+[STORE] install bad.memory 1.0.0: OK  (343 B, 247 ms, heap free=183552 min=103596) t_ms=919883
+[UI] 5 apps installed
+[RT] stop bad.pcallloop (launch another) after failure heap 180412
+[RT] start bad.memory 1.0.0: ok init=24187 us mem=15962/65536 heap 183160 -> 155576
+[APP bad.memory] FAILED (memory): not enough memory
+[RT] stop bad.memory (failed) after failure heap 177740
+[key] B click (injected)
+[STORE] uninstall bad.memory (delete data): OK 
+[UI] 4 apps installed
+[W] B 921309
+[STORE] receiving package (local) t_ms=921310
+[W] E 921520 1
+[STORE] install bad.bigstring 1.0.0: OK  (287 B, 218 ms, heap free=183524 min=103596) t_ms=921520
+[UI] 5 apps installed
+[RT] stop bad.memory (launch another) after failure heap 180384
+[APP bad.bigstring] FAILED (memory): not enough memory
+[RT] start bad.bigstring 1.0.0: memory init=0 us mem=0/65536 heap 180620 -> 180620
+[key] B click (injected)
+[STORE] uninstall bad.bigstring (delete data): OK 
+[UI] 4 apps installed
+[W] B 922902
+[STORE] receiving package (local) t_ms=922902
+[W] E 923132 1
+[STORE] install bad.pattern 1.0.0: OK  (298 B, 236 ms, heap free=183528 min=103596) t_ms=923132
+[UI] 5 apps installed
+[RT] stop bad.bigstring (launch another) after failure heap 180396
+[RT] start bad.pattern 1.0.0: ok init=23426 us mem=15598/65536 heap 180640 -> 156044
+[APP bad.pattern] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pattern (failed) after failure heap 180352
+[key] B click (injected)
+[STORE] uninstall bad.pattern (delete data): OK 
+[UI] 4 apps installed
+[W] B 924891
+[STORE] receiving package (local) t_ms=924891
+[W] E 924904 0
+[STORE] install bad.api 1.0.0: incompatible_api needs API 2, this device supports API 1 (255 B, 18 ms, heap free=183552 min=103596) t_ms=924904
+[W] B 924936
+[STORE] receiving package (local) t_ms=924936
+[W] E 924972 0
+[STORE] install test.echo 1.0.0: checksum package checksum mismatch (654 B, 43 ms, heap free=183548 min=103596) t_ms=924972
+[W] B 925009
+[STORE] receiving package (local) t_ms=925009
+[W] E 925024 0
+[STORE] install t.path 1.0.0: bad_manifest files[1]: illegal path (325 B, 23 ms, heap free=182000 min=103596) t_ms=925024
+[STORE] rejected upload of 307200 bytes (limit 262144)
+[W] B 926012
+[STORE] receiving package (local) t_ms=926012
+[W] E 926030 0
+[STORE] install ? : bad_header not a MAPK package (bad magic) (700 B, 26 ms, heap free=181996 min=103596) t_ms=926030
+[W] B 926064
+[STORE] receiving package (local) t_ms=926065
+[W] E 926117 0
+[STORE] install ? : bad_header manifest size 8000 out of range (max 4096) (1536 B, 60 ms, heap free=172316 min=103596) t_ms=926117
+[W] B 926217
+[STORE] receiving package (local) t_ms=926217
+[W] E 926726 0
+[STORE] install test.echo 1.0.0: aborted upload interrupted (connection closed or timed out) (327 B, 514 ms, heap free=182000 min=103596) t_ms=926726
+[STORE] uninstall test.storealpha (delete data): FAILED app 'test.storealpha' is not installed
+[STORE] uninstall test.storebeta (delete data): FAILED app 'test.storebeta' is not installed
+[W] B 939259
+[STORE] receiving package (local) t_ms=939259
+[W] E 939479 1
+[STORE] install test.storealpha 1.0.0: OK  (536 B, 226 ms, heap free=183552 min=103596) t_ms=939479
+[UI] 5 apps installed
+[RT] stop bad.pattern (launch another) after failure heap 180400
+[APP test.storealpha] storage quota ok test.storealpha
+[RT] start test.storealpha 1.0.0: ok init=44324 us mem=18326/65536 heap 182628 -> 153692
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184080
+[W] B 941026
+[STORE] receiving package (local) t_ms=941026
+[W] E 941284 1
+[STORE] install test.storebeta 1.0.0: OK  (533 B, 264 ms, heap free=183532 min=103596) t_ms=941284
+[UI] 6 apps installed
+[APP test.storebeta] storage quota ok test.storebeta
+[RT] start test.storebeta 1.0.0: ok init=43293 us mem=18324/65536 heap 183140 -> 153696
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184040
+[W] B 942922
+[STORE] receiving package (local) t_ms=942922
+[W] E 943210 1
+[STORE] install test.storealpha 1.0.1: OK  (390 B, 294 ms, heap free=183548 min=103596) t_ms=943210
+[UI] 6 apps installed
+[APP test.storealpha] private persisted test.storealpha
+[RT] start test.storealpha 1.0.1: ok init=29886 us mem=16535/65536 heap 183564 -> 157872
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184048
+[W] B 944839
+[STORE] receiving package (local) t_ms=944839
+[W] E 945161 1
+[STORE] install test.storebeta 1.0.1: OK  (387 B, 329 ms, heap free=183528 min=103596) t_ms=945161
+[UI] 6 apps installed
+[APP test.storebeta] private persisted test.storebeta
+[RT] start test.storebeta 1.0.1: ok init=32709 us mem=16533/65536 heap 180604 -> 152416
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184004
+[STORE] uninstall test.storealpha (delete data): OK 
+[UI] 5 apps installed
+[STORE] uninstall test.storebeta (delete data): OK 
+[UI] 4 apps installed
+[W] B 949159
+[STORE] receiving package (local) t_ms=949159
+[W] E 949521 1
+[STORE] install bad.syntax 1.0.0: OK  (262 B, 369 ms, heap free=183528 min=103596) t_ms=949521
+[UI] 5 apps installed
+[APP bad.syntax] FAILED (syntax): main.lua:2: ')' expected near 'this'
+[RT] start bad.syntax 1.0.0: syntax init=0 us mem=0/65536 heap 180636 -> 180636
+[key] B click (injected)
+[STORE] uninstall bad.syntax (delete data): OK 
+[UI] 4 apps installed
+[W] B 951029
+[STORE] receiving package (local) t_ms=951029
+[W] E 951263 1
+[STORE] install bad.runtime 1.0.0: OK  (380 B, 240 ms, heap free=183556 min=103596) t_ms=951263
+[UI] 5 apps installed
+[RT] stop bad.syntax (launch another) after failure heap 181904
+[RT] start bad.runtime 1.0.0: ok init=27123 us mem=16483/65536 heap 183484 -> 157800
+[APP bad.runtime] FAILED (runtime): main.lua:4: attempt to index a nil value (local 't')
+stack traceback:
+	main.lua:4: in function 'update'
+	[C]: in ?
+[RT] stop bad.runtime (failed) after failure heap 184080
+[key] B click (injected)
+[STORE] uninstall bad.runtime (delete data): OK 
+[UI] 4 apps installed
+[W] B 952998
+[STORE] receiving package (local) t_ms=952998
+[W] E 953266 1
+[STORE] install bad.loop 1.0.0: OK  (263 B, 274 ms, heap free=183552 min=103596) t_ms=953266
+[UI] 5 apps installed
+[RT] stop bad.runtime (launch another) after failure heap 183572
+[RT] start bad.loop 1.0.0: ok init=28048 us mem=15488/65536 heap 183572 -> 159136
+[APP bad.loop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.loop (failed) after failure heap 181960
+[key] B click (injected)
+[STORE] uninstall bad.loop (delete data): OK 
+[UI] 4 apps installed
+[W] B 955074
+[STORE] receiving package (local) t_ms=955074
+[W] E 955337 1
+[STORE] install bad.pcallloop 1.0.0: OK  (312 B, 271 ms, heap free=183564 min=103596) t_ms=955337
+[UI] 5 apps installed
+[RT] stop bad.loop (launch another) after failure heap 180420
+[RT] start bad.pcallloop 1.0.0: ok init=28331 us mem=15626/65536 heap 183172 -> 155944
+[APP bad.pcallloop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pcallloop (failed) after failure heap 180376
+[key] B click (injected)
+[STORE] uninstall bad.pcallloop (delete data): OK 
+[UI] 4 apps installed
+[W] B 957094
+[STORE] receiving package (local) t_ms=957094
+[W] E 957395 1
+[STORE] install bad.memory 1.0.0: OK  (343 B, 308 ms, heap free=183556 min=103596) t_ms=957395
+[UI] 5 apps installed
+[RT] stop bad.pcallloop (launch another) after failure heap 181904
+[RT] start bad.memory 1.0.0: ok init=28224 us mem=15962/65536 heap 183480 -> 158412
+[APP bad.memory] FAILED (memory): not enough memory
+[RT] stop bad.memory (failed) after failure heap 181964
+[key] B click (injected)
+[STORE] uninstall bad.memory (delete data): OK 
+[UI] 4 apps installed
+[W] B 959004
+[STORE] receiving package (local) t_ms=959004
+[W] E 959378 1
+[STORE] install bad.bigstring 1.0.0: OK  (287 B, 382 ms, heap free=183548 min=103596) t_ms=959378
+[UI] 5 apps installed
+[RT] stop bad.memory (launch another) after failure heap 180404
+[APP bad.bigstring] FAILED (memory): not enough memory
+[RT] start bad.bigstring 1.0.0: memory init=0 us mem=0/65536 heap 183160 -> 180660
+[key] B click (injected)
+[MEM] periodic free=184048 max_alloc=163828 min_free=103596 loop_stack_free=26112
+[STORE] uninstall bad.bigstring (delete data): OK 
+[UI] 4 apps installed
+[W] B 960687
+[STORE] receiving package (local) t_ms=960687
+[W] E 960886 1
+[STORE] install bad.pattern 1.0.0: OK  (298 B, 205 ms, heap free=183548 min=103596) t_ms=960886
+[UI] 5 apps installed
+[RT] stop bad.bigstring (launch another) after failure heap 180400
+[RT] start bad.pattern 1.0.0: ok init=22875 us mem=15598/65536 heap 182880 -> 156048
+[APP bad.pattern] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pattern (failed) after failure heap 177756
+[key] B click (injected)
+[STORE] uninstall bad.pattern (delete data): OK 
+[UI] 4 apps installed
+[W] B 962529
+[STORE] receiving package (local) t_ms=962529
+[W] E 962543 0
+[STORE] install bad.api 1.0.0: incompatible_api needs API 2, this device supports API 1 (255 B, 20 ms, heap free=183540 min=103596) t_ms=962543
+[W] B 962580
+[STORE] receiving package (local) t_ms=962580
+[W] E 962621 0
+[STORE] install test.echo 1.0.0: checksum package checksum mismatch (654 B, 46 ms, heap free=183536 min=103596) t_ms=962621
+[W] B 962653
+[STORE] receiving package (local) t_ms=962653
+[W] E 962667 0
+[STORE] install t.path 1.0.0: bad_manifest files[1]: illegal path (325 B, 22 ms, heap free=181992 min=103596) t_ms=962667
+[STORE] rejected upload of 307200 bytes (limit 262144)
+[W] B 963643
+[STORE] receiving package (local) t_ms=963643
+[W] E 963682 0
+[STORE] install ? : bad_header not a MAPK package (bad magic) (700 B, 47 ms, heap free=181988 min=103596) t_ms=963682
+[W] B 963716
+[STORE] receiving package (local) t_ms=963716
+[W] E 963771 0
+[STORE] install ? : bad_header manifest size 8000 out of range (max 4096) (1536 B, 62 ms, heap free=172308 min=103596) t_ms=963771
+[W] B 963867
+[STORE] receiving package (local) t_ms=963867
+[W] E 964372 0
+[STORE] install test.echo 1.0.0: aborted upload interrupted (connection closed or timed out) (327 B, 511 ms, heap free=181992 min=103596) t_ms=964372
+[STORE] uninstall test.storealpha (delete data): FAILED app 'test.storealpha' is not installed
+[STORE] uninstall test.storebeta (delete data): FAILED app 'test.storebeta' is not installed
+[W] B 976827
+[STORE] receiving package (local) t_ms=976827
+[W] E 977040 1
+[STORE] install test.storealpha 1.0.0: OK  (536 B, 219 ms, heap free=183424 min=103596) t_ms=977040
+[UI] 5 apps installed
+[RT] stop bad.pattern (launch another) after failure heap 180404
+[APP test.storealpha] storage quota ok test.storealpha
+[RT] start test.storealpha 1.0.0: ok init=37708 us mem=18326/65536 heap 183152 -> 153676
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184080
+[W] B 978510
+[STORE] receiving package (local) t_ms=978510
+[W] E 978759 1
+[STORE] install test.storebeta 1.0.0: OK  (533 B, 255 ms, heap free=183532 min=103596) t_ms=978759
+[UI] 6 apps installed
+[APP test.storebeta] storage quota ok test.storebeta
+[RT] start test.storebeta 1.0.0: ok init=42035 us mem=18324/65536 heap 181884 -> 154292
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184072
+[W] B 980303
+[STORE] receiving package (local) t_ms=980303
+[W] E 980608 1
+[STORE] install test.storealpha 1.0.1: OK  (390 B, 312 ms, heap free=183536 min=103596) t_ms=980608
+[UI] 6 apps installed
+[APP test.storealpha] private persisted test.storealpha
+[RT] start test.storealpha 1.0.1: ok init=27768 us mem=16535/65536 heap 183464 -> 157784
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184068
+[W] B 982141
+[STORE] receiving package (local) t_ms=982141
+[W] E 982415 1
+[STORE] install test.storebeta 1.0.1: OK  (387 B, 281 ms, heap free=183540 min=103596) t_ms=982415
+[UI] 6 apps installed
+[APP test.storebeta] private persisted test.storebeta
+[RT] start test.storebeta 1.0.1: ok init=29630 us mem=16533/65536 heap 183148 -> 154968
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184064
+[STORE] uninstall test.storealpha (delete data): OK 
+[UI] 5 apps installed
+[STORE] uninstall test.storebeta (delete data): OK 
+[UI] 4 apps installed
+[W] B 986137
+[STORE] receiving package (local) t_ms=986137
+[W] E 986402 1
+[STORE] install bad.syntax 1.0.0: OK  (262 B, 273 ms, heap free=183544 min=103596) t_ms=986403
+[UI] 5 apps installed
+[APP bad.syntax] FAILED (syntax): main.lua:2: ')' expected near 'this'
+[RT] start bad.syntax 1.0.0: syntax init=0 us mem=0/65536 heap 183148 -> 180656
+[key] B click (injected)
+[STORE] uninstall bad.syntax (delete data): OK 
+[UI] 4 apps installed
+[W] B 987831
+[STORE] receiving package (local) t_ms=987831
+[W] E 988090 1
+[STORE] install bad.runtime 1.0.0: OK  (380 B, 266 ms, heap free=183540 min=103596) t_ms=988090
+[UI] 5 apps installed
+[RT] stop bad.syntax (launch another) after failure heap 180388
+[RT] start bad.runtime 1.0.0: ok init=25244 us mem=16483/65536 heap 180644 -> 154972
+[APP bad.runtime] FAILED (runtime): main.lua:4: attempt to index a nil value (local 't')
+stack traceback:
+	main.lua:4: in function 'update'
+	[C]: in ?
+[RT] stop bad.runtime (failed) after failure heap 184024
+[key] B click (injected)
+[STORE] uninstall bad.runtime (delete data): OK 
+[UI] 4 apps installed
+[W] B 989761
+[STORE] receiving package (local) t_ms=989762
+[W] E 990019 1
+[STORE] install bad.loop 1.0.0: OK  (263 B, 264 ms, heap free=183544 min=103596) t_ms=990019
+[UI] 5 apps installed
+[RT] stop bad.runtime (launch another) after failure heap 180404
+[RT] start bad.loop 1.0.0: ok init=24245 us mem=15488/65536 heap 180652 -> 156220
+[APP bad.loop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.loop (failed) after failure heap 177416
+[key] B click (injected)
+[STORE] uninstall bad.loop (delete data): OK 
+[UI] 4 apps installed
+[W] B 991769
+[STORE] receiving package (local) t_ms=991769
+[W] E 992016 1
+[STORE] install bad.pcallloop 1.0.0: OK  (312 B, 255 ms, heap free=183496 min=103596) t_ms=992016
+[UI] 5 apps installed
+[RT] stop bad.loop (launch another) after failure heap 180396
+[RT] start bad.pcallloop 1.0.0: ok init=26407 us mem=15626/65536 heap 183152 -> 155928
+[APP bad.pcallloop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pcallloop (failed) after failure heap 180684
+[key] B click (injected)
+[STORE] uninstall bad.pcallloop (delete data): OK 
+[UI] 4 apps installed
+[W] B 993731
+[STORE] receiving package (local) t_ms=993731
+[W] E 994024 1
+[STORE] install bad.memory 1.0.0: OK  (343 B, 300 ms, heap free=183544 min=103596) t_ms=994024
+[UI] 5 apps installed
+[RT] stop bad.pcallloop (launch another) after failure heap 181880
+[RT] start bad.memory 1.0.0: ok init=26721 us mem=15962/65536 heap 181880 -> 156808
+[APP bad.memory] FAILED (memory): not enough memory
+[RT] stop bad.memory (failed) after failure heap 180712
+[key] B click (injected)
+[STORE] uninstall bad.memory (delete data): OK 
+[UI] 4 apps installed
+[W] B 995508
+[STORE] receiving package (local) t_ms=995508
+[W] E 995805 1
+[STORE] install bad.bigstring 1.0.0: OK  (287 B, 305 ms, heap free=183512 min=103596) t_ms=995806
+[UI] 5 apps installed
+[RT] stop bad.memory (launch another) after failure heap 180364
+[APP bad.bigstring] FAILED (memory): not enough memory
+[RT] start bad.bigstring 1.0.0: memory init=0 us mem=0/65536 heap 180632 -> 180632
+[key] B click (injected)
+[STORE] uninstall bad.bigstring (delete data): OK 
+[UI] 4 apps installed
+[W] B 997299
+[STORE] receiving package (local) t_ms=997299
+[W] E 997574 1
+[STORE] install bad.pattern 1.0.0: OK  (298 B, 282 ms, heap free=183544 min=103596) t_ms=997574
+[UI] 5 apps installed
+[RT] stop bad.bigstring (launch another) after failure heap 180408
+[RT] start bad.pattern 1.0.0: ok init=27565 us mem=15598/65536 heap 180780 -> 156068
+[APP bad.pattern] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pattern (failed) after failure heap 180364
+[key] B click (injected)
+[STORE] uninstall bad.pattern (delete data): OK 
+[UI] 4 apps installed
+[W] B 999473
+[STORE] receiving package (local) t_ms=999473
+[W] E 999485 0
+[STORE] install bad.api 1.0.0: incompatible_api needs API 2, this device supports API 1 (255 B, 18 ms, heap free=183548 min=103596) t_ms=999485
+[W] B 999518
+[STORE] receiving package (local) t_ms=999518
+[W] E 999562 0
+[STORE] install test.echo 1.0.0: checksum package checksum mismatch (654 B, 49 ms, heap free=183536 min=103596) t_ms=999562
+[W] B 999598
+[STORE] receiving package (local) t_ms=999598
+[W] E 999613 0
+[STORE] install t.path 1.0.0: bad_manifest files[1]: illegal path (325 B, 21 ms, heap free=181996 min=103596) t_ms=999613
+[STORE] rejected upload of 307200 bytes (limit 262144)
+[W] B 1000597
+[STORE] receiving package (local) t_ms=1000597
+[W] E 1000634 0
+[STORE] install ? : bad_header not a MAPK package (bad magic) (700 B, 46 ms, heap free=181984 min=103596) t_ms=1000634
+[W] B 1000667
+[STORE] receiving package (local) t_ms=1000667
+[W] E 1000722 0
+[STORE] install ? : bad_header manifest size 8000 out of range (max 4096) (1536 B, 62 ms, heap free=172316 min=103596) t_ms=1000722
+[W] B 1000829
+[STORE] receiving package (local) t_ms=1000829
+[W] E 1001342 0
+[STORE] install test.echo 1.0.0: aborted upload interrupted (connection closed or timed out) (327 B, 518 ms, heap free=181996 min=103596) t_ms=1001342
+[STORE] uninstall test.storealpha (delete data): FAILED app 'test.storealpha' is not installed
+[STORE] uninstall test.storebeta (delete data): FAILED app 'test.storebeta' is not installed
+[W] B 1013945
+[STORE] receiving package (local) t_ms=1013945
+[W] E 1014227 1
+[STORE] install test.storealpha 1.0.0: OK  (536 B, 288 ms, heap free=183548 min=103596) t_ms=1014227
+[UI] 5 apps installed
+[RT] stop bad.pattern (launch another) after failure heap 180396
+[APP test.storealpha] storage quota ok test.storealpha
+[RT] start test.storealpha 1.0.0: ok init=40695 us mem=18326/65536 heap 180644 -> 153704
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184084
+[W] B 1015849
+[STORE] receiving package (local) t_ms=1015849
+[W] E 1016154 1
+[STORE] install test.storebeta 1.0.0: OK  (533 B, 311 ms, heap free=183536 min=103596) t_ms=1016154
+[UI] 6 apps installed
+[APP test.storebeta] storage quota ok test.storebeta
+[RT] start test.storebeta 1.0.0: ok init=41754 us mem=18324/65536 heap 180644 -> 153484
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184044
+[W] B 1017842
+[STORE] receiving package (local) t_ms=1017842
+[W] E 1018167 1
+[STORE] install test.storealpha 1.0.1: OK  (390 B, 331 ms, heap free=183556 min=103596) t_ms=1018167
+[UI] 6 apps installed
+[APP test.storealpha] private persisted test.storealpha
+[RT] start test.storealpha 1.0.1: ok init=31265 us mem=16535/65536 heap 180660 -> 154972
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184040
+[W] B 1019830
+[STORE] receiving package (local) t_ms=1019830
+[MEM] periodic free=176272 max_alloc=155636 min_free=103596 loop_stack_free=26112
+[W] E 1020262 1
+[STORE] install test.storebeta 1.0.1: OK  (387 B, 438 ms, heap free=183436 min=103596) t_ms=1020262
+[UI] 6 apps installed
+[APP test.storebeta] private persisted test.storebeta
+[RT] start test.storebeta 1.0.1: ok init=25596 us mem=16533/65536 heap 181900 -> 156228
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184084
+[STORE] uninstall test.storealpha (delete data): OK 
+[UI] 5 apps installed
+[STORE] uninstall test.storebeta (delete data): OK 
+[UI] 4 apps installed
+[W] B 1023737
+[STORE] receiving package (local) t_ms=1023737
+[W] E 1023975 1
+[STORE] install bad.syntax 1.0.0: OK  (262 B, 245 ms, heap free=183556 min=103596) t_ms=1023975
+[UI] 5 apps installed
+[APP bad.syntax] FAILED (syntax): main.lua:2: ')' expected near 'this'
+[RT] start bad.syntax 1.0.0: syntax init=0 us mem=0/65536 heap 183164 -> 180668
+[key] B click (injected)
+[STORE] uninstall bad.syntax (delete data): OK 
+[UI] 4 apps installed
+[W] B 1025376
+[STORE] receiving package (local) t_ms=1025376
+[W] E 1025590 1
+[STORE] install bad.runtime 1.0.0: OK  (380 B, 220 ms, heap free=183544 min=103596) t_ms=1025591
+[UI] 5 apps installed
+[RT] stop bad.syntax (launch another) after failure heap 180388
+[RT] start bad.runtime 1.0.0: ok init=23550 us mem=16483/65536 heap 183152 -> 154976
+[APP bad.runtime] FAILED (runtime): main.lua:4: attempt to index a nil value (local 't')
+stack traceback:
+	main.lua:4: in function 'update'
+	[C]: in ?
+[RT] stop bad.runtime (failed) after failure heap 184036
+[key] B click (injected)
+[STORE] uninstall bad.runtime (delete data): OK 
+[UI] 4 apps installed
+[W] B 1027168
+[STORE] receiving package (local) t_ms=1027168
+[W] E 1027387 1
+[STORE] install bad.loop 1.0.0: OK  (263 B, 225 ms, heap free=183552 min=103596) t_ms=1027387
+[UI] 5 apps installed
+[RT] stop bad.runtime (launch another) after failure heap 181896
+[RT] start bad.loop 1.0.0: ok init=22439 us mem=15488/65536 heap 183476 -> 159032
+[APP bad.loop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.loop (failed) after failure heap 181976
+[key] B click (injected)
+[STORE] uninstall bad.loop (delete data): OK 
+[UI] 4 apps installed
+[W] B 1029083
+[STORE] receiving package (local) t_ms=1029083
+[W] E 1029384 1
+[STORE] install bad.pcallloop 1.0.0: OK  (312 B, 307 ms, heap free=183536 min=103596) t_ms=1029384
+[UI] 5 apps installed
+[RT] stop bad.loop (launch another) after failure heap 181972
+[RT] start bad.pcallloop 1.0.0: ok init=23476 us mem=15626/65536 heap 183556 -> 158848
+[APP bad.pcallloop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pcallloop (failed) after failure heap 181224
+[key] B click (injected)
+[STORE] uninstall bad.pcallloop (delete data): OK 
+[UI] 4 apps installed
+[W] B 1031062
+[STORE] receiving package (local) t_ms=1031062
+[W] E 1031323 1
+[STORE] install bad.memory 1.0.0: OK  (343 B, 269 ms, heap free=183516 min=103596) t_ms=1031324
+[UI] 5 apps installed
+[RT] stop bad.pcallloop (launch another) after failure heap 180384
+[RT] start bad.memory 1.0.0: ok init=25460 us mem=15962/65536 heap 183064 -> 155564
+[APP bad.memory] FAILED (memory): not enough memory
+[RT] stop bad.memory (failed) after failure heap 177756
+[key] B click (injected)
+[STORE] uninstall bad.memory (delete data): OK 
+[UI] 4 apps installed
+[W] B 1032825
+[STORE] receiving package (local) t_ms=1032825
+[W] E 1033150 1
+[STORE] install bad.bigstring 1.0.0: OK  (287 B, 333 ms, heap free=183544 min=103596) t_ms=1033150
+[UI] 5 apps installed
+[RT] stop bad.memory (launch another) after failure heap 180392
+[APP bad.bigstring] FAILED (memory): not enough memory
+[RT] start bad.bigstring 1.0.0: memory init=0 us mem=0/65536 heap 183148 -> 180648
+[key] B click (injected)
+[STORE] uninstall bad.bigstring (delete data): OK 
+[UI] 4 apps installed
+[W] B 1034587
+[STORE] receiving package (local) t_ms=1034587
+[W] E 1034828 1
+[STORE] install bad.pattern 1.0.0: OK  (298 B, 247 ms, heap free=183540 min=103596) t_ms=1034828
+[UI] 5 apps installed
+[RT] stop bad.bigstring (launch another) after failure heap 181880
+[RT] start bad.pattern 1.0.0: ok init=24743 us mem=15598/65536 heap 183468 -> 158876
+[APP bad.pattern] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pattern (failed) after failure heap 180672
+[key] B click (injected)
+[STORE] uninstall bad.pattern (delete data): OK 
+[UI] 4 apps installed
+[W] B 1036512
+[STORE] receiving package (local) t_ms=1036513
+[W] E 1036526 0
+[STORE] install bad.api 1.0.0: incompatible_api needs API 2, this device supports API 1 (255 B, 21 ms, heap free=183536 min=103596) t_ms=1036526
+[W] B 1036569
+[STORE] receiving package (local) t_ms=1036569
+[W] E 1036605 0
+[STORE] install test.echo 1.0.0: checksum package checksum mismatch (654 B, 43 ms, heap free=183536 min=103596) t_ms=1036605
+[W] B 1036638
+[STORE] receiving package (local) t_ms=1036638
+[W] E 1036653 0
+[STORE] install t.path 1.0.0: bad_manifest files[1]: illegal path (325 B, 22 ms, heap free=181960 min=103596) t_ms=1036653
+[STORE] rejected upload of 307200 bytes (limit 262144)
+[W] B 1037640
+[STORE] receiving package (local) t_ms=1037640
+[W] E 1037676 0
+[STORE] install ? : bad_header not a MAPK package (bad magic) (700 B, 45 ms, heap free=181980 min=103596) t_ms=1037676
+[W] B 1037718
+[STORE] receiving package (local) t_ms=1037718
+[W] E 1037771 0
+[STORE] install ? : bad_header manifest size 8000 out of range (max 4096) (1536 B, 60 ms, heap free=172188 min=103596) t_ms=1037771
+[W] B 1037892
+[STORE] receiving package (local) t_ms=1037892
+[W] E 1038402 0
+[STORE] install test.echo 1.0.0: aborted upload interrupted (connection closed or timed out) (327 B, 516 ms, heap free=181984 min=103596) t_ms=1038403
+[STORE] uninstall test.storealpha (delete data): FAILED app 'test.storealpha' is not installed
+[STORE] uninstall test.storebeta (delete data): FAILED app 'test.storebeta' is not installed
+[W] B 1051060
+[STORE] receiving package (local) t_ms=1051060
+[W] E 1051341 1
+[STORE] install test.storealpha 1.0.0: OK  (536 B, 286 ms, heap free=183536 min=103596) t_ms=1051341
+[UI] 5 apps installed
+[RT] stop bad.pattern (launch another) after failure heap 180380
+[APP test.storealpha] storage quota ok test.storealpha
+[RT] start test.storealpha 1.0.0: ok init=50043 us mem=18326/65536 heap 180640 -> 154452
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184036
+[W] B 1053407
+[STORE] receiving package (local) t_ms=1053407
+[W] E 1053700 1
+[STORE] install test.storebeta 1.0.0: OK  (533 B, 301 ms, heap free=183552 min=103596) t_ms=1053700
+[UI] 6 apps installed
+[APP test.storebeta] storage quota ok test.storebeta
+[RT] start test.storebeta 1.0.0: ok init=53438 us mem=18324/65536 heap 183472 -> 155512
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184044
+[W] B 1055420
+[STORE] receiving package (local) t_ms=1055420
+[W] E 1055738 1
+[STORE] install test.storealpha 1.0.1: OK  (390 B, 323 ms, heap free=183544 min=103596) t_ms=1055738
+[UI] 6 apps installed
+[APP test.storealpha] private persisted test.storealpha
+[RT] start test.storealpha 1.0.1: ok init=33104 us mem=16535/65536 heap 183564 -> 157872
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184052
+[W] B 1057508
+[STORE] receiving package (local) t_ms=1057508
+[W] E 1057841 1
+[STORE] install test.storebeta 1.0.1: OK  (387 B, 340 ms, heap free=183540 min=103596) t_ms=1057841
+[UI] 6 apps installed
+[APP test.storebeta] private persisted test.storebeta
+[RT] start test.storebeta 1.0.1: ok init=34296 us mem=16533/65536 heap 183064 -> 154948
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184020
+[STORE] uninstall test.storealpha (delete data): OK 
+[UI] 5 apps installed
+[STORE] uninstall test.storebeta (delete data): OK 
+[UI] 4 apps installed
+[W] B 1061983
+[STORE] receiving package (local) t_ms=1061984
+[W] E 1062258 1
+[STORE] install bad.syntax 1.0.0: OK  (262 B, 282 ms, heap free=183544 min=103596) t_ms=1062258
+[UI] 5 apps installed
+[APP bad.syntax] FAILED (syntax): main.lua:2: ')' expected near 'this'
+[RT] start bad.syntax 1.0.0: syntax init=0 us mem=0/65536 heap 183468 -> 183468
+[key] B click (injected)
+[STORE] uninstall bad.syntax (delete data): OK 
+[UI] 4 apps installed
+[W] B 1063734
+[STORE] receiving package (local) t_ms=1063734
+[W] E 1064051 1
+[STORE] install bad.runtime 1.0.0: OK  (380 B, 324 ms, heap free=183540 min=103596) t_ms=1064051
+[UI] 5 apps installed
+[RT] stop bad.syntax (launch another) after failure heap 180432
+[RT] start bad.runtime 1.0.0: ok init=27250 us mem=16483/65536 heap 183592 -> 157904
+[APP bad.runtime] FAILED (runtime): main.lua:4: attempt to index a nil value (local 't')
+stack traceback:
+	main.lua:4: in function 'update'
+	[C]: in ?
+[RT] stop bad.runtime (failed) after failure heap 184088
+[key] B click (injected)
+[STORE] uninstall bad.runtime (delete data): OK 
+[UI] 4 apps installed
+[W] B 1065775
+[STORE] receiving package (local) t_ms=1065775
+[W] E 1066073 1
+[STORE] install bad.loop 1.0.0: OK  (263 B, 304 ms, heap free=183548 min=103596) t_ms=1066073
+[UI] 5 apps installed
+[RT] stop bad.runtime (launch another) after failure heap 180452
+[RT] start bad.loop 1.0.0: ok init=26092 us mem=15488/65536 heap 180700 -> 156264
+[APP bad.loop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.loop (failed) after failure heap 181984
+[key] B click (injected)
+[STORE] uninstall bad.loop (delete data): OK 
+[UI] 4 apps installed
+[W] B 1067807
+[STORE] receiving package (local) t_ms=1067807
+[W] E 1068012 1
+[STORE] install bad.pcallloop 1.0.0: OK  (312 B, 212 ms, heap free=183548 min=103596) t_ms=1068012
+[UI] 5 apps installed
+[RT] stop bad.loop (launch another) after failure heap 183476
+[RT] start bad.pcallloop 1.0.0: ok init=21207 us mem=15626/65536 heap 183476 -> 158748
+[APP bad.pcallloop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pcallloop (failed) after failure heap 180396
+[key] B click (injected)
+[STORE] uninstall bad.pcallloop (delete data): OK 
+[UI] 4 apps installed
+[W] B 1069669
+[STORE] receiving package (local) t_ms=1069669
+[W] E 1069895 1
+[STORE] install bad.memory 1.0.0: OK  (343 B, 234 ms, heap free=183572 min=103596) t_ms=1069895
+[UI] 5 apps installed
+[RT] stop bad.pcallloop (launch another) after failure heap 183588
+[RT] start bad.memory 1.0.0: ok init=22685 us mem=15962/65536 heap 183588 -> 158504
+[APP bad.memory] FAILED (memory): not enough memory
+[RT] stop bad.memory (failed) after failure heap 181988
+[key] B click (injected)
+[STORE] uninstall bad.memory (delete data): OK 
+[UI] 4 apps installed
+[W] B 1071340
+[STORE] receiving package (local) t_ms=1071340
+[W] E 1071591 1
+[STORE] install bad.bigstring 1.0.0: OK  (287 B, 260 ms, heap free=183568 min=103596) t_ms=1071591
+[UI] 5 apps installed
+[RT] stop bad.memory (launch another) after failure heap 180432
+[APP bad.bigstring] FAILED (memory): not enough memory
+[RT] start bad.bigstring 1.0.0: memory init=0 us mem=0/65536 heap 183184 -> 180688
+[key] B click (injected)
+[STORE] uninstall bad.bigstring (delete data): OK 
+[UI] 4 apps installed
+[W] B 1072957
+[STORE] receiving package (local) t_ms=1072957
+[W] E 1073201 1
+[STORE] install bad.pattern 1.0.0: OK  (298 B, 249 ms, heap free=183552 min=103596) t_ms=1073201
+[UI] 5 apps installed
+[RT] stop bad.bigstring (launch another) after failure heap 180392
+[RT] start bad.pattern 1.0.0: ok init=25547 us mem=15598/65536 heap 183156 -> 156076
+[APP bad.pattern] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pattern (failed) after failure heap 180668
+[key] B click (injected)
+[STORE] uninstall bad.pattern (delete data): OK 
+[UI] 4 apps installed
+[W] B 1074886
+[STORE] receiving package (local) t_ms=1074886
+[W] E 1074900 0
+[STORE] install bad.api 1.0.0: incompatible_api needs API 2, this device supports API 1 (255 B, 20 ms, heap free=183536 min=103596) t_ms=1074900
+[W] B 1074934
+[STORE] receiving package (local) t_ms=1074934
+[W] E 1074970 0
+[STORE] install test.echo 1.0.0: checksum package checksum mismatch (654 B, 43 ms, heap free=183536 min=103596) t_ms=1074970
+[W] B 1075007
+[STORE] receiving package (local) t_ms=1075007
+[W] E 1075023 0
+[STORE] install t.path 1.0.0: bad_manifest files[1]: illegal path (325 B, 22 ms, heap free=181980 min=103596) t_ms=1075023
+[STORE] rejected upload of 307200 bytes (limit 262144)
+[W] B 1075998
+[STORE] receiving package (local) t_ms=1075998
+[W] E 1076019 0
+[STORE] install ? : bad_header not a MAPK package (bad magic) (700 B, 29 ms, heap free=181984 min=103596) t_ms=1076019
+[W] B 1076051
+[STORE] receiving package (local) t_ms=1076051
+[W] E 1076109 0
+[STORE] install ? : bad_header manifest size 8000 out of range (max 4096) (1536 B, 66 ms, heap free=172276 min=103596) t_ms=1076109
+[W] B 1076221
+[STORE] receiving package (local) t_ms=1076221
+[W] E 1076724 0
+[STORE] install test.echo 1.0.0: aborted upload interrupted (connection closed or timed out) (327 B, 510 ms, heap free=181968 min=103596) t_ms=1076724
+[MEM] periodic free=184068 max_alloc=163828 min_free=103596 loop_stack_free=26112
+[STORE] uninstall test.storealpha (delete data): FAILED app 'test.storealpha' is not installed
+[STORE] uninstall test.storebeta (delete data): FAILED app 'test.storebeta' is not installed
+[W] B 1089269
+[STORE] receiving package (local) t_ms=1089269
+[W] E 1089531 1
+[STORE] install test.storealpha 1.0.0: OK  (536 B, 268 ms, heap free=183532 min=103596) t_ms=1089531
+[UI] 5 apps installed
+[RT] stop bad.pattern (launch another) after failure heap 180392
+[APP test.storealpha] storage quota ok test.storealpha
+[RT] start test.storealpha 1.0.0: ok init=45560 us mem=18326/65536 heap 180648 -> 154340
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184052
+[W] B 1091505
+[STORE] receiving package (local) t_ms=1091505
+[W] E 1091890 1
+[STORE] install test.storebeta 1.0.0: OK  (533 B, 391 ms, heap free=183548 min=103596) t_ms=1091890
+[UI] 6 apps installed
+[APP test.storebeta] storage quota ok test.storebeta
+[RT] start test.storebeta 1.0.0: ok init=49195 us mem=18324/65536 heap 183476 -> 155564
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184040
+[W] B 1093538
+[STORE] receiving package (local) t_ms=1093538
+[W] E 1093779 1
+[STORE] install test.storealpha 1.0.1: OK  (390 B, 249 ms, heap free=183556 min=103596) t_ms=1093779
+[UI] 6 apps installed
+[APP test.storealpha] private persisted test.storealpha
+[RT] start test.storealpha 1.0.1: ok init=32145 us mem=16535/65536 heap 183156 -> 154952
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184048
+[W] B 1095391
+[STORE] receiving package (local) t_ms=1095391
+[W] E 1095684 1
+[STORE] install test.storebeta 1.0.1: OK  (387 B, 299 ms, heap free=183552 min=103596) t_ms=1095684
+[UI] 6 apps installed
+[APP test.storebeta] private persisted test.storebeta
+[RT] start test.storebeta 1.0.1: ok init=31416 us mem=16533/65536 heap 183480 -> 157800
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184036
+[STORE] uninstall test.storealpha (delete data): OK 
+[UI] 5 apps installed
+[STORE] uninstall test.storebeta (delete data): OK 
+[UI] 4 apps installed
+[W] B 1099542
+[STORE] receiving package (local) t_ms=1099542
+[W] E 1099837 1
+[STORE] install bad.syntax 1.0.0: OK  (262 B, 302 ms, heap free=183556 min=103596) t_ms=1099837
+[UI] 5 apps installed
+[APP bad.syntax] FAILED (syntax): main.lua:2: ')' expected near 'this'
+[RT] start bad.syntax 1.0.0: syntax init=0 us mem=0/65536 heap 183168 -> 180668
+[key] B click (injected)
+[STORE] uninstall bad.syntax (delete data): OK 
+[UI] 4 apps installed
+[W] B 1101320
+[STORE] receiving package (local) t_ms=1101320
+[W] E 1101625 1
+[STORE] install bad.runtime 1.0.0: OK  (380 B, 312 ms, heap free=183560 min=103596) t_ms=1101625
+[UI] 5 apps installed
+[RT] stop bad.syntax (launch another) after failure heap 180416
+[RT] start bad.runtime 1.0.0: ok init=26669 us mem=16483/65536 heap 180652 -> 154964
+[APP bad.runtime] FAILED (runtime): main.lua:4: attempt to index a nil value (local 't')
+stack traceback:
+	main.lua:4: in function 'update'
+	[C]: in ?
+[RT] stop bad.runtime (failed) after failure heap 184084
+[key] B click (injected)
+[STORE] uninstall bad.runtime (delete data): OK 
+[UI] 4 apps installed
+[W] B 1103397
+[STORE] receiving package (local) t_ms=1103397
+[W] E 1103647 1
+[STORE] install bad.loop 1.0.0: OK  (263 B, 258 ms, heap free=183552 min=103596) t_ms=1103647
+[UI] 5 apps installed
+[RT] stop bad.runtime (launch another) after failure heap 180628
+[RT] start bad.loop 1.0.0: ok init=24516 us mem=15488/65536 heap 183380 -> 156440
+[APP bad.loop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.loop (failed) after failure heap 179348
+[key] B click (injected)
+[STORE] uninstall bad.loop (delete data): OK 
+[UI] 4 apps installed
+[W] B 1105364
+[STORE] receiving package (local) t_ms=1105364
+[W] E 1105640 1
+[STORE] install bad.pcallloop 1.0.0: OK  (312 B, 284 ms, heap free=183540 min=103596) t_ms=1105640
+[UI] 5 apps installed
+[RT] stop bad.loop (launch another) after failure heap 183472
+[RT] start bad.pcallloop 1.0.0: ok init=25584 us mem=15626/65536 heap 183472 -> 158768
+[APP bad.pcallloop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pcallloop (failed) after failure heap 181948
+[key] B click (injected)
+[STORE] uninstall bad.pcallloop (delete data): OK 
+[UI] 4 apps installed
+[W] B 1107503
+[STORE] receiving package (local) t_ms=1107503
+[W] E 1107750 1
+[STORE] install bad.memory 1.0.0: OK  (343 B, 254 ms, heap free=183544 min=103596) t_ms=1107750
+[UI] 5 apps installed
+[RT] stop bad.pcallloop (launch another) after failure heap 180408
+[RT] start bad.memory 1.0.0: ok init=26528 us mem=15962/65536 heap 180656 -> 155580
+[APP bad.memory] FAILED (memory): not enough memory
+[RT] stop bad.memory (failed) after failure heap 177764
+[key] B click (injected)
+[STORE] uninstall bad.memory (delete data): OK 
+[UI] 4 apps installed
+[W] B 1109226
+[STORE] receiving package (local) t_ms=1109226
+[W] E 1109523 1
+[STORE] install bad.bigstring 1.0.0: OK  (287 B, 305 ms, heap free=183532 min=103596) t_ms=1109523
+[UI] 5 apps installed
+[RT] stop bad.memory (launch another) after failure heap 180388
+[APP bad.bigstring] FAILED (memory): not enough memory
+[RT] start bad.bigstring 1.0.0: memory init=0 us mem=0/65536 heap 180636 -> 180636
+[key] B click (injected)
+[STORE] uninstall bad.bigstring (delete data): OK 
+[UI] 4 apps installed
+[W] B 1111032
+[STORE] receiving package (local) t_ms=1111033
+[W] E 1111301 1
+[STORE] install bad.pattern 1.0.0: OK  (298 B, 275 ms, heap free=183440 min=103596) t_ms=1111301
+[UI] 5 apps installed
+[RT] stop bad.bigstring (launch another) after failure heap 181892
+[RT] start bad.pattern 1.0.0: ok init=26800 us mem=15598/65536 heap 183468 -> 158884
+[APP bad.pattern] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pattern (failed) after failure heap 180388
+[key] B click (injected)
+[STORE] uninstall bad.pattern (delete data): OK 
+[UI] 4 apps installed
+[W] B 1113136
+[STORE] receiving package (local) t_ms=1113136
+[W] E 1113148 0
+[STORE] install bad.api 1.0.0: incompatible_api needs API 2, this device supports API 1 (255 B, 20 ms, heap free=183540 min=103596) t_ms=1113148
+[W] B 1113181
+[STORE] receiving package (local) t_ms=1113181
+[W] E 1113218 0
+[STORE] install test.echo 1.0.0: checksum package checksum mismatch (654 B, 45 ms, heap free=183540 min=103596) t_ms=1113218
+[W] B 1113252
+[STORE] receiving package (local) t_ms=1113252
+[W] E 1113266 0
+[STORE] install t.path 1.0.0: bad_manifest files[1]: illegal path (325 B, 20 ms, heap free=181988 min=103596) t_ms=1113266
+[STORE] rejected upload of 307200 bytes (limit 262144)
+[W] B 1114333
+[STORE] receiving package (local) t_ms=1114333
+[W] E 1114370 0
+[STORE] install ? : bad_header not a MAPK package (bad magic) (700 B, 44 ms, heap free=181976 min=103596) t_ms=1114370
+[W] B 1114402
+[STORE] receiving package (local) t_ms=1114402
+[W] E 1114456 0
+[STORE] install ? : bad_header manifest size 8000 out of range (max 4096) (1536 B, 62 ms, heap free=172296 min=103596) t_ms=1114456
+[W] B 1114573
+[STORE] receiving package (local) t_ms=1114573
+[W] E 1115086 0
+[STORE] install test.echo 1.0.0: aborted upload interrupted (connection closed or timed out) (327 B, 519 ms, heap free=181984 min=103596) t_ms=1115086
+[STORE] uninstall test.storealpha (delete data): FAILED app 'test.storealpha' is not installed
+[STORE] uninstall test.storebeta (delete data): FAILED app 'test.storebeta' is not installed
+[W] B 1127747
+[STORE] receiving package (local) t_ms=1127747
+[W] E 1128123 1
+[STORE] install test.storealpha 1.0.0: OK  (536 B, 381 ms, heap free=183540 min=103596) t_ms=1128123
+[UI] 5 apps installed
+[RT] stop bad.pattern (launch another) after failure heap 181892
+[APP test.storealpha] storage quota ok test.storealpha
+[RT] start test.storealpha 1.0.0: ok init=42218 us mem=18326/65536 heap 183468 -> 154312
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184080
+[W] B 1129590
+[STORE] receiving package (local) t_ms=1129590
+[W] E 1129852 1
+[STORE] install test.storebeta 1.0.0: OK  (533 B, 269 ms, heap free=183540 min=103596) t_ms=1129852
+[UI] 6 apps installed
+[APP test.storebeta] storage quota ok test.storebeta
+[RT] start test.storebeta 1.0.0: ok init=45705 us mem=18324/65536 heap 181976 -> 154416
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184056
+[W] B 1131854
+[STORE] receiving package (local) t_ms=1131854
+[W] E 1132147 1
+[STORE] install test.storealpha 1.0.1: OK  (390 B, 301 ms, heap free=183552 min=103596) t_ms=1132147
+[UI] 6 apps installed
+[APP test.storealpha] private persisted test.storealpha
+[RT] start test.storealpha 1.0.1: ok init=28768 us mem=16535/65536 heap 181908 -> 156232
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184036
+[W] B 1133733
+[STORE] receiving package (local) t_ms=1133733
+[W] E 1134032 1
+[STORE] install test.storebeta 1.0.1: OK  (387 B, 305 ms, heap free=183560 min=103596) t_ms=1134032
+[UI] 6 apps installed
+[APP test.storebeta] private persisted test.storebeta
+[RT] start test.storebeta 1.0.1: ok init=29982 us mem=16533/65536 heap 183172 -> 154996
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184080
+[STORE] uninstall test.storealpha (delete data): OK 
+[UI] 5 apps installed
+[STORE] uninstall test.storebeta (delete data): OK 
+[UI] 4 apps installed
+[W] B 1137828
+[STORE] receiving package (local) t_ms=1137828
+[W] E 1138087 1
+[STORE] install bad.syntax 1.0.0: OK  (262 B, 266 ms, heap free=183560 min=103596) t_ms=1138087
+[UI] 5 apps installed
+[APP bad.syntax] FAILED (syntax): main.lua:2: ')' expected near 'this'
+[RT] start bad.syntax 1.0.0: syntax init=0 us mem=0/65536 heap 183168 -> 180664
+[key] B click (injected)
+[STORE] uninstall bad.syntax (delete data): OK 
+[UI] 4 apps installed
+[W] B 1139465
+[STORE] receiving package (local) t_ms=1139465
+[W] E 1139691 1
+[STORE] install bad.runtime 1.0.0: OK  (380 B, 231 ms, heap free=183572 min=103596) t_ms=1139692
+[UI] 5 apps installed
+[RT] stop bad.syntax (launch another) after failure heap 180428
+[RT] start bad.runtime 1.0.0: ok init=24498 us mem=16483/65536 heap 180684 -> 155016
+[APP bad.runtime] FAILED (runtime): main.lua:4: attempt to index a nil value (local 't')
+stack traceback:
+	main.lua:4: in function 'update'
+	[C]: in ?
+[RT] stop bad.runtime (failed) after failure heap 184040
+[MEM] periodic free=183220 max_alloc=135156 min_free=103596 loop_stack_free=26112
+[key] B click (injected)
+[STORE] uninstall bad.runtime (delete data): OK 
+[UI] 4 apps installed
+[W] B 1141376
+[STORE] receiving package (local) t_ms=1141376
+[W] E 1141629 1
+[STORE] install bad.loop 1.0.0: OK  (263 B, 260 ms, heap free=183528 min=103596) t_ms=1141629
+[UI] 5 apps installed
+[RT] stop bad.runtime (launch another) after failure heap 181872
+[RT] start bad.loop 1.0.0: ok init=25840 us mem=15488/65536 heap 183452 -> 159028
+[APP bad.loop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.loop (failed) after failure heap 183108
+[key] B click (injected)
+[STORE] uninstall bad.loop (delete data): OK 
+[UI] 4 apps installed
+[W] B 1143358
+[STORE] receiving package (local) t_ms=1143358
+[W] E 1143678 1
+[STORE] install bad.pcallloop 1.0.0: OK  (312 B, 327 ms, heap free=183544 min=103596) t_ms=1143678
+[UI] 5 apps installed
+[RT] stop bad.loop (launch another) after failure heap 180404
+[RT] start bad.pcallloop 1.0.0: ok init=24276 us mem=15626/65536 heap 182620 -> 155916
+[APP bad.pcallloop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pcallloop (failed) after failure heap 177756
+[key] B click (injected)
+[STORE] uninstall bad.pcallloop (delete data): OK 
+[UI] 4 apps installed
+[W] B 1145346
+[STORE] receiving package (local) t_ms=1145346
+[W] E 1145600 1
+[STORE] install bad.memory 1.0.0: OK  (343 B, 262 ms, heap free=183544 min=103596) t_ms=1145600
+[UI] 5 apps installed
+[RT] stop bad.pcallloop (launch another) after failure heap 180396
+[RT] start bad.memory 1.0.0: ok init=25795 us mem=15962/65536 heap 183144 -> 155564
+[APP bad.memory] FAILED (memory): not enough memory
+[RT] stop bad.memory (failed) after failure heap 180672
+[key] B click (injected)
+[STORE] uninstall bad.memory (delete data): OK 
+[UI] 4 apps installed
+[W] B 1147069
+[STORE] receiving package (local) t_ms=1147069
+[W] E 1147383 1
+[STORE] install bad.bigstring 1.0.0: OK  (287 B, 322 ms, heap free=183508 min=103596) t_ms=1147383
+[UI] 5 apps installed
+[RT] stop bad.memory (launch another) after failure heap 180416
+[APP bad.bigstring] FAILED (memory): not enough memory
+[RT] start bad.bigstring 1.0.0: memory init=0 us mem=0/65536 heap 183568 -> 183568
+[key] B click (injected)
+[STORE] uninstall bad.bigstring (delete data): OK 
+[UI] 4 apps installed
+[W] B 1148849
+[STORE] receiving package (local) t_ms=1148849
+[W] E 1149116 1
+[STORE] install bad.pattern 1.0.0: OK  (298 B, 274 ms, heap free=183564 min=103596) t_ms=1149116
+[UI] 5 apps installed
+[RT] stop bad.bigstring (launch another) after failure heap 180412
+[RT] start bad.pattern 1.0.0: ok init=24818 us mem=15598/65536 heap 180668 -> 156084
+[APP bad.pattern] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pattern (failed) after failure heap 177760
+[key] B click (injected)
+[STORE] uninstall bad.pattern (delete data): OK 
+[UI] 4 apps installed
+[W] B 1150782
+[STORE] receiving package (local) t_ms=1150782
+[W] E 1150797 0
+[STORE] install bad.api 1.0.0: incompatible_api needs API 2, this device supports API 1 (255 B, 20 ms, heap free=183556 min=103596) t_ms=1150797
+[W] B 1150830
+[STORE] receiving package (local) t_ms=1150830
+[W] E 1150866 0
+[STORE] install test.echo 1.0.0: checksum package checksum mismatch (654 B, 43 ms, heap free=183568 min=103596) t_ms=1150867
+[W] B 1150902
+[STORE] receiving package (local) t_ms=1150902
+[W] E 1150917 0
+[STORE] install t.path 1.0.0: bad_manifest files[1]: illegal path (325 B, 21 ms, heap free=181992 min=103596) t_ms=1150917
+[STORE] rejected upload of 307200 bytes (limit 262144)
+[W] B 1151886
+[STORE] receiving package (local) t_ms=1151886
+[W] E 1151926 0
+[STORE] install ? : bad_header not a MAPK package (bad magic) (700 B, 48 ms, heap free=182012 min=103596) t_ms=1151926
+[W] B 1151961
+[STORE] receiving package (local) t_ms=1151961
+[W] E 1152016 0
+[STORE] install ? : bad_header manifest size 8000 out of range (max 4096) (1536 B, 63 ms, heap free=172336 min=103596) t_ms=1152017
+[W] B 1152127
+[STORE] receiving package (local) t_ms=1152127
+[W] E 1152637 0
+[STORE] install test.echo 1.0.0: aborted upload interrupted (connection closed or timed out) (327 B, 517 ms, heap free=182016 min=103596) t_ms=1152637
+[STORE] uninstall test.storealpha (delete data): FAILED app 'test.storealpha' is not installed
+[STORE] uninstall test.storebeta (delete data): FAILED app 'test.storebeta' is not installed
+[W] B 1165253
+[STORE] receiving package (local) t_ms=1165253
+[W] E 1165528 1
+[STORE] install test.storealpha 1.0.0: OK  (536 B, 282 ms, heap free=183524 min=103596) t_ms=1165528
+[UI] 5 apps installed
+[RT] stop bad.pattern (launch another) after failure heap 180380
+[APP test.storealpha] storage quota ok test.storealpha
+[RT] start test.storealpha 1.0.0: ok init=43020 us mem=18326/65536 heap 180636 -> 153456
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184016
+[W] B 1167153
+[STORE] receiving package (local) t_ms=1167153
+[W] E 1167455 1
+[STORE] install test.storebeta 1.0.0: OK  (533 B, 308 ms, heap free=183528 min=103596) t_ms=1167455
+[UI] 6 apps installed
+[APP test.storebeta] storage quota ok test.storebeta
+[RT] start test.storebeta 1.0.0: ok init=43669 us mem=18324/65536 heap 180628 -> 153452
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184056
+[W] B 1169146
+[STORE] receiving package (local) t_ms=1169146
+[W] E 1169476 1
+[STORE] install test.storealpha 1.0.1: OK  (390 B, 338 ms, heap free=183512 min=103596) t_ms=1169476
+[UI] 6 apps installed
+[APP test.storealpha] private persisted test.storealpha
+[RT] start test.storealpha 1.0.1: ok init=31536 us mem=16535/65536 heap 183472 -> 157784
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184040
+[W] B 1171188
+[STORE] receiving package (local) t_ms=1171188
+[W] E 1171490 1
+[STORE] install test.storebeta 1.0.1: OK  (387 B, 310 ms, heap free=183436 min=103596) t_ms=1171490
+[UI] 6 apps installed
+[APP test.storebeta] private persisted test.storebeta
+[RT] start test.storebeta 1.0.1: ok init=32213 us mem=16533/65536 heap 183464 -> 157780
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184028
+[STORE] uninstall test.storealpha (delete data): OK 
+[UI] 5 apps installed
+[STORE] uninstall test.storebeta (delete data): OK 
+[UI] 4 apps installed
+[W] B 1175482
+[STORE] receiving package (local) t_ms=1175482
+[W] E 1175802 1
+[STORE] install bad.syntax 1.0.0: OK  (262 B, 328 ms, heap free=183488 min=103596) t_ms=1175802
+[UI] 5 apps installed
+[APP bad.syntax] FAILED (syntax): main.lua:2: ')' expected near 'this'
+[RT] start bad.syntax 1.0.0: syntax init=0 us mem=0/65536 heap 180652 -> 180652
+[key] B click (injected)
+[STORE] uninstall bad.syntax (delete data): OK 
+[UI] 4 apps installed
+[W] B 1177327
+[STORE] receiving package (local) t_ms=1177327
+[W] E 1177563 1
+[STORE] install bad.runtime 1.0.0: OK  (380 B, 243 ms, heap free=183532 min=103596) t_ms=1177563
+[UI] 5 apps installed
+[RT] stop bad.syntax (launch another) after failure heap 180392
+[RT] start bad.runtime 1.0.0: ok init=26989 us mem=16483/65536 heap 181968 -> 154964
+[APP bad.runtime] FAILED (runtime): main.lua:4: attempt to index a nil value (local 't')
+stack traceback:
+	main.lua:4: in function 'update'
+	[C]: in ?
+[RT] stop bad.runtime (failed) after failure heap 184044
+[key] B click (injected)
+[STORE] uninstall bad.runtime (delete data): OK 
+[UI] 4 apps installed
+[W] B 1179184
+[STORE] receiving package (local) t_ms=1179184
+[W] E 1179432 1
+[STORE] install bad.loop 1.0.0: OK  (263 B, 255 ms, heap free=183516 min=103596) t_ms=1179432
+[UI] 5 apps installed
+[RT] stop bad.runtime (launch another) after failure heap 180368
+[RT] start bad.loop 1.0.0: ok init=23433 us mem=15488/65536 heap 183128 -> 156172
+[APP bad.loop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.loop (failed) after failure heap 179316
+[key] B click (injected)
+[STORE] uninstall bad.loop (delete data): OK 
+[UI] 4 apps installed
+[W] B 1181026
+[STORE] receiving package (local) t_ms=1181026
+[W] E 1181260 1
+[STORE] install bad.pcallloop 1.0.0: OK  (312 B, 240 ms, heap free=183540 min=103596) t_ms=1181260
+[UI] 5 apps installed
+[RT] stop bad.loop (launch another) after failure heap 181884
+[RT] start bad.pcallloop 1.0.0: ok init=22727 us mem=15626/65536 heap 183464 -> 158744
+[APP bad.pcallloop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pcallloop (failed) after failure heap 181952
+[key] B click (injected)
+[STORE] uninstall bad.pcallloop (delete data): OK 
+[UI] 4 apps installed
+[W] B 1182908
+[STORE] receiving package (local) t_ms=1182908
+[W] E 1183187 1
+[STORE] install bad.memory 1.0.0: OK  (343 B, 286 ms, heap free=183544 min=103596) t_ms=1183187
+[UI] 5 apps installed
+[RT] stop bad.pcallloop (launch another) after failure heap 181688
+[RT] start bad.memory 1.0.0: ok init=24362 us mem=15962/65536 heap 180644 -> 155564
+[APP bad.memory] FAILED (memory): not enough memory
+[RT] stop bad.memory (failed) after failure heap 176244
+[key] B click (injected)
+[STORE] uninstall bad.memory (delete data): OK 
+[UI] 4 apps installed
+[W] B 1184681
+[STORE] receiving package (local) t_ms=1184681
+[W] E 1184935 1
+[STORE] install bad.bigstring 1.0.0: OK  (287 B, 260 ms, heap free=183432 min=103596) t_ms=1184935
+[UI] 5 apps installed
+[RT] stop bad.memory (launch another) after failure heap 180404
+[APP bad.bigstring] FAILED (memory): not enough memory
+[RT] start bad.bigstring 1.0.0: memory init=0 us mem=0/65536 heap 183160 -> 180660
+[key] B click (injected)
+[STORE] uninstall bad.bigstring (delete data): OK 
+[UI] 4 apps installed
+[W] B 1186306
+[STORE] receiving package (local) t_ms=1186306
+[W] E 1186543 1
+[STORE] install bad.pattern 1.0.0: OK  (298 B, 244 ms, heap free=183528 min=103596) t_ms=1186543
+[UI] 5 apps installed
+[RT] stop bad.bigstring (launch another) after failure heap 180396
+[RT] start bad.pattern 1.0.0: ok init=22914 us mem=15598/65536 heap 180636 -> 156060
+[APP bad.pattern] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pattern (failed) after failure heap 179972
+[key] B click (injected)
+[STORE] uninstall bad.pattern (delete data): OK 
+[UI] 4 apps installed
+[W] B 1188253
+[STORE] receiving package (local) t_ms=1188253
+[W] E 1188266 0
+[STORE] install bad.api 1.0.0: incompatible_api needs API 2, this device supports API 1 (255 B, 19 ms, heap free=183556 min=103596) t_ms=1188266
+[W] B 1188306
+[STORE] receiving package (local) t_ms=1188306
+[W] E 1188343 0
+[STORE] install test.echo 1.0.0: checksum package checksum mismatch (654 B, 45 ms, heap free=183556 min=103596) t_ms=1188343
+[W] B 1188374
+[STORE] receiving package (local) t_ms=1188374
+[W] E 1188388 0
+[STORE] install t.path 1.0.0: bad_manifest files[1]: illegal path (325 B, 22 ms, heap free=181992 min=103596) t_ms=1188388
+[STORE] rejected upload of 307200 bytes (limit 262144)
+[W] B 1189362
+[STORE] receiving package (local) t_ms=1189362
+[W] E 1189399 0
+[STORE] install ? : bad_header not a MAPK package (bad magic) (700 B, 46 ms, heap free=182004 min=103596) t_ms=1189399
+[W] B 1189433
+[STORE] receiving package (local) t_ms=1189433
+[W] E 1189488 0
+[STORE] install ? : bad_header manifest size 8000 out of range (max 4096) (1536 B, 62 ms, heap free=172324 min=103596) t_ms=1189488
+[W] B 1189586
+[STORE] receiving package (local) t_ms=1189586
+[W] E 1190097 0
+[STORE] install test.echo 1.0.0: aborted upload interrupted (connection closed or timed out) (327 B, 517 ms, heap free=181996 min=103596) t_ms=1190097
+[MEM] periodic free=184088 max_alloc=163828 min_free=103596 loop_stack_free=26112
+[STORE] uninstall test.storealpha (delete data): FAILED app 'test.storealpha' is not installed
+[STORE] uninstall test.storebeta (delete data): FAILED app 'test.storebeta' is not installed
+[W] B 1202630
+[STORE] receiving package (local) t_ms=1202630
+[W] E 1202890 1
+[STORE] install test.storealpha 1.0.0: OK  (536 B, 267 ms, heap free=183556 min=103596) t_ms=1202890
+[UI] 5 apps installed
+[RT] stop bad.pattern (launch another) after failure heap 181996
+[APP test.storealpha] storage quota ok test.storealpha
+[RT] start test.storealpha 1.0.0: ok init=38859 us mem=18326/65536 heap 180652 -> 153072
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184076
+[W] B 1204401
+[STORE] receiving package (local) t_ms=1204401
+[W] E 1204685 1
+[STORE] install test.storebeta 1.0.0: OK  (533 B, 291 ms, heap free=183528 min=103596) t_ms=1204685
+[UI] 6 apps installed
+[APP test.storebeta] storage quota ok test.storebeta
+[RT] start test.storebeta 1.0.0: ok init=40936 us mem=18324/65536 heap 180636 -> 153696
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184076
+[W] B 1206274
+[STORE] receiving package (local) t_ms=1206274
+[W] E 1206616 1
+[STORE] install test.storealpha 1.0.1: OK  (390 B, 349 ms, heap free=183524 min=103596) t_ms=1206616
+[UI] 6 apps installed
+[APP test.storealpha] private persisted test.storealpha
+[RT] start test.storealpha 1.0.1: ok init=29455 us mem=16535/65536 heap 180632 -> 154948
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 184084
+[W] B 1208242
+[STORE] receiving package (local) t_ms=1208242
+[W] E 1208513 1
+[STORE] install test.storebeta 1.0.1: OK  (387 B, 278 ms, heap free=183532 min=103596) t_ms=1208513
+[UI] 6 apps installed
+[APP test.storebeta] private persisted test.storebeta
+[RT] start test.storebeta 1.0.1: ok init=30566 us mem=16533/65536 heap 183064 -> 154952
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 184072
+[STORE] uninstall test.storealpha (delete data): OK 
+[UI] 5 apps installed
+[STORE] uninstall test.storebeta (delete data): OK 
+[UI] 4 apps installed

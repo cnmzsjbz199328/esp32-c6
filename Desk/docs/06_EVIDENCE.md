@@ -265,3 +265,29 @@ Lua 5.4（`LUA_32BITS`）保留为运行时，API v1 冻结为 `02_APP_API.md`�
 - 审查 28 后修正测试脚本（异常一律记 FAIL；测量前等应用报告的窗口 update 平均 ≥100 ms，60 次都须如此）。首次加检查的 `logs/h_busy_after2_20261207_200128.txt` 8/9：新检查写错（状态接口的 update 是 5 s 窗口平均，启动后第一个窗口内为 0），p95 398 ms；改正后 `logs/h_busy_after3_20261207_200210.txt` **10/10**：60/60 次 update 149728–149817 µs，p95 417、最大 480 ms，无超时。这两次在任务 4 镜像 `4270b76b…` 上运行（含同一 loop 修改与 `:smoke`）。
 - 游戏回归：同一镜像 `test/e_games_test.py` 全过（`logs/h_busy_games_20261207_192750.txt`，串口改名为 `h_busy_games_serial_20261207_192750.log`）：dino 每窗口 28.9–29.1、plane 28.9–29.1 FPS（4 Hz 轮询下；E6 时为 29.2–29.5，差 0.2–0.4 FPS，未单独归因），20 次启动/退出堆 183976→183964、斜率 −0.9 B/次，更新保留最高分 131。脚本修正：E4 更新版本改为"已装版本 +1 补丁号"（设备上 dino 是目录装的 1.1.0，原写死 1.0.1 会被拒为降级）。
 - 等级 E2（单次设备测量）。未覆盖：接近 250 ms 预算的应用、上传大包时的 busy 应用、其他接口。
+
+## H9 帧率不达标分析（任务 3，2026-12-07 19:30–20:00，只读日志回放 E1）
+
+- 工具 `tools/h9_fps_analysis.py`（`--selftest` 3/3：提醒暂停可由运行时间解释→v2 通过；提醒期间真实卡顿→v2 仍失败；无提醒的低窗口与 `[PF]` 缺口照常失败）。输出 `logs/h9_fps_analysis_20261207.txt`。串口日志没有主机时间戳，按行序把每个 `[PERF]` 窗口对齐到同一应用运行中上一窗口（或 `[RT] start`）之后的事件行。
+- 结果：589 窗口，低于 25 FPS 的 45 个全部归入 (a) 提醒覆盖层暂停应用（例 `serial.log:85` dino 2.5 FPS、13 帧/5011 ms，前一窗口含 `[TIMER] due`，本窗口含 `action=ack`）；(b) 游戏中安装 0（含安装的 46 个窗口最低 27.7、平均 28.0 FPS）；(c) 非提醒的计时 NVS 写入 0（30 s 倒计时不触发 60 s 周期检查点）；(d) 启动/退出边缘 0；(e) 其他 0。45 次提醒暂停 4358–5005 ms，把同一次提醒覆盖的窗口合并并扣除 due→ack 后为 28.4–29.3 FPS（中位 28.7）。
+- 另发现：串口捕获在 `serial.log:2810` 处 `[PF]` 序号 311→399，缺 87 个窗口（约 605 s，状态轮询显示设备在此期间正常运行）；45 次提醒/45 次安装出现在日志里，而脚本完成 52 轮。旧第 11 项是在不完整日志上算出的（R-H-CAP）。
+- 决策（写入 `16` R-H-FPS、`00 §10` v1.9、`05_TESTING.md` "Criteria version 2"）：属于测量口径问题；已归档结果仍为 FAIL 10/11，不改写；之后的运行用 v2（提醒暂停窗口按运行时间计、安装窗口不豁免）并新增"串口捕获完整"项。`tools/e3_run.py` 已改为调用同一评分函数并写 `criteria_version: 2`；v2 未在设备上跑过，正式结论待任务 6 重跑。
+- 仅供参考（不作判定）：按 v2 回放归档日志为 589/589，但第 12 项（捕获完整）不通过。
+
+## H3 设备自动冒烟（任务 4，2026-12-07 19:30–20:05）
+
+- 实现：`DeskOS.ino` 串口控制台 `:smoke`（`smoke()`），11 项：boot（非安全模式、无 reset_failed）、appfs（已挂载且剩余 ≥64 KB）、settings（schema/亮度/TZ 可读）、builtins（`repoLoad` dino 与 plane 清单）、runtime（经 `ui::launchApp` 启动 desk.dino，命令内驱动 30 帧并刷新屏幕，`ui::home()` 退出，堆回到起点 ±1 KB；失败时额外 `app::stop` 清理；有应用打开时拒绝并判失败）、timer（状态 JSON 可读）、wifi（已连接且有 IP）、web（HTTP 服务已启动，新增 `sys::webRunning()`）、catalog（netjob 任务存在，新增 `sys::catalogRunning()`）、ota（运行槽状态 valid 或 undefined；pending/invalid 判失败）、heap（free 与 min_free ≥60 KB、max_alloc ≥32 KB）。输出期间串口发送超时临时设为 250 ms，结束恢复 0。只读，唯一副作用是 dino 一次启动/退出（会写它自己的存档）。
+- 主机：`test/h3_smoke_test.py` 复用 `SelfTest/tools/serial_capture.py` 的 `open_port`（不复位芯片），发送 `:smoke`，30 s 内等 END；判据：END 到达、passed==expected、PASS/FAIL 行数与 END 一致、11 个名称各出现一次、无 `[BOOT]`/panic。
+- 镜像 app 1844272 B，sha256 `4270b76b…`（`logs/h3_smoke_build_20261207.txt`，含任务 2 的让出修改）。
+- 结果：`logs/h3_smoke_rerun1_20261207_194920.log`、`rerun2_…194921`、`afterreset2_…195732`（RTS 复位后 8 s）、`exitapp_…195743` 均设备 11/11、主机 5/5，耗时约 1.85 s；runtime 30 帧 1004 ms，堆差 +0 或 +32 B，Lua 峰值 45067 B。负面：有应用打开时（测试中先打开 desk.plane，`appopen_…195742`）runtime 项 FAIL "app 'desk.plane' is open"，设备 10/11、主机判失败；`--exit-app` 先发 `:home` 后 11/11。
+- 主机端问题（R-H-CAP）：首轮 `h3_smoke_first_20261207_193516.log`（烧录复位后约 8 s）只收到 `[RT] start` 之前的行，30 s 内无 END，但设备之后状态为启动器、无应用、未复位；同时段只读捕获 `h3_smoke_listen_20261207_194700.log` 收到完整 11/11。`afterreset_…194937` 设备 11/11、主机 5/5，但关闭串口阻塞，总耗时 417 s。已改脚本：先写日志与结果，再在 5 s 限时线程里关闭端口后退出；改后复位场景 `afterreset2` 1.83 s 完成。原因未定位，不改 SelfTest。
+- 等级 E2（单板多次运行）。未覆盖：安全模式/RESET FAILED 下的冒烟、Wi-Fi 未连接时的输出（预期 wifi 项 FAIL）。
+
+## 2026-12-07 接手续审
+
+- 后台H8已结束：`logs/h8_fault_20261207_200505/` 20轮800/800功能检查，原始6/7 FAIL；heap slope独立核算−24.6586 B/轮。第17轮瞬时下降后恢复，不证明持续泄漏，不删样本改分。零PF无法证明捕获完整，修正后的检查拒绝此日志。审查31。
+- H9审查29修复：PF/PERF帧数与窗长逐条配对，缺PF失败；正式脚本核对每轮两个游戏start/stop，拒绝截断前缀。评分自测5/5；旧正式结果仍FAIL。
+- H3审查30修复：提醒打开时拒绝runtime检查；`--exit-app`使用有提醒保护的退出命令。构建 `logs/h3_smoke_review_build_20261207.txt`；app SHA256 `bb7d2d89ee4ff9eb0ef28674adcc9ba8255fb457bacf4ecc524f64405f9b62c7`。空闲11/11，主机5/5；提醒负面测试保留alarm页、拒绝runtime检查，见 `h3_review_alarm_retry_20261207.txt`。第一次测试3秒参数被400拒绝，改用合法10秒后通过。
+- 主机完整回归通过，`logs/h_remaining_host_review_20261207.txt`；工具测试6/6，`h_remaining_tools_review_20261207.txt`。
+
+- H9 v2单轮预检 `logs/h9_review_preflight_20261207.txt`：9/12，只有时长/堆样本量三项按设计失败。67/67状态请求、提醒恢复与并发安装1/1、13/13调整后FPS窗口达标（最低27.6），PF配对/逐轮覆盖均通过。仅E2预检，不替代正式E3。

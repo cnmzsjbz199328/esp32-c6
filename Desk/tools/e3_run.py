@@ -7,6 +7,11 @@ games + install/update on the real board, judged by criteria fixed in advance
 
 Writes Desk/logs/h9_e3_<stamp>/ (serial.log, status.csv, rounds.jsonl, result.json)
 and prints "[E3] END passed=N expected=N".
+
+Criteria version 2 (2026-12-07, see 05_TESTING.md): criterion 11 scores the
+windows that overlap a timer-alarm pause on the app's running time
+(h9_fps_analysis.score); criterion 12 requires a complete serial capture.
+Runs before this change (h9_e3_20261207_103211) were judged by version 1.
 """
 import argparse
 import json
@@ -24,7 +29,10 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "test"))
 import api_test as a  # noqa: E402
+import h9_fps_analysis as fps  # noqa: E402
 import mapk  # noqa: E402
+
+CRITERIA_VERSION = 2
 
 GAMES = ("desk.dino", "desk.plane")
 
@@ -111,9 +119,21 @@ def main():
     s0 = a.status()
     if s0["timer"]["state"] != "idle" or s0["app"]["id"]:
         raise RuntimeError("E3 requires an idle timer and no foreground app")
+    # Firmware identity for the evidence (review 27 L8): status fields + local build hash + git HEAD.
+    fw_id = {"fw": s0.get("fw"), "ota": s0.get("ota"), "uptime_s_at_start": s0.get("uptime_s")}
+    try:
+        import hashlib
+        app_bin = os.path.join(ROOT, "build", "DeskOS", "DeskOS.ino.bin")
+        fw_id["local_app_sha256"] = hashlib.sha256(open(app_bin, "rb").read()).hexdigest()
+        fw_id["git_head"] = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"], capture_output=True,
+                                           text=True, timeout=10).stdout.strip()
+    except Exception as exc:  # noqa: BLE001 - identity is informative only
+        fw_id["error"] = repr(exc)
+    print("[E3] firmware: " + json.dumps(fw_id), flush=True)
+    cap_err = open(os.path.join(out, "capture.log"), "w")  # serial_capture stderr (reopen/deadline notes)
     cap = subprocess.Popen([sys.executable, os.path.join(ROOT, "SelfTest", "tools", "serial_capture.py"), port,
                             os.path.join(out, "serial.log"), "--no-reset", "--seconds", str(int(args.minutes * 60 + 600))],
-                           stdout=subprocess.DEVNULL)
+                           stdout=subprocess.DEVNULL, stderr=cap_err)
     time.sleep(1)
     poll = Poller(os.path.join(out, "status.csv"))
     poll.start()
@@ -183,10 +203,26 @@ def main():
                 print("[E3] cleanup failed: " + repr(exc), flush=True)
         time.sleep(2)
         cap.terminate()
-        cap.wait(timeout=10)
+        try:
+            cap.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            cap.kill()
+            cap.wait(timeout=5)
+            run_error = run_error or "serial capture did not terminate"
 
     ser = open(os.path.join(out, "serial.log"), errors="ignore").read()
     perf = [float(m) for m in re.findall(r"\[PERF\] desk\.\w+ fps=([\d.]+)", ser)]
+    # same window set as `perf`: only the desk.* games ([PF] lines stay for the gap check)
+    fsc = fps.score("\n".join(l for l in ser.splitlines()
+                              if not l.startswith("[PERF] ") or l.startswith("[PERF] desk.")))
+    # Each complete round must be represented from both launches through both
+    # stops. This catches a contiguous prefix whose entire tail was lost.
+    coverage = {app: {
+        "starts": len(re.findall(r"^\[RT\] start " + re.escape(app) + r" .*: ok", ser, re.M)),
+        "stops": len(re.findall(r"^\[RT\] stop " + re.escape(app) + r" ", ser, re.M)),
+    } for app in GAMES}
+    capture_ok = (fsc["capture_complete"] and run_error is None and n > 0 and
+                  all(c["starts"] == n and c["stops"] == n for c in coverage.values()))
     k = len(frees)
     slope = 0.0
     if k > 2:
@@ -211,15 +247,20 @@ def main():
          "%s -> %s" % (frees[0] if frees else None, frees[-1] if frees else None)),
         ("heap after exit: slope > -16 B/round", k > 2 and slope > -16, "%+.1f B/round over %d rounds" % (slope, k)),
         ("min_free never below 60 KB", poll.n > 0 and poll.min_free >= 60 * 1024, "%d" % poll.min_free),
-        ("game FPS: >= 95% of 5 s windows at >= 25 FPS", perf and sum(f >= 25 for f in perf) >= 0.95 * len(perf),
-         "%d/%d windows, min %.1f" % (sum(f >= 25 for f in perf), len(perf), min(perf) if perf else 0)),
+        ("game FPS: >= 95% of 5 s windows at >= 25 FPS (alarm-paused windows on running time, v2)",
+         perf and fsc["windows"] == len(perf) and fsc["v2_pass"],
+         "%d/%d windows (raw %d/%d, min raw %.1f, min adjusted %.1f; %d alarm episodes adjusted)" % (
+             fsc["v2_ok"], fsc["windows"], sum(f >= 25 for f in perf), len(perf), min(perf) if perf else 0,
+             fsc["v2_min"], fsc["episodes_adjusted"])),
+        ("serial capture complete ([PF] sequence contiguous)", capture_ok,
+         "%d gap(s), %d windows missing; paired=%s runs=%s" % (len(fsc["pf_gaps"]), fsc["pf_missing"], fsc["pf_paired"], coverage)),
     ]
     passed = 0
     for name, ok, detail in checks:
         passed += bool(ok)
         print("[%s] %s %s" % ("PASS" if ok else "FAIL", name, detail), flush=True)
-    json.dump({"error": run_error, "rounds": n, "checks": [{"name": c[0], "ok": bool(c[1]), "detail": c[2]} for c in checks],
-               "fps_windows": perf, "frees": frees}, open(os.path.join(out, "result.json"), "w"), indent=1)
+    json.dump({"criteria_version": CRITERIA_VERSION, "firmware": fw_id, "error": run_error, "rounds": n, "checks": [{"name": c[0], "ok": bool(c[1]), "detail": c[2]} for c in checks],
+               "fps_windows": perf, "fps_score": fsc, "frees": frees}, open(os.path.join(out, "result.json"), "w"), indent=1)
     print("[E3] END passed=%d expected=%d  (%s)" % (passed, len(checks), out), flush=True)
     return 0 if passed == len(checks) else 1
 

@@ -830,8 +830,10 @@ void webBegin() {
     cfg.max_open_sockets = 5;
     cfg.lru_purge_enable = true;
     cfg.recv_wait_timeout = 10;
-    // Same priority as the loop task: installs share the CPU with the
-    // foreground app instead of starving it (default would be 5).
+    // Priority 1, one below the loop task (2): installs share the CPU with the
+    // foreground app instead of starving it (default would be 5). This task
+    // runs while loop() yields: 2-5 ms per iteration, or a quarter of the frame
+    // after frames longer than 40 ms (R-H-HTTP).
     cfg.task_priority = 1;
     cfg.send_wait_timeout = 10;
     if (httpd_start(&s_server, &cfg) != ESP_OK) {
@@ -847,6 +849,8 @@ void webBegin() {
     }
     Serial.println("[WEB] listening on :80");
 }
+
+bool webRunning() { return s_server != nullptr; }
 
 void webRegister(const char *uri, int method, esp_err_t (*fn)(httpd_req_t *)) {
     if (!s_server) return;
