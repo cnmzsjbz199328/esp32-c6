@@ -270,14 +270,14 @@ LittleFS 的 rename 是原子的、掉电安全的；整个流程不把整包读
 | G6 | G | 错签名、错公钥、篡改包、目录回滚 | 主机 + 真机 | E2 | E2 | 同日志：篡改包（checksum mismatch）、旧 seq（rollback refused）、他人私钥签名（NOT trusted）；篡改目录字节、非法 URL 等由主机 Python/C++ 测试覆盖 |
 | G7 | G | 公网部署 | 需用户许可 | — | TODO(用户) | 未经许可不做公网部署；目前只验证了局域网目录 |
 | H1 | H | 主机测试全部通过 | 脚本 | E1 | E1 | 接手复跑 `h1_host_resume_20261207.txt` 全过；工具 6/6；手机打包器 SHA256 与设备同源安装器通过 |
-| H2 | H | Web/API 集成测试（对真机） | `test/api_test.py` | E2 | TODO | |
+| H2 | H | Web/API 集成测试（对真机） | `test/api_test.py` | E2 | E2 | `h2_api_fixed_20261207.txt` 66/66；串口 `h2_api_fixed_serial_20261207.log`；uptime 80→283，未重启 |
 | H3 | H | 设备自动冒烟 `END passed=N expected=N` | 串口 | E2 | TODO | |
 | H4 | H | 真实手机配置与上传全流程 | 用户 | E2 | TODO | |
 | H5 | H | 两款游戏完整体验 | 用户 | E2 | TODO | |
-| H6 | H | 时钟/计时/应用切换并行 | 日志 | E2 | TODO | |
+| H6 | H | 时钟/计时/应用切换并行 | 日志 | E2 | E2（软件路径） | `h9_preflight_20261207_101341`：游戏上方提醒、ack 恢复、切页、游戏中安装成功；实体视觉仍待用户 |
 | H7 | H | 生命周期反复运行 | 自动 | E3 | TODO | |
 | H8 | H | 坏包/坏脚本/资源耗尽/安装中断 | 自动 | E3 | TODO | |
-| H9 | H | **正式连续 ≥ 60 min E3**（联网+计时+切换+游戏+安装更新） | `tools/e3_run.py` | E3 | TODO | |
+| H9 | H | **正式连续 ≥ 60 min E3**（联网+计时+切换+游戏+安装更新） | `tools/e3_run.py` | E3 | DOING | 接手后启动 65 分钟正式运行；结果以 result.json 为准。80 秒预跑 FPS 12/13 窗口过门槛，不能算通过 |
 | H10 | H | 断电安装测试（用户断电） | 用户 + 日志 | E3 | TODO | |
 | H11 | H | 本地固件 OTA 与回滚 | 日志 | E2 | E2（API） | `h11_ota_fixed_20261207.txt` 全过：错芯片/垃圾拒绝，pending 复位回滚，60 秒后 valid 跨复位保持，最终回 app0 valid；手机上传仍待用户 |
 

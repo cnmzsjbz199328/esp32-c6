@@ -243,3 +243,8 @@ Lua 5.4（`LUA_32BITS`）保留为运行时，API v1 冻结为 `02_APP_API.md`�
 - E3 脚本修复：独立 `test.e3counter`，不覆盖 demo.counter；到时必须同时满足 timer_alarm 页、对应游戏 paused；启动失败和无样本不能空通过；异常也保存结果并尽力清理。正式 ≥60 分钟结果未产生前 H9 保持 TODO。
 
 - H11 E2 复验：`logs/h11_ota_fixed_20261207.txt` 全部通过，含错芯片/随机数据拒绝无复位、app1 pending、RTS 重置回滚 app0（串口 `h11_ota_20261207_100615_rollback_reset.log`）、66 秒时 app1 valid、确认后复位仍 app1 valid（`h11_ota_20261207_100615_confirmed_reset.log`）、最终 app0 valid。不是手机实体操作，也不是拔电回滚。
+
+- H2 E2 最终 OTA 固件完整 API 回归：`logs/h2_api_fixed_20261207.txt` **66/66**，串口 `logs/h2_api_fixed_serial_20261207.log`；uptime 80→283，无复位。生命周期 30/30，退出堆 184044→183600 B，斜率 −6.5 B/次（门槛 >−8）；忙脚本/B 长按、10 次前台并发上传、存档隔离/配额/更新保留与负面脚本/包均通过。旧 H2 超时本轮未复现，原因仍未知。
+
+- H6 E2 软件路径预跑：`logs/h9_preflight_20261207_101341/` 与 `logs/h9_preflight_resume_20261207.txt`。80 秒一轮，提醒页出现且游戏 paused，ack 后 running，游戏中安装成功；67/67 状态响应/联网，min_free 93416 B。短测无足够时长/堆趋势样本，且 FPS 12/13 窗口 ≥25（最低1.3），故总 7/11，不算 E3 通过。完整指标保持不变进入正式长测。
+- 当前接手改动为本 agent 实施与复测，尚无新的独立 agent 验收记录，不能宣称阶段 G/H 已完成独立验收。

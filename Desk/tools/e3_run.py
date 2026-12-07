@@ -103,8 +103,9 @@ def main():
     ap.add_argument("--port", default=None)
     args = ap.parse_args()
     port = args.port or "/dev/" + sorted(p for p in os.listdir("/dev") if p.startswith("cu.usbmodem"))[0]
-    out = os.path.join(ROOT, "Desk", "logs", "h9_e3_" + time.strftime("%Y%m%d_%H%M%S"))
+    out = os.path.join(ROOT, "Desk", "logs", ("h9_e3_" if args.minutes >= 60 else "h9_preflight_") + time.strftime("%Y%m%d_%H%M%S"))
     os.makedirs(out)
+    print("[E3] evidence: " + out, flush=True)
     orig = a.req("GET", "/api/settings")[1]
     orig = orig.get("settings", orig)
     s0 = a.status()

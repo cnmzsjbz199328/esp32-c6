@@ -16,7 +16,7 @@ Use the board's IP address: `c6desk.local` costs about 5 s per request on this M
 
 ## Formal E3 run (H9), defined before running
 
-**Round** (about 2 minutes): start a 30 s countdown and play Dino Jump with injected taps; stop tapping, let the alarm cover the game, acknowledge it, check the game resumed, pause and resume in-game, exit with B hold. Play Airplane while a package (`demo.counter`, a new version every round) is uploaded and installed; exit. Open a system page and go back. Every second round, uninstall the counter keeping its data. A 1 Hz status poller runs throughout; the serial port is captured for the whole run.
+**Round** (about 2 minutes): start a 30 s countdown and play Dino Jump with injected taps; stop tapping, let the alarm cover the game, acknowledge it, check the game resumed, pause and resume in-game, exit with B hold. Play Airplane while a package (`test.e3counter`, a new version every round) is uploaded and installed; exit. Open a system page and go back. Every second round, uninstall the counter keeping its data. A status poller requests once per second after each response throughout; the serial port is captured for the whole run.
 
 **Pass criteria** (all must hold; the script prints each with its numbers):
 
@@ -35,3 +35,5 @@ Use the board's IP address: `c6desk.local` costs about 5 s per request on this M
 Output: `Desk/logs/h9_e3_<stamp>/` with `serial.log`, `status.csv`, `rounds.jsonl`, `result.json`, and the line `[E3] END passed=N expected=11`.
 
 **Not covered by E3** (needs a person, recorded in `00_PLAN.md` §8): real phone, physical button feel, LED visibility, power removal during install or timing.
+
+Runs shorter than 60 minutes use `h9_preflight_<stamp>/`; their duration and insufficient-sample failures are intentional and cannot establish E3. Other failures still count.
