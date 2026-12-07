@@ -291,3 +291,5 @@ Lua 5.4（`LUA_32BITS`）保留为运行时，API v1 冻结为 `02_APP_API.md`�
 - 主机完整回归通过，`logs/h_remaining_host_review_20261207.txt`；工具测试6/6，`h_remaining_tools_review_20261207.txt`。
 
 - H9 v2单轮预检 `logs/h9_review_preflight_20261207.txt`：9/12，只有时长/堆样本量三项按设计失败。67/67状态请求、提醒恢复与并发安装1/1、13/13调整后FPS窗口达标（最低27.6），PF配对/逐轮覆盖均通过。仅E2预检，不替代正式E3。
+
+- 2026-12-07 22:14:48 Adelaide：正式H9 v2已启动（唯一一次重跑），PID58707，caffeinate防空闲休眠；最早23:19:48结束，需完成当前轮可能稍晚。构建/烧录HEAD `8dd11b9`，app SHA256 `bb7d2d89ee4ff9eb0ef28674adcc9ba8255fb457bacf4ecc524f64405f9b62c7`。stdout `Desk/logs/h9_v2_formal_20261207_221448.txt`；证据 `Desk/logs/h9_e3_20261207_221448/`；后台元数据 `build/h9_v2_background.json`。**运行中，不代表通过；串口由捕获子进程独占，期间不要烧录或运行其他串口脚本。** 完成看END expected=12与result.json；随后按任务7独立复核结果并归档，失败不自动重跑。

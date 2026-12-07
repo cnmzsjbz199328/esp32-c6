@@ -124,3 +124,5 @@ H9 正式 65 分钟长测：10/11 通过；只有第 11 项失败：589 个 5 s 
 | 7 收尾交接 | 等正式结果 | 真手机、实体按键/LED、断电仍待用户 |
 
 AGENTS.md未改未提交；不push/PR/公网部署。SelfTest与SD未改。
+
+- 2026-12-07 22:14:48 Adelaide：正式H9 v2已启动（唯一一次重跑），PID58707，caffeinate防空闲休眠；最早23:19:48结束，需完成当前轮可能稍晚。构建/烧录HEAD `8dd11b9`，app SHA256 `bb7d2d89ee4ff9eb0ef28674adcc9ba8255fb457bacf4ecc524f64405f9b62c7`。stdout `Desk/logs/h9_v2_formal_20261207_221448.txt`；证据 `Desk/logs/h9_e3_20261207_221448/`；后台元数据 `build/h9_v2_background.json`。**运行中，不代表通过；串口由捕获子进程独占，期间不要烧录或运行其他串口脚本。** 完成看END expected=12与result.json；随后按任务7独立复核结果并归档，失败不自动重跑。
