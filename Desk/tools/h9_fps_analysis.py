@@ -194,12 +194,12 @@ def report(run_dir):
                 i, ep["due_line"], ep["pause_ms"], "/".join("%.1f" % windows[k]["fps"] for k in ep["windows"]),
                 ep["run_fps"]))
     p("")
-    p("## Criterion 11 under v1 (raw) and v2 (alarm windows scored on running time); criterion 12")
+    p("## Criterion 11 under v1 (raw) and v2 (alarm windows scored on running time); internal capture checks")
     p("v1 raw: %d/%d (%.2f%%) >= %.0f FPS, min %.1f" % (sc["raw_ok"], total, 100.0 * sc["raw_ok"] / total if total
                                                          else 0, LOW, sc["raw_min"]))
     p("v2 adjusted: %d/%d (%.2f%%), min %.1f -> %s" % (sc["v2_ok"], total, 100.0 * sc["v2_ok"] / total if total
                                                          else 0, sc["v2_min"], "pass" if sc["v2_pass"] else "fail"))
-    p("12 capture complete: %s (%d windows missing)" % ("yes" if sc["capture_complete"] else "no", sc["pf_missing"]))
+    p("Internal PF/PERF pairing and continuity only: %s (%d internal windows missing); formal criterion 12 also requires per-round start/stop coverage in e3_run.py" % ("yes" if sc["capture_complete"] else "no", sc["pf_missing"]))
     inst = [w for w in windows if w["cat"] == "b"]
     if inst:
         p("install windows (b): %d, min %.1f, mean %.1f FPS" % (len(inst), min(w["fps"] for w in inst),

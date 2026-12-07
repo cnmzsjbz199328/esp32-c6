@@ -66,3 +66,11 @@ B 起始时刻由阶段 A 提交后记录，截止为起始 + 60 分钟；C–H 
 - H9审查29修复：PF/PERF帧数与窗长逐条配对，缺PF失败；正式脚本核对每轮两个游戏start/stop，拒绝截断前缀。评分自测5/5；旧正式结果仍FAIL。
 - H3审查30修复：提醒打开时拒绝runtime检查；`--exit-app`使用有提醒保护的退出命令。构建 `logs/h3_smoke_review_build_20261207.txt`；app SHA256 `bb7d2d89ee4ff9eb0ef28674adcc9ba8255fb457bacf4ecc524f64405f9b62c7`。空闲11/11，主机5/5；提醒负面测试保留alarm页、拒绝runtime检查，见 `h3_review_alarm_retry_20261207.txt`。第一次测试3秒参数被400拒绝，改用合法10秒后通过。
 - 主机完整回归通过，`logs/h_remaining_host_review_20261207.txt`；工具测试6/6，`h_remaining_tools_review_20261207.txt`。
+
+## 2026-12-07 23:36 正式H9 v2结果（已结束，不重跑）
+
+- 固件 `8dd11b9`，app SHA256 `bb7d2d89ee4ff9eb0ef28674adcc9ba8255fb457bacf4ecc524f64405f9b62c7`；证据 `Desk/logs/h9_e3_20261207_221448/` 和 `h9_v2_formal_20261207_221448.txt`。
+- **原始 END 11/12，整体 FAIL**，`error=null`，uptime增加3962秒、52轮。HTTP状态3454/3454、Wi-Fi3454/3454，提醒/恢复52/52、游戏中安装52/52；退出堆184008→183904 B，斜率−0.1 B/轮，min_free88140 B。
+- 已捕获窗口按v2全部达标358/358，最低调整后27.3 FPS；原始330/358、最低1.3 FPS。**仅适用于已捕获窗口，不代表整个长测性能通过。**
+- 第12项串口完整性失败：PF/PERF已捕获部分配对且无内部跳号，但仅dino start/stop 28/28、plane28/27，与52轮不符，连续尾段缺失。`capture.log`为空，不能确定主机USB驱动或设备输出哪一方导致；不声称已定位。HTTP uptime单调支持无复位，但缺失段无法用串口覆盖panic/性能。
+- 按R-H-CAP与任务6规则保留失败、停止自动重跑。H9保持DEFERRED；后续需要用户决定是否换USB口/线或关闭主机节能后另行投入。真实手机/实体按键与LED/完全断电等用户验收仍待24清单；H8仍为原始6/7 FAIL。未push/PR/公网部署。
