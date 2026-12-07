@@ -288,7 +288,8 @@ void safeModeHold() {
 
 void setup() {
     // Input remains priority 3. The foreground completes frames at priority 2;
-    // loop() reserves 2-5 ms for HTTP/background work every iteration.
+    // loop() reserves 2-5 ms for HTTP/background work every iteration (a quarter
+    // of the frame time after frames longer than 40 ms).
     vTaskPrioritySet(nullptr, 2);
     // Logging must never stall the device when no host reads the USB port:
     // a 4 KB buffer absorbs bursts, and a zero timeout drops what does not fit.
@@ -387,7 +388,19 @@ void loop() {
     }
     if (s_healthy && now > 60000 && !sys::bootInfo().safe_mode && !s_reset_failed)
         sys::otaConfirmIfPending();
-    const uint32_t background_ms = sys::installBusy() ? 2 : 5;
+    // The HTTP server runs at priority 1, below this task (DA4), so it only gets
+    // the CPU while loop() sleeps here. A legal but slow app (e.g. 150 ms per
+    // frame) left it ~5 ms per frame and /api/status took 2-30 s (R-H-HTTP).
+    // After a long frame (update+draw > 40 ms) yield a quarter of the frame time
+    // instead; normal game frames (< 15 ms) keep the 2-5 ms yield.
+    uint32_t background_ms = sys::installBusy() ? 2 : 5;
+    {
+        const rt::Runtime &r = app::runtime();
+        if (r.state() == rt::State::Running) {
+            const uint32_t frame_ms = (r.stats().update_us_last + r.stats().draw_us_last) / 1000;
+            if (frame_ms > 40 && frame_ms / 4 > background_ms) background_ms = frame_ms / 4;
+        }
+    }
     const TickType_t ticks = pdMS_TO_TICKS(background_ms);
     vTaskDelay(ticks ? ticks : 1);
 }

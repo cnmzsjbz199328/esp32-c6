@@ -1,0 +1,115 @@
+_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=183992 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[TIME] SNTP sync 1796632732
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[MEM] periodic free=184024 max_alloc=163828 min_free=90176 loop_stack_free=27316
+[W] B 33322671
+[STORE] receiving package (local) t_ms=33322671
+[W] E 33322904 1
+[STORE] install test.busy 1.0.0: OK  (487 B, 239 ms, heap free=183452 min=90176) t_ms=33322904
+[UI] 5 apps installed
+[UI] wake: backlight 80%
+[RT] start test.busy 1.0.0: ok init=22681 us mem=16829/65536 heap 183544 -> 157552
+[PF] 702 32 5112 149403 589 9380 0
+[PH] 702 156052 135156 90176 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149403 max=149892 draw avg=589 max=702 flush avg=9380 max=10786 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=156052 max_alloc=135156 min_free=90176 frames=32 window_ms=5112
+[PF] 703 32 5123 149439 612 9329 0
+[PH] 703 154596 131060 90176 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149439 max=150110 draw avg=612 max=877 flush avg=9329 max=9464 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=154596 max_alloc=131060 min_free=90176 frames=32 window_ms=5123
+[PF] 704 32 5117 149363 617 9339 0
+[PH] 704 156052 135156 90176 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149363 max=149677 draw avg=617 max=694 flush avg=9339 max=9498 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=156052 max_alloc=135156 min_free=90176 frames=32 window_ms=5117
+[PF] 705 32 5117 149387 608 9331 0
+[PH] 705 156020 135156 90176 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149387 max=150056 draw avg=608 max=706 flush avg=9331 max=9456 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=156020 max_alloc=135156 min_free=90176 frames=32 window_ms=5117
+[PF] 706 32 5120 149363 614 9331 0
+[PH] 706 156064 135156 90176 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149363 max=149678 draw avg=614 max=740 flush avg=9331 max=9478 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=156064 max_alloc=135156 min_free=90176 frames=32 window_ms=5120
+[PF] 707 32 5133 149500 638 9548 0
+[PH] 707 156052 135156 90176 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149500 max=150402 draw avg=638 max=725 flush avg=9548 max=11048 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=156052 max_alloc=135156 min_free=90176 frames=32 window_ms=5133
+[PF] 708 32 5123 149353 608 9469 0
+[PH] 708 156064 135156 90176 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149353 max=149415 draw avg=608 max=700 flush avg=9469 max=11316 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=156064 max_alloc=135156 min_free=90176 frames=32 window_ms=5123
+[MEM] periodic free=156064 max_alloc=135156 min_free=90176 loop_stack_free=27316
+[PF] 709 32 5114 149405 598 9331 0
+[PH] 709 155976 135156 90176 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149405 max=150177 draw avg=598 max=703 flush avg=9331 max=9464 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=155976 max_alloc=135156 min_free=90176 frames=32 window_ms=5114
+[PF] 710 32 5121 149405 605 9341 0
+[PH] 710 156064 135156 90176 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149405 max=150316 draw avg=605 max=702 flush avg=9341 max=9713 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=156064 max_alloc=135156 min_free=90176 frames=32 window_ms=5121
+[PF] 711 32 5117 149391 597 9368 0
+[PH] 711 156064 135156 90176 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149391 max=150125 draw avg=597 max=689 flush avg=9368 max=10462 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=156064 max_alloc=135156 min_free=90176 frames=32 window_ms=5117
+[PF] 712 32 5123 149404 598 9377 0
+[PH] 712 156064 135156 90176 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149404 max=150099 draw avg=598 max=689 flush avg=9377 max=10673 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=156064 max_alloc=135156 min_free=90176 frames=32 window_ms=5123
+[UI] idle, dimmed: backlight 15%
+[PF] 713 32 5113 149460 595 9324 0
+[PH] 713 156064 135156 90176 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149460 max=150229 draw avg=595 max=698 flush avg=9324 max=9432 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=156064 max_alloc=135156 min_free=90176 frames=32 window_ms=5113
+[PF] 714 32 5118 149366 595 9372 0
+[PH] 714 156064 135156 90176 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149366 max=149603 draw avg=595 max=688 flush avg=9372 max=10600 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=156064 max_alloc=135156 min_free=90176 frames=32 window_ms=5118
+[PF] 715 32 5111 149383 596 9321 0
+[PH] 715 156052 135156 90176 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149383 max=149982 draw avg=596 max=704 flush avg=9321 max=9407 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=156052 max_alloc=135156 min_free=90176 frames=32 window_ms=5111
+[PF] 716 32 5126 149442 621 9371 0
+[PH] 716 156060 135156 90176 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149442 max=150187 draw avg=621 max=909 flush avg=9371 max=10658 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=156060 max_alloc=135156 min_free=90176 frames=32 window_ms=5126
+[PF] 717 32 5121 149382 622 9337 0
+[PH] 717 154576 131060 90176 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149382 max=149928 draw avg=622 max=730 flush avg=9337 max=9475 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=154576 max_alloc=131060 min_free=90176 frames=32 window_ms=5121
+[PF] 718 32 5116 149368 608 9350 0
+[PH] 718 156060 135156 90176 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149368 max=149668 draw avg=608 max=799 flush avg=9350 max=10237 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=156060 max_alloc=135156 min_free=90176 frames=32 window_ms=5116
+[PF] 719 32 5118 149392 596 9329 0
+[PH] 719 156064 135156 90176 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149392 max=150116 draw avg=596 max=706 flush avg=9329 max=9424 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=156064 max_alloc=135156 min_free=90176 frames=32 window_ms=5118
+[MEM] periodic free=156060 max_alloc=135156 min_free=90176 loop_stack_free=27316
+[PF] 720 32 5118 149387 603 9357 0
+[PH] 720 156064 135156 90176 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149387 max=150077 draw avg=603 max=711 flush avg=9357 max=10161 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=156064 max_alloc=135156 min_free=90176 frames=32 window_ms=5118
+[UI] wake: backlight 80%
+[PF] 721 32 5124 149407 608 9372 0
+[PH] 721 156052 135156 90176 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149407 max=150115 draw avg=608 max=697 flush avg=9372 max=10525 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=156052 max_alloc=135156 min_free=90176 frames=32 window_ms=5124
+[key] B long
+[RT] stop test.busy (user exit (B hold)) heap 182096
+[STORE] uninstall test.busy (delete data): OK 
+[UI] 4 apps installed

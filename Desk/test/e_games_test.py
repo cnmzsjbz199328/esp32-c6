@@ -6,7 +6,8 @@
 Covers: built-ins installed on first boot (E8a), scripted play to game over
 with the best score logged (E3 software path), [PERF] FPS while the phone
 API polls status (E6/E7), launch/exit cycles without heap decline (E5),
-an update to 1.0.1 keeping the best score (E4), uninstall + reinstall from
+an update (installed version + 1 patch, so a catalog-installed 1.1.0 is
+not refused as a downgrade) keeping the best score (E4), uninstall + reinstall from
 the package (E8b). Injected down..up does set input.held(); the real button
 feel stays with the user (E3 hands-on).
 Writes Desk/logs/e_games_serial_<stamp>.log and prints a summary.
@@ -137,11 +138,13 @@ def main():
               "%d -> %d" % (frees[0], frees[-1]))
         check("20 launch/exit cycles: no downward trend (> -8 B/cycle)", slope > -8, "%+.1f B/cycle" % slope)
 
-        # E4: update dino to 1.0.1 and keep the best score.
+        # E4: update dino to the next patch version and keep the best score.
+        cur = [int(x) for x in str(ids.get("desk.dino", {}).get("version", "1.0.0")).split(".")]
+        new_ver = "%d.%d.%d" % (cur[0], cur[1], cur[2] + 1)
         inits = re.findall(r"desk\.dino.*?best (\d+)", log_text())   # init lines of the 20 cycles
         best_before = int(inits[-1]) if inits else None
-        c, j, _ = a.req("POST", "/api/apps/install", bumped_package(os.path.join(APPS, "dino"), "1.0.1"))
-        check("update desk.dino to 1.0.1", c == 200, "%d %s" % (c, j))
+        c, j, _ = a.req("POST", "/api/apps/install", bumped_package(os.path.join(APPS, "dino"), new_ver))
+        check("update desk.dino to " + new_ver, c == 200, "%d %s" % (c, j))
         launch("desk.dino")
         time.sleep(1.5)
         exit_app()

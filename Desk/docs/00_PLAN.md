@@ -270,7 +270,7 @@ LittleFS 的 rename 是原子的、掉电安全的；整个流程不把整包读
 | G6 | G | 错签名、错公钥、篡改包、目录回滚 | 主机 + 真机 | E2 | E2 | 同日志：篡改包（checksum mismatch）、旧 seq（rollback refused）、他人私钥签名（NOT trusted）；篡改目录字节、非法 URL 等由主机 Python/C++ 测试覆盖 |
 | G7 | G | 公网部署 | 需用户许可 | — | TODO(用户) | 未经许可不做公网部署；目前只验证了局域网目录 |
 | H1 | H | 主机测试全部通过 | 脚本 | E1 | E1 | 接手复跑 `h1_host_resume_20261207.txt` 全过；工具 6/6；手机打包器 SHA256 与设备同源安装器通过 |
-| H2 | H | Web/API 集成测试（对真机） | `test/api_test.py` | E2 | E2 | `h2_api_fixed_20261207.txt` 66/66；串口 `h2_api_fixed_serial_20261207.log`；uptime 80→283，未重启 |
+| H2 | H | Web/API 集成测试（对真机） | `test/api_test.py` | E2 | E2 | `h2_api_fixed_20261207.txt` 66/66；串口 `h2_api_fixed_serial_20261207.log`；uptime 80→283，未重启。首轮 busy 段 30 s 超时推定与 R-H-HTTP 同因（旧镜像上 >30 s 未再复现）；R-H-HTTP 已修复：慢应用下 `/api/status` p95 1816→390/417 ms（`logs/h_busy_after_20261207_192650.txt`、`h_busy_after3_20261207_200210.txt`）；修复后未重跑完整 66 项 |
 | H3 | H | 设备自动冒烟 `END passed=N expected=N` | 串口 | E2 | TODO | |
 | H4 | H | 真实手机配置与上传全流程 | 用户 | E2 | TODO | |
 | H5 | H | 两款游戏完整体验 | 用户 | E2 | TODO | |
@@ -307,3 +307,4 @@ LittleFS 的 rename 是原子的、掉电安全的；整个流程不把整包读
 - v1.5（2026-12-06）：阶段 D 时间盒收口（截止 22:52 Adelaide）。D2/D7 E2，D6 E1，D8 部分；D1/D3/D4/D5 与 D6 真机列为 DEFERRED，不写成通过。
 - v1.6（2026-12-07）：板子恢复后在 G 候选镜像上完成 E 设备测试，E3（注入路径）–E8 由 BLOCKED 改为 E2；实体手感、上传并发、计时检查点仍为遗留。
 - v1.7（2026-12-07）：G 设备测试完成；首轮发现 netjob 8 KB 栈在目录安装时溢出（panic），改 16 KB 后 13/13。F 设备测试 19/19。
+- v1.8（2026-12-07）：R-H-HTTP 修复（任务 2）：前台应用单帧 update+draw > 40 ms 时 loop 让出帧长的四分之一，HTTP 任务优先级保持 1。DA4 表中"与 loop 相同"已过时：loop 自阶段 A 后为优先级 2（`DeskOS.ino` setup），本次不改。证据见 `06` R-H-HTTP 段。
