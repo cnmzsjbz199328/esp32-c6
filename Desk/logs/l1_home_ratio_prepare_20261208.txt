@@ -1,0 +1,68 @@
+6 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183756 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183756 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183756 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+[MEM] periodic free=183788 max_alloc=163828 min_free=121156 loop_stack_free=26112
+
+[LED] top=system fx=marker out=000000 000000 000000 000208 000000 000000 000000 000000
+[LED] show_us last=2368 max=2573 count=53
+
+[UI] wake: backlight 80%
+[key] B click (injected)
+[UI] launcher -> APPS
+
+[LED] top=system fx=marker out=000000 000000 000000 000000 030D2B 000000 000000 000000
+[LED] show_us last=1980 max=2573 count=54
+
+[key] B click (injected)
+[UI] launcher -> STORE
+
+[LED] top=system fx=marker out=000000 000000 000000 000000 000000 030D2B 000000 000000
+[LED] show_us last=1972 max=2573 count=55
+
+[key] B click (injected)
+[UI] launcher -> SETTINGS
+
+[LED] top=system fx=marker out=000000 000000 000000 000000 000000 000000 000000 030D2B
+[LED] show_us last=1981 max=2573 count=56
+
+[key] B click (injected)
+[UI] launcher -> CLOCK
+
+[LED] top=system fx=marker out=030D2B 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=1949 max=2573 count=57
+

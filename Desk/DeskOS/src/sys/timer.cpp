@@ -63,7 +63,10 @@ void alarm() {
     const bool first = !alarm_shown;
     alarm_shown = true;
     Serial.printf("[TIMER] due mono_us=%llu phase=%s\n", (unsigned long long)nowUs(), phaseName());
-    if (first) ui::showTimerAlarm();
+    if (first) {
+        hal::ledFx(hal::LED_ALERT, {desk::Fx::Alert, desk::kLedAlert, desk::kLvlMax, 0, 0, 0, 0, millis()});
+        ui::showTimerAlarm();
+    }
     if (model.phase() != desk::Timer::Phase::Countdown && model.config.auto_next)
         model.acknowledge(nowUs());
     checkpoint();
@@ -101,7 +104,6 @@ void timerLoop() {
     retained = capture();
     if (model.state() == desk::Timer::State::Running && now - last_checkpoint >= 60000000) checkpoint();
     hal::ledActive(hal::LED_ALERT, alarm_shown);
-    if (alarm_shown) hal::ledFill(hal::LED_ALERT, (now / 300000) % 2 ? 70 : 0, 20, 0);
 }
 bool timerActionValid(const char *a) {
     return a && (!strcmp(a,"start") || !strcmp(a,"pause") || !strcmp(a,"resume") ||

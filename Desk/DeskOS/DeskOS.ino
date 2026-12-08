@@ -63,6 +63,7 @@ void help() {
         "[help] keys: a/b click, A/B long, d/u = A down/up, D/U = B down/up\n"
         "[help] s screenshot, m memory, l list apps, p perf now, h help\n"
         "[help] :launch <id>  :stop  :home  :uninstall <id> [keep]  :addtoken <sha256hex>\n"
+        "[help] :led  :ledfx <marker N|progress P|busy|flash ok|flash bad|alert|breathe|off>\n"
         "[help] :wifi <hexssid> <hexpass>  :panic  :hang (boot-guard tests)  :fs  :smoke (H3 self-check)");
 }
 
@@ -214,7 +215,33 @@ void smoke() {
 void lineCommand(char *cmd) {
     char *arg = strchr(cmd, ' ');
     if (arg) *arg++ = 0;
-    if (strcmp(cmd, "smoke-exit-app") == 0) {
+    if (strcmp(cmd, "led") == 0) {
+        auto r = hal::ledsRead();
+        const char *names[] = {"app", "system", "feedback", "alert"};
+        Serial.printf("[LED] top=%s fx=%s out=", r.top < 0 ? "none" : names[r.top], desk::fxName(r.fx));
+        for (int i=0; i<8; ++i) Serial.printf("%s%02X%02X%02X", i ? " " : "", r.out[i].r, r.out[i].g, r.out[i].b);
+        Serial.printf("\n[LED] show_us last=%u max=%u count=%u\n", r.last_us, r.max_us, r.count);
+    } else if (strcmp(cmd, "ledfx") == 0 && arg) {
+        desk::FxSpec s{desk::Fx::Off, desk::kLedSelect, desk::kLvlFocus, 0, 0, 1000, 1, millis()};
+        int n = 0; char extra = 0;
+        bool valid = true;
+        if (!strcmp(arg, "off")) hal::ledDebugStop();
+        else {
+            if (sscanf(arg, "marker %d %c", &n, &extra)==1 && n>=0 && n<8) {
+                s.fx=desk::Fx::Marker; s.slot=n;
+            } else if (sscanf(arg, "progress %d %c", &n, &extra)==1 && n>=0 && n<=100) {
+                s.fx=desk::Fx::Progress; s.frac_q15=(uint32_t)n*32768/100;
+            } else if (!strcmp(arg, "busy")) s.fx=desk::Fx::Busy;
+            else if (!strcmp(arg, "breathe")) { s.fx=desk::Fx::Breathe; s.period_ms=2000; }
+            else if (!strcmp(arg, "alert")) { s.fx=desk::Fx::Alert; s.color=desk::kLedAlert; s.level=desk::kLvlMax; }
+            else if (!strcmp(arg, "flash ok") || !strcmp(arg, "flash bad")) {
+                s.fx=desk::Fx::Flash; s.level=desk::kLvlMax;
+                s.color=!strcmp(arg, "flash ok") ? desk::kLedOk : desk::kLedBad;
+            } else valid=false;
+            if (valid) hal::ledDebug(s);
+        }
+        Serial.printf("[LED] debug fx=%s\n", valid ? desk::fxName(s.fx) : "invalid");
+    } else if (strcmp(cmd, "smoke-exit-app") == 0) {
         if (app::active() && !sys::timerAlert()) ui::home();
     } else if (strcmp(cmd, "smoke") == 0) {
         smoke();
@@ -511,7 +538,7 @@ void loop() {
     sys::netLoop(now);
     if (!s_reset_failed) sys::timerLoop();
     ui::loop(now);
-    hal::ledsShow();
+    hal::ledsShow(millis());
     app::perfLog(now);
     static const ui::Screen *s_last_top = nullptr;
     if (now - s_last_status >= 1000 || ui::top() != s_last_top) {  // immediately on screen changes

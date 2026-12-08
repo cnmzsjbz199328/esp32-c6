@@ -301,3 +301,68 @@ Lua 5.4（`LUA_32BITS`）保留为运行时，API v1 冻结为 `02_APP_API.md`�
 - 已捕获窗口按v2全部达标358/358，最低调整后27.3 FPS；原始330/358、最低1.3 FPS。**仅适用于已捕获窗口，不代表整个长测性能通过。**
 - 第12项串口完整性失败：PF/PERF已捕获部分配对且无内部跳号，但仅dino start/stop 28/28、plane28/27，与52轮不符，连续尾段缺失。`capture.log`为空，不能确定主机USB驱动或设备输出哪一方导致；不声称已定位。HTTP uptime单调支持无复位，但缺失段无法用串口覆盖panic/性能。
 - 按R-H-CAP与任务6规则保留失败、停止自动重跑。H9保持DEFERRED；后续需要用户决定是否换USB口/线或关闭主机节能后另行投入。真实手机/实体按键与LED/完全断电等用户验收仍待24清单；H8仍为原始6/7 FAIL。未push/PR/公网部署。
+
+
+## 2026-12-08 · LED-L1 审查前证据（E1 / E2，不作包验收结论）
+
+范围为 32 §2。启动时 `/dev/cu.usbmodem21201` 存在，`ping -c1 192.168.0.104` 1/1，分支 `feat/miniapp-platform`。未改 33、AGENTS、SelfTest 或 SD；无 git 写操作；未登记 32 §6 交接表。首页 `screens.cpp` 仍为基线 blob `282d5f54c4aa64095ae9d3c93fa5e5579db9c350`，保留 `{0,1,3,4,5,7}` 与 deliver 的即时更新。
+
+实现：新增纯整数 `core/led_fx`；HAL 四层、Raw/持续底图与独立 Flash、隐蔽 Flash 也按时间到期、20 ms 限频、实际 RGB 变化才 show；读数为经过颜色档位、系统亮度和调暗比例后的 UI 槽位。物理映射仍 `(slot+2)%8`。设置允许 dim_level 高于 brightness，因此按比例计算后再饱和到 led_max，避免 uint8 回绕或越过亮度上限。仅实体边沿撤销调试；注入按键不撤销。计时提醒在 alarm_shown 第一次置位时设置 Alert，处理 R-C-ALARM L3 子项。
+
+E1 命令与证据：
+
+- `bash Desk/test/run_host_tests.sh`：`logs/l1_host_ratio_20261208.txt` 全套完成；led_fx 50782/50782，led_hal 36/36，runtime 157、games 24、timer 42、其余既有测试全绿。HAL 使用 FastLED/Arduino 桩覆盖四层抢占、Flash 后恢复、Raw 中断持续效果、隐蔽 Flash 到期、输出变化才 show、20 ms 限频、slot 映射、调暗/上限及零分母保护。这是 E1，不宣称硬件 FastLED 耗时。
+- `perl -e 'alarm 1800; exec @ARGV' bash Desk/tools/build.sh`：`logs/l1_build_ratio_20261208.txt` 构建完成，app 1848800 B / 2621440，Chip ID 13 (ESP32-C6)，镜像校验有效。早期两次构建也保留在 `l1_build_*`，不替代最终镜像。
+- `PORT=/dev/cu.usbmodem21201 bash Desk/tools/flash.sh l1_ratio_boot`：`logs/l1_flash_ratio_20261208.txt`，仅 otadata + app0，保留设置和应用，写后 hash verified。
+
+最终 app SHA256（实际写到 0x10000 的文件）：
+
+```text
+d917536409e2dec0603347f8b9c2f9e12aabf51cca0ed8d14ad02df62504e3fa
+```
+
+merged SHA256 为 `44a355da8fa4cacca952479c6697a76762c7e871d3aff8d7d79cfd7170e19232`，不是本轮整片写入。最终启动 `logs/l1_ratio_boot_20261208_143535.log`：
+
+```text
+[MEM] ready free=194412 max_alloc=176116 min_free=194412 loop_stack_free=29348
+```
+
+相对计划基线 192204 是 +2208 B，绝对差超 2 KiB 160 B；R-LED-MEM。空闲堆更多不等于基线差值标准满足，不通过人为占堆来匹配。
+
+E2 设备命令、原文与失败：
+
+- `DESK_HOST=192.168.0.104 ~/.venvs/esp32-c6/bin/python Desk/test/l1_led_engine_test.py --tag ratio_20261208`，结果 `logs/l1_device_ratio_20261208.txt`，逐条原始串口 `logs/l1_led_serial_ratio_20261208.log`。逐个 :ledfx/:led 核对 Marker、Progress、Busy、Flash ok/bad、Alert、Breathe、off；通过 API 1 临时 test.l1raw 核对 Raw。覆盖 30 s 到点 top=alert 亮/灭、三个低层调暗、ALERT 不调暗、唤醒恢复、反馈覆盖并恢复 APP、静态输出 show 次数不增长。结束撤掉 debug、移除临时应用、恢复被改设置，计时 idle、回首页。
+- 早期 `l1_device_first_20261208.txt` END 21/22 与 `l1_device_final_20261208.txt` END 25/26 都是 **FAIL**，各自唯一失败为 show_us ≤1000（max 2642 / 2688 µs）。名字 final 表示当时第二候选；最终候选以本节 app SHA 和 ratio 日志为准。未改指标或硬优化 FastLED。
+- 第二候选 H3：`logs/l1_h3_result_20261208.txt` 与 `h3_smoke_l1_final_20261208_143324.log` 为设备 11/11、主机 5/5；最终候选结果另附于本节后续记录。
+- 首页截图 `docs/device/l1_home_ring.png`（第二候选）已与基线 home_ring.png 的左上 CLOCK 512×512 区块比较；`logs/l1_home_compare_20261208.txt` 的差异 bbox `(4,4,120,32)` 仅是时间，y≥32 的像素完全一致。先用 ESP32 venv 比较失败（缺 PIL），改系统 python3 成功，没有安装依赖。目视也已核对圆盘和图标布局。
+- `printf 'q\n' | ~/.venvs/esp32-c6/bin/python Desk/tools/led_visual_check.py`：`logs/l1_visual_tool_smoke_20261208.txt`，工具正常退出并撤 debug；只证明工具可运行，不构成人工视觉验收。用户自控节奏步骤见 24，R-LED-VISUAL。
+
+最终补测结果在下方追加，独立审查前不登记交接、不自授“通过”。
+
+
+最终 ratio 候选的设备结果为 **END passed=25 expected=26（FAIL）**；唯一失败是 `show duration <=1000us`，`show_us last=2356 max=2573 count=49`。其余 25 条观测成立；不能据此宣称整个 L1 通过。独立启动堆数值检查 `logs/l1_memory_check_20261208.txt` 也明确 FAIL（+2208 vs 2048）。
+
+本包文件清单（不包含既有未提交的 screens.cpp/home_ring 基线，也不包含未修改的 32/33）：
+
+- 设备代码：`DeskOS/src/core/led_fx.h`、`led_fx.cpp`（新增），`DeskOS/src/hal/leds.h`、`leds.cpp`、`DeskOS/src/ui/ui.cpp`、`DeskOS/src/sys/timer.cpp`、`DeskOS/DeskOS.ino`。
+- 测试/工具（新增）：`test/host/led_fx_test.cpp`、`led_hal_test.cpp`、`test/host/led_stubs/Arduino.h`、`FastLED.h`、`test/l1_led_engine_test.py`、`tools/led_visual_check.py`。
+- 文档：`docs/00_PLAN.md` §7/§10、`docs/06_EVIDENCE.md` 本节、`docs/16_TIMEBOX_AND_RISKS.md`、`docs/24_USER_ACCEPTANCE_CHECKLIST.md`。
+- 本包日志：`logs/l1_*_20261208.txt`、`l1_*20261208*.log` 及 `h3_smoke_l1_*_20261208_*.log`；本包截图 `docs/device/l1_home_ring*.png`。较早候选、失败和缺依赖记录均保留。
+
+
+最终候选补测已结束：
+
+- `DESK_HOST=192.168.0.104 ~/.venvs/esp32-c6/bin/python Desk/test/h3_smoke_test.py --tag l1_ratio`：`logs/l1_h3_ratio_result_20261208.txt`、`logs/h3_smoke_l1_ratio_20261208_143731.log`，设备 `[SMOKE] END passed=11 expected=11`、主机 `[h3] END passed=5 expected=5`；runtime 启动 dino 30 帧、退出堆差 +0，无复位。
+- 最终候选首页截图 `docs/device/l1_home_ring_ratio.png`；`logs/l1_screenshot_ratio_20261208.txt`、`logs/l1_home_ratio_prepare_20261208.txt`。系统 python3/Pillow 与基线 CLOCK 区块比较：`logs/l1_home_ratio_compare_20261208.txt` 仍仅时间差异 bbox `(4,4,120,32)`，其余像素完全一致。
+- `git diff --check` 无输出；只读 hash-object 核实 screens.cpp 基线未变。未运行任何 git 写入、未改 32/33、未登记交接表。设备最终在 CLOCK 首页选择，计时 idle，test.l1raw 已卸载，亮度/调暗/LED 上限/倒计时设置恢复。
+
+本轮在 14:26:30 Adelaide 开始，墙钟截止 15:26:30；收尾读时已为 15:31:18，超过约 5 分钟。前次 clock 为 14:37:05，最后截图时间为 15:30，中间空档原因未确定；累计 active time 约 17 分钟不替代墙钟约束。已停止进一步测试/实现，仅修正文档收口，记录 R-LED-TIMEBOX。等待另一个 agent 独立审查；所测 E1/E2 范围不替代实体颜色/流畅度（24）或 E3。最终遗留 R-LED-PERF、R-LED-MEM、R-LED-VISUAL、R-LED-TIMEBOX。
+
+
+## LED-L1 审查后交接记录（2026-12-08）
+
+审查文件 `34_LED_L1_REVIEW.md`：必须修复为零，结论“可以按时间盒带遗留交接”。无不同意或静默跳过项。逐项处置：性能、同条件内存基线、实体验收分别保留 R-LED-PERF/MEM/VISUAL；Flash 设计歧义记入 32 §7 U4 与 R-LED-DESIGN；额外边界测试因原时间盒耗尽记 R-LED-COVERAGE。R-LED-TIMEBOX 继续保留。
+
+本轮只改文档，设备代码、测试、生成头与固件未变，因此无受影响主机/真机用例需要重跑，也未构建或烧录。沿用最终 ratio 候选：主机全套通过（led_fx 50782、led_hal 36），设备脚本 25/26 FAIL（show max 2573 µs），H3 设备11/11、主机5/5，堆差 +2208 B 的原 FAIL 保留。独立审查另在短路径全套主机测试退出0，见34；不把既有证据称作本轮新跑。
+
+按用户授权对本包文件执行 `git hash-object -w` 并登记32 §6；包括生成头、日志、截图及审查文件。32 本身为避免自引用，登记的是写入交接行之前、已含 U4 的快照 blob；表格行明确标注，登记后32的最终文本由工作区文件保留。未执行其他 git 操作。此前“未登记/待审查”表述是原交付时状态，本节为最新状态。

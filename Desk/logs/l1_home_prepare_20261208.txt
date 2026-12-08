@@ -1,0 +1,29 @@
+
+[LED] top=system fx=marker out=000000 000000 000000 000208 000000 000000 000000 000000
+[LED] show_us last=2087 max=3276 count=42
+
+[UI] wake: backlight 80%
+[key] B click (injected)
+[UI] launcher -> APPS
+
+[LED] top=system fx=marker out=000000 000000 000000 000000 030D2B 000000 000000 000000
+[LED] show_us last=1807 max=3276 count=43
+
+[key] B click (injected)
+[UI] launcher -> STORE
+
+[LED] top=system fx=marker out=000000 000000 000000 000000 000000 030D2B 000000 000000
+[LED] show_us last=2153 max=3276 count=44
+
+[key] B click (injected)
+[UI] launcher -> SETTINGS
+
+[LED] top=system fx=marker out=000000 000000 000000 000000 000000 000000 000000 030D2B
+[LED] show_us last=1851 max=3276 count=45
+
+[key] B click (injected)
+[UI] launcher -> CLOCK
+
+[LED] top=system fx=marker out=030D2B 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=1973 max=3276 count=46
+

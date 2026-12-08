@@ -44,6 +44,7 @@ void setDimmed(bool d) {
     if (s_dimmed == d) return;
     s_dimmed = d;
     applyBacklight();
+    hal::ledsDim(d ? s_set.dim_level : 1, d ? (s_set.brightness ? s_set.brightness : 1) : 1);
     Serial.printf("[UI] %s: backlight %d%%\n", d ? "idle, dimmed" : "wake", d ? s_set.dim_level : s_set.brightness);
 }
 
@@ -73,6 +74,7 @@ void handleEdges(uint32_t now) {
     hal::BtnEdge e;
     const bool app_top = top() && top()->isApp();
     while (hal::buttonsPop(&e)) {
+        if (!e.injected) hal::ledDebugStop();
         s_last_input = now;
         if (s_dimmed && e.injected) setDimmed(false);  // remote keys wake and act
         if (s_dimmed && !e.injected) {  // a physical first press only wakes the screen
@@ -171,7 +173,8 @@ void updateSystemLeds() {
     hal::ledActive(hal::LED_SYSTEM, true);
     hal::ledClear(hal::LED_SYSTEM);
     const int slot = s->ledSlot();
-    if (slot >= 0) hal::ledSet(hal::LED_SYSTEM, slot % 8, 0, 25, 60);
+    if (slot >= 0) hal::ledFx(hal::LED_SYSTEM, {desk::Fx::Marker, desk::kLedSelect, desk::kLvlFocus,
+        (uint8_t)(slot % 8), 0, 0, 0, 0});
 }
 }  // namespace
 
@@ -186,6 +189,7 @@ void applySettings() {
     s_set = sys::settingsGet();
     applyBacklight();
     hal::ledsMax(s_set.led_max);
+    hal::ledsDim(s_dimmed ? s_set.dim_level : 1, s_dimmed ? s_set.brightness : 1);
     s_dirty = true;
 }
 
