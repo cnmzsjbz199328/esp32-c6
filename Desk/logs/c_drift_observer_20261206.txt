@@ -1,0 +1,5 @@
+host start bracket=318280.573746..318280.600203
+serial due observed=318880.607609
+elapsed bracket=600.007406..600.033862
+raw=[TIMER] due mono_us=603762772 phase=countdown
+Observation includes serial capture/file polling latency; no physical pixel/LED instrumentation.

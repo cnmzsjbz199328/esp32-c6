@@ -1,0 +1,16 @@
+318943.815030 [TIMER] action=countdown mono_us=4165687 left_us=600000000
+318943.925221 [TIMER] action=start mono_us=4213685 left_us=600000000
+318945.979395 [TIME] SNTP sync 1796556100
+318999.673898 [MEM] periodic free=206576 max_alloc=188404 min_free=194448 loop_stack_free=29344
+319000.102566 [UI] idle, dimmed: backlight 15%
+319059.642402 [MEM] periodic free=206608 max_alloc=188404 min_free=194448 loop_stack_free=29344
+319119.740909 [MEM] periodic free=206640 max_alloc=188404 min_free=194448 loop_stack_free=29344
+319179.736655 [MEM] periodic free=206640 max_alloc=188404 min_free=194448 loop_stack_free=29344
+319239.706013 [MEM] periodic free=206640 max_alloc=188404 min_free=194448 loop_stack_free=29344
+319299.653499 [MEM] periodic free=206640 max_alloc=188404 min_free=194448 loop_stack_free=29344
+319359.707993 [MEM] periodic free=206640 max_alloc=188404 min_free=194448 loop_stack_free=29344
+319419.641948 [MEM] periodic free=206640 max_alloc=188404 min_free=194448 loop_stack_free=29344
+319479.695552 [MEM] periodic free=206640 max_alloc=188404 min_free=194448 loop_stack_free=29344
+319539.688918 [MEM] periodic free=206640 max_alloc=188404 min_free=194448 loop_stack_free=29344
+319543.881120 [TIMER] due mono_us=604213727 phase=countdown
+319543.881435 [UI] wake: backlight 80%

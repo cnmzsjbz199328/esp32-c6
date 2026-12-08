@@ -1,0 +1,9 @@
+Phase C commit candidate (git index) vs. flashed C final image, checked 2026-12-06 ~22:31 Adelaide.
+- Index exported with `git checkout-index -a` and rebuilt with Desk/tools/build.sh (same custom SDK): app 1654624 B, Chip ID 13.
+- Board app0 read back with esptool read-flash 0x10000 1654624 (followed by RTS reset):
+  sha256 78eb613cd4bc3eb69d54e6e7f9657dc2688ff4275be9aa7b7032b6723f817643 == logs/c_final_app_hash_20261206.txt
+- Byte diff readback vs. index rebuild: equal length, 68 differing bytes in 3 runs, all metadata:
+  0x0b0-0x0cf  esp_app_desc ELF SHA-256 (build path differs)
+  0x5af1-0x5af7 compile time string "21:39:42" vs "22:30:21"
+  0x193f3f-0x193f5f appended image SHA-256
+Conclusion: the staged phase C sources produce the code that ran the final C regression, drift and auto tests.

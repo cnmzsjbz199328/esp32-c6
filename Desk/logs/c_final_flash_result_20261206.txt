@@ -1,0 +1,5 @@
+d8d38260894b58f699614c8f39d88eb46851604c1c87d5656eb3fdb8e33f17dc  build/DeskOS/DeskOS.ino.merged.bin
+Wrote 1654624 bytes (1012808 compressed) at 0x00010000 in 6.0 seconds (2215.4 kbit/s).
+Hash of data verified.
+[serial_capture] 993 bytes in 0.9s, RTS reset, 0 port drop(s) -> Desk/logs/c_final_20261206_215105.log
+log: Desk/logs/c_final_20261206_215105.log

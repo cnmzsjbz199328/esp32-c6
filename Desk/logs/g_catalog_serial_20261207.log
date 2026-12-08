@@ -1,0 +1,50 @@
+[CAT] verified catalog seq 29943224, 2 apps
+[CAT] job done, netjob stack free=13528 B
+[UI] 4 apps installed
+[W] B 11402
+[STORE] receiving package (catalog) t_ms=11402
+[W] E 11736 1
+[STORE] install demo.counter 1.0.0: OK  (1906 B, 344 ms, heap free=173640 min=138664) t_ms=11736
+[UI] 4 apps installed
+[CAT] install demo.counter 1.0.0: OK 
+[CAT] job done, netjob stack free=8264 B
+[W] B 13501
+[STORE] receiving package (catalog) t_ms=13501
+E (14101) transport_base: tcp_read error, errno=Socket is not connected
+E (14102) HTTP_CLIENT: transport_read: error - 57347 | ERROR
+[W] E 13601 0
+[STORE] install desk.dino 1.1.0: aborted read error/timeout (6022 B, 110 ms, heap free=173284 min=137960) t_ms=13601
+[CAT] install desk.dino 1.1.0: FAILED read error/timeout
+[CAT] job done, netjob stack free=8264 B
+[W] B 15242
+[STORE] receiving package (catalog) t_ms=15242
+[W] E 15269 0
+[STORE] install ? : aborted HTTP -1 (0 B, 36 ms, heap free=173276 min=137584) t_ms=15269
+[CAT] install desk.dino 1.1.0: FAILED HTTP -1
+[CAT] job done, netjob stack free=8264 B
+[W] B 16988
+[STORE] receiving package (catalog) t_ms=16988
+[W] E 25012 0
+[STORE] install ? : aborted HTTP -1 (0 B, 8034 ms, heap free=173024 min=126176) t_ms=25012
+[CAT] install desk.dino 1.1.0: FAILED HTTP -1
+[CAT] job done, netjob stack free=8264 B
+[W] B 26657
+[STORE] receiving package (catalog) t_ms=26657
+[W] E 27092 1
+[STORE] install desk.dino 1.1.0: OK  (12044 B, 445 ms, heap free=173020 min=126176) t_ms=27092
+[UI] 4 apps installed
+[CAT] install desk.dino 1.1.0: OK 
+[CAT] job done, netjob stack free=8264 B
+[CAT] verified catalog seq 29943225, 1 apps
+[CAT] job done, netjob stack free=8264 B
+[UI] 4 apps installed
+[W] B 28983
+[STORE] receiving package (catalog) t_ms=28983
+[W] E 29129 0
+[STORE] install desk.plane 1.2.0: checksum package checksum mismatch (13316 B, 153 ms, heap free=170064 min=126176) t_ms=29129
+[CAT] install desk.plane 1.2.0: FAILED package checksum mismatch
+[CAT] job done, netjob stack free=8264 B
+[CAT] rollback refused: seq 29943223 < 29943225
+[CAT] job done, netjob stack free=8264 B
+[CAT] signature check FAILED
+[CAT] job done, netjob stack free=8264 B

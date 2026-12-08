@@ -1,0 +1,8 @@
+44a355da8fa4cacca952479c6697a76762c7e871d3aff8d7d79cfd7170e19232  build/DeskOS/DeskOS.ino.merged.bin
+d917536409e2dec0603347f8b9c2f9e12aabf51cca0ed8d14ad02df62504e3fa  build/DeskOS/DeskOS.ino.bin
+Wrote 8192 bytes (47 compressed) at 0x0000e000 in 0.0 seconds (2123.2 kbit/s).
+Hash of data verified.
+Wrote 1848800 bytes (1123413 compressed) at 0x00010000 in 6.7 seconds (2203.0 kbit/s).
+Hash of data verified.
+[serial_capture] 1131 bytes in 1.0s, RTS reset, 0 port drop(s) -> Desk/logs/l1_ratio_boot_20261208_143535.log
+log: Desk/logs/l1_ratio_boot_20261208_143535.log

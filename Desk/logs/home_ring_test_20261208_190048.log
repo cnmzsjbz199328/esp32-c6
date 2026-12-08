@@ -1,0 +1,70 @@
+[LED] top=system fx=marker out=000000 00030A 000000 000000 000000 000000 000000 000000
+[LED] show_us last=1820 max=3223 count=25
+[key] B click (injected)
+[UI] launcher -> GAMES
+[LED] top=system fx=marker out=000000 000000 000000 00030A 000000 000000 000000 000000
+[LED] show_us last=2416 max=3223 count=26
+[key] B click (injected)
+[UI] launcher -> APPS
+[LED] top=system fx=marker out=000000 000000 000000 000000 00030A 000000 000000 000000
+[LED] show_us last=2056 max=3223 count=27
+[key] B click (injected)
+[UI] launcher -> STORE
+[LED] top=system fx=marker out=000000 000000 000000 000000 000000 00030A 000000 000000
+[LED] show_us last=2030 max=3223 count=28
+[key] B click (injected)
+[UI] launcher -> SETTINGS
+[LED] top=system fx=marker out=000000 000000 000000 000000 000000 000000 000000 00030A
+[LED] show_us last=1993 max=3223 count=29
+[key] B click (injected)
+[UI] launcher -> CLOCK
+[LED] top=system fx=marker out=00030A 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2017 max=3223 count=30
+[LED] top=system fx=marker out=00030A 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2017 max=3223 count=30
+[key] A click (injected)
+[UI] launcher -> CLOCK
+[key] B long
+[key] B click (injected)
+[UI] launcher -> TIMER
+[LED] top=system fx=marker out=000000 00030A 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2252 max=3223 count=31
+[key] A click (injected)
+[UI] launcher -> TIMER
+[key] B long
+[key] B click (injected)
+[UI] launcher -> GAMES
+[LED] top=system fx=marker out=000000 000000 000000 00030A 000000 000000 000000 000000
+[LED] show_us last=2703 max=3223 count=32
+[key] A click (injected)
+[UI] launcher -> GAMES
+[key] B long
+[key] B click (injected)
+[UI] launcher -> APPS
+[LED] top=system fx=marker out=000000 000000 000000 000000 00030A 000000 000000 000000
+[LED] show_us last=2177 max=3223 count=35
+[key] A click (injected)
+[UI] launcher -> APPS
+[key] B long
+[key] B click (injected)
+[UI] launcher -> STORE
+[LED] top=system fx=marker out=000000 000000 000000 000000 000000 00030A 000000 000000
+[LED] show_us last=2106 max=3223 count=38
+[key] A click (injected)
+[UI] launcher -> STORE
+[key] B long
+[key] B click (injected)
+[UI] launcher -> SETTINGS
+[LED] top=system fx=marker out=000000 000000 000000 000000 000000 000000 000000 00030A
+[LED] show_us last=3190 max=3223 count=41
+[key] A click (injected)
+[UI] launcher -> SETTINGS
+[key] B long
+[key] B click (injected)
+[UI] launcher -> CLOCK
+[key] A long
+[UI] launcher -> SETTINGS
+[LED] top=system fx=marker out=000000 000000 000000 000000 000000 000000 000000 00030A
+[LED] show_us last=2268 max=3223 count=45
+[key] B click (injected)
+[UI] launcher -> CLOCK

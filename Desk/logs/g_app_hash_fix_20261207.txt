@@ -1,0 +1,1 @@
+6947d010b2a158f7ba0967fa08ddfcc336683da11d682cea6e722c98e7aca349  build/DeskOS/DeskOS.ino.bin

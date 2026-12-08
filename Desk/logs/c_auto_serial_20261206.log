@@ -1,0 +1,5 @@
+[TIMER] action=start mono_us=605475001 left_us=60000000
+[MEM] periodic free=206484 max_alloc=188404 min_free=194448 loop_stack_free=29344
+[UI] idle, dimmed: backlight 15%
+[TIMER] due mono_us=665477730 phase=focus
+[UI] wake: backlight 80%

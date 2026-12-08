@@ -1,0 +1,17 @@
+[PASS] start: running slot known app0 undefined
+[PASS] garbage image refused 400 not an ESP32 app image
+[PASS] ESP32-S3 image refused 400 image rejected: validation failed (wrong chip or corrupt)
+[PASS] no reboot, same slot after refusals app0 up 9->10
+[PASS] upload accepted 200 Restarting into app1; confirmed after 60 s of healthy running
+[FAIL] rebooted into the other slot, pending app1 valid
+
+[serial_capture] 1062 bytes in 6.0s, RTS reset, 0 port drop(s) -> /Users/tangjiang/My project/esp32-c6/Desk/logs/h11_ota_20261207_100441_rollback_reset.log
+[FAIL] reset before confirmation -> back on the previous slot app1 valid
+[FAIL] serial shows the rolled-back slot ['[OTA] running app1 (valid)']
+[PASS] second upload accepted 200
+Traceback (most recent call last):
+  File "/Users/tangjiang/My project/esp32-c6/Desk/test/h_ota_test.py", line 123, in <module>
+    if __name__ == "__main__":
+  File "/Users/tangjiang/My project/esp32-c6/Desk/test/h_ota_test.py", line 102, in main
+    time.sleep(max(0, 66 - up2))
+KeyboardInterrupt

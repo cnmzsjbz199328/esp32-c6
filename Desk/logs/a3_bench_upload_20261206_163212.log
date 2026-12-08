@@ -1,0 +1,45 @@
+
+[host] window: idle before uploads
+
+[host] window: uploads start
+[key] A click (injected)
+[UI] launcher -> CLOCK
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 176 ms, heap free=223588 min=204892)
+[UI] 2 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 184 ms, heap free=223920 min=204892)
+[UI] 2 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed
+[key] A click (injected)
+[UI] launcher -> CLOCK
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 158 ms, heap free=223580 min=204892)
+[UI] 2 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 191 ms, heap free=223932 min=204892)
+[UI] 2 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed
+[key] A click (injected)
+[UI] launcher -> CLOCK
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 206 ms, heap free=223536 min=204844)
+[UI] 2 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 194 ms, heap free=223932 min=204844)
+[UI] 2 apps installed
+
+[host] window: uploads end (6 uploads in 2.5 s, upload avg 218 ms max 238 ms)
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed

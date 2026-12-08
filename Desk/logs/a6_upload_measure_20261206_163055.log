@@ -1,0 +1,75 @@
+[RT] start demo.counter 1.0.0: ok init=34702 us mem=15391/32768 heap 224404 -> 201184
+[PERF] demo.counter fps=66.6 update avg=54 max=54 draw avg=1880 max=1880 flush avg=9391 max=9391 us key_lat_max=0 ms lua=15434/32768 peak=15547 heap free=201088 max_alloc=180212 min_free=196972
+
+[host] window: idle before uploads
+[PERF] demo.counter fps=30.5 update avg=74 max=173 draw avg=1633 max=1855 flush avg=9390 max=10617 us key_lat_max=0 ms lua=15434/32768 peak=15547 heap free=201120 max_alloc=180212 min_free=196972
+[PERF] demo.counter fps=429496729.5 update avg=0 max=0 draw avg=0 max=0 flush avg=0 max=0 us key_lat_max=0 ms lua=15434/32768 peak=15547 heap free=201120 max_alloc=180212 min_free=196972
+
+[host] window: uploads start
+[PERF] demo.counter fps=30.2 update avg=74 max=155 draw avg=1635 max=1912 flush avg=9359 max=10292 us key_lat_max=0 ms lua=15434/32768 peak=15547 heap free=201120 max_alloc=180212 min_free=196972
+[PERF] demo.counter fps=429496729.5 update avg=0 max=0 draw avg=0 max=0 flush avg=0 max=0 us key_lat_max=0 ms lua=15434/32768 peak=15547 heap free=201120 max_alloc=180212 min_free=196972
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 235 ms, heap free=199776 min=181116)
+[UI] 2 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 243 ms, heap free=199856 min=181116)
+[UI] 2 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 251 ms, heap free=199780 min=181084)
+[UI] 2 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 264 ms, heap free=199696 min=180996)
+[UI] 2 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 311 ms, heap free=199628 min=180936)
+[UI] 2 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 226 ms, heap free=199536 min=180832)
+[UI] 2 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 273 ms, heap free=199448 min=179280)
+[UI] 2 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 271 ms, heap free=199320 min=179280)
+[UI] 2 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 190 ms, heap free=199292 min=179280)
+[UI] 2 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[PERF] demo.counter fps=25.9 update avg=175 max=2671 draw avg=3266 max=5057 flush avg=17954 max=32873 us key_lat_max=41 ms lua=15940/32768 peak=15940 heap free=187520 max_alloc=167924 min_free=179280
+[STORE] install test.echo 1.0.0: OK  (654 B, 213 ms, heap free=199212 min=179280)
+[UI] 2 apps installed
+
+[host] window: uploads end (10 uploads in 5.3 s, upload avg 286 ms max 343 ms)
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 1 apps installed
+[PERF] demo.counter fps=27.4 update avg=154 max=180 draw avg=3088 max=3996 flush avg=15544 max=19344 us key_lat_max=0 ms lua=15940/32768 peak=15940 heap free=199700 max_alloc=180212 min_free=179280
+[PERF] demo.counter fps=90.9 update avg=91 max=91 draw avg=1643 max=1643 flush avg=9334 max=9334 us key_lat_max=0 ms lua=15940/32768 peak=15940 heap free=199700 max_alloc=180212 min_free=179280

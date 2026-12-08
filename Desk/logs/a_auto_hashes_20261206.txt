@@ -1,0 +1,3 @@
+de84fb9df1315aea7ae92fb5c6b95512a2495515606e204804ebafcd77556492  build/DeskOS/DeskOS.ino.bin
+7bf92085dcdd30a9c639920e8d5d6b84fab27b3bf760f40840f8a1c5000fe803  build/DeskOS/DeskOS.ino.bootloader.bin
+21a865f16a6ea53d9270af692b6305c1b890e40c7e164edae9b909283fc53a65  /tmp/c6desk-toolchains/lib-builder/out/tools/esp32-arduino-libs/esp32c6/qio_qspi/libspi_flash.a

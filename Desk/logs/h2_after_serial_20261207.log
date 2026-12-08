@@ -1,0 +1,35 @@
+alloc=112628 min_free=94492 frames=32 window_ms=5112
+[PF] 256 32 5104 149399 557 9313 0
+[PH] 256 147548 112628 94492 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149399 max=150079 draw avg=557 max=964 flush avg=9313 max=9424 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=147548 max_alloc=112628 min_free=94492 frames=32 window_ms=5104
+[PF] 257 32 5109 149431 552 9314 0
+[PH] 257 147548 112628 94492 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149431 max=150114 draw avg=552 max=660 flush avg=9314 max=9512 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=147548 max_alloc=112628 min_free=94492 frames=32 window_ms=5109
+[PF] 258 32 5104 149426 558 9312 0
+[PH] 258 147548 112628 94492 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149426 max=150111 draw avg=558 max=675 flush avg=9312 max=9489 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=147548 max_alloc=112628 min_free=94492 frames=32 window_ms=5104
+[PF] 259 32 5111 149458 546 9308 0
+[PH] 259 147548 112628 94492 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149458 max=150113 draw avg=546 max=654 flush avg=9308 max=9472 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=147548 max_alloc=112628 min_free=94492 frames=32 window_ms=5111
+[PF] 260 32 5116 149676 591 9381 0
+[PH] 260 147548 112628 94492 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149676 max=150264 draw avg=591 max=914 flush avg=9381 max=10894 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=147548 max_alloc=112628 min_free=94492 frames=32 window_ms=5116
+[PF] 261 32 5110 149383 550 9301 0
+[PH] 261 147548 112628 94492 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149383 max=150083 draw avg=550 max=724 flush avg=9301 max=9375 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=147548 max_alloc=112628 min_free=94492 frames=32 window_ms=5110
+[PF] 262 32 5107 149476 571 9327 0
+[PH] 262 147548 112628 94492 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149476 max=150117 draw avg=571 max=647 flush avg=9327 max=9677 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=147548 max_alloc=112628 min_free=94492 frames=32 window_ms=5107
+[PF] 263 32 5105 149428 547 9315 0
+[PH] 263 147548 112628 94492 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149428 max=150131 draw avg=547 max=663 flush avg=9315 max=9479 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=147548 max_alloc=112628 min_free=94492 frames=32 window_ms=5105
+[PF] 264 32 5112 149423 557 9394 0
+[PH] 264 147080 112628 94492 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149423 max=150107 draw avg=557 max=688 flush avg=9394 max=10830 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=147080 max_alloc=112628 min_free=94492 frames=32 window_ms=5112
+[PF] 265 32 5110 149470 588 9384 0
+[PH] 265 145596 112628 94492 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149470 max=150090 draw avg=588 max=685 flush avg=9384 max=10274 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=145596 max_alloc=112628 min_free=94492 frames=32 window_ms=5110
+[PF] 266 32 5114 149522 576 9316 0
+[PH] 266 147556 112628 94492 16865 65536 17320
+[PERF] test.busy fps=6.2 update avg=149522 max=150160 draw avg=576 max=688 flush avg=9316 max=9487 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=147556 max_alloc=112628 min_free=94492 frames=32 window_ms=5114
+[MEM] periodic free=147556 max_alloc=112628 min_free=94492 loop_stack_free=27316

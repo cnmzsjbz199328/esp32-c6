@@ -1,0 +1,53 @@
+[TIMER] action=countdown mono_us=16758687 left_us=5000000
+[W] B 16949
+[STORE] receiving package (local) t_ms=16949
+[W] E 17159 1
+[STORE] install test.echo 1.0.0: OK  (654 B, 215 ms, heap free=205436 min=186736) t_ms=17159
+[UI] 3 apps installed
+[APP test.echo] echo init n=0
+[RT] start test.echo 1.0.0: ok init=27679 us mem=17829/65536 heap 205080 -> 175072
+[TIMER] action=start mono_us=17427683 left_us=5000000
+[PF] 1 142 5000 121 721 9746 0
+[PH] 1 175412 151540 168884 17875 65536 18158
+[PERF] test.echo fps=28.4 update avg=121 max=1601 draw avg=721 max=2389 flush avg=9746 max=12436 us key_lat_max=0 ms lua=17875/65536 peak=18158 heap free=175412 max_alloc=151540 min_free=168884 frames=142 window_ms=5000
+[TIMER] due mono_us=22429728 phase=countdown
+[TIMER] action=ack mono_us=22575749 left_us=5000000
+[key] B long
+[APP test.echo] echo exit n=0
+[RT] stop test.echo (user exit (B hold)) heap 206132
+[TIMER] action=countdown mono_us=24063715 left_us=30000000
+[TIMER] action=start mono_us=24250684 left_us=30000000
+[TIMER] action=pause mono_us=25438719 left_us=28811965
+[TIMER] action=resume mono_us=27282683 left_us=28811965
+[SYS] restart requested from the phone
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0xc (SW_CPU),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4001975a
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40875730,len:0x1278
+load:0x4086b910,len:0xc58
+load:0x4086e610,len:0x31c0
+entry 0x4086b910
+
+[BOOT] C6 Desk 0.1.0, reset: software, streak 0
+[BOOT] running from app0 @0x010000
+[MEM] boot free=287584 max_alloc=262132 min_free=287512 loop_stack_free=30636
+[FS] total=3014656 used=106496
+[TIME] kept across reset: 1796556094
+[UI] 3 apps installed
+[NET] connecting to 'Laban'
+[WEB] listening on :80
+[TIMER] restore=rtc unknown=0 left_us=27127150
+[MEM] ready free=214236 max_alloc=196596 min_free=214236 loop_stack_free=29344
+[BOOT] ready in 569 ms
+[help] keys: a/b click, A/B long, d/u = A down/up, D/U = B down/up
+[help] s screenshot, m memory, l list apps, p perf now, h help
+[help] :launch <id>  :stop  :home  :uninstall <id> [keep]  :addtoken <sha256hex>
+[help] :wifi <hexssid> <hexpass>  :panic  :hang (boot-guard tests)  :fs
+[NET] connected, ip 192.168.0.104 rssi -52
+[TIMER] action=cancel mono_us=3375688 left_us=30000000
+[TIMER] action=cancel mono_us=3549689 left_us=30000000
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed

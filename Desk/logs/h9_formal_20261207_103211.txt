@@ -1,0 +1,65 @@
+[E3] evidence: /Users/tangjiang/My project/esp32-c6/Desk/logs/h9_e3_20261207_103211
+[E3] round 1: alarm True resumed True install 200 free 184048
+[E3] round 2: alarm True resumed True install 200 free 183900
+[E3] round 3: alarm True resumed True install 200 free 183924
+[E3] round 4: alarm True resumed True install 200 free 184024
+[E3] round 5: alarm True resumed True install 200 free 184056
+[E3] round 6: alarm True resumed True install 200 free 184056
+[E3] round 7: alarm True resumed True install 200 free 183904
+[E3] round 8: alarm True resumed True install 200 free 183904
+[E3] round 9: alarm True resumed True install 200 free 183916
+[E3] round 10: alarm True resumed True install 200 free 183908
+[E3] round 11: alarm True resumed True install 200 free 184072
+[E3] round 12: alarm True resumed True install 200 free 184056
+[E3] round 13: alarm True resumed True install 200 free 184056
+[E3] round 14: alarm True resumed True install 200 free 183904
+[E3] round 15: alarm True resumed True install 200 free 183920
+[E3] round 16: alarm True resumed True install 200 free 183880
+[E3] round 17: alarm True resumed True install 200 free 183904
+[E3] round 18: alarm True resumed True install 200 free 184060
+[E3] round 19: alarm True resumed True install 200 free 184012
+[E3] round 20: alarm True resumed True install 200 free 184036
+[E3] round 21: alarm True resumed True install 200 free 183900
+[E3] round 22: alarm True resumed True install 200 free 183908
+[E3] round 23: alarm True resumed True install 200 free 183908
+[E3] round 24: alarm True resumed True install 200 free 183892
+[E3] round 25: alarm True resumed True install 200 free 184060
+[E3] round 26: alarm True resumed True install 200 free 184044
+[E3] round 27: alarm True resumed True install 200 free 184056
+[E3] round 28: alarm True resumed True install 200 free 183896
+[E3] round 29: alarm True resumed True install 200 free 183904
+[E3] round 30: alarm True resumed True install 200 free 183896
+[E3] round 31: alarm True resumed True install 200 free 183904
+[E3] round 32: alarm True resumed True install 200 free 184052
+[E3] round 33: alarm True resumed True install 200 free 184016
+[E3] round 34: alarm True resumed True install 200 free 184060
+[E3] round 35: alarm True resumed True install 200 free 183896
+[E3] round 36: alarm True resumed True install 200 free 183912
+[E3] round 37: alarm True resumed True install 200 free 183904
+[E3] round 38: alarm True resumed True install 200 free 183924
+[E3] round 39: alarm True resumed True install 200 free 184056
+[E3] round 40: alarm True resumed True install 200 free 184048
+[E3] round 41: alarm True resumed True install 200 free 184056
+[E3] round 42: alarm True resumed True install 200 free 183908
+[E3] round 43: alarm True resumed True install 200 free 183868
+[E3] round 44: alarm True resumed True install 200 free 183920
+[E3] round 45: alarm True resumed True install 200 free 183880
+[E3] round 46: alarm True resumed True install 200 free 184032
+[E3] round 47: alarm True resumed True install 200 free 184048
+[E3] round 48: alarm True resumed True install 200 free 184008
+[E3] round 49: alarm True resumed True install 200 free 183888
+[E3] round 50: alarm True resumed True install 200 free 183920
+[E3] round 51: alarm True resumed True install 200 free 183912
+[E3] round 52: alarm True resumed True install 200 free 183912
+[PASS] ran >= 60 min 3947 s
+[PASS] no reset (uptime monotonic, no BOOT/panic in serial) uptime_back=0
+[PASS] status polls all answered 0 failed of 3473
+[PASS] Wi-Fi connected >= 99% of polls 3473/3473
+[PASS] API actions all succeeded 0 failed
+[PASS] every round: alarm over the game and the game resumed 52/52
+[PASS] every round: install/update during play 52/52
+[PASS] heap after exit: last within 2 KB of first 184048 -> 183912
+[PASS] heap after exit: slope > -16 B/round -0.6 B/round over 52 rounds
+[PASS] min_free never below 60 KB 90176
+[FAIL] game FPS: >= 95% of 5 s windows at >= 25 FPS 544/589 windows, min 1.0
+[E3] END passed=10 expected=11  (/Users/tangjiang/My project/esp32-c6/Desk/logs/h9_e3_20261207_103211)

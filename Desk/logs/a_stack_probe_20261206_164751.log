@@ -1,0 +1,41 @@
+call:200   install=True base_free=17040 after_free=15968 reset=usb uptime=14 ok=True err=probe.call200: probe ok 200
+[UI] 3 apps installed
+[MEM] now free=220520 max_alloc=200692 min_free=201276 loop_stack_free=17040
+
+[MEM] now free=187092 max_alloc=167924 min_free=184460 loop_stack_free=15968
+
+parse:20   install=True base_free=17008 after_free=14540 reset=usb uptime=14 ok=True err=probe.parse20: probe ok 1
+[UI] 3 apps installed
+[MEM] now free=220516 max_alloc=200692 min_free=201312 loop_stack_free=17008
+
+[MEM] now free=201776 max_alloc=180212 min_free=197448 loop_stack_free=14540
+
+parse:40   install=True base_free=17040 after_free=11660 reset=usb uptime=14 ok=True err=probe.parse40: probe ok 1
+[UI] 3 apps installed
+[MEM] now free=219556 max_alloc=196596 min_free=200312 loop_stack_free=17040
+
+[MEM] now free=200772 max_alloc=180212 min_free=196472 loop_stack_free=11660
+
+parse:59   install=True base_free=17040 after_free=8924 reset=usb uptime=14 ok=True err=probe.parse59: probe ok 1
+[UI] 3 apps installed
+[MEM] now free=220520 max_alloc=200692 min_free=201284 loop_stack_free=17040
+
+[MEM] now free=201784 max_alloc=180212 min_free=197456 loop_stack_free=8924
+
+pcall:5    install=True base_free=17088 after_free=14240 reset=usb uptime=14 ok=True err=probe.pcall5: probe ok 1
+[UI] 3 apps installed
+[MEM] now free=220556 max_alloc=200692 min_free=201284 loop_stack_free=17088
+
+[MEM] now free=201528 max_alloc=180212 min_free=196656 loop_stack_free=14240
+
+pcall:10   install=True base_free=17040 after_free=10720 reset=usb uptime=14 ok=True err=probe.pcall10: probe ok 1
+[UI] 3 apps installed
+[MEM] now free=220484 max_alloc=200692 min_free=201280 loop_stack_free=17040
+
+[MEM] now free=200736 max_alloc=180212 min_free=195112 loop_stack_free=10720
+
+pcall:20   install=True base_free=17008 after_free=3680 reset=usb uptime=14 ok=True err=probe.pcall20: probe ok 1
+[MEM] now free=220112 max_alloc=200692 min_free=201284 loop_stack_free=17008
+
+[MEM] now free=199004 max_alloc=180212 min_free=196472 loop_stack_free=3680
+

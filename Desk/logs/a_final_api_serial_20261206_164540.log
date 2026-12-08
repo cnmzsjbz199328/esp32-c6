@@ -1,0 +1,205 @@
+[NET] connected, ip 192.168.0.104 rssi -48
+[TIME] SNTP sync 1796537743
+[STORE] uninstall test.echo (delete data): FAILED app 'test.echo' is not installed
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 230 ms, heap free=219068 min=200320)
+[UI] 3 apps installed
+[APP test.echo] echo init n=0
+[RT] start test.echo 1.0.0: ok init=25093 us mem=12227/65536 heap 219148 -> 199836
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B click (injected)
+[APP test.echo] key b click
+[key] B long
+[APP test.echo] echo exit n=3
+[RT] stop test.echo (user exit (B hold)) heap 219556
+[APP test.echo] echo init n=3
+[RT] start test.echo 1.0.0: ok init=90330 us mem=12243/65536 heap 216440 -> 199816
+[key] B long
+[APP test.echo] echo exit n=3
+[RT] stop test.echo (user exit (B hold)) heap 219536
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+[STORE] receiving package (local)
+[STORE] install bad.syntax 1.0.0: OK  (262 B, 165 ms, heap free=219012 min=189796)
+[UI] 3 apps installed
+[APP bad.syntax] FAILED (syntax): main.lua:2: ')' expected near 'this'
+[RT] start bad.syntax 1.0.0: syntax init=0 us mem=0/65536 heap 215912 -> 219564
+[key] B click (injected)
+[STORE] uninstall bad.syntax (delete data): OK 
+[UI] 2 apps installed
+[STORE] receiving package (local)
+[STORE] install bad.runtime 1.0.0: OK  (380 B, 206 ms, heap free=219036 min=189796)
+[UI] 3 apps installed
+[RT] stop bad.syntax (launch another) after failure heap 217504
+[RT] start bad.runtime 1.0.0: ok init=26957 us mem=11594/65536 heap 219076 -> 200808
+[APP bad.runtime] FAILED (runtime): main.lua:4: attempt to index a nil value (local 't')
+stack traceback:
+	main.lua:4: in function 'update'
+	[C]: in ?
+[RT] stop bad.runtime (failed) after failure heap 219568
+[key] B click (injected)
+[STORE] uninstall bad.runtime (delete data): OK 
+[UI] 2 apps installed
+[STORE] receiving package (local)
+[STORE] install bad.loop 1.0.0: OK  (263 B, 203 ms, heap free=219068 min=189796)
+[UI] 3 apps installed
+[RT] stop bad.runtime (launch another) after failure heap 218764
+[RT] start bad.loop 1.0.0: ok init=22225 us mem=10599/65536 heap 215916 -> 202072
+[APP bad.loop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+stack traceback:
+	main.lua:1: in function 'update'
+	[C]: in ?
+[RT] stop bad.loop (failed) after failure heap 219552
+[key] B click (injected)
+[STORE] uninstall bad.loop (delete data): OK 
+[STORE] receiving package (local)
+[UI] 2 apps installed
+[STORE] install bad.pcallloop 1.0.0: OK  (312 B, 213 ms, heap free=219056 min=189796)
+[UI] 3 apps installed
+[RT] stop bad.loop (launch another) after failure heap 215916
+[RT] start bad.pcallloop 1.0.0: ok init=30871 us mem=10737/65536 heap 218752 -> 201380
+[APP bad.pcallloop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+stack traceback:
+	[C]: in function 'pcall'
+	main.lua:2: in function 'update'
+	[C]: in ?
+[RT] stop bad.pcallloop (failed) after failure heap 219556
+[key] B click (injected)
+[STORE] uninstall bad.pcallloop (delete data): OK 
+[STORE] receiving package (local)
+[UI] 2 apps installed
+[STORE] install bad.memory 1.0.0: OK  (343 B, 259 ms, heap free=219080 min=189796)
+[UI] 3 apps installed
+[RT] stop bad.pcallloop (launch another) after failure heap 216272
+[RT] start bad.memory 1.0.0: ok init=24238 us mem=11073/65536 heap 215944 -> 201404
+[APP bad.memory] FAILED (memory): not enough memory
+[RT] stop bad.memory (failed) after failure heap 219568
+[key] B click (injected)
+[STORE] uninstall bad.memory (delete data): OK 
+[STORE] receiving package (local)
+[UI] 2 apps installed
+[STORE] install bad.bigstring 1.0.0: OK  (287 B, 186 ms, heap free=219048 min=144364)
+[UI] 3 apps installed
+[RT] stop bad.memory (launch another) after failure heap 218788
+[APP bad.bigstring] FAILED (memory): not enough memory
+[RT] start bad.bigstring 1.0.0: memory init=0 us mem=0/65536 heap 215612 -> 219588
+[key] B click (injected)
+[STORE] uninstall bad.bigstring (delete data): OK 
+[STORE] receiving package (local)
+[UI] 2 apps installed
+[STORE] install bad.pattern 1.0.0: OK  (298 B, 223 ms, heap free=219064 min=144364)
+[UI] 3 apps installed
+[RT] stop bad.bigstring (launch another) after failure heap 217492
+[RT] start bad.pattern 1.0.0: ok init=28523 us mem=10709/65536 heap 216904 -> 201912
+[APP bad.pattern] FAILED (runtime): main.lua:2: pattern too complex (step limit)
+stack traceback:
+	[C]: in function 'string.find'
+	main.lua:2: in function 'update'
+	[C]: in ?
+[RT] stop bad.pattern (failed) after failure heap 219548
+[key] B click (injected)
+[STORE] uninstall bad.pattern (delete data): OK 
+[UI] 2 apps installed
+[STORE] receiving package (local)
+[STORE] install bad.api 1.0.0: incompatible_api needs API 2, this device supports API 1 (255 B, 31 ms, heap free=219084 min=144364)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: checksum package checksum mismatch (654 B, 23 ms, heap free=219080 min=144364)
+[STORE] receiving package (local)
+[STORE] install t.path 1.0.0: bad_manifest files[1]: illegal path (325 B, 45 ms, heap free=217532 min=144364)
+[STORE] rejected upload of 307200 bytes (limit 262144)
+[STORE] receiving package (local)
+[STORE] install ? : bad_header not a MAPK package (bad magic) (700 B, 17 ms, heap free=217532 min=144364)
+[STORE] receiving package (local)
+[STORE] install ? : bad_header manifest size 8000 out of range (max 4096) (1536 B, 20 ms, heap free=207840 min=144364)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: aborted upload interrupted (connection closed or timed out) (327 B, 509 ms, heap free=217524 min=144364)
+[STORE] receiving package (local)
+[STORE] install test.busy 1.0.0: OK  (487 B, 188 ms, heap free=219084 min=144364)
+[UI] 3 apps installed
+[RT] stop bad.pattern (launch another) after failure heap 219176
+[RT] start test.busy 1.0.0: ok init=27740 us mem=11940/65536 heap 215944 -> 200488
+[PERF] test.busy fps=6.3 update avg=149606 max=149677 draw avg=893 max=1984 flush avg=9727 max=20796 us key_lat_max=0 ms lua=11976/65536 peak=12431 heap free=200412 max_alloc=180212 min_free=144364
+[key] B long
+[RT] stop test.busy (user exit (B hold)) heap 219560
+[STORE] uninstall test.busy (delete data): OK 
+[STORE] receiving package (local)
+[UI] 2 apps installed
+[STORE] install demo.counter 1.0.0: OK  (1906 B, 295 ms, heap free=219084 min=144364)
+[UI] 2 apps installed
+[RT] start demo.counter 1.0.0: ok init=38659 us mem=15391/32768 heap 215936 -> 195888
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 298 ms, heap free=195040 min=144364)
+[UI] 3 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[STORE] receiving package (local)
+[UI] 2 apps installed
+[key] A click (injected)
+[STORE] install test.echo 1.0.0: OK  (654 B, 320 ms, heap free=195008 min=144364)
+[UI] 3 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 224 ms, heap free=194920 min=144364)
+[UI] 3 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 263 ms, heap free=194856 min=144364)
+[UI] 3 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 274 ms, heap free=194768 min=144364)
+[UI] 3 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[STORE] receiving package (local)
+[UI] 2 apps installed
+[key] A click (injected)
+[STORE] install test.echo 1.0.0: OK  (654 B, 324 ms, heap free=194656 min=144364)
+[UI] 3 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[STORE] receiving package (local)
+[UI] 2 apps installed
+[key] A click (injected)
+[STORE] install test.echo 1.0.0: OK  (654 B, 291 ms, heap free=194628 min=144364)
+[UI] 3 apps installed
+[PERF] demo.counter fps=21.7 update avg=134 max=574 draw avg=3123 max=5796 flush avg=17646 max=46586 us key_lat_max=38 ms lua=15811/32768 peak=15811 heap free=194272 max_alloc=176116 min_free=144364
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 249 ms, heap free=194552 min=144364)
+[UI] 3 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 258 ms, heap free=194476 min=144364)
+[UI] 3 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+[key] A click (injected)
+[STORE] receiving package (local)
+[STORE] install test.echo 1.0.0: OK  (654 B, 288 ms, heap free=194392 min=144364)
+[UI] 3 apps installed
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+[PERF] demo.counter fps=27.4 update avg=128 max=3010 draw avg=2197 max=6272 flush avg=12421 max=35794 us key_lat_max=43 ms lua=15940/32768 peak=15940 heap free=194892 max_alloc=176116 min_free=144364
+[MEM] periodic free=194892 max_alloc=176116 min_free=144364 loop_stack_free=15600
+[key] B long
+[RT] stop demo.counter (user exit (B hold)) heap 219580

@@ -1,0 +1,26 @@
+[W] B 288798
+[STORE] receiving package (local) t_ms=288798
+[W] E 289063 1
+[STORE] install test.busy 1.0.0: OK  (487 B, 271 ms, heap free=183496 min=106040) t_ms=289063
+[UI] 5 apps installed
+[RT] start test.busy 1.0.0: ok init=26431 us mem=16829/65536 heap 180600 -> 154616
+[PF] 5 27 5137 149813 629 9356 0
+[PH] 5 155076 131060 106040 16865 65536 17320
+[PERF] test.busy fps=5.2 update avg=149813 max=150046 draw avg=629 max=687 flush avg=9356 max=9468 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=155076 max_alloc=131060 min_free=106040 frames=27 window_ms=5137
+[PF] 6 27 5170 149749 631 9371 0
+[PH] 6 156060 131060 106040 16865 65536 17320
+[PERF] test.busy fps=5.2 update avg=149749 max=149852 draw avg=631 max=684 flush avg=9371 max=9825 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=156060 max_alloc=131060 min_free=106040 frames=27 window_ms=5170
+[MEM] periodic free=156052 max_alloc=131060 min_free=106040 loop_stack_free=26112
+[PF] 7 27 5178 149817 636 9357 0
+[PH] 7 155084 131060 106040 16865 65536 17320
+[PERF] test.busy fps=5.2 update avg=149817 max=150701 draw avg=636 max=684 flush avg=9357 max=9506 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=155084 max_alloc=131060 min_free=106040 frames=27 window_ms=5178
+[PF] 8 27 5171 149741 628 9403 0
+[PH] 8 156060 131060 106040 16865 65536 17320
+[PERF] test.busy fps=5.2 update avg=149741 max=149836 draw avg=628 max=679 flush avg=9403 max=10610 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=156060 max_alloc=131060 min_free=106040 frames=27 window_ms=5171
+[PF] 9 27 5173 149728 619 9350 0
+[PH] 9 150980 131060 106040 16865 65536 17320
+[PERF] test.busy fps=5.2 update avg=149728 max=149765 draw avg=619 max=678 flush avg=9350 max=9573 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=150980 max_alloc=131060 min_free=106040 frames=27 window_ms=5173
+[key] B long
+[RT] stop test.busy (user exit (B hold)) heap 182108
+[STORE] uninstall test.busy (delete data): OK 
+[UI] 4 apps installed

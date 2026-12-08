@@ -1,0 +1,171 @@
+[host] L1 run tag=final_review_20261208
+[host] send :home
+[host] send a
+[key] A click (injected)
+[UI] launcher -> CLOCK
+[host] send :home
+[host] send :ledfx marker 3
+[LED] debug fx=marker
+[host] send :led
+[LED] top=feedback fx=marker out=000000 000000 000000 051546 000000 000000 000000 000000
+[LED] show_us last=2420 max=2571 count=3
+[host] send :ledfx progress 50
+[LED] debug fx=progress
+[host] send :led
+[LED] top=feedback fx=progress out=051546 051546 051546 051546 000000 000000 000000 000000
+[LED] show_us last=2036 max=2571 count=4
+[host] send :ledfx busy
+[LED] debug fx=busy
+[host] send :led
+[LED] top=feedback fx=busy out=051546 000000 000000 000000 000000 000000 00030A 02081C
+[LED] show_us last=2205 max=2571 count=5
+[host] send :ledfx flash ok
+[LED] debug fx=flash
+[host] send :led
+[LED] top=feedback fx=flash out=005A15 005A15 005A15 005A15 005A15 005A15 005A15 005A15
+[LED] show_us last=1979 max=2571 count=7
+[host] send :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2109 max=2571 count=9
+[host] send :ledfx flash bad
+[LED] debug fx=flash
+[host] send :led
+[LED] top=feedback fx=flash out=5A0000 5A0000 5A0000 5A0000 5A0000 5A0000 5A0000 5A0000
+[LED] show_us last=2212 max=2571 count=10
+[host] send :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2182 max=2571 count=12
+[host] send :ledfx alert
+[LED] debug fx=alert
+[host] send :led
+[LED] top=feedback fx=alert out=5A1900 5A1900 5A1900 5A1900 5A1900 5A1900 5A1900 5A1900
+[LED] show_us last=2341 max=2571 count=13
+[host] send :ledfx breathe
+[LED] debug fx=breathe
+[host] send :led
+[LED] top=feedback fx=breathe out=000001 000001 000001 000001 000001 000001 000001 000001
+[LED] show_us last=2044 max=2571 count=15
+[host] send :ledfx off
+[LED] debug fx=off
+[host] send :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2130 max=2571 count=22
+[host] send :ledfx marker 2
+[LED] debug fx=marker
+[host] send :led
+[LED] top=feedback fx=marker out=000000 000000 051546 000000 000000 000000 000000 000000
+[LED] show_us last=2212 max=2571 count=23
+[host] send :led
+[LED] top=feedback fx=marker out=000000 000000 051546 000000 000000 000000 000000 000000
+[LED] show_us last=2212 max=2571 count=23
+[host] send b
+[key] B click (injected)
+[UI] launcher -> TIMER
+[host] send :home
+[host] send :ledfx marker 2
+[LED] debug fx=marker
+[host] send :led
+[LED] top=feedback fx=marker out=000000 000000 051546 000000 000000 000000 000000 000000
+[LED] show_us last=2212 max=2571 count=23
+[UI] idle, dimmed: backlight 20%
+[host] send :led
+[LED] top=feedback fx=marker out=000000 000000 010511 000000 000000 000000 000000 000000
+[LED] show_us last=2142 max=2571 count=24
+[host] send :ledfx off
+[LED] debug fx=off
+[host] send :led
+[LED] top=system fx=marker out=000000 010511 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2365 max=2571 count=25
+[host] send b
+[UI] wake: backlight 80%
+[key] B click (injected)
+[UI] launcher -> GAMES
+[host] send :home
+[host] send :led
+[LED] top=system fx=marker out=000000 000000 000000 051546 000000 000000 000000 000000
+[LED] show_us last=2223 max=2571 count=26
+[W] B 24576
+[STORE] receiving package (local) t_ms=24576
+[W] E 24828 1
+[STORE] install test.l1raw 1.0.0: OK  (308 B, 259 ms, heap free=183184 min=159264) t_ms=24828
+[UI] 5 apps installed
+[RT] start test.l1raw 1.0.0: ok init=23274 us mem=16401/65536 heap 183200 -> 157636
+[host] send b
+[key] B click (injected)
+[host] send :led
+[LED] top=app fx=raw out=502814 502814 502814 502814 502814 502814 502814 502814
+[LED] show_us last=2032 max=2571 count=27
+[PF] 1 148 5008 51 478 9223 25
+[PH] 1 157980 135156 153300 16487 65536 16857
+[PERF] test.l1raw fps=29.5 update avg=51 max=140 draw avg=478 max=574 flush avg=9223 max=9907 us key_lat_max=25 ms lua=16487/65536 peak=16857 heap free=157980 max_alloc=135156 min_free=153300 frames=148 window_ms=5008
+[PF] 2 147 5008 51 477 9214 0
+[PH] 2 157980 135156 153300 16487 65536 16857
+[PERF] test.l1raw fps=29.3 update avg=51 max=125 draw avg=477 max=559 flush avg=9214 max=9303 us key_lat_max=0 ms lua=16487/65536 peak=16857 heap free=157980 max_alloc=135156 min_free=153300 frames=147 window_ms=5008
+[UI] idle, dimmed: backlight 20%
+[host] send :led
+[LED] top=app fx=raw out=140A05 140A05 140A05 140A05 140A05 140A05 140A05 140A05
+[LED] show_us last=2372 max=2571 count=28
+[host] send :ledfx marker 1
+[LED] debug fx=marker
+[host] send :led
+[LED] top=feedback fx=marker out=000000 010511 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2212 max=2571 count=29
+[host] send :ledfx off
+[LED] debug fx=off
+[host] send :led
+[LED] top=app fx=raw out=140A05 140A05 140A05 140A05 140A05 140A05 140A05 140A05
+[LED] show_us last=2615 max=2615 count=30
+[host] send :stop
+[RT] stop test.l1raw (serial :stop) heap 183712
+[STORE] uninstall test.l1raw (delete data): OK 
+[UI] 4 apps installed
+[TIMER] action=countdown mono_us=37743025 left_us=30000000
+[TIMER] action=start mono_us=38033012 left_us=30000000
+[MEM] periodic free=183720 max_alloc=163828 min_free=153300 loop_stack_free=28228
+[TIMER] due mono_us=68037052 phase=countdown
+[UI] wake: backlight 80%
+[host] send :led
+[LED] top=alert fx=alert out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2277 max=2615 count=33
+[host] send :led
+[LED] top=alert fx=alert out=5A1900 5A1900 5A1900 5A1900 5A1900 5A1900 5A1900 5A1900
+[LED] show_us last=2328 max=2615 count=34
+[host] send :led
+[LED] top=alert fx=alert out=5A1900 5A1900 5A1900 5A1900 5A1900 5A1900 5A1900 5A1900
+[LED] show_us last=2328 max=2615 count=34
+[host] send :led
+[LED] top=alert fx=alert out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2295 max=2615 count=35
+[host] send :led
+[LED] top=alert fx=alert out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2295 max=2615 count=35
+[host] send :led
+[LED] top=alert fx=alert out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2295 max=2615 count=35
+[host] send :led
+[LED] top=alert fx=alert out=5A1900 5A1900 5A1900 5A1900 5A1900 5A1900 5A1900 5A1900
+[LED] show_us last=2370 max=2615 count=36
+[host] send :led
+[LED] top=alert fx=alert out=5A1900 5A1900 5A1900 5A1900 5A1900 5A1900 5A1900 5A1900
+[LED] show_us last=2370 max=2615 count=36
+[host] send :led
+[LED] top=alert fx=alert out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=1843 max=2615 count=37
+[host] send :led
+[LED] top=alert fx=alert out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=1843 max=2615 count=37
+[host] send :led
+[LED] top=alert fx=alert out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=1843 max=2615 count=37
+[host] send :led
+[LED] top=alert fx=alert out=5A1900 5A1900 5A1900 5A1900 5A1900 5A1900 5A1900 5A1900
+[LED] show_us last=2303 max=2615 count=38
+[TIMER] action=ack mono_us=70048988 left_us=30000000
+[TIMER] action=cancel mono_us=70331991 left_us=30000000
+[host] send :home
+[host] send :ledfx off
+[LED] debug fx=off
+[host] send :ledfx off
+[LED] debug fx=off
+[TIMER] action=cancel mono_us=71058991 left_us=30000000
+[host] send :home

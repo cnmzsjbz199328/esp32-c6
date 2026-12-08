@@ -1,0 +1,5 @@
+[NOTE] First comparison attempt in ESP32 venv failed: ModuleNotFoundError: PIL. Retrying with system python3; no package changes.
+reference CLOCK tile (512, 512) new (512, 512)
+all differences bbox (4, 4, 120, 32)
+below top clock row bbox None
+[PASS] CLOCK screen geometry/pixels unchanged below time row

@@ -1,0 +1,18 @@
+custom SDK: /tmp/c6desk-toolchains/lib-builder/out/tools/esp32-arduino-libs/esp32c6
+DeskOS/src/sys/web_page.h: 30746 -> 10867 bytes gzip
+builtin packages: dino, plane -> Desk/DeskOS/src/sys/builtin_pkgs.h
+GFX Library for Arduino 1.6.7   /Users/tangjiang/Documents/Arduino/libraries/GFX_Library_for_Arduino
+SPI                     3.3.11  /Users/tangjiang/Library/Arduino15/packages/esp32/hardware/esp32/3.3.11/libraries/SPI
+Wire                    3.3.11  /Users/tangjiang/Library/Arduino15/packages/esp32/hardware/esp32/3.3.11/libraries/Wire
+FastLED                 3.10.10 /Users/tangjiang/Documents/Arduino/libraries/FastLED
+ESPmDNS                 3.3.11  /Users/tangjiang/Library/Arduino15/packages/esp32/hardware/esp32/3.3.11/libraries/ESPmDNS
+WiFi                    3.3.11  /Users/tangjiang/Library/Arduino15/packages/esp32/hardware/esp32/3.3.11/libraries/WiFi
+Networking              3.3.11  /Users/tangjiang/Library/Arduino15/packages/esp32/hardware/esp32/3.3.11/libraries/Network
+Preferences             3.3.11  /Users/tangjiang/Library/Arduino15/packages/esp32/hardware/esp32/3.3.11/libraries/Preferences
+LittleFS                3.3.11  /Users/tangjiang/Library/Arduino15/packages/esp32/hardware/esp32/3.3.11/libraries/LittleFS
+FS                      3.3.11  /Users/tangjiang/Library/Arduino15/packages/esp32/hardware/esp32/3.3.11/libraries/FS
+Used platform Version Path
+esp32:esp32   3.3.11  /Users/tangjiang/Library/Arduino15/packages/esp32/hardware/esp32/3.3.11
+app image: 1696352 bytes of 2621440 (64% of one OTA slot)
+Chip ID: 13 (ESP32-C6)
+Validation hash: 91b675b43be607acbcd96b5ca01ce12f374ad062bbb36658323e3c3e9cefaeec (valid)

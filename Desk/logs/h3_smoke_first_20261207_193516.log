@@ -1,0 +1,8 @@
+[host] sent ':smoke' to /dev/cu.usbmodem21201 at 20261207_193516
+[SMOKE] BEGIN fw=0.1.0 uptime_s=8
+[SMOKE] PASS boot reset=usb streak=0 safe_mode=0 reset_failed=0
+[SMOKE] PASS appfs total=3014656 used=159744 free=2854912 (need >= 65536 free)
+[SMOKE] PASS settings schema=1 brightness=80 countdown_s=300 tz_name=Australia/Adelaide
+[SMOKE] PASS builtins desk.dino=1.1.1 desk.plane=1.0.0
+[APP desk.dino] best 131
+[RT] start desk.dino 1.1.1: ok init=62634 us mem=45067/98304 heap 181936 -> 121264

@@ -1,0 +1,66 @@
+# E3 FPS window analysis (log replay, E1) - Desk/tools/h9_fps_analysis.py
+run: Desk/logs/h9_e3_20261207_103211
+windows: 589  >= 25 FPS: 544 (92.36%)  below: 45  min 1.0
+serial capture gap: [PF] sequence 311 -> 399 at serial.log:2810 (87 windows produced by the device are missing from the log)
+
+## Windows below 25 FPS by category
+category                              low    all  min FPS  examples (serial.log line: app fps frames/window_ms)
+(a) alarm overlay paused the app       45     90      1.0  85: dino 2.5 13/5011, 210: dino 3.5 18/5004, 338: dino 3.1 16/5002
+(b) install/upload during play          0     46        -  
+(c) timer NVS write, no alarm           0      0        -  
+(d) start/exit edge window              0     90        -  
+(e) other                               0    363        -  
+
+## Alarm episodes: frame rate while the app was not paused
+episodes: 45 (45 with windows)  paused due->ack 4358-5005 ms  running-time FPS min 28.4 median 28.7 max 29.3; below 25: 0
+  ep01 due@serial.log:78 pause 4753 ms windows 27.7/2.5 -> running-time 28.9 FPS
+  ep02 due@serial.log:203 pause 4561 ms windows 27.3/3.5 -> running-time 28.5 FPS
+  ep03 due@serial.log:331 pause 4631 ms windows 27.5/3.1 -> running-time 28.6 FPS
+  ep04 due@serial.log:458 pause 4893 ms windows 27.5/1.9 -> running-time 28.9 FPS
+  ep05 due@serial.log:588 pause 4699 ms windows 27.7/2.7 -> running-time 28.8 FPS
+  ep06 due@serial.log:717 pause 4430 ms windows 28.2/4.1 -> running-time 29.0 FPS
+  ep07 due@serial.log:845 pause 4498 ms windows 27.7/3.9 -> running-time 28.9 FPS
+  ep08 due@serial.log:971 pause 4863 ms windows 27.5/1.7 -> running-time 28.6 FPS
+  ep09 due@serial.log:1098 pause 4358 ms windows 27.5/4.7 -> running-time 28.7 FPS
+  ep10 due@serial.log:1223 pause 4417 ms windows 27.3/4.3 -> running-time 28.4 FPS
+  ep11 due@serial.log:1352 pause 4758 ms windows 27.5/2.1 -> running-time 28.4 FPS
+  ep12 due@serial.log:1478 pause 4509 ms windows 27.6/3.7 -> running-time 28.5 FPS
+  ep13 due@serial.log:1607 pause 5005 ms windows 27.5/1.0 -> running-time 28.6 FPS
+  ep14 due@serial.log:1732 pause 4629 ms windows 27.5/3.1 -> running-time 28.6 FPS
+  ep15 due@serial.log:1860 pause 4938 ms windows 27.1/1.7 -> running-time 28.6 FPS
+  ep16 due@serial.log:1986 pause 4651 ms windows 27.7/3.1 -> running-time 28.9 FPS
+  ep17 due@serial.log:2115 pause 4546 ms windows 27.5/3.7 -> running-time 28.7 FPS
+  ep18 due@serial.log:2240 pause 4733 ms windows 27.3/2.5 -> running-time 28.4 FPS
+  ep19 due@serial.log:2368 pause 4450 ms windows 27.5/4.3 -> running-time 28.7 FPS
+  ep20 due@serial.log:2495 pause 4594 ms windows 27.4/3.3 -> running-time 28.5 FPS
+  ep21 due@serial.log:2627 pause 4856 ms windows 27.7/1.7 -> running-time 28.7 FPS
+  ep22 due@serial.log:2752 pause 4467 ms windows 27.8/3.8 -> running-time 28.6 FPS
+  ep23 due@serial.log:2900 pause 4829 ms windows 27.4/2.1 -> running-time 28.6 FPS
+  ep24 due@serial.log:3029 pause 4959 ms windows 28.0/1.3 -> running-time 29.1 FPS
+  ep25 due@serial.log:3157 pause 4512 ms windows 27.8/3.7 -> running-time 28.7 FPS
+  ep26 due@serial.log:3288 pause 4846 ms windows 28.1/1.9 -> running-time 29.2 FPS
+  ep27 due@serial.log:3414 pause 4624 ms windows 27.9/3.3 -> running-time 29.1 FPS
+  ep28 due@serial.log:3540 pause 4852 ms windows 27.4/2.2 -> running-time 28.7 FPS
+  ep29 due@serial.log:3666 pause 4518 ms windows 27.6/3.9 -> running-time 28.8 FPS
+  ep30 due@serial.log:3795 pause 4662 ms windows 28.3/2.8 -> running-time 29.2 FPS
+  ep31 due@serial.log:3920 pause 4379 ms windows 27.5/4.5 -> running-time 28.6 FPS
+  ep32 due@serial.log:4048 pause 4420 ms windows 27.7/4.1 -> running-time 28.6 FPS
+  ep33 due@serial.log:4174 pause 4947 ms windows 27.5/1.3 -> running-time 28.6 FPS
+  ep34 due@serial.log:4303 pause 4367 ms windows 27.5/4.7 -> running-time 28.7 FPS
+  ep35 due@serial.log:4429 pause 4484 ms windows 27.7/3.9 -> running-time 28.8 FPS
+  ep36 due@serial.log:4558 pause 4769 ms windows 27.7/2.3 -> running-time 28.8 FPS
+  ep37 due@serial.log:4685 pause 4658 ms windows 28.1/3.1 -> running-time 29.3 FPS
+  ep38 due@serial.log:4814 pause 4948 ms windows 27.3/1.3 -> running-time 28.5 FPS
+  ep39 due@serial.log:4940 pause 4886 ms windows 27.7/1.5 -> running-time 28.7 FPS
+  ep40 due@serial.log:5071 pause 4837 ms windows 27.3/2.1 -> running-time 28.6 FPS
+  ep41 due@serial.log:5197 pause 4772 ms windows 27.5/2.4 -> running-time 28.7 FPS
+  ep42 due@serial.log:5325 pause 4565 ms windows 27.3/3.7 -> running-time 28.6 FPS
+  ep43 due@serial.log:5450 pause 4465 ms windows 27.5/3.9 -> running-time 28.5 FPS
+  ep44 due@serial.log:5579 pause 4862 ms windows 27.4/1.9 -> running-time 28.6 FPS
+  ep45 due@serial.log:5704 pause 4683 ms windows 27.5/2.9 -> running-time 28.7 FPS
+
+## Criterion 11 under v1 (raw) and v2 (alarm windows scored on running time); criterion 12
+v1 raw: 544/589 (92.36%) >= 25 FPS, min 1.0
+v2 adjusted: 589/589 (100.00%), min 27.7 -> pass
+12 capture complete: no (87 windows missing)
+install windows (b): 46, min 27.7, mean 28.0 FPS

@@ -1,0 +1,25 @@
+[PASS] built-ins listed ['desk.dino', 'desk.plane']
+[PASS] update 1.0.0 -> 1.0.2 200 
+[FAIL] downgrade 1.0.2 -> 1.0.1 refused 409 downgrade
+[PASS] corrupt update refused 400 checksum
+[PASS] old version kept after failed update 1.0.2
+[PASS] kept version still launches 
+[PASS] uninstall keep data 200
+[PASS] removed built-in offered for restore 
+[PASS] restore built-in via API 200 {'ok': True, 'message': 'Reinstalled desk.dino 1.0.0'}
+[PASS] restored as built-in 1.0.0 with kept data 1.0.0 data 13->13
+[PASS] install_builtin rejects non-built-in ids 400
+[PASS] uninstall delete data 200
+[PASS] on the launcher launcher
+[PASS] launcher stepped to STORE 
+[PASS] store screen open store
+saved Desk/docs/device/f_store_list.png (128x128 x4)
+saved Desk/docs/device/f_store_restore_row.png (128x128 x4)
+[PASS] restore from the device store {'id': 'desk.dino', 'name': 'Dino Jump', 'version': '1.0.0', 'api': 1, 'category': 'game', 'led': False, 'mem_kb': 96, 'storage_kb': 1, 'desc': 'One-button runner: A jumps (hold = higher), B pauses. Grab eggs, dodge rocks.', 'author': 'C6 Desk', 'source': 'builtin', 'sha256': 'd7f0725b740c203347486e50e6501ad964e0edbd860cb57721dfea8f2ff4a5c4', 'program_bytes': 12098, 'data_bytes': 0, 'crashes': 0, 'has_errors': False, 'builtin': True, 'running': False}
+[PASS] detail page opens store_detail
+saved Desk/docs/device/f_store_detail.png (128x128 x4)
+[PASS] uninstall confirm opens 
+saved Desk/docs/device/f_store_confirm.png (128x128 x4)
+[PASS] cancel returns to detail 
+[f_store] END 1 failed
+exit=1

@@ -1,0 +1,44 @@
+[host] window: idle before uploads
+[PERF] test.bench fps=23.4 update avg=2420 max=2605 draw avg=25896 max=28297 flush avg=9303 max=10941 us key_lat_max=0 ms lua=30018/65536 peak=30018 heap free=163588 max_alloc=143348 min_free=77000 frames=72 window_ms=3072
+[PERF] test.bench fps=23.3 update avg=2471 max=2912 draw avg=26290 max=29323 flush avg=9310 max=10643 us key_lat_max=0 ms lua=32195/65536 peak=32195 heap free=160520 max_alloc=143348 min_free=77000 frames=117 window_ms=5016
+[PERF] test.bench fps=23.3 update avg=2502 max=4264 draw avg=26422 max=28373 flush avg=9270 max=10819 us key_lat_max=0 ms lua=33321/65536 peak=33321 heap free=158532 max_alloc=139252 min_free=77000 frames=117 window_ms=5021
+[host] window: uploads start
+[PERF] test.bench fps=22.8 update avg=2542 max=3630 draw avg=26800 max=29280 flush avg=9342 max=10785 us key_lat_max=0 ms lua=34003/65536 peak=34003 heap free=157292 max_alloc=139252 min_free=77000 frames=78 window_ms=3409
+[host] input start id=1
+[host] input stop id=1 acknowledged
+[PERF] test.bench fps=24.1 update avg=2706 max=19302 draw avg=27124 max=35473 flush avg=9304 max=10636 us key_lat_max=99 ms lua=35276/65536 peak=35276 heap free=153980 max_alloc=131060 min_free=77000 frames=121 window_ms=5019
+[host] input start id=2
+[PERF] test.bench fps=24.4 update avg=2708 max=20112 draw avg=26837 max=34531 flush avg=9298 max=11248 us key_lat_max=104 ms lua=36446/65536 peak=36446 heap free=137816 max_alloc=120820 min_free=77000 frames=123 window_ms=5036
+[host] input stop id=2 acknowledged
+[PERF] test.bench fps=24.3 update avg=2745 max=22146 draw avg=26924 max=33152 flush avg=9287 max=9534 us key_lat_max=93 ms lua=39664/65536 peak=39664 heap free=148120 max_alloc=129012 min_free=77000 frames=122 window_ms=5001
+[host] input start id=3
+[PERF] test.bench fps=23.8 update avg=2988 max=23543 draw avg=27223 max=45145 flush avg=9324 max=10690 us key_lat_max=115 ms lua=40720/65536 peak=40720 heap free=139500 max_alloc=116724 min_free=77000 frames=120 window_ms=5034
+[host] input stop id=3 acknowledged
+[host] input start id=4
+[PERF] test.bench fps=23.9 update avg=3026 max=22075 draw avg=27436 max=46341 flush avg=9280 max=9476 us key_lat_max=106 ms lua=41868/65536 peak=41868 heap free=138932 max_alloc=114676 min_free=77000 frames=120 window_ms=5010
+[host] input stop id=4 acknowledged
+[PERF] test.bench fps=23.8 update avg=2986 max=21998 draw avg=27283 max=36319 flush avg=9333 max=10977 us key_lat_max=107 ms lua=42994/65536 peak=42994 heap free=139200 max_alloc=120820 min_free=77000 frames=120 window_ms=5032
+[host] input start id=5
+[PERF] test.bench fps=23.8 update avg=2940 max=22860 draw avg=27327 max=34295 flush avg=9330 max=10790 us key_lat_max=106 ms lua=44142/65536 peak=44142 heap free=133400 max_alloc=110580 min_free=77000 frames=120 window_ms=5023
+[host] input stop id=5 acknowledged
+[host] input start id=6
+[PERF] test.bench fps=23.9 update avg=2788 max=22109 draw avg=27309 max=41376 flush avg=9321 max=10616 us key_lat_max=106 ms lua=45290/65536 peak=45290 heap free=131304 max_alloc=108532 min_free=77000 frames=120 window_ms=5003
+[host] input stop id=6 acknowledged
+[PERF] test.bench fps=24.3 update avg=2570 max=4680 draw avg=27152 max=33960 flush avg=9284 max=9576 us key_lat_max=81 ms lua=46368/65536 peak=46368 heap free=135628 max_alloc=114676 min_free=77000 frames=122 window_ms=5019
+[host] input start id=7
+[PERF] test.bench fps=24.1 update avg=2700 max=16069 draw avg=27181 max=42041 flush avg=9310 max=10776 us key_lat_max=101 ms lua=47538/65536 peak=47538 heap free=127236 max_alloc=104436 min_free=77000 frames=121 window_ms=5013
+[host] input stop id=7 acknowledged
+[host] input start id=8
+[PERF] test.bench fps=23.9 update avg=2731 max=20581 draw avg=27290 max=38286 flush avg=9361 max=12600 us key_lat_max=86 ms lua=48686/65536 peak=48686 heap free=121976 max_alloc=104436 min_free=77000 frames=121 window_ms=5045
+[PERF] test.bench fps=24.0 update avg=2810 max=20472 draw avg=27290 max=33122 flush avg=9278 max=9560 us key_lat_max=116 ms lua=27727/65536 peak=49214 heap free=165456 max_alloc=106484 min_free=77000 frames=121 window_ms=5031
+[host] input stop id=8 acknowledged
+[host] input start id=9
+[PERF] test.bench fps=23.9 update avg=2872 max=21186 draw avg=27459 max=38556 flush avg=9331 max=10747 us key_lat_max=113 ms lua=28875/65536 peak=49214 heap free=156332 max_alloc=106484 min_free=77000 frames=120 window_ms=5019
+[host] input stop id=9 acknowledged
+[PERF] test.bench fps=23.9 update avg=2751 max=22766 draw avg=27409 max=32271 flush avg=9300 max=10877 us key_lat_max=112 ms lua=29931/65536 peak=49214 heap free=161456 max_alloc=106484 min_free=77000 frames=120 window_ms=5008
+[host] input start id=10
+[PERF] test.bench fps=23.8 update avg=2825 max=21858 draw avg=27635 max=40612 flush avg=9312 max=10697 us key_lat_max=113 ms lua=31079/65536 peak=49214 heap free=145760 max_alloc=106484 min_free=77000 frames=120 window_ms=5021
+[host] input stop id=10 acknowledged
+[host] window: uploads end (10 uploads in 80.3 s, upload avg 4698 ms max 5850 ms)
+[PERF] test.bench fps=23.8 update avg=2604 max=4102 draw avg=27395 max=33723 flush avg=9327 max=10806 us key_lat_max=84 ms lua=32095/65536 peak=49214 heap free=157812 max_alloc=106484 min_free=77000 frames=104 window_ms=4358
+[INPUT_RESULT] {"ok": false, "uploads": [{"batches": 92, "clicks": 153, "id": 1, "ok": true, "quarters": 4, "queued": 164, "received": 164, "worst_ms": 99}, {"batches": 101, "clicks": 169, "id": 2, "ok": false, "quarters": 4, "queued": 183, "received": 183, "worst_ms": 104}, {"batches": 114, "clicks": 194, "id": 3, "ok": false, "quarters": 4, "queued": 208, "received": 208, "worst_ms": 115}, {"batches": 87, "clicks": 147, "id": 4, "ok": false, "quarters": 4, "queued": 159, "received": 159, "worst_ms": 107}, {"batches": 96, "clicks": 162, "id": 5, "ok": false, "quarters": 4, "queued": 175, "received": 175, "worst_ms": 106}, {"batches": 104, "clicks": 174, "id": 6, "ok": false, "quarters": 4, "queued": 185, "received": 185, "worst_ms": 106}, {"batches": 112, "clicks": 187, "id": 7, "ok": false, "quarters": 4, "queued": 207, "received": 207, "worst_ms": 101}, {"batches": 118, "clicks": 198, "id": 8, "ok": false, "quarters": 4, "queued": 214, "received": 213, "worst_ms": 116}, {"batches": 132, "clicks": 222, "id": 9, "ok": false, "quarters": 4, "queued": 235, "received": 235, "worst_ms": 113}, {"batches": 89, "clicks": 151, "id": 10, "ok": false, "quarters": 4, "queued": 163, "received": 163, "worst_ms": 113}]}

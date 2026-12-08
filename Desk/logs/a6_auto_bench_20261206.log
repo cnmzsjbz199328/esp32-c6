@@ -1,0 +1,1265 @@
+[RT] start test.bench 1.0.0: ok init=34027 us mem=24339/65536 heap 206404 -> 172112
+
+[host] window: idle before uploads
+[PERF] test.bench fps=26.5 update avg=2036 max=3779 draw avg=21304 max=23264 flush avg=9426 max=10717 us key_lat_max=0 ms lua=21418/65536 peak=24830 heap free=175308 max_alloc=155636 min_free=169404 frames=79 window_ms=2977
+[APP test.bench] bench: update avg 2.03 ms, draw avg 21.65 ms over 150 frames, lua mem 23058
+
+[host] window: uploads start
+[PERF] test.bench fps=26.1 update avg=2021 max=2241 draw avg=21723 max=23484 flush avg=9411 max=10950 us key_lat_max=0 ms lua=23705/65536 peak=24830 heap free=171340 max_alloc=151540 min_free=165936 frames=131 window_ms=5006
+
+[host] input start id=1
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=30711 last_ms=30736 flush_ms=30783 count=2 max_ms=72
+[STORE] receiving package (local) t_ms=30784
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=30761 last_ms=30761 flush_ms=30822 count=1 max_ms=61
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=30786 last_ms=30811 flush_ms=30861 count=2 max_ms=75
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=30836 last_ms=30861 flush_ms=30899 count=2 max_ms=63
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=30886 last_ms=30886 flush_ms=30939 count=1 max_ms=53
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=30911 last_ms=30936 flush_ms=30978 count=2 max_ms=67
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=30961 last_ms=30961 flush_ms=31016 count=1 max_ms=55
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=30986 last_ms=31011 flush_ms=31054 count=2 max_ms=68
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=31036 last_ms=31036 flush_ms=31093 count=1 max_ms=57
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=31061 last_ms=31086 flush_ms=31131 count=2 max_ms=70
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=31111 last_ms=31111 flush_ms=31170 count=1 max_ms=59
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=31136 last_ms=31161 flush_ms=31209 count=2 max_ms=73
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=31186 last_ms=31186 flush_ms=31247 count=1 max_ms=61
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=31211 last_ms=31236 flush_ms=31285 count=2 max_ms=74
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=31261 last_ms=31286 flush_ms=31324 count=2 max_ms=63
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=31311 last_ms=31311 flush_ms=31362 count=1 max_ms=51
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=31336 last_ms=31361 flush_ms=31401 count=2 max_ms=65
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=31386 last_ms=31386 flush_ms=31469 count=1 max_ms=83
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=31411 last_ms=31461 flush_ms=31508 count=3 max_ms=97
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=31486 last_ms=31511 flush_ms=31547 count=2 max_ms=61
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=31536 last_ms=31536 flush_ms=31586 count=1 max_ms=50
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=31561 last_ms=31586 flush_ms=31624 count=2 max_ms=63
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=31611 last_ms=31611 flush_ms=31663 count=1 max_ms=52
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=31636 last_ms=31661 flush_ms=31702 count=2 max_ms=66
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=31686 last_ms=31686 flush_ms=31741 count=1 max_ms=55
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=31711 last_ms=31736 flush_ms=31780 count=2 max_ms=69
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=31761 last_ms=31761 flush_ms=31819 count=1 max_ms=58
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=31786 last_ms=31811 flush_ms=31858 count=2 max_ms=72
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=31836 last_ms=31861 flush_ms=31897 count=2 max_ms=61
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=31886 last_ms=31886 flush_ms=31936 count=1 max_ms=50
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=31911 last_ms=31936 flush_ms=31975 count=2 max_ms=64
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=31961 last_ms=31961 flush_ms=32014 count=1 max_ms=53
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=31986 last_ms=32011 flush_ms=32052 count=2 max_ms=66
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=32036 last_ms=32036 flush_ms=32091 count=1 max_ms=55
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=32061 last_ms=32086 flush_ms=32129 count=2 max_ms=68
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=32111 last_ms=32136 flush_ms=32173 count=2 max_ms=62
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=32161 last_ms=32161 flush_ms=32212 count=1 max_ms=51
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=32186 last_ms=32211 flush_ms=32278 count=2 max_ms=92
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=32236 last_ms=32261 flush_ms=32317 count=2 max_ms=81
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=32286 last_ms=32311 flush_ms=32355 count=2 max_ms=69
+[STORE] install test.echo 1.0.0: OK  (654 B, 1647 ms, heap free=169864 min=151380) t_ms=32355
+[UI] 3 apps installed
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=32336 last_ms=32386 flush_ms=32436 count=3 max_ms=100
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=1 first_ms=32411 last_ms=32436 flush_ms=32481 count=2 max_ms=70
+
+[host] input stop id=1 acknowledged
+[key] A click (injected)
+[INPUT_TEST] stopped id=1 start_ms=30661 end_ms=32488 queued=71 dropped=0 remaining=329
+[KEYLAT] test.bench id=1 first_ms=32461 last_ms=32461 flush_ms=32526 count=1 max_ms=65
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+
+[host] input start id=2
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=33873 last_ms=33898 flush_ms=33947 count=2 max_ms=74
+[STORE] receiving package (local) t_ms=33951
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=33923 last_ms=33948 flush_ms=33987 count=2 max_ms=64
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=33973 last_ms=33973 flush_ms=34026 count=1 max_ms=53
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=33998 last_ms=34023 flush_ms=34065 count=2 max_ms=67
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=34048 last_ms=34048 flush_ms=34104 count=1 max_ms=56
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=34073 last_ms=34098 flush_ms=34143 count=2 max_ms=70
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=34123 last_ms=34148 flush_ms=34187 count=2 max_ms=64
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=34173 last_ms=34173 flush_ms=34226 count=1 max_ms=53
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=34198 last_ms=34223 flush_ms=34265 count=2 max_ms=67
+[key] A click (injected)
+[APP test.bench] bench: update avg 2.17 ms, draw avg 22.45 ms over 150 frames, lua mem 24622
+[KEYLAT] test.bench id=2 first_ms=34248 last_ms=34248 flush_ms=34305 count=1 max_ms=57
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=34273 last_ms=34298 flush_ms=34343 count=2 max_ms=70
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=34323 last_ms=34323 flush_ms=34382 count=1 max_ms=59
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=34348 last_ms=34373 flush_ms=34421 count=2 max_ms=73
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=34398 last_ms=34423 flush_ms=34479 count=2 max_ms=81
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=34448 last_ms=34473 flush_ms=34518 count=2 max_ms=70
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=34498 last_ms=34498 flush_ms=34557 count=1 max_ms=59
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=34523 last_ms=34548 flush_ms=34596 count=2 max_ms=73
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=34573 last_ms=34598 flush_ms=34635 count=2 max_ms=62
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=34623 last_ms=34623 flush_ms=34674 count=1 max_ms=51
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=34648 last_ms=34673 flush_ms=34713 count=2 max_ms=65
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=34698 last_ms=34698 flush_ms=34752 count=1 max_ms=54
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=34723 last_ms=34748 flush_ms=34791 count=2 max_ms=68
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=34773 last_ms=34773 flush_ms=34830 count=1 max_ms=57
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=34798 last_ms=34823 flush_ms=34869 count=2 max_ms=71
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=34848 last_ms=34873 flush_ms=34908 count=2 max_ms=60
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=34898 last_ms=34898 flush_ms=34947 count=1 max_ms=49
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=34923 last_ms=34948 flush_ms=34986 count=2 max_ms=63
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=34973 last_ms=34973 flush_ms=35026 count=1 max_ms=53
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=34998 last_ms=35023 flush_ms=35065 count=2 max_ms=67
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=35048 last_ms=35073 flush_ms=35108 count=2 max_ms=60
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=35098 last_ms=35098 flush_ms=35148 count=1 max_ms=50
+[STORE] install test.echo 1.0.0: OK  (654 B, 1242 ms, heap free=168668 min=150104) t_ms=35152
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=35123 last_ms=35148 flush_ms=35187 count=2 max_ms=64
+[UI] 3 apps installed
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=2 first_ms=35173 last_ms=35223 flush_ms=35273 count=3 max_ms=100
+[key] A click (injected)
+[key] A click (injected)
+[INPUT_TEST] stopped id=2 start_ms=33823 end_ms=35280 queued=57 dropped=0 remaining=343
+[KEYLAT] test.bench id=2 first_ms=35248 last_ms=35273 flush_ms=35316 count=2 max_ms=68
+
+[host] input stop id=2 acknowledged
+[PERF] test.bench fps=24.5 update avg=2374 max=9406 draw avg=22776 max=40265 flush avg=9411 max=9706 us key_lat_max=100 ms lua=25000/65536 peak=25000 heap free=167988 max_alloc=147444 min_free=150104 frames=123 window_ms=5009
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+
+[host] input start id=3
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=36604 last_ms=36629 flush_ms=36676 count=2 max_ms=72
+[STORE] receiving package (local) t_ms=36681
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=36654 last_ms=36679 flush_ms=36715 count=2 max_ms=61
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=36704 last_ms=36704 flush_ms=36754 count=1 max_ms=50
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=36729 last_ms=36754 flush_ms=36793 count=2 max_ms=64
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=36779 last_ms=36779 flush_ms=36832 count=1 max_ms=53
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=36804 last_ms=36829 flush_ms=36871 count=2 max_ms=67
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=36854 last_ms=36854 flush_ms=36910 count=1 max_ms=56
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=36879 last_ms=36904 flush_ms=36949 count=2 max_ms=70
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=36929 last_ms=36929 flush_ms=36988 count=1 max_ms=59
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=36954 last_ms=36979 flush_ms=37027 count=2 max_ms=73
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=37004 last_ms=37029 flush_ms=37066 count=2 max_ms=62
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=37054 last_ms=37054 flush_ms=37105 count=1 max_ms=51
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=37079 last_ms=37104 flush_ms=37145 count=2 max_ms=66
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=37129 last_ms=37129 flush_ms=37187 count=1 max_ms=58
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=37154 last_ms=37179 flush_ms=37228 count=2 max_ms=74
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=37204 last_ms=37229 flush_ms=37269 count=2 max_ms=65
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=37254 last_ms=37279 flush_ms=37338 count=2 max_ms=84
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=37304 last_ms=37329 flush_ms=37379 count=2 max_ms=75
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=37354 last_ms=37379 flush_ms=37419 count=2 max_ms=65
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=37404 last_ms=37404 flush_ms=37459 count=1 max_ms=55
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=37429 last_ms=37454 flush_ms=37500 count=2 max_ms=71
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=37479 last_ms=37479 flush_ms=37541 count=1 max_ms=62
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=37504 last_ms=37529 flush_ms=37583 count=2 max_ms=79
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=37554 last_ms=37579 flush_ms=37624 count=2 max_ms=70
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=37604 last_ms=37604 flush_ms=37665 count=1 max_ms=61
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=37629 last_ms=37654 flush_ms=37707 count=2 max_ms=78
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=37679 last_ms=37704 flush_ms=37748 count=2 max_ms=69
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=37729 last_ms=37729 flush_ms=37790 count=1 max_ms=61
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=37754 last_ms=37779 flush_ms=37832 count=2 max_ms=78
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=37804 last_ms=37829 flush_ms=37874 count=2 max_ms=70
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=37854 last_ms=37854 flush_ms=37916 count=1 max_ms=62
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=37879 last_ms=37904 flush_ms=37958 count=2 max_ms=79
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=37929 last_ms=37954 flush_ms=38028 count=2 max_ms=99
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=37979 last_ms=38029 flush_ms=38071 count=3 max_ms=92
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=38054 last_ms=38054 flush_ms=38113 count=1 max_ms=59
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=38079 last_ms=38104 flush_ms=38156 count=2 max_ms=77
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=38129 last_ms=38154 flush_ms=38199 count=2 max_ms=70
+[STORE] install test.echo 1.0.0: OK  (654 B, 1568 ms, heap free=167496 min=148972) t_ms=38207
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=38179 last_ms=38204 flush_ms=38247 count=2 max_ms=68
+[UI] 3 apps installed
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=3 first_ms=38229 last_ms=38279 flush_ms=38341 count=3 max_ms=112
+[key] A click (injected)
+[key] A click (injected)
+[INPUT_TEST] stopped id=3 start_ms=36554 end_ms=38348 queued=70 dropped=0 remaining=330
+
+[host] input stop id=3 acknowledged
+[KEYLAT] test.bench id=3 first_ms=38304 last_ms=38329 flush_ms=38386 count=2 max_ms=82
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+
+[host] input start id=4
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=39620 last_ms=39620 flush_ms=39669 count=1 max_ms=49
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=39645 last_ms=39670 flush_ms=39716 count=2 max_ms=71
+[STORE] receiving package (local) t_ms=39717
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=39695 last_ms=39720 flush_ms=39769 count=2 max_ms=74
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=39745 last_ms=39770 flush_ms=39816 count=2 max_ms=71
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=39795 last_ms=39795 flush_ms=39863 count=1 max_ms=68
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=39820 last_ms=39845 flush_ms=39910 count=2 max_ms=90
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=39870 last_ms=39895 flush_ms=39957 count=2 max_ms=87
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=39920 last_ms=39945 flush_ms=40004 count=2 max_ms=84
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=39970 last_ms=39995 flush_ms=40052 count=2 max_ms=82
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=40020 last_ms=40045 flush_ms=40098 count=2 max_ms=78
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=40070 last_ms=40095 flush_ms=40146 count=2 max_ms=76
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=40120 last_ms=40145 flush_ms=40192 count=2 max_ms=72
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=40170 last_ms=40170 flush_ms=40239 count=1 max_ms=69
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=40195 last_ms=40245 flush_ms=40291 count=3 max_ms=96
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=40270 last_ms=40295 flush_ms=40364 count=2 max_ms=94
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=40320 last_ms=40345 flush_ms=40411 count=2 max_ms=91
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=40370 last_ms=40395 flush_ms=40458 count=2 max_ms=88
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=40420 last_ms=40445 flush_ms=40506 count=2 max_ms=86
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=40470 last_ms=40495 flush_ms=40554 count=2 max_ms=84
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=40520 last_ms=40545 flush_ms=40602 count=2 max_ms=82
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=40570 last_ms=40595 flush_ms=40649 count=2 max_ms=79
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=40620 last_ms=40645 flush_ms=40696 count=2 max_ms=76
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=40670 last_ms=40695 flush_ms=40743 count=2 max_ms=73
+[PERF] test.bench fps=22.4 update avg=2644 max=13318 draw avg=26111 max=41606 flush avg=9442 max=10911 us key_lat_max=112 ms lua=25990/65536 peak=25990 heap free=159848 max_alloc=135156 min_free=148020 frames=113 window_ms=5034
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=40720 last_ms=40745 flush_ms=40791 count=2 max_ms=71
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=40770 last_ms=40770 flush_ms=40838 count=1 max_ms=68
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=40795 last_ms=40820 flush_ms=40886 count=2 max_ms=91
+[key] A click (injected)
+[key] A click (injected)
+[APP test.bench] bench: update avg 2.45 ms, draw avg 25.34 ms over 150 frames, lua mem 26034
+[KEYLAT] test.bench id=4 first_ms=40845 last_ms=40870 flush_ms=40933 count=2 max_ms=88
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=40895 last_ms=40920 flush_ms=40981 count=2 max_ms=86
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=40945 last_ms=40970 flush_ms=41028 count=2 max_ms=83
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=40995 last_ms=41020 flush_ms=41076 count=2 max_ms=81
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=41045 last_ms=41070 flush_ms=41123 count=2 max_ms=78
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=41095 last_ms=41120 flush_ms=41170 count=2 max_ms=75
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=41145 last_ms=41170 flush_ms=41217 count=2 max_ms=72
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=41195 last_ms=41195 flush_ms=41264 count=1 max_ms=69
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=41220 last_ms=41270 flush_ms=41329 count=3 max_ms=109
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=41295 last_ms=41320 flush_ms=41376 count=2 max_ms=81
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=41345 last_ms=41370 flush_ms=41423 count=2 max_ms=78
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=41395 last_ms=41420 flush_ms=41471 count=2 max_ms=76
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=41445 last_ms=41470 flush_ms=41517 count=2 max_ms=72
+[STORE] install test.echo 1.0.0: OK  (654 B, 1893 ms, heap free=166280 min=148020) t_ms=41518
+[UI] 3 apps installed
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=41495 last_ms=41570 flush_ms=41619 count=4 max_ms=124
+[INPUT_TEST] stopped id=4 start_ms=39570 end_ms=41624 queued=80 dropped=0 remaining=320
+[key] A click (injected)
+[KEYLAT] test.bench id=4 first_ms=41595 last_ms=41595 flush_ms=41670 count=1 max_ms=75
+
+[host] input stop id=4 acknowledged
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+
+[host] input start id=5
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=42909 last_ms=42909 flush_ms=42958 count=1 max_ms=49
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=42934 last_ms=42959 flush_ms=43006 count=2 max_ms=72
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=42984 last_ms=43009 flush_ms=43053 count=2 max_ms=69
+[STORE] receiving package (local) t_ms=43054
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=43034 last_ms=43059 flush_ms=43104 count=2 max_ms=70
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=43084 last_ms=43084 flush_ms=43152 count=1 max_ms=68
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=43109 last_ms=43134 flush_ms=43199 count=2 max_ms=90
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=43159 last_ms=43184 flush_ms=43246 count=2 max_ms=87
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=43209 last_ms=43234 flush_ms=43293 count=2 max_ms=84
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=43259 last_ms=43284 flush_ms=43340 count=2 max_ms=81
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=43309 last_ms=43334 flush_ms=43388 count=2 max_ms=79
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=43359 last_ms=43384 flush_ms=43434 count=2 max_ms=75
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=43409 last_ms=43434 flush_ms=43481 count=2 max_ms=72
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=43459 last_ms=43484 flush_ms=43528 count=2 max_ms=69
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=43509 last_ms=43509 flush_ms=43575 count=1 max_ms=66
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=43534 last_ms=43559 flush_ms=43622 count=2 max_ms=88
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=43584 last_ms=43609 flush_ms=43695 count=2 max_ms=111
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=43634 last_ms=43684 flush_ms=43744 count=3 max_ms=110
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=43709 last_ms=43734 flush_ms=43792 count=2 max_ms=83
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=43759 last_ms=43784 flush_ms=43839 count=2 max_ms=80
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=43809 last_ms=43834 flush_ms=43886 count=2 max_ms=77
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=43859 last_ms=43884 flush_ms=43933 count=2 max_ms=74
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=43909 last_ms=43934 flush_ms=43980 count=2 max_ms=71
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=43959 last_ms=43959 flush_ms=44027 count=1 max_ms=68
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=43984 last_ms=44009 flush_ms=44073 count=2 max_ms=89
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=44034 last_ms=44059 flush_ms=44121 count=2 max_ms=87
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=44084 last_ms=44109 flush_ms=44168 count=2 max_ms=84
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=44134 last_ms=44159 flush_ms=44215 count=2 max_ms=81
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=44184 last_ms=44209 flush_ms=44265 count=2 max_ms=81
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=44234 last_ms=44259 flush_ms=44317 count=2 max_ms=83
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=44284 last_ms=44309 flush_ms=44365 count=2 max_ms=81
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=44334 last_ms=44359 flush_ms=44411 count=2 max_ms=77
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=44384 last_ms=44409 flush_ms=44462 count=2 max_ms=78
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=44434 last_ms=44459 flush_ms=44510 count=2 max_ms=76
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=5 first_ms=44484 last_ms=44509 flush_ms=44559 count=2 max_ms=75
+[STORE] install test.echo 1.0.0: OK  (654 B, 1597 ms, heap free=165212 min=146688) t_ms=44559
+[UI] 3 apps installed
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+
+[host] input stop id=5 acknowledged
+[KEYLAT] test.bench id=5 first_ms=44534 last_ms=44609 flush_ms=44664 count=4 max_ms=130
+[key] A click (injected)
+[key] A click (injected)
+[INPUT_TEST] stopped id=5 start_ms=42859 end_ms=44670 queued=71 dropped=0 remaining=329
+[KEYLAT] test.bench id=5 first_ms=44634 last_ms=44659 flush_ms=44718 count=2 max_ms=84
+[PERF] test.bench fps=20.2 update avg=3034 max=12335 draw avg=30330 max=41349 flush avg=9452 max=10557 us key_lat_max=130 ms lua=26984/65536 peak=26984 heap free=164736 max_alloc=147444 min_free=146688 frames=102 window_ms=5028
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+
+[host] input start id=6
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=46217 last_ms=46217 flush_ms=46268 count=1 max_ms=51
+[STORE] receiving package (local) t_ms=46274
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=46242 last_ms=46267 flush_ms=46323 count=2 max_ms=81
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=46292 last_ms=46317 flush_ms=46371 count=2 max_ms=79
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=46342 last_ms=46367 flush_ms=46417 count=2 max_ms=75
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=46392 last_ms=46417 flush_ms=46464 count=2 max_ms=72
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=46442 last_ms=46442 flush_ms=46514 count=1 max_ms=72
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=46467 last_ms=46492 flush_ms=46561 count=2 max_ms=94
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=46517 last_ms=46542 flush_ms=46608 count=2 max_ms=91
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=46567 last_ms=46592 flush_ms=46655 count=2 max_ms=88
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=46617 last_ms=46642 flush_ms=46703 count=2 max_ms=86
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=46667 last_ms=46692 flush_ms=46749 count=2 max_ms=82
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=46717 last_ms=46742 flush_ms=46797 count=2 max_ms=80
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=46767 last_ms=46792 flush_ms=46844 count=2 max_ms=77
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=46817 last_ms=46842 flush_ms=46892 count=2 max_ms=75
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=46867 last_ms=46892 flush_ms=46962 count=2 max_ms=95
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=46917 last_ms=46942 flush_ms=47010 count=2 max_ms=93
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=46967 last_ms=46992 flush_ms=47057 count=2 max_ms=90
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=47017 last_ms=47042 flush_ms=47105 count=2 max_ms=88
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=47067 last_ms=47092 flush_ms=47152 count=2 max_ms=85
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=47117 last_ms=47142 flush_ms=47200 count=2 max_ms=83
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=47167 last_ms=47192 flush_ms=47247 count=2 max_ms=80
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=47217 last_ms=47242 flush_ms=47295 count=2 max_ms=78
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=47267 last_ms=47292 flush_ms=47344 count=2 max_ms=77
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=47317 last_ms=47342 flush_ms=47392 count=2 max_ms=75
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=47367 last_ms=47392 flush_ms=47439 count=2 max_ms=72
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=47417 last_ms=47417 flush_ms=47487 count=1 max_ms=70
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=47442 last_ms=47467 flush_ms=47536 count=2 max_ms=94
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=47492 last_ms=47517 flush_ms=47583 count=2 max_ms=91
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=47542 last_ms=47567 flush_ms=47631 count=2 max_ms=89
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=47592 last_ms=47617 flush_ms=47678 count=2 max_ms=86
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=47642 last_ms=47667 flush_ms=47726 count=2 max_ms=84
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=47692 last_ms=47717 flush_ms=47773 count=2 max_ms=81
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=47742 last_ms=47767 flush_ms=47819 count=2 max_ms=77
+[STORE] install test.echo 1.0.0: OK  (654 B, 1596 ms, heap free=164184 min=145180) t_ms=47820
+[UI] 3 apps installed
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=47792 last_ms=47867 flush_ms=47921 count=4 max_ms=129
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=6 first_ms=47892 last_ms=47917 flush_ms=47973 count=2 max_ms=81
+[key] A click (injected)
+[key] A click (injected)
+[INPUT_TEST] stopped id=6 start_ms=46167 end_ms=47981 queued=71 dropped=0 remaining=329
+[KEYLAT] test.bench id=6 first_ms=47942 last_ms=47967 flush_ms=48024 count=2 max_ms=82
+
+[host] input stop id=6 acknowledged
+[APP test.bench] bench: update avg 2.85 ms, draw avg 30.57 ms over 150 frames, lua mem 27446
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+
+[host] input start id=7
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=49315 last_ms=49315 flush_ms=49369 count=1 max_ms=54
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=49340 last_ms=49365 flush_ms=49417 count=2 max_ms=77
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=49390 last_ms=49415 flush_ms=49465 count=2 max_ms=75
+[STORE] receiving package (local) t_ms=49466
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=49440 last_ms=49465 flush_ms=49512 count=2 max_ms=72
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=49490 last_ms=49515 flush_ms=49559 count=2 max_ms=69
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=49540 last_ms=49540 flush_ms=49606 count=1 max_ms=66
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=49565 last_ms=49590 flush_ms=49653 count=2 max_ms=88
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=49615 last_ms=49640 flush_ms=49700 count=2 max_ms=85
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=49665 last_ms=49690 flush_ms=49747 count=2 max_ms=82
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=49715 last_ms=49740 flush_ms=49794 count=2 max_ms=79
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=49765 last_ms=49790 flush_ms=49841 count=2 max_ms=76
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=49815 last_ms=49840 flush_ms=49889 count=2 max_ms=74
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=49865 last_ms=49890 flush_ms=49935 count=2 max_ms=70
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=49915 last_ms=49915 flush_ms=49983 count=1 max_ms=68
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=49940 last_ms=49965 flush_ms=50029 count=2 max_ms=89
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=49990 last_ms=50015 flush_ms=50076 count=2 max_ms=86
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=50040 last_ms=50065 flush_ms=50123 count=2 max_ms=83
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=50090 last_ms=50115 flush_ms=50170 count=2 max_ms=80
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=50140 last_ms=50165 flush_ms=50236 count=2 max_ms=96
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=50190 last_ms=50215 flush_ms=50284 count=2 max_ms=94
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=50240 last_ms=50265 flush_ms=50331 count=2 max_ms=91
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=50290 last_ms=50315 flush_ms=50385 count=2 max_ms=95
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=50340 last_ms=50365 flush_ms=50433 count=2 max_ms=93
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=50390 last_ms=50415 flush_ms=50481 count=2 max_ms=91
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=50440 last_ms=50465 flush_ms=50528 count=2 max_ms=88
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=50490 last_ms=50515 flush_ms=50576 count=2 max_ms=86
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=50540 last_ms=50565 flush_ms=50624 count=2 max_ms=84
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=50590 last_ms=50615 flush_ms=50671 count=2 max_ms=81
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=50640 last_ms=50665 flush_ms=50719 count=2 max_ms=79
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=50690 last_ms=50715 flush_ms=50766 count=2 max_ms=76
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=50740 last_ms=50765 flush_ms=50812 count=2 max_ms=72
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=50790 last_ms=50815 flush_ms=50859 count=2 max_ms=69
+[PERF] test.bench fps=20.1 update avg=3145 max=11123 draw avg=30443 max=41973 flush avg=9440 max=10696 us key_lat_max=129 ms lua=27956/65536 peak=27956 heap free=156292 max_alloc=131060 min_free=144428 frames=101 window_ms=5002
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=50840 last_ms=50840 flush_ms=50908 count=1 max_ms=68
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=50865 last_ms=50890 flush_ms=50954 count=2 max_ms=89
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=50915 last_ms=50940 flush_ms=51002 count=2 max_ms=87
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=50965 last_ms=50990 flush_ms=51051 count=2 max_ms=86
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=51015 last_ms=51040 flush_ms=51099 count=2 max_ms=84
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=51065 last_ms=51090 flush_ms=51146 count=2 max_ms=81
+[STORE] install test.echo 1.0.0: OK  (654 B, 1774 ms, heap free=162952 min=144428) t_ms=51147
+[UI] 3 apps installed
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=51115 last_ms=51190 flush_ms=51251 count=4 max_ms=136
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=7 first_ms=51215 last_ms=51240 flush_ms=51307 count=2 max_ms=92
+[key] A click (injected)
+[key] A click (injected)
+[INPUT_TEST] stopped id=7 start_ms=49265 end_ms=51313 queued=80 dropped=0 remaining=320
+[KEYLAT] test.bench id=7 first_ms=51265 last_ms=51290 flush_ms=51358 count=2 max_ms=93
+
+[host] input stop id=7 acknowledged
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+
+[host] input start id=8
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=52789 last_ms=52789 flush_ms=52838 count=1 max_ms=49
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=52814 last_ms=52839 flush_ms=52886 count=2 max_ms=72
+[STORE] receiving package (local) t_ms=52887
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=52864 last_ms=52889 flush_ms=52960 count=2 max_ms=96
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=52914 last_ms=52939 flush_ms=53008 count=2 max_ms=94
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=52964 last_ms=52989 flush_ms=53058 count=2 max_ms=94
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=53014 last_ms=53039 flush_ms=53107 count=2 max_ms=93
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=53064 last_ms=53089 flush_ms=53157 count=2 max_ms=93
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=53114 last_ms=53139 flush_ms=53204 count=2 max_ms=90
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=53164 last_ms=53189 flush_ms=53252 count=2 max_ms=88
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=53214 last_ms=53239 flush_ms=53299 count=2 max_ms=85
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=53264 last_ms=53289 flush_ms=53347 count=2 max_ms=83
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=53314 last_ms=53339 flush_ms=53393 count=2 max_ms=79
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=53364 last_ms=53389 flush_ms=53442 count=2 max_ms=78
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=53414 last_ms=53439 flush_ms=53489 count=2 max_ms=75
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=53464 last_ms=53489 flush_ms=53537 count=2 max_ms=73
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=53514 last_ms=53539 flush_ms=53586 count=2 max_ms=72
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=53564 last_ms=53564 flush_ms=53633 count=1 max_ms=69
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=53589 last_ms=53639 flush_ms=53704 count=3 max_ms=115
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=53664 last_ms=53689 flush_ms=53752 count=2 max_ms=88
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=53714 last_ms=53739 flush_ms=53799 count=2 max_ms=85
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=53764 last_ms=53789 flush_ms=53845 count=2 max_ms=81
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=53814 last_ms=53839 flush_ms=53893 count=2 max_ms=79
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=53864 last_ms=53889 flush_ms=53941 count=2 max_ms=77
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=53914 last_ms=53939 flush_ms=53989 count=2 max_ms=75
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=53964 last_ms=53989 flush_ms=54037 count=2 max_ms=73
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=54014 last_ms=54039 flush_ms=54085 count=2 max_ms=71
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=54064 last_ms=54064 flush_ms=54133 count=1 max_ms=69
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=54089 last_ms=54114 flush_ms=54181 count=2 max_ms=92
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=54139 last_ms=54164 flush_ms=54229 count=2 max_ms=90
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=54189 last_ms=54214 flush_ms=54275 count=2 max_ms=86
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=54239 last_ms=54264 flush_ms=54322 count=2 max_ms=83
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=54289 last_ms=54314 flush_ms=54370 count=2 max_ms=81
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=54339 last_ms=54364 flush_ms=54422 count=2 max_ms=83
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=54389 last_ms=54414 flush_ms=54470 count=2 max_ms=81
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=54439 last_ms=54464 flush_ms=54541 count=2 max_ms=102
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=54489 last_ms=54539 flush_ms=54588 count=3 max_ms=99
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=54564 last_ms=54589 flush_ms=54635 count=2 max_ms=71
+[STORE] install test.echo 1.0.0: OK  (654 B, 1842 ms, heap free=161848 min=143392) t_ms=54636
+[UI] 3 apps installed
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=54614 last_ms=54689 flush_ms=54743 count=4 max_ms=129
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=54714 last_ms=54739 flush_ms=54797 count=2 max_ms=83
+[INPUT_TEST] stopped id=8 start_ms=52739 end_ms=54801 queued=81 dropped=0 remaining=319
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=8 first_ms=54764 last_ms=54789 flush_ms=54846 count=2 max_ms=82
+
+[host] input stop id=8 acknowledged
+[APP test.bench] bench: update avg 2.86 ms, draw avg 30.51 ms over 150 frames, lua mem 28858
+[PERF] test.bench fps=20.0 update avg=3191 max=16240 draw avg=30551 max=41384 flush avg=9440 max=10818 us key_lat_max=136 ms lua=28950/65536 peak=28950 heap free=161196 max_alloc=143348 min_free=143392 frames=101 window_ms=5034
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+
+[host] input start id=9
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=56418 last_ms=56418 flush_ms=56472 count=1 max_ms=54
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=56443 last_ms=56468 flush_ms=56520 count=2 max_ms=77
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=56493 last_ms=56518 flush_ms=56569 count=2 max_ms=76
+[STORE] receiving package (local) t_ms=56570
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=56543 last_ms=56568 flush_ms=56616 count=2 max_ms=73
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=56593 last_ms=56618 flush_ms=56686 count=2 max_ms=93
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=56643 last_ms=56668 flush_ms=56734 count=2 max_ms=91
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=56693 last_ms=56718 flush_ms=56782 count=2 max_ms=89
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=56743 last_ms=56768 flush_ms=56829 count=2 max_ms=86
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=56793 last_ms=56818 flush_ms=56876 count=2 max_ms=83
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=56843 last_ms=56868 flush_ms=56922 count=2 max_ms=79
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=56893 last_ms=56918 flush_ms=56969 count=2 max_ms=76
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=56943 last_ms=56968 flush_ms=57016 count=2 max_ms=73
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=56993 last_ms=56993 flush_ms=57063 count=1 max_ms=70
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=57018 last_ms=57043 flush_ms=57111 count=2 max_ms=93
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=57068 last_ms=57093 flush_ms=57158 count=2 max_ms=90
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=57118 last_ms=57143 flush_ms=57204 count=2 max_ms=86
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=57168 last_ms=57193 flush_ms=57252 count=2 max_ms=84
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=57218 last_ms=57243 flush_ms=57299 count=2 max_ms=81
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=57268 last_ms=57293 flush_ms=57347 count=2 max_ms=79
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=57318 last_ms=57343 flush_ms=57395 count=2 max_ms=77
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=57368 last_ms=57393 flush_ms=57443 count=2 max_ms=75
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=57418 last_ms=57443 flush_ms=57511 count=2 max_ms=93
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=57468 last_ms=57493 flush_ms=57559 count=2 max_ms=91
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=57518 last_ms=57543 flush_ms=57607 count=2 max_ms=89
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=57568 last_ms=57593 flush_ms=57654 count=2 max_ms=86
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=57618 last_ms=57643 flush_ms=57701 count=2 max_ms=83
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=57668 last_ms=57693 flush_ms=57749 count=2 max_ms=81
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=57718 last_ms=57743 flush_ms=57797 count=2 max_ms=79
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=57768 last_ms=57793 flush_ms=57845 count=2 max_ms=77
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=57818 last_ms=57843 flush_ms=57893 count=2 max_ms=75
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=57868 last_ms=57893 flush_ms=57941 count=2 max_ms=73
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=57918 last_ms=57943 flush_ms=57988 count=2 max_ms=70
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=57968 last_ms=57968 flush_ms=58036 count=1 max_ms=68
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=57993 last_ms=58018 flush_ms=58083 count=2 max_ms=90
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=58043 last_ms=58068 flush_ms=58131 count=2 max_ms=88
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=58093 last_ms=58118 flush_ms=58178 count=2 max_ms=85
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=58143 last_ms=58168 flush_ms=58224 count=2 max_ms=81
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=58193 last_ms=58218 flush_ms=58272 count=2 max_ms=79
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=58243 last_ms=58268 flush_ms=58319 count=2 max_ms=76
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=58293 last_ms=58318 flush_ms=58368 count=2 max_ms=75
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=58343 last_ms=58368 flush_ms=58416 count=2 max_ms=73
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=58393 last_ms=58418 flush_ms=58484 count=2 max_ms=91
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=58443 last_ms=58468 flush_ms=58532 count=2 max_ms=89
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=58493 last_ms=58518 flush_ms=58579 count=2 max_ms=86
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=58543 last_ms=58568 flush_ms=58647 count=2 max_ms=104
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=58593 last_ms=58643 flush_ms=58695 count=3 max_ms=102
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=58668 last_ms=58693 flush_ms=58742 count=2 max_ms=74
+[STORE] install test.echo 1.0.0: OK  (654 B, 2267 ms, heap free=158360 min=139916) t_ms=58743
+[UI] 3 apps installed
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=9 first_ms=58718 last_ms=58793 flush_ms=58855 count=4 max_ms=137
+[key] A click (injected)
+[key] A click (injected)
+[INPUT_TEST] stopped id=9 start_ms=56368 end_ms=58864 queued=98 dropped=0 remaining=302
+[KEYLAT] test.bench id=9 first_ms=58818 last_ms=58843 flush_ms=58905 count=2 max_ms=87
+
+[host] input stop id=9 acknowledged
+[MEM] periodic free=157864 max_alloc=131060 min_free=139916 loop_stack_free=28092
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+
+[host] input start id=10
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=60682 last_ms=60682 flush_ms=60733 count=1 max_ms=51
+[STORE] receiving package (local) t_ms=60738
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=60707 last_ms=60732 flush_ms=60781 count=2 max_ms=74
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=60757 last_ms=60782 flush_ms=60831 count=2 max_ms=74
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=60807 last_ms=60832 flush_ms=60879 count=2 max_ms=72
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=60857 last_ms=60882 flush_ms=60927 count=2 max_ms=70
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=60907 last_ms=60907 flush_ms=60974 count=1 max_ms=67
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=60932 last_ms=60957 flush_ms=61020 count=2 max_ms=88
+[PERF] test.bench fps=19.8 update avg=3364 max=12603 draw avg=30664 max=46270 flush avg=9456 max=10804 us key_lat_max=137 ms lua=31878/65536 peak=31878 heap free=150500 max_alloc=124916 min_free=139916 frames=100 window_ms=5041
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=60982 last_ms=61007 flush_ms=61069 count=2 max_ms=87
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=61032 last_ms=61057 flush_ms=61115 count=2 max_ms=83
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=61082 last_ms=61107 flush_ms=61163 count=2 max_ms=81
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=61132 last_ms=61157 flush_ms=61210 count=2 max_ms=78
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=61182 last_ms=61207 flush_ms=61258 count=2 max_ms=76
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=61232 last_ms=61257 flush_ms=61304 count=2 max_ms=72
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=61282 last_ms=61307 flush_ms=61352 count=2 max_ms=70
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=61332 last_ms=61332 flush_ms=61399 count=1 max_ms=67
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=61357 last_ms=61382 flush_ms=61448 count=2 max_ms=91
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=61407 last_ms=61432 flush_ms=61499 count=2 max_ms=92
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=61457 last_ms=61482 flush_ms=61547 count=2 max_ms=90
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=61507 last_ms=61532 flush_ms=61595 count=2 max_ms=88
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=61557 last_ms=61582 flush_ms=61642 count=2 max_ms=85
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=61607 last_ms=61632 flush_ms=61690 count=2 max_ms=83
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=61657 last_ms=61682 flush_ms=61738 count=2 max_ms=81
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=61707 last_ms=61732 flush_ms=61785 count=2 max_ms=78
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=61757 last_ms=61782 flush_ms=61832 count=2 max_ms=75
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=61807 last_ms=61832 flush_ms=61880 count=2 max_ms=73
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=61857 last_ms=61882 flush_ms=61928 count=2 max_ms=71
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=61907 last_ms=61907 flush_ms=61976 count=1 max_ms=69
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=61932 last_ms=61957 flush_ms=62024 count=2 max_ms=92
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=61982 last_ms=62007 flush_ms=62071 count=2 max_ms=89
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=62032 last_ms=62057 flush_ms=62119 count=2 max_ms=87
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=62082 last_ms=62107 flush_ms=62169 count=2 max_ms=87
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=62132 last_ms=62157 flush_ms=62217 count=2 max_ms=85
+[STORE] install test.echo 1.0.0: OK  (654 B, 1531 ms, heap free=157244 min=138748) t_ms=62219
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=62182 last_ms=62207 flush_ms=62264 count=2 max_ms=82
+[UI] 3 apps installed
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=62232 last_ms=62332 flush_ms=62380 count=5 max_ms=148
+
+[host] input stop id=10 acknowledged
+[INPUT_TEST] stopped id=10 start_ms=60632 end_ms=62384 queued=68 dropped=0 remaining=332
+[key] A click (injected)
+[KEYLAT] test.bench id=10 first_ms=62357 last_ms=62357 flush_ms=62434 count=1 max_ms=77
+[APP test.bench] bench: update avg 2.91 ms, draw avg 30.57 ms over 150 frames, lua mem 32318
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 2 apps installed
+
+[host] window: uploads end (10 uploads in 33.0 s, upload avg 1807 ms max 2333 ms)
+[PERF] test.bench fps=19.9 update avg=2888 max=4691 draw avg=30153 max=35925 flush avg=9429 max=10505 us key_lat_max=148 ms lua=32410/65536 peak=32410 heap free=156840 max_alloc=131060 min_free=138748 frames=52 window_ms=2613

@@ -1,0 +1,12 @@
+{
+  "id": "desk.plane",
+  "name": "Airplane",
+  "version": "1.0.0",
+  "api": 1,
+  "category": "game",
+  "mem_kb": 96,
+  "storage_kb": 1,
+  "color": "#E63C37",
+  "desc": "Fly the valley: hold A to climb, release to dive, B pauses. Grab coins.",
+  "author": "C6 Desk"
+}

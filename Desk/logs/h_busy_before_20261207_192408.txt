@@ -1,0 +1,89 @@
+[h_busy] serial Desk/logs/h_busy_before_serial_20261207_192408.log
+[h_busy] host 192.168.0.104 fw 0.1.0 ota {'slot': 'app0', 'state': 'valid'} uptime 33321 s reset 'software' stamp 20261207_192408
+[SAMPLE] idle 00    68.7 ms code=200 app=/ fps10=0 upd_us=0
+[SAMPLE] idle 01    63.7 ms code=200 app=/ fps10=0 upd_us=0
+[SAMPLE] idle 02    60.8 ms code=200 app=/ fps10=0 upd_us=0
+[SAMPLE] idle 03    58.5 ms code=200 app=/ fps10=0 upd_us=0
+[SAMPLE] idle 04    66.9 ms code=200 app=/ fps10=0 upd_us=0
+[SAMPLE] idle 05    63.3 ms code=200 app=/ fps10=0 upd_us=0
+[SAMPLE] idle 06    62.7 ms code=200 app=/ fps10=0 upd_us=0
+[SAMPLE] idle 07    61.1 ms code=200 app=/ fps10=0 upd_us=0
+[SAMPLE] idle 08    80.3 ms code=200 app=/ fps10=0 upd_us=0
+[SAMPLE] idle 09    66.7 ms code=200 app=/ fps10=0 upd_us=0
+[STATS] idle n=10 ok=10 failed=0 min=58 median=63 p95=80 max=80 ms
+[PASS] install test.busy 200 installed 268 ms
+[PASS] test.busy running {'id': 'test.busy', 'state': 'running', 'fps10': 0, 'update_us': 0, 'draw_us': 0, 'flush_us': 0, 'mem': 16865, 'mem_limit': 65536}
+[SAMPLE] busy 00  1624.4 ms code=200 app=test.busy/running fps10=0 upd_us=0
+[SAMPLE] busy 01  1659.8 ms code=200 app=test.busy/running fps10=0 upd_us=0
+[SAMPLE] busy 02  1645.8 ms code=200 app=test.busy/running fps10=62 upd_us=149403
+[SAMPLE] busy 03  1650.0 ms code=200 app=test.busy/running fps10=62 upd_us=149403
+[SAMPLE] busy 04  1807.2 ms code=200 app=test.busy/running fps10=62 upd_us=149403
+[SAMPLE] busy 05  1658.5 ms code=200 app=test.busy/running fps10=62 upd_us=149439
+[SAMPLE] busy 06  1646.0 ms code=200 app=test.busy/running fps10=62 upd_us=149439
+[SAMPLE] busy 07  1684.2 ms code=200 app=test.busy/running fps10=62 upd_us=149439
+[SAMPLE] busy 08  1781.9 ms code=200 app=test.busy/running fps10=62 upd_us=149363
+[SAMPLE] busy 09  1808.7 ms code=200 app=test.busy/running fps10=62 upd_us=149363
+[SAMPLE] busy 10  1494.8 ms code=200 app=test.busy/running fps10=62 upd_us=149363
+[SAMPLE] busy 11  1642.5 ms code=200 app=test.busy/running fps10=62 upd_us=149387
+[SAMPLE] busy 12  1651.7 ms code=200 app=test.busy/running fps10=62 upd_us=149387
+[SAMPLE] busy 13  1824.9 ms code=200 app=test.busy/running fps10=62 upd_us=149387
+[SAMPLE] busy 14  1647.5 ms code=200 app=test.busy/running fps10=62 upd_us=149363
+[SAMPLE] busy 15  1492.7 ms code=200 app=test.busy/running fps10=62 upd_us=149363
+[SAMPLE] busy 16  1655.4 ms code=200 app=test.busy/running fps10=62 upd_us=149363
+[SAMPLE] busy 17  1644.3 ms code=200 app=test.busy/running fps10=62 upd_us=149500
+[SAMPLE] busy 18  1647.8 ms code=200 app=test.busy/running fps10=62 upd_us=149500
+[SAMPLE] busy 19  1656.0 ms code=200 app=test.busy/running fps10=62 upd_us=149500
+[SAMPLE] busy 20  1653.8 ms code=200 app=test.busy/running fps10=62 upd_us=149353
+[SAMPLE] busy 21  1647.5 ms code=200 app=test.busy/running fps10=62 upd_us=149353
+[SAMPLE] busy 22  1810.2 ms code=200 app=test.busy/running fps10=62 upd_us=149353
+[SAMPLE] busy 23  1646.6 ms code=200 app=test.busy/running fps10=62 upd_us=149353
+[SAMPLE] busy 24  1652.2 ms code=200 app=test.busy/running fps10=62 upd_us=149405
+[SAMPLE] busy 25  1648.2 ms code=200 app=test.busy/running fps10=62 upd_us=149405
+[SAMPLE] busy 26  1812.9 ms code=200 app=test.busy/running fps10=62 upd_us=149405
+[SAMPLE] busy 27  1813.4 ms code=200 app=test.busy/running fps10=62 upd_us=149405
+[SAMPLE] busy 28  1487.4 ms code=200 app=test.busy/running fps10=62 upd_us=149405
+[SAMPLE] busy 29  1647.9 ms code=200 app=test.busy/running fps10=62 upd_us=149405
+[SAMPLE] busy 30  1492.6 ms code=200 app=test.busy/running fps10=62 upd_us=149391
+[SAMPLE] busy 31  1805.7 ms code=200 app=test.busy/running fps10=62 upd_us=149391
+[SAMPLE] busy 32  1652.0 ms code=200 app=test.busy/running fps10=62 upd_us=149391
+[SAMPLE] busy 33  1649.2 ms code=200 app=test.busy/running fps10=62 upd_us=149404
+[SAMPLE] busy 34  1651.2 ms code=200 app=test.busy/running fps10=62 upd_us=149404
+[SAMPLE] busy 35  1815.7 ms code=200 app=test.busy/running fps10=62 upd_us=149404
+[SAMPLE] busy 36  1802.0 ms code=200 app=test.busy/running fps10=62 upd_us=149460
+[SAMPLE] busy 37  1653.3 ms code=200 app=test.busy/running fps10=62 upd_us=149460
+[SAMPLE] busy 38  1649.9 ms code=200 app=test.busy/running fps10=62 upd_us=149460
+[SAMPLE] busy 39  1662.7 ms code=200 app=test.busy/running fps10=62 upd_us=149366
+[SAMPLE] busy 40  1796.1 ms code=200 app=test.busy/running fps10=62 upd_us=149366
+[SAMPLE] busy 41  1813.9 ms code=200 app=test.busy/running fps10=62 upd_us=149366
+[SAMPLE] busy 42  1652.2 ms code=200 app=test.busy/running fps10=62 upd_us=149383
+[SAMPLE] busy 43  1655.7 ms code=200 app=test.busy/running fps10=62 upd_us=149383
+[SAMPLE] busy 44  1649.4 ms code=200 app=test.busy/running fps10=62 upd_us=149383
+[SAMPLE] busy 45  1820.4 ms code=200 app=test.busy/running fps10=62 upd_us=149383
+[SAMPLE] busy 46  1646.8 ms code=200 app=test.busy/running fps10=62 upd_us=149442
+[SAMPLE] busy 47  1491.5 ms code=200 app=test.busy/running fps10=62 upd_us=149442
+[SAMPLE] busy 48  1636.6 ms code=200 app=test.busy/running fps10=62 upd_us=149442
+[SAMPLE] busy 49  1656.3 ms code=200 app=test.busy/running fps10=62 upd_us=149382
+[SAMPLE] busy 50  1814.3 ms code=200 app=test.busy/running fps10=62 upd_us=149382
+[SAMPLE] busy 51  1647.9 ms code=200 app=test.busy/running fps10=62 upd_us=149382
+[SAMPLE] busy 52  1649.3 ms code=200 app=test.busy/running fps10=62 upd_us=149368
+[SAMPLE] busy 53  1645.9 ms code=200 app=test.busy/running fps10=62 upd_us=149368
+[SAMPLE] busy 54  1817.5 ms code=200 app=test.busy/running fps10=62 upd_us=149368
+[SAMPLE] busy 55  1812.8 ms code=200 app=test.busy/running fps10=62 upd_us=149392
+[SAMPLE] busy 56  1654.9 ms code=200 app=test.busy/running fps10=62 upd_us=149392
+[SAMPLE] busy 57  1652.3 ms code=200 app=test.busy/running fps10=62 upd_us=149392
+[SAMPLE] busy 58  1483.4 ms code=200 app=test.busy/running fps10=62 upd_us=149387
+[SAMPLE] busy 59  1806.3 ms code=200 app=test.busy/running fps10=62 upd_us=149387
+[STATS] busy n=60 ok=60 failed=0 min=1483 median=1652 p95=1816 max=1825 ms
+[PASS] busy polls: no timeout or error (10 s client timeout) 
+[FAIL] busy polls: p95 < 500 ms p95=1816 ms
+[PASS] test.busy still running at the last poll test.busy/running
+[PASS] B hold exits test.busy 1.7 s
+[PASS] uninstall test.busy 200 {'ok': True}
+[SAMPLE] after 00    61.8 ms code=200 app=/ fps10=0 upd_us=0
+[SAMPLE] after 01    68.2 ms code=200 app=/ fps10=0 upd_us=0
+[SAMPLE] after 02    67.1 ms code=200 app=/ fps10=0 upd_us=0
+[SAMPLE] after 03    60.3 ms code=200 app=/ fps10=0 upd_us=0
+[SAMPLE] after 04    66.6 ms code=200 app=/ fps10=0 upd_us=0
+[STATS] after n=5 ok=5 failed=0 min=60 median=67 p95=68 max=68 ms
+[PASS] device did not restart uptime 33321 -> 33428
+[h_busy] END passed=7 expected=8

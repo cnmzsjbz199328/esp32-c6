@@ -1,0 +1,6 @@
+
+Showing marker 0. Physical button cancels debug. No timed advance.
+Enter = next, r = replay, q = quit: [LED] debug fx=marker
+[LED] top=feedback fx=marker out=030D2B 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2170 max=3276 count=40
+[LED] debug fx=off

@@ -1,0 +1,131 @@
+[TIMER] action=countdown mono_us=118192317 left_us=30000000
+[TIMER] action=start mono_us=118225011 left_us=30000000
+[UI] wake: backlight 80%
+[APP desk.dino] best 254
+[RT] start desk.dino 1.1.1: ok init=74301 us mem=45067/98304 heap 183728 -> 123012
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[MEM] periodic free=130780 max_alloc=104436 min_free=121104 loop_stack_free=26112
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[APP desk.dino] over score=47 eggs=0 best=254
+[key] A click (injected)
+[key] A click (injected)
+[PF] 1 146 5001 1223 3766 9551 34
+[PH] 1 131208 104436 120416 37647 98304 45067
+[PERF] desk.dino fps=29.1 update avg=1223 max=4236 draw avg=3766 max=7652 flush avg=9551 max=12807 us key_lat_max=34 ms lua=37647/98304 peak=45067 heap free=131208 max_alloc=104436 min_free=120416 frames=146 window_ms=5001
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[APP desk.dino] over score=31 eggs=0 best=254
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[PF] 2 147 5011 1192 3577 9538 33
+[PH] 2 126936 104436 114844 37812 98304 45067
+[PERF] desk.dino fps=29.3 update avg=1192 max=3787 draw avg=3577 max=9254 flush avg=9538 max=13140 us key_lat_max=33 ms lua=37812/98304 peak=45067 heap free=126936 max_alloc=104436 min_free=114844 frames=147 window_ms=5011
+[key] A click (injected)
+[APP desk.dino] over score=31 eggs=0 best=254
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[APP desk.dino] over score=33 eggs=0 best=254
+[key] A click (injected)
+[PF] 3 147 5003 1184 3605 9566 31
+[PH] 3 130720 104436 114844 38060 98304 45067
+[PERF] desk.dino fps=29.3 update avg=1184 max=3110 draw avg=3605 max=6744 flush avg=9566 max=13742 us key_lat_max=31 ms lua=38060/98304 peak=45067 heap free=130720 max_alloc=104436 min_free=114844 frames=147 window_ms=5003
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[APP desk.dino] over score=46 eggs=0 best=254
+[key] A click (injected)
+[key] A click (injected)
+[PF] 4 146 5006 1215 3754 9457 32
+[PH] 4 130852 104436 114844 37625 98304 45067
+[PERF] desk.dino fps=29.1 update avg=1215 max=2781 draw avg=3754 max=7119 flush avg=9457 max=12503 us key_lat_max=32 ms lua=37625/98304 peak=45067 heap free=130852 max_alloc=104436 min_free=114844 frames=146 window_ms=5006
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[APP desk.dino] over score=42 eggs=0 best=254
+[key] A click (injected)
+[PF] 5 145 5004 1186 3875 9501 34
+[PH] 5 130312 104436 114844 38396 98304 45067
+[PERF] desk.dino fps=28.9 update avg=1186 max=3508 draw avg=3875 max=7117 flush avg=9501 max=11741 us key_lat_max=34 ms lua=38396/98304 peak=45067 heap free=130312 max_alloc=104436 min_free=114844 frames=145 window_ms=5004
+[TIMER] due mono_us=148244284 phase=countdown
+[PF] 6 138 5001 932 5009 9341 0
+[PH] 6 130256 104436 114844 38396 98304 45067
+[PERF] desk.dino fps=27.5 update avg=932 max=1576 draw avg=5009 max=7119 flush avg=9341 max=10983 us key_lat_max=0 ms lua=38396/98304 peak=45067 heap free=130256 max_alloc=104436 min_free=114844 frames=138 window_ms=5001
+[TIMER] action=ack mono_us=152669010 left_us=30000000
+[PF] 7 22 5000 1020 5051 9370 0
+[PH] 7 130304 104436 114844 38396 98304 45067
+[PERF] desk.dino fps=4.4 update avg=1020 max=2739 draw avg=5051 max=7182 flush avg=9370 max=10865 us key_lat_max=0 ms lua=38396/98304 peak=45067 heap free=130304 max_alloc=104436 min_free=114844 frames=22 window_ms=5000
+[key] B click (injected)
+[key] B click (injected)
+[key] B long
+[RT] stop desk.dino (user exit (B hold)) heap 184328
+[APP desk.plane] best 0
+[RT] start desk.plane 1.0.0: ok init=75046 us mem=54821/98304 heap 182188 -> 110484
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[APP desk.plane] over score=16 coins=0 best=16
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[APP desk.plane] over score=14 coins=0 best=16
+[PF] 8 147 5025 1565 8815 9354 42
+[PH] 8 107608 88052 101284 54036 98304 55761
+[PERF] desk.plane fps=29.2 update avg=1565 max=24854 draw avg=8815 max=23377 flush avg=9354 max=10832 us key_lat_max=42 ms lua=54036/98304 peak=55761 heap free=107608 max_alloc=88052 min_free=101284 frames=147 window_ms=5025
+[key] A click (injected)
+[key] A click (injected)
+[W] B 163127
+[STORE] receiving package (local) t_ms=163127
+[W] E 163472 1
+[STORE] install test.e3counter 1.0.2: OK  (1908 B, 373 ms, heap free=111884 min=93240) t_ms=163472
+[PF] 9 139 5021 1255 10190 9592 33
+[PH] 9 112408 88052 93240 54100 98304 55761
+[PERF] desk.plane fps=27.6 update avg=1255 max=17397 draw avg=10190 max=186635 flush avg=9592 max=44092 us key_lat_max=33 ms lua=54100/98304 peak=55761 heap free=112408 max_alloc=88052 min_free=93240 frames=139 window_ms=5021
+[PF] 10 147 5021 1050 8781 9320 0
+[PH] 10 112408 88052 93240 54100 98304 55761
+[PERF] desk.plane fps=29.2 update avg=1050 max=2029 draw avg=8781 max=12427 flush avg=9320 max=10920 us key_lat_max=0 ms lua=54100/98304 peak=55761 heap free=112408 max_alloc=88052 min_free=93240 frames=147 window_ms=5021
+[PF] 11 147 5007 1042 8758 9325 0
+[PH] 11 112408 88052 93240 54100 98304 55761
+[PERF] desk.plane fps=29.3 update avg=1042 max=1544 draw avg=8758 max=12240 flush avg=9325 max=11007 us key_lat_max=0 ms lua=54100/98304 peak=55761 heap free=112408 max_alloc=88052 min_free=93240 frames=147 window_ms=5007
+[MEM] periodic free=112376 max_alloc=88052 min_free=93240 loop_stack_free=26112
+[PF] 12 147 5012 1049 8799 9303 0
+[PH] 12 112408 88052 93240 54100 98304 55761
+[PERF] desk.plane fps=29.3 update avg=1049 max=1711 draw avg=8799 max=12410 flush avg=9303 max=10856 us key_lat_max=0 ms lua=54100/98304 peak=55761 heap free=112408 max_alloc=88052 min_free=93240 frames=147 window_ms=5012
+[PF] 13 147 5023 1051 8796 9296 0
+[PH] 13 112408 88052 93240 54100 98304 55761
+[PERF] desk.plane fps=29.2 update avg=1051 max=2424 draw avg=8796 max=12374 flush avg=9296 max=10878 us key_lat_max=0 ms lua=54100/98304 peak=55761 heap free=112408 max_alloc=88052 min_free=93240 frames=147 window_ms=5023
+[key] B long
+[RT] stop desk.plane (user exit (B hold)) heap 181812
+[UI] 5 apps installed
+[key] A click (injected)
+[UI] launcher -> APPS
+[key] B long
+[TIMER] action=cancel mono_us=194733012 left_us=30000000
+[STORE] uninstall test.e3counter (delete data): OK 
+[UI] 4 apps installed

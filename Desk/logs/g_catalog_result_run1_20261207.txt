@@ -1,0 +1,33 @@
+[PASS] Mac has a LAN address 192.168.0.105
+[PASS] catalog settings saved 200
+[catalog_server] serving /var/folders/58/5423sm950yvclhntmf4bp24r0000gn/T/desk_cat_cr9njf82/www on 0.0.0.0:8765
+[catalog_server] 192.168.0.104 "GET /catalog.json HTTP/1.1" 200 -
+[catalog_server] 192.168.0.104 "GET /catalog.json.sig HTTP/1.1" 200 -
+[PASS] G2 fetch + signature verified 2 apps, signature verified (seq 29943223)
+[PASS] G3 device list equals the signed catalog ['demo.counter', 'desk.dino'] vs ['demo.counter', 'desk.dino']
+[PASS] G4 dino 1.1.0 shown as update {'id': 'desk.dino', 'name': 'Dino Jump', 'version': '1.1.0', 'category': 'game', 'desc': 'One-button runner: A jumps (hold = higher), B pauses. Grab eggs, dodge rocks.', 'size': 12044, 'api': 1, 'installed': '1.0.0', 'compatible': True, 'state': 'update'}
+[catalog_server] 192.168.0.104 "GET /pkgs/demo.counter-1.0.0.mapk HTTP/1.1" 200 -
+[FAIL] G2 install new app from catalog 
+[catalog_server] serving /var/folders/58/5423sm950yvclhntmf4bp24r0000gn/T/desk_cat_cr9njf82/www on 0.0.0.0:8765
+[FAIL] G5 truncated download keeps the old version 1.0.0 | 
+[catalog_server] serving /var/folders/58/5423sm950yvclhntmf4bp24r0000gn/T/desk_cat_cr9njf82/www on 0.0.0.0:8765
+[FAIL] G5 dropped connection keeps the old version 1.0.0 | 
+[catalog_server] serving /var/folders/58/5423sm950yvclhntmf4bp24r0000gn/T/desk_cat_cr9njf82/www on 0.0.0.0:8765
+[FAIL] G5 timeout keeps the old version 1.0.0 | 
+[catalog_server] serving /var/folders/58/5423sm950yvclhntmf4bp24r0000gn/T/desk_cat_cr9njf82/www on 0.0.0.0:8765
+[FAIL] G4 update installs after the faults 
+[catalog_server] serving /var/folders/58/5423sm950yvclhntmf4bp24r0000gn/T/desk_cat_cr9njf82/www on 0.0.0.0:8765
+[catalog_server] 192.168.0.104 "GET /catalog.json HTTP/1.1" 200 -
+[catalog_server] 192.168.0.104 "GET /catalog.json.sig HTTP/1.1" 200 -
+[catalog_server] 192.168.0.104 "GET /pkgs/desk.plane-1.2.0.mapk HTTP/1.1" 200 -
+[PASS] G6 tampered package refused desk.plane: package checksum mismatch (nothing changed)
+[catalog_server] serving /var/folders/58/5423sm950yvclhntmf4bp24r0000gn/T/desk_cat_cr9njf82/www on 0.0.0.0:8765
+[catalog_server] 192.168.0.104 "GET /catalog.json HTTP/1.1" 200 -
+[catalog_server] 192.168.0.104 "GET /catalog.json.sig HTTP/1.1" 200 -
+[PASS] G6 rollback refused Catalog seq 29943222 is older than 29943224 already seen (rollback refused)
+[catalog_server] serving /var/folders/58/5423sm950yvclhntmf4bp24r0000gn/T/desk_cat_cr9njf82/www on 0.0.0.0:8765
+[catalog_server] 192.168.0.104 "GET /catalog.json HTTP/1.1" 200 -
+[catalog_server] 192.168.0.104 "GET /catalog.json.sig HTTP/1.1" 200 -
+[PASS] G6 wrong key not trusted Signature does not match the configured key: catalog NOT trusted
+[g_catalog] END 5 failed
+exit=1

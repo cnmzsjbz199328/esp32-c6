@@ -1,0 +1,8 @@
+# R-H-HTTP fix image (task 2), built 2026-12-07 19:25 Adelaide from 5ea7ccf + DeskOS.ino yield change
+app DeskOS.ino.bin: 1841472 bytes
+05713801d1d482374f9d81890b289f66fe0e029db25f27aaa854cfca31a626a6  build/DeskOS/DeskOS.ino.bin
+1c678330c1ffcc7f037caf729d9d543915bb61c7f9e47d121bf7c1a1afbb99b1  build/DeskOS/DeskOS.ino.merged.bin
+Chip ID: 13 (ESP32-C6)
+Validation hash: 129faa3906ead548c0d4650e3616742e4a81714c0f06e018e4261afd42247689 (valid)
+flashed: bash Desk/tools/flash.sh h_busy_fix_boot (otadata + app0; NVS/appfs kept), boot log Desk/logs/h_busy_fix_boot_20261207_192642.log
+previous app on the board (baseline "before" run, H2/H9 image): sha256 a045fc86000ecdc0c4b12c1799d44fd76f887e3a60a968d989c6710f1da27a03, as flashed in h_flash_rollback_fix_20261207.txt

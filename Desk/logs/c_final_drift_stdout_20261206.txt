@@ -1,0 +1,1 @@
+{"passed": true, "host_elapsed_s": 599.9558983329916, "device_elapsed_s": 600.000042, "events": {"start": [318943.925221375, 4213685], "due": [319543.881119708, 604213727]}, "method": "USB record receipt, 100ms serial timeout; no physical timing instrumentation"}

@@ -1,0 +1,7 @@
+# H3 smoke image (task 4), built 2026-12-07 19:33 Adelaide: 5ea7ccf + R-H-HTTP yield change + :smoke command (DeskOS.ino) + webRunning()/catalogRunning()
+app DeskOS.ino.bin: 1844272 bytes
+4270b76bf65d3e180e1cb487f8b8f63077f3aa8ee50a63c7932e7d42d82615f9  build/DeskOS/DeskOS.ino.bin
+1aeac486da299fbe176b8c7d36f243e1df69d47a3b5a62f84c5f58890ad65cd1  build/DeskOS/DeskOS.ino.merged.bin
+Chip ID: 13 (ESP32-C6)
+Validation hash: 70738c7515b711546898dcd5f5a7486767f0a3267ca93a4db670834166d8255f (valid)
+flashed: bash Desk/tools/flash.sh h3_smoke_boot (otadata + app0; NVS/appfs kept), boot log Desk/logs/h3_smoke_boot_20261207_193506.log

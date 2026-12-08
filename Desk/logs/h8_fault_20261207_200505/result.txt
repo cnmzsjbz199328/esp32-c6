@@ -1,0 +1,30 @@
+[H8] host 192.168.0.104 fw 0.1.0 ota {'slot': 'app0', 'state': 'undefined'} uptime 461 reset 'usb' rounds 20 groups bad_scripts,bad_packages,storage
+[H8] round 1: 40/40 checks, free 184084 min_free 103612 uptime 499 (37 s)
+[H8] round 2: 40/40 checks, free 184088 min_free 103612 uptime 536 (37 s)
+[H8] round 3: 40/40 checks, free 184076 min_free 103612 uptime 573 (37 s)
+[H8] round 4: 40/40 checks, free 184076 min_free 103612 uptime 611 (38 s)
+[H8] round 5: 40/40 checks, free 184056 min_free 103612 uptime 649 (38 s)
+[H8] round 6: 40/40 checks, free 184076 min_free 103612 uptime 686 (37 s)
+[H8] round 7: 40/40 checks, free 184076 min_free 103612 uptime 724 (37 s)
+[H8] round 8: 40/40 checks, free 184076 min_free 103612 uptime 761 (38 s)
+[H8] round 9: 40/40 checks, free 184096 min_free 103596 uptime 798 (37 s)
+[H8] round 10: 40/40 checks, free 184044 min_free 103596 uptime 836 (38 s)
+[H8] round 11: 40/40 checks, free 184056 min_free 103596 uptime 873 (38 s)
+[H8] round 12: 40/40 checks, free 184072 min_free 103596 uptime 911 (38 s)
+[H8] round 13: 40/40 checks, free 184068 min_free 103596 uptime 948 (37 s)
+[H8] round 14: 40/40 checks, free 184084 min_free 103596 uptime 985 (37 s)
+[H8] round 15: 40/40 checks, free 184088 min_free 103596 uptime 1023 (38 s)
+[H8] round 16: 40/40 checks, free 184076 min_free 103596 uptime 1061 (38 s)
+[H8] round 17: 40/40 checks, free 181556 min_free 103596 uptime 1099 (38 s)
+[H8] round 18: 40/40 checks, free 184088 min_free 103596 uptime 1137 (38 s)
+[H8] round 19: 40/40 checks, free 184072 min_free 103596 uptime 1174 (38 s)
+[H8] round 20: 40/40 checks, free 184072 min_free 103596 uptime 1211 (37 s)
+[H8] duration 752 s; free after rounds: 184084 184088 184076 184076 184056 184076 184076 184076 184096 184044 184056 184072 184068 184084 184088 184076 181556 184088 184072 184072
+[PASS] all rounds completed without an exception 20/20 rounds
+[PASS] every check of every round passed 800/800 checks, rounds with failures: 0
+[PASS] no reset (uptime increasing, reason unchanged, no BOOT/panic in serial) uptime 461 -> 1213
+[PASS] idle heap after rounds: last within 2 KB of first 184084 -> 184072
+[FAIL] idle heap after rounds: slope > -16 B/round -24.7 B/round over 20
+[PASS] min_free never below 60 KB 103596
+[PASS] serial capture complete ([PF] sequence contiguous) 145039 bytes, 0 gap(s)
+[H8] END passed=6 expected=7  (Desk/logs/h8_fault_20261207_200505)
