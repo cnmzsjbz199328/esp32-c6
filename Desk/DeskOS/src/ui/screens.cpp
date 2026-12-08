@@ -3,15 +3,20 @@
 #include <Arduino.h>
 #include <WiFi.h>
 #include <esp_heap_caps.h>
+#include <esp_timer.h>
+#include <math.h>
 #include <string.h>
+#include <time.h>
 
 #include "../app/host.h"
 #include "../core/repo.h"
 #include "../hal/display.h"
 #include "../sys/auth.h"
+#include "../sys/clock.h"
 #include "../sys/net.h"
 #include "../sys/settings.h"
 #include "../sys/storage.h"
+#include "../sys/timer.h"
 #include "../sys/web.h"
 
 namespace ui {
@@ -115,13 +120,13 @@ void drawIcon(Arduino_GFX *g, Icon ic, int cx, int cy, int s, uint16_t fg, char 
 
 namespace {
 
-void tile(Arduino_GFX *g, int cx, int cy, int size, uint16_t bg, Icon ic, char letter) {
-    g->fillRoundRect(cx - size / 2, cy - size / 2, size, size, size / 5, bg);
-    if (ic == Icon::Letter) drawIcon(g, ic, cx, cy, size, col::TEXT, letter);
-    else drawIcon(g, ic, cx, cy, size * 6 / 10, 0xFFFF);
-}
-
 // ---------------------------------------------------------------- launcher
+//
+// Ring launcher in the disc style of the SelfTest overview (f8a3e99): every
+// entry is on screen at once, one 60-degree ring segment and icon each,
+// clockwise from 12 o'clock in B-next order. The focused entry gets the wide
+// segment, a white icon and a gold focus circle; its name and one live line
+// sit in the centre. Corners: time, Wi-Fi, active timer, date.
 
 struct LaunchItem {
     const char *name;
@@ -133,35 +138,174 @@ const LaunchItem kItems[] = {
     {"APPS", Icon::Apps, 0x3BDA},   {"STORE", Icon::Store, 0x2D2C}, {"SETTINGS", Icon::Settings, 0x632C},
 };
 constexpr int kNItems = sizeof(kItems) / sizeof(kItems[0]);
+static_assert(kNItems == 6, "ring geometry and kLedForItem assume six entries");
+
+// Ring numbers from SelfTest/ui_theme.h, in half pixels around (64.0, 64.0).
+constexpr int32_t kRingOuterX2 = 125;  // 62.5 px
+constexpr int32_t kRingInnerX2 = 117;  // 58.5 px: inner edge of a 4 px segment
+constexpr int32_t kRingFocusX2 = 113;  // 56.5 px: inner edge of the 6 px focused segment
+constexpr int kSlotDeg = 360 / kNItems;
+constexpr int kSegHalfDeg = 26;  // 52 deg of arc + 8 deg gap per slot
+constexpr int kIconRadius = 42, kIconSize = 20, kFocusCircleR = 13;
+constexpr int kNameY = 55, kInfoY = 67;  // size-1 text in the free band between the side icons
+// The LED ring has 45-degree slots: light the one nearest each entry's angle.
+constexpr uint8_t kLedForItem[kNItems] = {0, 1, 3, 4, 5, 7};
 
 class Launcher : public Screen {
 public:
+    Launcher() {
+        for (int k = 0; k < kNItems; ++k) {
+            const float a = (float)(k * kSlotDeg) * (float)M_PI / 180.0f;
+            const float a0 = (float)(k * kSlotDeg - kSegHalfDeg) * (float)M_PI / 180.0f;
+            const float a1 = (float)(k * kSlotDeg + kSegHalfDeg) * (float)M_PI / 180.0f;
+            icon_x_[k] = (int16_t)lroundf(64 + kIconRadius * sinf(a));
+            icon_y_[k] = (int16_t)lroundf(64 - kIconRadius * cosf(a));
+            // Segment edges as screen direction vectors (x right, y down) x 1024.
+            seg_[k][0] = (int16_t)lroundf(1024 * sinf(a0));
+            seg_[k][1] = (int16_t)lroundf(-1024 * cosf(a0));
+            seg_[k][2] = (int16_t)lroundf(1024 * sinf(a1));
+            seg_[k][3] = (int16_t)lroundf(-1024 * cosf(a1));
+        }
+    }
     const char *name() const override { return "launcher"; }
     uint32_t refreshMs() const override { return 1000; }
-    int ledSlot() const override { return sel_; }
+    int ledSlot() const override { return kLedForItem[sel_]; }
+    void enter() override { store_pct_ = -1; }  // storage may have changed in a sub-screen
     void event(const Event &e) override {
         if (e.key == Key::B && e.ev == Ev::Click) sel_ = (sel_ + 1) % kNItems;
         else if (e.key == Key::A && e.ev == Ev::Long) sel_ = (sel_ + kNItems - 1) % kNItems;
         else if (e.key == Key::A && e.ev == Ev::Click) open();
         Serial.printf("[UI] launcher -> %s\n", kItems[sel_].name);
-        push_led();
     }
     void render(Arduino_GFX *g, uint32_t) override {
         g->fillScreen(col::BG);
-        drawHeader(g, "DESK");
-        const int prev = (sel_ + kNItems - 1) % kNItems, next = (sel_ + 1) % kNItems;
-        tile(g, 8, 54, 34, dim(kItems[prev].color), kItems[prev].icon, 0);
-        tile(g, 120, 54, 34, dim(kItems[next].color), kItems[next].icon, 0);
-        tile(g, 64, 52, 54, kItems[sel_].color, kItems[sel_].icon, 0);
-        textCenter(g, kItems[sel_].name, 86, col::TEXT, 2);
-        for (int i = 0; i < kNItems; ++i)
-            g->fillCircle(64 - (kNItems - 1) * 4 + i * 8, 108, i == sel_ ? 2 : 1, i == sel_ ? col::ACCENT : col::LINE);
-        drawFooter(g, "A OPEN   B NEXT");
+        drawRing(g);
+        for (int k = 0; k < kNItems; ++k)
+            drawIcon(g, kItems[k].icon, icon_x_[k], icon_y_[k], kIconSize, k == sel_ ? col::TEXT : kItems[k].color);
+        g->drawCircle(icon_x_[sel_], icon_y_[sel_], kFocusCircleR, col::ACCENT);
+        textCenter(g, kItems[sel_].name, kNameY, col::TEXT);
+        char line[16];
+        uint16_t c = col::MUTED;
+        infoLine(line, sizeof(line), &c);
+        textCenter(g, line, kInfoY, c);
+        drawCorners(g);
     }
 
 private:
     static uint16_t dim(uint16_t c) { return (c >> 1) & 0x7BEF; }
-    void push_led() { dirty(); }
+
+    // Same pixel rule as SelfTest's ring, but tested per frame with integer
+    // cross products instead of a 9 KB angle table: the launcher redraws at
+    // most once a second plus on key presses, and heap belongs to the apps.
+    void drawRing(Arduino_GFX *g) const {
+        const int32_t outer2 = kRingOuterX2 * kRingOuterX2, inner2 = kRingInnerX2 * kRingInnerX2,
+                      focus2 = kRingFocusX2 * kRingFocusX2;
+        for (int y = 0; y < 128; ++y) {
+            const int32_t dy = 2 * y + 1 - 128;
+            for (int x = 0; x < 128; ++x) {
+                const int32_t dx = 2 * x + 1 - 128, d2 = dx * dx + dy * dy;
+                if (d2 > outer2 || d2 < focus2) continue;
+                for (int k = 0; k < kNItems; ++k) {
+                    // Inside segment k: clockwise of its start edge, anticlockwise of its end edge.
+                    if (seg_[k][0] * dy - seg_[k][1] * dx < 0 || dx * seg_[k][3] - dy * seg_[k][2] < 0) continue;
+                    if (k == sel_) g->drawPixel(x, y, kItems[k].color);
+                    else if (d2 >= inner2) g->drawPixel(x, y, dim(kItems[k].color));
+                    break;
+                }
+            }
+        }
+    }
+
+    // One live line under the focused name (fits up to ~17 characters).
+    void infoLine(char *out, size_t cap, uint16_t *c) {
+        out[0] = 0;
+        switch (sel_) {
+            case 0: {
+                struct tm t;
+                if (sys::clockLocal(&t)) strftime(out, cap, "%A", &t);
+                else snprintf(out, cap, "no time"), *c = col::BAD;
+                break;
+            }
+            case 1: {
+                using S = desk::Timer::State;
+                static const char *const kState[] = {"ready", "running", "paused", "time up"};
+                const S s = sys::timerModel().state();
+                snprintf(out, cap, "%s", kState[(unsigned)s]);
+                if (s == S::Running) *c = col::ACCENT;
+                else if (s == S::Alarm) *c = col::BAD;
+                break;
+            }
+            case 2:
+            case 3: {
+                const bool games = sel_ == 2;
+                int n = 0;
+                for (int i = 0; i < appsCount(); ++i)
+                    if (strcmp(appAt(i)->category, games ? "game" : "tool") == 0) ++n;
+                if (!n) snprintf(out, cap, "no %s", games ? "games" : "apps");
+                else snprintf(out, cap, "%d %s%s", n, games ? "game" : "app", n == 1 ? "" : "s");
+                break;
+            }
+            case 4: {
+                // A full filesystem walk: once per arrival on STORE, not once a second.
+                if (store_pct_ < 0 || store_gen_ != appsGeneration()) {
+                    const uint64_t total = sys::fsTotal();
+                    store_pct_ = total ? (int)(sys::fsUsed() * 100 / total) : 0;
+                    store_gen_ = appsGeneration();
+                }
+                snprintf(out, cap, "%d%% used", store_pct_);
+                if (store_pct_ > 90) *c = col::BAD;
+                break;
+            }
+            case 5: {
+                const sys::NetStatus n = sys::netStatus();
+                snprintf(out, cap, "%s",
+                         n.state == sys::NetState::Connected    ? "online"
+                         : n.ap_on                              ? "setup AP"
+                         : n.state == sys::NetState::Connecting ? "joining"
+                         : n.state == sys::NetState::Failed     ? "no wifi"
+                                                                : "wifi off");
+                break;
+            }
+        }
+    }
+
+    // Corner text is at most 6 characters and flush with the screen edge, so it
+    // stays outside the ring's outer radius.
+    static int rightX(const char *s) { return 129 - 6 * (int)strlen(s); }  // last lit column = 127
+    void drawCorners(Arduino_GFX *g) const {
+        struct tm t;
+        const bool have_time = sys::clockLocal(&t);
+        char s[12];
+        // top left: time (24 h, as the old header)
+        if (have_time) snprintf(s, sizeof(s), "%02d:%02d", t.tm_hour, t.tm_min);
+        else snprintf(s, sizeof(s), "--:--");
+        text(g, s, 1, 1, have_time ? col::MUTED : col::LINE);
+        // top right: Wi-Fi (signal bars when connected)
+        const sys::NetStatus n = sys::netStatus();
+        if (n.state == sys::NetState::Connected) {
+            const int bars = n.rssi >= -55 ? 4 : n.rssi >= -65 ? 3 : n.rssi >= -75 ? 2 : 1;
+            for (int i = 0; i < 4; ++i) g->fillRect(117 + i * 3, 6 - 2 * i, 2, 2 + 2 * i, i < bars ? col::OK : col::LINE);
+        } else {
+            const char *w = n.ap_on ? "AP" : n.state == sys::NetState::Connecting ? "..." : "OFF";
+            text(g, w, rightX(w), 1, n.ap_on ? col::ACCENT : n.state == sys::NetState::Connecting ? col::MUTED : col::BAD);
+        }
+        // bottom left: timer, only while it is not idle
+        const desk::Timer &tm = sys::timerModel();
+        if (tm.state() != desk::Timer::State::Idle) {
+            const uint32_t sec = (uint32_t)((tm.remaining(esp_timer_get_time()) + 999999) / 1000000);
+            if (sec < 6000) snprintf(s, sizeof(s), "%02u:%02u", (unsigned)(sec / 60), (unsigned)(sec % 60));
+            else snprintf(s, sizeof(s), "%uh%02u", (unsigned)(sec / 3600), (unsigned)(sec / 60 % 60));
+            const uint16_t c = tm.state() == desk::Timer::State::Running ? col::ACCENT
+                               : tm.state() == desk::Timer::State::Alarm ? col::BAD
+                                                                          : col::MUTED;
+            text(g, s, 1, 120, c);
+        }
+        // bottom right: date
+        if (have_time) {
+            strftime(s, sizeof(s), "%d %b", &t);
+            text(g, s, rightX(s), 120, col::MUTED);
+        }
+    }
     void open() {
         switch (sel_) {
             case 0: push(makeClock()); break;
@@ -173,6 +317,10 @@ private:
         }
     }
     int sel_ = 0;
+    int16_t icon_x_[kNItems], icon_y_[kNItems];
+    int16_t seg_[kNItems][4];  // start (x, y), end (x, y)
+    int store_pct_ = -1;
+    uint32_t store_gen_ = 0;
 };
 
 // ---------------------------------------------------------------- app list

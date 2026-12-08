@@ -36,6 +36,8 @@ bool s_swallow_next_release[2] = {false, false};
 sys::Settings s_set;
 uint32_t s_release_at[2] = {0, 0};  // injected long presses
 
+void updateSystemLeds();
+
 void applyBacklight() { hal::backlight(s_dimmed ? s_set.dim_level : s_set.brightness); }
 
 void setDimmed(bool d) {
@@ -49,6 +51,7 @@ void deliver(Key k, Ev e, uint32_t t) {
     Screen *s = top();
     if (!s) return;
     s->event(Event{k, e, t});
+    updateSystemLeds();  // the LED marker follows the selection, not only screen changes
     s_dirty = true;
 }
 
