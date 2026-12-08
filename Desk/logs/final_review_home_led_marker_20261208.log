@@ -1,0 +1,14 @@
+[LED] top=system fx=marker out=00030A 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2152 max=3223 count=17
+[LED] top=system fx=marker out=000000 00030A 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2324 max=3223 count=18
+[LED] top=system fx=marker out=000000 000000 000000 00030A 000000 000000 000000 000000
+[LED] show_us last=2190 max=3223 count=19
+[LED] top=system fx=marker out=000000 000000 000000 000000 00030A 000000 000000 000000
+[LED] show_us last=2084 max=3223 count=20
+[LED] top=system fx=marker out=000000 000000 000000 000000 000000 00030A 000000 000000
+[LED] show_us last=1770 max=3223 count=21
+[LED] top=system fx=marker out=000000 000000 000000 000000 000000 000000 000000 00030A
+[LED] show_us last=2172 max=3223 count=22
+[LED] top=system fx=marker out=00030A 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=1981 max=3223 count=23
