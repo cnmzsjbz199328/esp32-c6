@@ -1,0 +1,5 @@
+  desk.dino: frames=2941 mem_peak=69647/98304 update_max=153us draw_max=68us (host, -O1 UBSan)
+  desk.dino: led_calls=52 max_per_100=9 fx=20 flash=16
+  desk.plane: frames=2941 mem_peak=97184/98304 update_max=175us draw_max=129us (host, -O1 UBSan)
+  desk.plane: led_calls=683 max_per_100=66 fx=16 flash=47
+games_test: 32 checks, 0 failed

@@ -1,4 +1,4 @@
--- Airplane (API 1). Ported from the native game/arcade.cpp (same author,
+-- Airplane (API 2). Ported from the native game/arcade.cpp (same author,
 -- originally from msu2-mini/games, released under this repo's Apache-2.0).
 -- Hold A: climb, release: dive   B click: pause / resume   B held 1 s: exit (system)
 -- Physics runs in fixed 1/30 s steps fed by real elapsed time.
@@ -69,6 +69,22 @@ local age, acc, anim, frame = 0, 0, 0, 0
 local hi = 0
 local y, vy, speed, score, dist, next_thing, coins, ticks, ready, ready_ticks
 local things, sparks = {}, {}
+
+-- LED output follows state changes; native effects do not run Lua each frame.
+local led_scene, led_hundred = nil, 0
+local led_risk = 0
+local function scene_lights()
+  if not led then return end
+  if scene ~= led_scene then
+    led_risk = 0
+    if scene == "ready" then led.breathe(255,140,0,2000)
+    elseif scene == "play" then led.stop(); led.clear()
+    elseif scene == "pause" then led.breathe(20,80,255,2000)
+    elseif scene == "crash" then led.clear(); led.flash(255,0,0,3)
+    end
+    led_scene = scene
+  end
+end
 
 local function reset(held)
   y, vy, speed, score, dist, next_thing, coins, ticks = 61, 0, 1.9, 0, 0, 180, 0, 0
@@ -149,11 +165,37 @@ local function collide()
         if coin then
           table.remove(things, i)
           coins, score = coins + 1, score + 10
+          if led then led.flash(255,140,0,1) end
         else
           crash()
           return
         end
       end
+    end
+  end
+end
+
+local function danger_lights()
+  if not led then return end
+  if scene ~= "play" then led_risk = 0; return end
+  local up, down = 999, 999
+  for x = PX + 3, PX + 16, 3 do
+    local top, bottom = profile(floor(dist + x))
+    up, down = min(up,y+4-top), min(down,bottom-y-10)
+  end
+  local gap = min(up,down)
+  local side = up <= down and 1 or -1
+  local band = gap < 12 and min(4,max(1,floor((12-gap)/3)+1)) or 0
+  local key = side * band
+  if key == led_risk then return end
+  led_risk = key
+  led.clear()
+  if band > 0 then
+    local level = ({18,40,65,90})[band]
+    if side == 1 then
+      led.set(7,level,0,0); led.set(0,level,0,0); led.set(1,level,0,0)
+    else
+      led.set(3,level,0,0); led.set(4,level,0,0); led.set(5,level,0,0)
     end
   end
 end
@@ -205,6 +247,7 @@ function init()
   hi = store.get("hi", 0)
   if type(hi) ~= "number" then hi = 0 end
   sys.log("best " .. hi)
+  scene_lights()
 end
 
 function update(dt)
@@ -212,7 +255,7 @@ function update(dt)
   age = age + dt
   anim = anim + dt
   frame = floor(anim / STEP)
-  if scene ~= "play" and scene ~= "crash" then return end
+  if scene ~= "play" and scene ~= "crash" then scene_lights(); return end
   acc = acc + dt
   local n = 0
   while acc >= STEP and n < 6 do
@@ -225,6 +268,8 @@ function update(dt)
     else break end
   end
   if n == 6 then acc = 0 end   -- far behind (e.g. after an overlay): drop, do not fast-forward
+  scene_lights()
+  danger_lights()
 end
 
 function on_key(key, kind)
@@ -236,10 +281,12 @@ function on_key(key, kind)
     if scene == "play" then scene = "pause"
     elseif scene == "pause" then scene, acc = "play", 0 end
   end
+  scene_lights()
 end
 
 function on_pause()
   if scene == "play" then scene = "pause" end
+  scene_lights()
 end
 
 function on_exit()

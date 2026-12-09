@@ -1,4 +1,4 @@
--- Dino Jump (API 1). Ported from the native game/arcade.cpp (same author,
+-- Dino Jump (API 2). Ported from the native game/arcade.cpp (same author,
 -- originally from msu2-mini/games, released under this repo's Apache-2.0).
 -- A down: start / jump (hold for the full arc)   B click: pause / resume
 -- B held 1 s: exit (system). Physics runs in fixed 1/30 s steps fed by real
@@ -33,6 +33,23 @@ local age, acc, anim, frame = 0, 0, 0, 0
 local hi = 0
 local y, vy, air, speed, score, dist, next_spawn, eggs, jump_buf, ticks
 local things = {}
+
+-- LED output follows state changes; native effects do not run Lua each frame.
+local led_scene, led_hundred = nil, 0
+local function scene_lights()
+  if not led then return end
+  if scene ~= led_scene then
+    if scene == "ready" then led.breathe(255,140,0,2000)
+    elseif scene == "play" then led.stop(); led.clear()
+    elseif scene == "pause" then led.breathe(20,80,255,2000)
+    elseif scene == "over" then led.flash(255,0,0,2)
+    end
+    led_scene = scene
+  end
+  local hundred = floor(score / 100)
+  if scene == "play" and hundred > led_hundred then led.flash(255,140,0,1) end
+  led_hundred = hundred
+end
 
 local function reset()
   y, vy, air = GROUND, 0, false
@@ -103,6 +120,7 @@ local function collide()
         if egg then
           table.remove(things, i)
           eggs, score = eggs + 1, score + 25
+          if led then led.flash(0,255,60,1) end
         else
           vy = -2.5
           game_over()
@@ -160,6 +178,7 @@ function init()
   hi = store.get("hi", 0)
   if type(hi) ~= "number" then hi = 0 end
   sys.log("best " .. hi)
+  scene_lights()
 end
 
 function update(dt)
@@ -167,7 +186,7 @@ function update(dt)
   age = age + dt
   anim = anim + dt
   frame = floor(anim / STEP)
-  if scene ~= "play" then return end
+  if scene ~= "play" then scene_lights(); return end
   acc = acc + dt
   local n = 0
   while acc >= STEP and scene == "play" and n < 6 do
@@ -176,6 +195,7 @@ function update(dt)
     n = n + 1
   end
   if n == 6 then acc = 0 end   -- far behind (e.g. after an overlay): drop, do not fast-forward
+  scene_lights()
 end
 
 function on_key(key, kind)
@@ -188,10 +208,12 @@ function on_key(key, kind)
     if scene == "play" then scene = "pause"
     elseif scene == "pause" then scene, acc = "play", 0 end
   end
+  scene_lights()
 end
 
 function on_pause()
   if scene == "play" then scene = "pause" end
+  scene_lights()
 end
 
 function on_exit()
