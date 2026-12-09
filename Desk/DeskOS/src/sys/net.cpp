@@ -245,6 +245,18 @@ NetStatus netStatus() {
     return s_st;
 }
 
+void netSuspend() {
+    if (s_mdns) { MDNS.end(); s_mdns = false; }
+    WiFi.mode(WIFI_OFF);
+    { Lock l; s_st.ap_on = false; s_st.ap_clients = 0; s_st.ip[0] = 0; }
+    setState(NetState::Off);
+}
+void netResume() {
+    if (s_safe) return;
+    if (s_ssid[0]) beginConnect(millis());
+    else { startAp(true); setState(NetState::ApOnly); }
+}
+
 bool netOnline() { return WiFi.status() == WL_CONNECTED; }
 
 void netRequestConnect(const char *ssid, const char *pass) {

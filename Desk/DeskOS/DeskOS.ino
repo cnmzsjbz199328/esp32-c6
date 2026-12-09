@@ -63,6 +63,7 @@ void help() {
         "[help] keys: a/b click, A/B long, d/u = A down/up, D/U = B down/up\n"
         "[help] s screenshot, m memory, l list apps, p perf now, h help\n"
         "[help] :launch <id>  :stop  :home  :uninstall <id> [keep]  :addtoken <sha256hex>\n"
+        "[help] :power-status  :power-test off|sleep (accelerated, sleep uses 2s timer wake)\n"
         "[help] :led  :ledfx <marker N|progress P|busy|flash ok|flash bad|alert|breathe|off>\n"
         "[help] :wifi <hexssid> <hexpass>  :panic  :hang (boot-guard tests)  :fs  :smoke (H3 self-check)");
 }
@@ -215,7 +216,11 @@ void smoke() {
 void lineCommand(char *cmd) {
     char *arg = strchr(cmd, ' ');
     if (arg) *arg++ = 0;
-    if (strcmp(cmd, "led") == 0) {
+    if (strcmp(cmd, "power-status") == 0) {
+        ui::powerStatus();
+    } else if (strcmp(cmd, "power-test") == 0 && arg) {
+        if (!strcmp(arg, "off") || !strcmp(arg, "sleep")) ui::powerTest(!strcmp(arg, "sleep"));
+    } else if (strcmp(cmd, "led") == 0) {
         auto r = hal::ledsRead();
         const char *names[] = {"app", "system", "feedback", "alert"};
         Serial.printf("[LED] top=%s fx=%s out=", r.top < 0 ? "none" : names[r.top], desk::fxName(r.fx));
@@ -378,8 +383,8 @@ void handleBus() {
             case sys::Cmd::Toast: ui::toast(m.arg); break;
             case sys::Cmd::ShowPairCode: ui::showPairCode(); break;
             case sys::Cmd::NetChanged: ui::dirty(); break;
-            case sys::Cmd::SettingsChanged: ui::applySettings(); sys::timerSettingsChanged(); break;
-            case sys::Cmd::TimerCmd: sys::timerCommand(m.arg); break;
+            case sys::Cmd::SettingsChanged: ui::wake(); ui::applySettings(); sys::timerSettingsChanged(); break;
+            case sys::Cmd::TimerCmd: ui::wake(); sys::timerCommand(m.arg); break;
             case sys::Cmd::FactoryReset:
                 if (!sys::nvsPutU32("reset_pending", 1)) { ui::toast("Reset save failed"); break; }
                 app::stop("factory reset");
@@ -465,6 +470,11 @@ void setup() {
     Serial.begin(115200);
     Serial.setTxTimeoutMs(0);
     const uint32_t t0 = millis();
+    sys::settingsBegin();
+    hal::ledsBegin();
+    hal::ledsMax(sys::settingsGet().led_max);
+    hal::ledFx(hal::LED_FEEDBACK, {desk::Fx::Progress, desk::kLedSelect, desk::kLvlDim, 0, 32768, 0, 0, 0});
+    hal::ledsShow(millis());
     hal::displayBegin();
     Arduino_GFX *g = hal::gfx();
     g->fillScreen(ui::col::BG);
@@ -473,7 +483,6 @@ void setup() {
     hal::flush();
 
     hal::buttonsBegin();
-    sys::settingsBegin();
     safeModeHold();
     const bool force_safe = hal::buttonsHeldAtBoot(hal::KEY_A) && hal::buttonRawHeld(hal::KEY_A);
     sys::bootGuardBegin(force_safe);
@@ -503,7 +512,6 @@ void setup() {
     sys::appsvcBegin(xTaskGetCurrentTaskHandle());
     sys::authBegin();
     sys::clockBegin();
-    hal::ledsBegin();
     ui::begin();
     if (!bi.safe_mode && !s_reset_failed) sys::installBuiltinsOnFirstBoot();
     ui::appsReload();
@@ -526,6 +534,8 @@ void setup() {
                  bi.reason_name, bi.crashed_app);
         ui::push(ui::makeNotice("RECOVERED", body));
     }
+    hal::ledReset(hal::LED_FEEDBACK);
+    hal::ledFlash(hal::LED_FEEDBACK, {desk::Fx::Flash, desk::kLedSelect, desk::kLvlDim, 0, 0, 0, 1, millis()});
     printMem("ready");
     Serial.printf("[BOOT] ready in %lu ms\n", (unsigned long)(millis() - t0));
     help();

@@ -8,10 +8,10 @@
 namespace sys {
 
 struct Settings {
-    uint8_t schema = 1;
+    uint8_t schema = 2;
     uint8_t brightness = 80;     // % (5..100)
-    uint16_t dim_after_s = 60;   // 0 = never
-    uint8_t dim_level = 15;      // % while dimmed
+    uint16_t dim_after_s = 600;   // 0 = never
+    uint8_t dim_level = 15;      // legacy field, screen-off always uses 0%
     uint8_t led_max = 80;        // per-channel cap 0..255
     char tz[64] = "UTC0";        // POSIX TZ string (DST rules included)
     char tz_name[40] = "UTC";    // label shown to people

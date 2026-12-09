@@ -52,6 +52,10 @@ bool displayBegin() {
 Arduino_GFX *gfx() { return s_target; }
 bool hasCanvas() { return s_canvas != nullptr; }
 
+void displaySleep(bool asleep) {
+    if (asleep) s_lcd->displayOff(); else s_lcd->displayOn();
+}
+
 void flush() {
     if (!s_canvas) return;
     const uint32_t t0 = micros();

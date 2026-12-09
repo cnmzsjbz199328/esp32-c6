@@ -152,8 +152,9 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:12px;background:#0b0e1c
     <h2>Display</h2>
     <label for="stBright">Brightness <span id="stBrightV"></span>%</label>
     <input id="stBright" type="range" min="5" max="100" step="5">
-    <label for="stDim">Dim after (seconds, 0 = never)</label>
+    <label for="stDim">Screen off after (seconds, 0 = never)</label>
     <input id="stDim" type="number" min="0" max="3600">
+    <small>Default 600 seconds. After another 30 minutes: low-power sleep, Wi-Fi off. Press BOOT or PLUS to wake. Running timers and alarms prevent sleep.</small>
     <label for="stLed">LED ring max brightness (0-255)</label>
     <input id="stLed" type="number" min="0" max="255">
     <label><input type="checkbox" id="st24" style="width:auto;min-height:0"> 24-hour clock</label>

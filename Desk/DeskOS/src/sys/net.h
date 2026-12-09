@@ -27,6 +27,8 @@ struct NetStatus {
 
 void netBegin(bool safe_mode);
 void netLoop(uint32_t now_ms);
+void netSuspend(); // loop task only, retains credentials
+void netResume();
 NetStatus netStatus();
 const char *netStateName(NetState s);
 // From any task: try new credentials (saved only if the connection works).

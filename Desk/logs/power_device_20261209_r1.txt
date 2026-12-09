@@ -1,0 +1,20 @@
+TAG power_20261209_101243
+[PASS] settings default migrated 600
+[PASS] blue screen-off warning ('feedback', 'progress', [b'\x00\x01\x05', b'\x00\x01\x05', b'\x00\x01\x05', b'\x00\x01\x05', b'\x00\x01\x05', b'\x00\x01\x05', b'\x00\x01\x05', b'\x00\x00\x02'])
+[FAIL] screen off 
+[PASS] all LEDs off 
+[PASS] wake blue feedback ('feedback', 'flash', [b'\x00\x01\x05', b'\x00\x01\x05', b'\x00\x01\x05', b'\x00\x01\x05', b'\x00\x01\x05', b'\x00\x01\x05', b'\x00\x01\x05', b'\x00\x01\x05'])
+[FAIL] screen wakes 
+[PASS] orange sleep warning ('feedback', 'progress', [b'\x05\x02\x00', b'\x05\x02\x00', b'\x05\x02\x00', b'\x05\x02\x00', b'\x05\x02\x00', b'\x05\x02\x00', b'\x05\x02\x00', b'\x04\x01\x00'])
+[PASS] entered actual light sleep 
+[FAIL] resumed successfully b'[POWER] stage=4\n[POWER] light sleep; BOOT/PLUS to wake\r\n'
+[PASS] network restored without reset 
+[PASS] screen restored after sleep 
+Traceback (most recent call last):
+  File "/Users/tangjiang/My project/esp32-c6/Desk/test/power_test.py", line 47, in <module>
+    d.screenshot('Desk/docs/device/'+TAG+'_resumed.png')
+  File "/Users/tangjiang/My project/esp32-c6/Desk/test/l_led_test.py", line 57, in screenshot
+    _,rest=shot.read_until(self.s,b'[SHOT] ',time.time()+4)
+  File "/Users/tangjiang/My project/esp32-c6/SelfTest/tools/serial_screenshot.py", line 45, in read_until
+    raise TimeoutError(f"timed out waiting for {marker!r}")
+TimeoutError: timed out waiting for b'[SHOT] '

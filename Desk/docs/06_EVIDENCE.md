@@ -458,3 +458,21 @@ API2增加progress/busy/breathe/flash/stop，颜色/frac/周期/count有限值�
 脚本把Dino临时升级到1.1.1验证存档后，收尾保留数据恢复正式1.1.0；`logs/led_final_restore_20261208.txt`确认两款1.1.0/API2/led=true，临时LED fixture已删除，当前launcher、无前台应用、计时idle。设置恢复为原值；e_games按既定脚本会改动测试游戏存档，未触及SD。
 
 后续包最终快照及全部对应源码/生成头/新日志/截图按32§6登记，审查栏明确“用户要求延期至下一阶段”，并非独立审查通过。L2b功能19:45起、L3a约19:49起、L3b19:57起，功能/测试及首次登记20:40左右完成；最终文档校正/映射核对时墙钟已21:19，文档收尾超过截止，记R-LED-TIMEBOX，不宣称全部收尾在一小时内；中间性能串口空档不改写为通过。最终遗留PERF（含并发安装show时延）、PERF-CAP、VISUAL、BUILTIN策略与延期独立审查。
+
+
+## 2026-12-09 · 分级省电（E1 / E2，实体按键与电流待验）
+
+用户确认：默认600秒不操作熄屏（机身Settings末项/手机可调，0关闭），熄屏后1800秒进入浅睡眠；Wi-Fi停止，保留界面，BOOT/PLUS配置为低电平唤醒。PWR无MCU控制脚，不能软件断电；C6深睡GPIO范围不包括9/18，因此按用户选择使用浅睡。运行计时器、未确认提醒、安装/目录传输阻止浅睡；提醒到时亮屏并保持可见。按键和手机计时/设置操作重置空闲；实体首次按下只唤醒。熄屏前5秒低亮蓝环收缩，休眠前10秒橙环收缩；启动蓝环/就绪短闪、唤醒蓝闪，尊重led_max=0。
+
+实现文件：`core/idle_power.h`、`sys/settings.{h,cpp}`（schema2迁移，布局兼容）、`sys/net.{h,cpp}`（暂停/恢复）、`hal/display.{h,cpp}`、`ui/ui.{h,cpp}`、`ui/screens.cpp`、`DeskOS.ino`、`web/index.html`及生成`sys/web_page.h`。新增`test/host/idle_power_test.cpp`、`test/power_test.py`、`test/power_alarm_test.py`。构建生成器还运行了builtin_pkgs.h生成，未主动改变应用内容。
+
+- `bash Desk/test/run_host_tests.sh` → `logs/power_host_20261209.txt`，整套exit0；新增14断言覆盖两段预告边界、关闭、抑制、活动取消与millis回绕。不重复主机全套。
+- 构建日志`power_build_20261209_{r1,final,observe,release,activityfix}.txt`均成功；后续构建用于新诊断和实际修正，不是重复审查。最终app 1871728字节，C6镜像验证有效；最终SHA256：`3533fbf93e4141d3dc55515f69a2086b77e4866ff5a2669f97f37bc6576a71ac`。烧录日志`power_flash_20261209_activityfix.txt`，未清设置/应用。
+- `DESK_HOST=192.168.0.104 python Desk/test/power_test.py` 首轮`logs/power_device_20261209_r1.txt`：迁移600秒、蓝/橙预告、LED全灭、唤醒蓝闪、实际入睡、网络恢复且uptime增长均有成功证据；熄屏/亮屏即时HTTP缓存断言失败，USB睡眠后旧串口句柄丢数据，睡眠返回日志断言失败并截图超时，进程exit1。原始`logs/led_power_20261209_101243.log`保留。
+- 仅受影响场景`power_test.py --followup` → `logs/power_device_20261209_followup.txt`：熄屏/亮屏断言通过，重开串口后`stage=0 off=0 backlight=80 sleeps=1 result=0 cause=4`（定时唤醒）确认真实浅睡成功，恢复截图`docs/device/power_20261209_101508_resumed.png`；运行计时抑制睡眠通过。随后发现取消运行计时后可立刻入睡，导致串口再掉线，进程exit1，未掩盖。
+- 修正手机TimerCmd/SettingsChanged调用wake，并防诊断定时唤醒标志在用户取消后残留；启动先读取LED上限。仅复测相关取消/提醒：`DESK_HOST=192.168.0.104 python Desk/test/power_alarm_test.py`，`logs/power_device_20261209_activityfix.txt` 4/4通过；截图`docs/device/power_alarm_20261209_101655_alarm.png`。
+- 诊断`:power-status`读取上次睡眠结果/次数/原因及当前背光；`:power-test off|sleep`只加速本次空闲，不改设置；sleep测试额外设置2秒定时唤醒，不用于声称实体按键验证。普通路径没有定时唤醒。
+
+物理BOOT/PLUS唤醒、首键不误操作、启动/预告观感、电流与续航留在24和R-PWR-*；未做独立审查、长测、SD访问、git操作。
+
+- 机身设置定点检查`logs/power_settings_20261209.txt`：新行显示Screen off 600s（截图`docs/device/power_settings_20261209.png`），按A保存为900秒，HTTP读取验证成功，再恢复600秒；2项通过。

@@ -1,0 +1,34 @@
+[host] :home
+[TIMER] action=cancel mono_us=3367998 left_us=300000000
+[host] :power-test sleep
+[TIMER] action=countdown mono_us=3739000 left_us=600000000
+[TIMER] action=start mono_us=3764992 left_us=600000000
+[POWER] accelerated test sleep (2s timer wake)
+[POWER] stage=2
+[UI] screen off: backlight 0%
+[host] :power-status
+[POWER] status stage=2 off=1 backlight=0 sleeps=0 result=-1 cause=0
+[UI] wake: backlight 80%
+[TIMER] action=cancel mono_us=5223287 left_us=600000000
+[POWER] stage=0
+[host] :power-status
+[POWER] status stage=0 off=0 backlight=80 sleeps=0 result=-1 cause=0
+[TIME] SNTP sync 1796773618
+[host] :power-test sleep
+[TIMER] action=countdown mono_us=6681277 left_us=5000000
+[TIMER] action=start mono_us=6721064 left_us=5000000
+[POWER] accelerated test sleep (2s timer wake)
+[POWER] stage=2
+[UI] screen off: backlight 0%
+[TIMER] due mono_us=11723030 phase=countdown
+[UI] wake: backlight 80%
+[POWER] stage=0
+[host] :power-status
+[POWER] status stage=0 off=0 backlight=80 sleeps=0 result=-1 cause=0
+[host] :led
+[LED] top=alert fx=alert out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=1719 max=2368 count=12
+[host] :home
+
+[SHOT] END
+[TIMER] action=cancel mono_us=13502034 left_us=5000000

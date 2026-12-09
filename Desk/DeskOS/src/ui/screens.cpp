@@ -526,13 +526,14 @@ public:
         else if (e.key == Key::A && e.ev == Ev::Click) act();
     }
     void render(Arduino_GFX *g, uint32_t) override {
-        static const char *rows[kN] = {"Wi-Fi", "Pair phone", "Brightness", "LED ring", "About", "Restart"};
+        static const char *rows[kN] = {"Wi-Fi", "Pair phone", "Brightness", "LED ring", "About", "Restart", "Screen off"};
         const sys::Settings s = sys::settingsGet();
         const sys::NetStatus n = sys::netStatus();
-        char b[8], l[8];
+        char b[8], l[8], off[12];
         snprintf(b, sizeof(b), "%d%%", s.brightness);
         snprintf(l, sizeof(l), "%d", s.led_max);
-        const char *right[kN] = {sys::netStateName(n.state), "", b, l, "", ""};
+        snprintf(off, sizeof(off), "%us", s.dim_after_s);
+        const char *right[kN] = {sys::netStateName(n.state), "", b, l, "", "", off};
         g->fillScreen(col::BG);
         drawHeader(g, "SETTINGS");
         drawList(g, rows, right, kN, sel_, 16, 5);
@@ -540,7 +541,7 @@ public:
     }
 
 private:
-    static constexpr int kN = 6;
+    static constexpr int kN = 7;
     void act() {
         sys::Settings s = sys::settingsGet();
         switch (sel_) {
@@ -561,6 +562,10 @@ private:
                 break;
             case 4: push(makeAbout()); break;
             case 5: push(new Confirm("Restart the device now?", doRestart)); break;
+            case 6:
+                s.dim_after_s = s.dim_after_s < 300 ? 300 : s.dim_after_s < 600 ? 600 :
+                    s.dim_after_s < 900 ? 900 : s.dim_after_s < 1800 ? 1800 : s.dim_after_s < 3600 ? 3600 : 0;
+                sys::settingsPut(s); applySettings(); wake(); break;
         }
     }
     int sel_ = 0;

@@ -1,10 +1,15 @@
 #include "ui.h"
 
 #include <Arduino.h>
+#include <esp_sleep.h>
+#include <driver/gpio.h>
 #include <string.h>
 
 #include "../app/host.h"
 #include "../core/gesture.h"
+#include "../core/idle_power.h"
+#include "../hal/board.h"
+#include "../sys/timer.h"
 #include "../hal/buttons.h"
 #include "../hal/display.h"
 #include "../hal/leds.h"
@@ -35,20 +40,28 @@ bool s_pair_overlay = false;
 bool s_hold_progress = false;
 uint32_t s_last_input = 0;
 bool s_dimmed = false;
+bool s_sleep_wake_pending = false;
+bool s_power_test = false;
+uint32_t s_sleep_count = 0;
+int s_sleep_result = -1, s_sleep_cause = 0;
+desk::IdleStage s_idle_stage = desk::IdleStage::Awake;
 bool s_swallow_next_release[2] = {false, false};
 sys::Settings s_set;
 uint32_t s_release_at[2] = {0, 0};  // injected long presses
 
 void updateSystemLeds();
 
-void applyBacklight() { hal::backlight(s_dimmed ? s_set.dim_level : s_set.brightness); }
+void applyBacklight() { hal::backlight(s_dimmed ? 0 : s_set.brightness); }
 
 void setDimmed(bool d) {
     if (s_dimmed == d) return;
     s_dimmed = d;
+    hal::displaySleep(d);
+    s_dirty = true;
     applyBacklight();
-    hal::ledsDim(d ? s_set.dim_level : 1, d ? (s_set.brightness ? s_set.brightness : 1) : 1);
-    Serial.printf("[UI] %s: backlight %d%%\n", d ? "idle, dimmed" : "wake", d ? s_set.dim_level : s_set.brightness);
+    hal::ledsDim(d ? 0 : 1, 1);
+    if (!d) hal::ledFlash(hal::LED_FEEDBACK, {desk::Fx::Flash, desk::kLedSelect, desk::kLvlDim, 0, 0, 0, 1, millis()});
+    Serial.printf("[UI] %s: backlight %d%%\n", d ? "screen off" : "wake", d ? 0 : s_set.brightness);
 }
 
 void deliver(Key k, Ev e, uint32_t t) {
@@ -85,8 +98,10 @@ void handleEdges(uint32_t now) {
     while (hal::buttonsPop(&e)) {
         if (!e.injected) hal::ledDebugStop();
         s_last_input = now;
+        s_power_test = false;
         if (s_dimmed && e.injected) setDimmed(false);  // remote keys wake and act
-        if (s_dimmed && !e.injected) {  // a physical first press only wakes the screen
+        if ((s_dimmed || s_sleep_wake_pending) && !e.injected) {
+            s_sleep_wake_pending = false;  // a physical first press only wakes the screen
             setDimmed(false);
             if (e.down) {
                 s_swallow_next_release[e.key] = true;
@@ -230,7 +245,7 @@ void applySettings() {
     s_set = sys::settingsGet();
     applyBacklight();
     hal::ledsMax(s_set.led_max);
-    hal::ledsDim(s_dimmed ? s_set.dim_level : 1, s_dimmed ? s_set.brightness : 1);
+    hal::ledsDim(s_dimmed ? 0 : 1, 1);
     s_dirty = true;
 }
 
@@ -298,11 +313,22 @@ void showPairCode() {
 }
 
 void wake() {
+    s_power_test = false;
     s_last_input = millis();
     setDimmed(false);
 }
 
 bool dimmed() { return s_dimmed; }
+void powerStatus() {
+    Serial.printf("[POWER] status stage=%u off=%d backlight=%d sleeps=%u result=%d cause=%d\n",
+        (unsigned)s_idle_stage, s_dimmed, hal::backlightPercent(), s_sleep_count, s_sleep_result, s_sleep_cause);
+}
+void powerTest(bool sleep) {
+    if (!s_set.dim_after_s) { Serial.println("[POWER] disabled; set screen-off delay first"); return; }
+    s_power_test = sleep;
+    s_last_input = millis() - ((uint32_t)s_set.dim_after_s * 1000 + (sleep ? 1790000 : -5000));
+    Serial.printf("[POWER] accelerated test %s\n", sleep ? "sleep (2s timer wake)" : "screen off");
+}
 
 void injectKey(char key, char kind) {
     const uint8_t k = key == 'a' ? hal::KEY_A : hal::KEY_B;
@@ -341,14 +367,63 @@ void loop(uint32_t now) {
     }
     Screen *s = top();
     if (!s) return;
-    // idle dimming (apps and the timer count as activity only through key presses)
-    // signed: wake() may store a millis() newer than this loop's `now`
-    if (s_set.dim_after_s && !s_dimmed && (int32_t)(now - s_last_input) > (int32_t)s_set.dim_after_s * 1000)
-        setDimmed(true);
+    // Alarm wakes once; timer/alarm and transfers prevent low-power suspension.
+    static bool was_alarm = false;
+    const bool alarm = sys::timerAlert();
+    if (alarm && !was_alarm) wake();
+    was_alarm = alarm;
+    const bool inhibit = sys::timerModel().state() == desk::Timer::State::Running || alarm ||
+        install.busy || sys::catalogView().busy || s_g[0].held() || s_g[1].held();
+    const auto stage = alarm ? desk::IdleStage::Awake : desk::idleStage(millis(), s_last_input, s_set.dim_after_s, inhibit);
+    if (stage != s_idle_stage) {
+        hal::ledFx(hal::LED_FEEDBACK, {desk::Fx::Off, {}, 0, 0, 0, 0, 0, 0});
+        s_idle_stage = stage;
+        Serial.printf("[POWER] stage=%u\n", (unsigned)stage);
+    }
+    const bool off = stage == desk::IdleStage::ScreenOff || stage == desk::IdleStage::SleepWarning || stage == desk::IdleStage::Sleep;
+    setDimmed(off);
+    const bool warn = stage == desk::IdleStage::ScreenWarning || stage == desk::IdleStage::SleepWarning;
+    if (warn) {
+        hal::ledsDim(1, 1);
+        const uint32_t deadline = s_last_input + (uint32_t)s_set.dim_after_s * 1000 +
+            (off ? 1800000 : 0);
+        const uint32_t duration = off ? 10000 : 5000;
+        const int32_t left = (int32_t)(deadline - millis());
+        hal::ledFx(hal::LED_FEEDBACK, {desk::Fx::Progress, off ? desk::kLedAccent : desk::kLedSelect,
+            desk::kLvlDim, 0, (uint16_t)(left <= 0 ? 0 : (uint32_t)left * 32768 / duration), 0, 0, 0});
+    } else hal::ledsDim(off ? 0 : 1, 1);
+    if (stage == desk::IdleStage::Sleep) {
+        // These pins support light-sleep wake, but are not C6 RTC deep-sleep pins.
+        gpio_wakeup_enable((gpio_num_t)DESK_BTN_BOOT, GPIO_INTR_LOW_LEVEL);
+        gpio_wakeup_enable((gpio_num_t)DESK_BTN_PLUS, GPIO_INTR_LOW_LEVEL);
+        const esp_err_t armed = esp_sleep_enable_gpio_wakeup();
+        if (armed == ESP_OK) {
+            sys::netSuspend();
+            hal::ledsShow(millis());
+            Serial.println("[POWER] light sleep; BOOT/PLUS to wake");
+            if (s_power_test) esp_sleep_enable_timer_wakeup(2000000);
+            const esp_err_t result = esp_light_sleep_start();
+            ++s_sleep_count;
+            s_sleep_result = result;
+            s_sleep_cause = esp_sleep_get_wakeup_cause();
+            s_sleep_wake_pending = result == ESP_OK && esp_sleep_get_wakeup_cause() == ESP_SLEEP_WAKEUP_GPIO;
+            if (s_power_test) esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_TIMER);
+            s_power_test = false;
+            esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_GPIO);
+            gpio_wakeup_disable((gpio_num_t)DESK_BTN_BOOT);
+            gpio_wakeup_disable((gpio_num_t)DESK_BTN_PLUS);
+            sys::netResume();
+            Serial.printf("[POWER] resumed result=%d cause=%d\n", result, esp_sleep_get_wakeup_cause());
+        } else Serial.printf("[POWER] wake setup failed=%d\n", armed);
+        // The first debounced physical press is consumed even if it arrives next loop.
+        wake();
+        return;
+    }
 
     s->tick(now);
     s = top();  // tick may change the screen
     if (s && !s->isApp()) updateSystemLeds();
+    if (s_dimmed) return;
     Arduino_GFX *g = hal::gfx();
     if (s->isApp()) {
         bool draw = false;

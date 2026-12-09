@@ -1,0 +1,13 @@
+TAG power_20261209_101508
+[PASS] screen off 
+[PASS] screen wakes 
+[PASS] resumed successfully b'[POWER] status stage=0 off=0 backlight=80 sleeps=1 result=0 cause=4\n[NET] connected, ip 192.168.0.104 rssi -55\n'
+[SHOT] Desk/docs/device/power_20261209_101508_resumed.png
+[PASS] running timer prevents sleep 
+[PASS] alarm wakes display and prevents sleep 
+Traceback (most recent call last):
+  File "/Users/tangjiang/My project/esp32-c6/Desk/test/power_test.py", line 72, in <module>
+    check('alarm LEDs remain visible', d.led()[0]=='alert')
+  File "/Users/tangjiang/My project/esp32-c6/Desk/test/l_led_test.py", line 45, in led
+    if not m: raise RuntimeError('missing :led response '+repr(data))
+RuntimeError: missing :led response b''

@@ -49,6 +49,8 @@ void toast(const char *text, uint32_t ms = 2200);
 void showPairCode();
 void wake();                    // reset the idle timer (e.g. remote activity)
 bool dimmed();
+void powerStatus();
+void powerTest(bool sleep); // serial-only accelerated policy test, timer wake after 2s
 void applySettings();
 void injectKey(char key, char kind);  // serial / HTTP: 'a'|'b' x 'c'lick|'l'ong|'d'own|'u'p
 
