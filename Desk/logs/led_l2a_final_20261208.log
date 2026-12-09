@@ -1,0 +1,264 @@
+[host] :home
+[host] :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2939 max=2939 count=2
+[host] :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2939 max=2939 count=2
+[host] b
+[key] B click (injected)
+[UI] launcher -> TIMER
+[host] :led
+[LED] top=system fx=marker out=000000 051546 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2028 max=2939 count=3
+[host] b
+[key] B click (injected)
+[UI] launcher -> GAMES
+[host] :led
+[LED] top=system fx=marker out=000000 000000 000000 051546 000000 000000 000000 000000
+[LED] show_us last=2019 max=2939 count=4
+[host] b
+[key] B click (injected)
+[UI] launcher -> APPS
+[host] :led
+[LED] top=system fx=marker out=000000 000000 000000 000000 051546 000000 000000 000000
+[LED] show_us last=2643 max=2939 count=5
+[host] b
+[key] B click (injected)
+[UI] launcher -> STORE
+[host] :led
+[LED] top=system fx=marker out=000000 000000 000000 000000 000000 051546 000000 000000
+[LED] show_us last=2798 max=2939 count=6
+[host] b
+[key] B click (injected)
+[UI] launcher -> SETTINGS
+[host] :led
+[LED] top=system fx=marker out=000000 000000 000000 000000 000000 000000 000000 051546
+[LED] show_us last=2193 max=2939 count=7
+[host] b
+[key] B click (injected)
+[UI] launcher -> CLOCK
+[host] :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2643 max=2939 count=8
+[host] D
+[host] :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2643 max=2939 count=8
+[host] U
+[key] B click (injected)
+[UI] launcher -> TIMER
+[host] :home
+[host] :led
+[LED] top=system fx=marker out=000000 051546 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2032 max=2939 count=9
+[host] b
+[key] B click (injected)
+[UI] launcher -> GAMES
+[host] :led
+[LED] top=system fx=marker out=000000 000000 000000 051546 000000 000000 000000 000000
+[LED] show_us last=2130 max=2939 count=10
+[host] b
+[key] B click (injected)
+[UI] launcher -> APPS
+[host] :led
+[LED] top=system fx=marker out=000000 000000 000000 000000 051546 000000 000000 000000
+[LED] show_us last=2127 max=2939 count=11
+[host] b
+[key] B click (injected)
+[UI] launcher -> STORE
+[host] :led
+[LED] top=system fx=marker out=000000 000000 000000 000000 000000 051546 000000 000000
+[LED] show_us last=2127 max=2939 count=12
+[host] b
+[key] B click (injected)
+[UI] launcher -> SETTINGS
+[host] :led
+[LED] top=system fx=marker out=000000 000000 000000 000000 000000 000000 000000 051546
+[LED] show_us last=2142 max=2939 count=13
+[host] b
+[key] B click (injected)
+[UI] launcher -> CLOCK
+[host] :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=1994 max=2939 count=14
+[host] a
+[key] A click (injected)
+[UI] launcher -> CLOCK
+[host] D
+[host] :led
+[LED] top=feedback fx=progress out=5A3100 5A3100 5A3100 221200 000000 000000 000000 000000
+[LED] show_us last=2112 max=2939 count=22
+[host] U
+[key] B click (injected)
+[host] :led
+[LED] top=system fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=1823 max=2939 count=27
+[host] :home
+[host] :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2079 max=2939 count=28
+[host] a
+[key] A click (injected)
+[UI] launcher -> CLOCK
+[host] B
+[key] B long
+[host] :led
+[LED] top=feedback fx=flash out=5A3100 5A3100 5A3100 5A3100 5A3100 5A3100 5A3100 5A3100
+[LED] show_us last=1919 max=2939 count=47
+[host] :home
+[host] :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2129 max=2939 count=49
+[host] b
+[key] B click (injected)
+[UI] launcher -> TIMER
+[host] b
+[key] B click (injected)
+[UI] launcher -> GAMES
+[host] a
+[key] A click (injected)
+[UI] launcher -> GAMES
+[host] :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2195 max=2939 count=52
+[host] b
+[key] B click (injected)
+[host] :led
+[LED] top=system fx=marker out=000000 051546 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2131 max=2939 count=53
+[host] :launch desk.dino
+[APP desk.dino] best 3293
+[RT] start desk.dino 1.1.1: ok init=75023 us mem=45069/98304 heap 184196 -> 123508
+[host] D
+[host] :led
+[LED] top=feedback fx=progress out=5A3100 5A3100 5A3100 070300 000000 000000 000000 000000
+[LED] show_us last=1729 max=2939 count=63
+[host] U
+
+[SHOT] END
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=1818 max=2939 count=69
+[host] D
+[host] :led
+[LED] top=feedback fx=progress out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=1818 max=2939 count=69
+[host] U
+
+[SHOT] END
+[host] :stop
+[RT] stop desk.dino (serial :stop) heap 184164
+[host] :home
+[host] :led
+[LED] top=system fx=marker out=000000 000000 000000 051546 000000 000000 000000 000000
+[LED] show_us last=2014 max=2939 count=70
+[host] b
+[key] B click (injected)
+[UI] launcher -> APPS
+[host] :led
+[LED] top=system fx=marker out=000000 000000 000000 000000 051546 000000 000000 000000
+[LED] show_us last=1961 max=2939 count=71
+[host] b
+[key] B click (injected)
+[UI] launcher -> STORE
+[host] :led
+[LED] top=system fx=marker out=000000 000000 000000 000000 000000 051546 000000 000000
+[LED] show_us last=2333 max=2939 count=72
+[host] b
+[key] B click (injected)
+[UI] launcher -> SETTINGS
+[host] :led
+[LED] top=system fx=marker out=000000 000000 000000 000000 000000 000000 000000 051546
+[LED] show_us last=2148 max=2939 count=73
+[host] b
+[key] B click (injected)
+[UI] launcher -> CLOCK
+[host] :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2139 max=2939 count=74
+[host] b
+[key] B click (injected)
+[UI] launcher -> TIMER
+[host] a
+[key] A click (injected)
+[UI] launcher -> TIMER
+[TIMER] action=countdown mono_us=30711023 left_us=10000000
+[host] a
+[key] A click (injected)
+[TIMER] action=start mono_us=30934232 left_us=10000000
+[host] :led
+[LED] top=system fx=progress out=462600 462600 462600 462600 462600 462600 462600 361D00
+[LED] show_us last=2063 max=2939 count=88
+[host] :led
+[LED] top=system fx=progress out=462600 462600 462600 462600 110900 000000 000000 000000
+[LED] show_us last=2452 max=3326 count=283
+[host] a
+[key] A click (injected)
+[TIMER] action=start mono_us=35714231 left_us=5220001
+[host] :led
+[LED] top=system fx=progress out=120900 120900 120900 120900 030100 000000 000000 000000
+[LED] show_us last=1913 max=3326 count=287
+[host] :led
+[LED] top=system fx=progress out=120900 120900 120900 120900 030100 000000 000000 000000
+[LED] show_us last=1913 max=3326 count=287
+[host] :home
+[host] :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=1715 max=1715 count=1
+[host] b
+[key] B click (injected)
+[UI] launcher -> TIMER
+[host] a
+[key] A click (injected)
+[UI] launcher -> TIMER
+[host] :led
+[LED] top=system fx=progress out=120900 120900 120900 120900 030100 000000 000000 000000
+[LED] show_us last=2619 max=2619 count=3
+[NET] connected, ip 192.168.0.104 rssi -47
+[TIMER] action=cancel mono_us=3412026 left_us=100000000
+[TIME] SNTP sync 1796721038
+[host] :led
+[LED] top=system fx=marker out=000000 051546 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2051 max=2619 count=4
+[host] :home
+[host] :led
+[LED] top=system fx=marker out=000000 051546 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2051 max=2619 count=4
+[host] b
+[key] B click (injected)
+[UI] launcher -> GAMES
+[host] :led
+[LED] top=system fx=marker out=000000 000000 000000 051546 000000 000000 000000 000000
+[LED] show_us last=1869 max=2619 count=5
+[host] b
+[key] B click (injected)
+[UI] launcher -> APPS
+[host] :led
+[LED] top=system fx=marker out=000000 000000 000000 000000 051546 000000 000000 000000
+[LED] show_us last=2029 max=2619 count=6
+[host] b
+[key] B click (injected)
+[UI] launcher -> STORE
+[host] :led
+[LED] top=system fx=marker out=000000 000000 000000 000000 000000 051546 000000 000000
+[LED] show_us last=2210 max=2619 count=7
+[host] b
+[key] B click (injected)
+[UI] launcher -> SETTINGS
+[host] :led
+[LED] top=system fx=marker out=000000 000000 000000 000000 000000 000000 000000 051546
+[LED] show_us last=2122 max=2619 count=8
+[host] b
+[key] B click (injected)
+[UI] launcher -> CLOCK
+[host] :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2185 max=2619 count=9
+[host] U
+[host] :stop
+[host] :home
+[TIMER] action=cancel mono_us=6152025 left_us=100000000
+[host] :led
+[LED] top=system fx=marker out=00030A 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=1730 max=2619 count=10

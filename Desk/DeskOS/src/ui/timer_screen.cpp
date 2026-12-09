@@ -18,6 +18,17 @@ class TimerScreen : public Screen {
 public:
     const char *name() const override { return "timer"; }
     int ledSlot() const override { return 1; }
+    bool ledFx(desk::FxSpec *out, uint32_t) const override {
+        const auto &m = sys::timerModel();
+        using S = desk::Timer::State;
+        if (m.state() != S::Running && m.state() != S::Paused) return false;
+        const uint64_t total = m.total();
+        const uint64_t left = m.remaining(esp_timer_get_time());
+        *out = {desk::Fx::Progress, desk::kLedAccent,
+            m.state() == S::Paused ? desk::kLvlDim : desk::kLvlFocus, 0,
+            (uint16_t)(!total ? 0 : left >= total ? 32768 : left * 32768 / total), 0, 0, 0};
+        return true;
+    }
     uint32_t refreshMs() const override { return 200; }
     void event(const Event &e) override {
         if (e.key == Key::B && e.ev == Ev::Long) { pop(); return; }

@@ -10,6 +10,7 @@
 
 #include <Arduino_GFX_Library.h>
 #include <stdint.h>
+#include "../core/led_fx.h"
 
 namespace ui {
 
@@ -32,6 +33,7 @@ public:
     virtual void render(Arduino_GFX *g, uint32_t now) = 0;
     virtual bool isApp() const { return false; }
     virtual uint32_t refreshMs() const { return 0; }  // periodic redraw interval (0 = on change only)
+    virtual bool ledFx(desk::FxSpec *out, uint32_t now) const { return false; }
     virtual int ledSlot() const { return -1; }         // system LED marker
 };
 

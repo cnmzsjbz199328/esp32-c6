@@ -30,6 +30,7 @@ desk::Gesture s_g[2];
 char s_toast[48] = {};
 uint32_t s_toast_until = 0;
 bool s_pair_overlay = false;
+bool s_hold_progress = false;
 uint32_t s_last_input = 0;
 bool s_dimmed = false;
 bool s_swallow_next_release[2] = {false, false};
@@ -51,6 +52,12 @@ void setDimmed(bool d) {
 void deliver(Key k, Ev e, uint32_t t) {
     Screen *s = top();
     if (!s) return;
+    if (k == Key::B && e == Ev::Long && (s->isApp() || s_depth > 1)) {
+        s_hold_progress = false;
+        hal::ledFx(hal::LED_FEEDBACK, {desk::Fx::Off, {}, 0, 0, 0, 0, 0, 0});
+        hal::ledFlash(hal::LED_FEEDBACK,
+            {desk::Fx::Flash, desk::kLedAccent, desk::kLvlMax, 0, 0, 0, 1, millis()});
+    }
     s->event(Event{k, e, t});
     updateSystemLeds();  // the LED marker follows the selection, not only screen changes
     s_dirty = true;
@@ -125,15 +132,34 @@ void handleEdges(uint32_t now) {
     if (app_top) app::setHeld(s_g[0].held(), s_g[1].held());
 }
 
+void updateHoldLeds(uint32_t now) {
+    const bool app_top = top() && top()->isApp();
+    const uint32_t held = s_g[1].heldFor(now);
+    if ((app_top || s_depth > 1) && s_g[1].held() && !s_g[1].longFired() && held >= 200) {
+        const uint32_t end = app_top ? kAppExitMs : kSysLongMs;
+        const uint32_t elapsed = held - 200;
+        hal::ledFx(hal::LED_FEEDBACK, {desk::Fx::Progress, desk::kLedAccent, desk::kLvlMax,
+            0, (uint16_t)(elapsed >= end - 200 ? 32768 : elapsed * 32768 / (end - 200)), 0, 0, 0});
+        s_hold_progress = true;
+    } else if (s_hold_progress) {
+        hal::ledFx(hal::LED_FEEDBACK, {desk::Fx::Off, {}, 0, 0, 0, 0, 0, 0});
+        s_hold_progress = false;
+    }
+}
+
 void drawOverlays(Arduino_GFX *g, uint32_t now) {
     // exit progress while B is held in an app
     if (top() && top()->isApp() && s_g[1].held() && !s_g[1].longFired()) {
         const uint32_t h = s_g[1].heldFor(now);
         if (h > 250) {
             const int w = (int)min<uint32_t>(128, (h - 250) * 128 / (kAppExitMs - 250));
-            g->fillRect(0, 0, 128, 12, col::BG);
-            g->fillRect(0, 10, w, 2, col::BAD);
-            text(g, "HOLD B TO EXIT", 22, 2, col::TEXT);
+            if (s_set.led_max > 0) {
+                g->fillRect(0, 0, w, 2, col::ACCENT);
+            } else {
+                g->fillRect(0, 0, 128, 12, col::BG);
+                g->fillRect(0, 10, w, 2, col::BAD);
+                text(g, "HOLD B TO EXIT", 22, 2, col::TEXT);
+            }
         }
     }
     if (s_pair_overlay) {
@@ -172,6 +198,8 @@ void updateSystemLeds() {
     hal::ledActive(hal::LED_APP, false);
     hal::ledActive(hal::LED_SYSTEM, true);
     hal::ledClear(hal::LED_SYSTEM);
+    desk::FxSpec fx{};
+    if (s->ledFx(&fx, millis())) { hal::ledFx(hal::LED_SYSTEM, fx); return; }
     const int slot = s->ledSlot();
     if (slot >= 0) hal::ledFx(hal::LED_SYSTEM, {desk::Fx::Marker, desk::kLedSelect, desk::kLvlFocus,
         (uint8_t)(slot % 8), 0, 0, 0, 0});
@@ -286,6 +314,7 @@ void loop(uint32_t now) {
             hal::buttonsInject(k, false);
         }
     handleEdges(now);
+    updateHoldLeds(millis());
     Screen *s = top();
     if (!s) return;
     // idle dimming (apps and the timer count as activity only through key presses)
@@ -295,6 +324,7 @@ void loop(uint32_t now) {
 
     s->tick(now);
     s = top();  // tick may change the screen
+    if (s && !s->isApp()) updateSystemLeds();
     Arduino_GFX *g = hal::gfx();
     if (s->isApp()) {
         bool draw = false;

@@ -1,0 +1,79 @@
+[api_test] host 192.168.0.104 fw 0.1.0 uptime 19 s reset 'software'
+--- auth
+[PASS] auth: no token -> 401 401
+[PASS] auth: wrong token -> 401 401
+[PASS] auth: upload without token -> 401 401
+[PASS] info is public and reports authorized=false {'product': 'C6 Desk', 'fw': '0.1.0', 'api': 1, 'ap': False, 'online': True, 'paired_phones': 2, 'authorized': False}
+[PASS] pair without an open code window is refused 410 no_code
+--- lifecycle
+[MEASURE] lifecycle free heap after exit: first 183716 last 183760 min 183668 max 183780 slope +2.0 B/cycle
+[MEASURE] series: 183716 183716 183740 183704 183676 183704 183740 183720 183720 183716 183708 183700 183696 183712 183720 183668 183716 183716 183740 183736 183716 183752 183752 183776 183780 183756 183756 183748 183756 183760
+[PASS] lifecycle: 30/30 launch+exit cycles completed 
+[PASS] lifecycle: free heap back to baseline (+-1 KB) 183716 -> 183760
+[PASS] lifecycle: no downward heap trend (slope > -8 B/cycle) +2.0
+[PASS] lifecycle: store kept across cycles test.echo: echo exit n=30
+--- cycle
+[PASS] install echo app (no reflash) 200 installed 527 ms
+[PASS] echo launches running
+[PASS] A click reaches the app (on_key a click) 3 clicks logged
+[PASS] A down/up reach the app around each click 
+[PASS] B click reaches the app 
+[PASS] B hold exits to the launcher launcher
+[PASS] on_exit ran and saved test.echo: echo exit n=3
+[PASS] B hold did not deliver a B click first 1
+[PASS] store persisted across launches (n=3) 
+[PASS] app listed with data bytes > 0 11
+[PASS] uninstall (delete data) {'ok': True}
+[PASS] launching a removed app -> 404 404
+--- bad_scripts
+[PASS] install bad_syntax 200 installed
+[PASS] bad_syntax -> error page (syntax) 0.1 s; 1.0.0 syntax: main.lua:2: ')' expected near 'this'
+[PASS] bad_syntax message mentions 'main.lua:' 
+[PASS] bad_syntax: B leaves the error page 
+[PASS] install bad_runtime 200 installed
+[PASS] bad_runtime -> error page (runtime) 0.3 s; 1.0.0 runtime: main.lua:4: attempt to index a nil value (local 't') stack traceback: 	main.lua:4: in function 'update' 	[C]: in ?
+[PASS] bad_runtime message mentions 'main.lua:4' 
+[PASS] bad_runtime: B leaves the error page 
+[PASS] install bad_loop 200 installed
+[PASS] bad_loop -> error page (timeout) 0.4 s; 1.0.0 timeout: killed: update exceeded its 250 ms time budget
+[PASS] bad_loop message mentions 'time budget' 
+[PASS] bad_loop: B leaves the error page 
+[PASS] install bad_pcall_loop 200 installed
+[PASS] bad_pcall_loop -> error page (timeout) 0.4 s; 1.0.0 timeout: killed: update exceeded its 250 ms time budget
+[PASS] bad_pcall_loop message mentions 'time budget' 
+[PASS] bad_pcall_loop: B leaves the error page 
+[PASS] install bad_memory 200 installed
+[PASS] bad_memory -> error page (memory) 0.1 s; 1.0.0 memory: not enough memory
+[PASS] bad_memory: B leaves the error page 
+[PASS] install bad_bigstring 200 installed
+[PASS] bad_bigstring -> error page (memory) 0.1 s; 1.0.0 memory: not enough memory
+[PASS] bad_bigstring: B leaves the error page 
+[PASS] install bad_pattern 200 installed
+[PASS] bad_pattern -> error page (('runtime', 'timeout')) 0.4 s; 1.0.0 timeout: killed: update exceeded its 250 ms time budget
+[PASS] bad_pattern message mentions '('pattern too complex', 'time budget')' 
+[PASS] bad_pattern: B leaves the error page 
+--- bad_packages
+[PASS] API 2 package rejected 400 needs API 2, this device supports API 1
+[PASS] checksum error rejected 400 checksum
+[PASS] illegal path rejected 400 files[1]: illegal path
+[PASS] oversize upload (300 KB) rejected before reading 413 package is 307200 bytes, the limit is 262144
+[PASS] garbage rejected 400 bad_header
+[PASS] oversized manifest rejected 400 manifest size 8000 out of range (max 4096)
+[PASS] interrupted upload leaves nothing installed ['demo.counter', 'desk.dino', 'desk.plane', 'test.bench']
+[PASS] device still serves after an interrupted upload 
+--- busy
+[PASS] 150 ms/frame app keeps running (under budget) running
+[PASS] B hold exits a busy app launcher
+--- concurrent
+[PASS] counter still running after 10 uploads 
+[MEASURE] uploads: avg 493 ms max 600 ms; worst heap free=136908 max_alloc=116724 min_free=106160; app fps=27.7 update=124 us draw=1486 us flush=9243 us
+[PASS] heap during upload+run: free >= 60 KB and max_alloc >= 32 KB 
+--- storage
+[PASS] storage fixture installed test.storealpha 
+[PASS] private fresh store and quota test.storealpha 
+[PASS] storage fixture installed test.storebeta 
+[PASS] private fresh store and quota test.storebeta 
+[PASS] update preserves isolated store test.storealpha 
+[PASS] update preserves isolated store test.storebeta 
+[PASS] device did not restart during the run uptime 19 -> 182
+[api_test] END passed=66 expected=66

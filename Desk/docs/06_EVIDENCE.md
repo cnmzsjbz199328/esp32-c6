@@ -366,3 +366,35 @@ E2 设备命令、原文与失败：
 本轮只改文档，设备代码、测试、生成头与固件未变，因此无受影响主机/真机用例需要重跑，也未构建或烧录。沿用最终 ratio 候选：主机全套通过（led_fx 50782、led_hal 36），设备脚本 25/26 FAIL（show max 2573 µs），H3 设备11/11、主机5/5，堆差 +2208 B 的原 FAIL 保留。独立审查另在短路径全套主机测试退出0，见34；不把既有证据称作本轮新跑。
 
 按用户授权对本包文件执行 `git hash-object -w` 并登记32 §6；包括生成头、日志、截图及审查文件。32 本身为避免自引用，登记的是写入交接行之前、已含 U4 的快照 blob；表格行明确标注，登记后32的最终文本由工作区文件保留。未执行其他 git 操作。此前“未登记/待审查”表述是原交付时状态，本节为最新状态。
+
+
+## LED-L2a · 2026-12-08（审查修正候选，E1/E2）
+
+L1 在32 §6 已交接且34/39允许带遗留继续；开工USB `/dev/cu.usbmodem21201` 与 ping `192.168.0.104` 均成功。范围仅32 §3；保留首页槽位映射和即时更新，不改33，不做git写入（最终登记时仅hash-object -w）。
+
+实现：Screen::ledFx优先于marker，系统前台每轮更新；B长按200ms开始、系统600ms/App1000ms填满，触发Flash一次，提前松手撤进度。根首页和A无长按反馈。App灯开启时只画顶部2px金色细条，led_max=0恢复原屏幕完整提示。Timer运行/暂停分别Focus/Dim剩余进度，Idle仍marker1。
+
+独立审查35首轮M1：total()不能直接读变化中的config。修正为当前阶段开始/切换时捕获total_，暂停恢复不变；Snapshot保存total_us，新Record使用magic v3并纳入checksum。旧RTC/NVS仍按旧checksum验证迁移。旧格式不包含原total，迁移只能以max(remaining,当前配置时长)安全重建一次，不能宣称旧百分比精确；新格式在改设置/重启后保留准确total。详见R-LED-TIMER-LEGACY。
+
+E1：`bash Desk/test/run_host_tests.sh` 最终 `logs/l2a_host_final_20261208.txt` 全套通过，timer70（含配置变化、暂停、恢复、旧checksum样本/损坏拒绝/POD断言），led_fx50782、led_hal36、games24等均零失败。首轮48、第一次修正61的日志保留。审查者在独立新短路径另跑全套70/70，见35。
+
+构建：`perl -e 'alarm 1800; exec @ARGV' bash Desk/tools/build.sh`，`logs/l2a_build_final_20261208.txt`：app1851984 B，Chip ID13、校验有效。`PORT=/dev/cu.usbmodem21201 bash Desk/tools/flash.sh l2a_final_boot`，`logs/l2a_flash_final_20261208.txt`：otadata+app0 hash verified，保留应用和设置。实际app SHA256：
+
+```text
+4bae1368b5e15b695f207f89d98ff1f9acf2964c22dc408b55e3a58a5cbe8287
+```
+
+`logs/l2a_final_boot_20261208_193956.log`：restore=rtc、ready free=194404；与L1同条件ready194412相差-8 B（不重新改写L1对192204的原FAIL）。
+
+设备：`DESK_HOST=192.168.0.104 ~/.venvs/esp32-c6/bin/python -u Desk/test/l_led_test.py --tag l2a_final_20261208`，`logs/l2a_device_final_20261208.txt` 与 `logs/led_l2a_final_20261208.log`：**26/26**，核对6项循环、列表marker、首页B无反馈、时钟B部分进度/提前松手/长按Flash及返回、Dino部分进度/松手恢复APP、计时进度减少/暂停变暗/cancel恢复marker、LED=0全灭、暂停改时长后fraction不变且软重启后保持。最后计时idle、回CLOCK首页、设置恢复。
+
+截图 `docs/device/l2a_final_20261208_app_hold.png`：顶部只有2px金条；`l2a_final_20261208_app_hold_led_off.png`：LED关闭后恢复“HOLD B TO EXIT”及屏幕进度。均已查看，不把游戏本身的说明文字当作系统overlay。实体颜色、顺畅度和暗屏首键待24用户自控步骤。
+
+失败原样保存：首轮设备13/23，误与API并行导致相互改变前台，已停止API（进程退出143；`l2a_api_20261208.txt`为空，不能作通过证据），随后严格顺序执行；r2为22/23，早放B本应单击进入设置，脚本却假设仍在CLOCK，修正归位前提后r3为23/23。最终新增fallback和M1软重启检查后26/26。原失败日志和截图均不覆盖。
+
+首候选API全套 `logs/l2a_api_r2_20261208.txt` **66/66**（uptime103→262，未重启），串口 `l2a_api_serial_20261208.log`；最终修正候选API正在顺序复跑，完成结果追加于下。API与灯环脚本不再并行。固件/软件证据E1/E2，不宣称E3或实体手感验收。
+
+
+L2a最终修正候选API复跑完成：`logs/l2a_api_final_20261208.txt` **66/66**，uptime19→182、reset原因一致；`logs/l2a_api_final_serial_20261208.log`保留设备日志。未与灯环脚本并行。M1修正候选主机全套、26/26灯环脚本、LED开关两张截图与完整API回归均已运行，交独立审查35复核。
+
+L2a独立审查35已完成，初审M1已关闭，最终结论“可以按时间盒带遗留交接”。本包按32§6登记最终文件与blob（32自身为登记前快照，避免自引用）；不改原失败记录。后续进入L2b。
