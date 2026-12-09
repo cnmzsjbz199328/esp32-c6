@@ -398,3 +398,63 @@ E1：`bash Desk/test/run_host_tests.sh` 最终 `logs/l2a_host_final_20261208.txt
 L2a最终修正候选API复跑完成：`logs/l2a_api_final_20261208.txt` **66/66**，uptime19→182、reset原因一致；`logs/l2a_api_final_serial_20261208.log`保留设备日志。未与灯环脚本并行。M1修正候选主机全套、26/26灯环脚本、LED开关两张截图与完整API回归均已运行，交独立审查35复核。
 
 L2a独立审查35已完成，初审M1已关闭，最终结论“可以按时间盒带遗留交接”。本包按32§6登记最终文件与blob（32自身为登记前快照，避免自引用）；不改原失败记录。后续进入L2b。
+
+## LED-L2b 功能实现（用户调整为功能优先、集中验证）
+
+InstallActivity以独立短临界区提供一致快照，不等待持有整次安装的互斥锁。HTTP/内置/目录传入已知total；SYSTEM优先下载Progress，其次Busy，再屏幕灯语。seq完成时系统前台Flash两次，应用前台只日志。hal::ledFlash同层起点间隔1000ms，不足丢新请求且保留旧组；含回绕边界测试。设备l_led_test新增l2b部分，慢速上传成功/坏checksum/应用前台不干扰。此为实现记录，集中测试未跑，不预报通过；独立审查留下一阶段。
+
+## LED-L3a 功能实现（集中验证待跑）
+
+API2增加progress/busy/breathe/flash/stop，颜色/frac/周期/count有限值校验并截断，仍受led能力控制。设备平台填millis时间戳并映射APP层；主机替身记录调用和假时钟。set/fill/clear转Raw，flash保留底图；API1兼容，未来负例升级API3。发现mapk.py HOST_API与pkg.h kHostApi也是安装闸，已一并升2并让runtime引用同一C++常量，repo_test未来负例升3（32§7 U5）。02文档和API2测试fixture已更新；主机新增调用/错误/截断/Raw/flash/版本测试，设备l_led_test增加l3a模式。实现完成但集中测试未跑，不预报通过。
+
+
+## LED-L2b / L3a / L3b · 功能优先的集中交付证据
+
+用户在L2a交接后明确要求“首要完成功能，测试仅一轮，重复审查/测试留下一阶段”。已记入32执行调整：后续包顺序实现，集中测试；不新建36/37/38的独立通过结论。表中先登记的实现快照标“待集中验证”，收尾更新为最终功能与证据快照。除hash-object -w外无git写入，未push/部署、不改33、SelfTest或SD。
+
+### L2b（实现19:45起，集中测试）
+
+线程安全InstallActivity独立portMUX短临界区，读数不获取整次安装互斥锁；begin/write/done发布busy/got/total/seq/last_ok。HTTP/内置/目录传已知总量，SYSTEM优先Progress，其次Busy，再屏幕灯语；应用前台不显示系统安装状态，seq结果只日志。目录只有非空job_id的实际包下载才使用job_total，避免后续目录刷新继承旧下载总数而误显示满进度。
+
+- `l_led_test.py --part l2b --tag l2b_20261208`：`logs/l2b_device_20261208.txt`，成功安装/坏checksum各3条PASS，串口`logs/led_l2b_20261208.log`有Progress→绿色/红色Flash。第三个前台场景因串口接收窗口80ms太短，在并发Flash写入时无即时响应而异常退出，整体该次不是PASS。
+- 仅延长同一次:led请求的等待（不重发、不重置设备）；只复测受影响前台段：`--part l2b-foreground --tag l2b_fgfix_20261208`，`logs/l2b_fgfix_20261208.txt` **4/4**，所有采样top=app/raw，结果含`(app foreground, not shown)`。没有重跑已通过的安装/负例段。
+- `DESK_HOST=192.168.0.104 python Desk/test/f_store_test.py --tag led_l2b_20261208`，`logs/l2b_store_20261208.txt`全套通过；四张`docs/device/led_l2b_20261208_f_store_*.png`使用新名称。脚本改为按源内置版本推导更新号，初始已装不同版本先保留数据恢复内置；不覆盖以前截图。原脚本本就包含删除Dino测试存档的场景，测试结束Dino为内置1.0.0，之后再正式升级1.1.0。
+- Flash组间限制按33/39落实：同层起点间隔不足1000ms丢新请求、保留旧组、不排队；含999/1000边界与uint32回绕。集中HAL43/43；后续APP退出清理扩展后HAL46/46，见下。
+
+### L3a（API2）
+
+五个接口存在，finite检查与颜色/frac/period/count截断，仍需led能力；设备平台填写millis并映射APP，主机用假时钟记录。Raw操作终止持续底图，Flash保留底图，stop回保留Raw。API1兼容，未来负例改API3。实际发现额外两个安装闸（mapk.py HOST_API / pkg.h kHostApi），按32§7 U5一起升级2，runtime引用C++同一常量。新API无动态循环、仍由VM预算约束，驱动负责亮度和冷却。
+
+- 设备`l_led_test.py --part l3a --tag l3a_20261208`，`logs/l3a_device_20261208.txt` **10/10**，原始`logs/led_l3a_20261208.log`：API2 fixture安装、progress/busy/breathe、绿/红Flash、恢复breathe、stop恢复先前Raw、clear全灭。最后卸载fixture，设置恢复、计时idle和CLOCK首页。
+- 完整API在集中候选`4ef7642b0e769eabf0abccecaed5d1ef27f31b9e75718b542a0bc538182c01db`上只跑一轮：`logs/led_api_20261208.txt` **66/66**，uptime402→557，无复位；串口`logs/led_api_serial_20261208.log`。包括API3包拒绝，API1应用和存储/负载/并发安装回归。
+- 工具测试`logs/led_tools_20261208.txt` **6/6**，API2新游戏包同时被Python与设备同源安装器接受；预存catalog.py未关闭文件的ResourceWarning保留，不影响本轮结果。
+- 补APP所有者退出/重开时ledReset：清Raw/持续底图并取消旧一发Flash，防旧应用结果漏到新应用；不改Lua led.clear保留一次性Flash的语义。HAL46/46含清理与不清除冷却历史的断言。
+
+### L3b（默认游戏）
+
+两款源码1.1.0、API2、caps led；只在状态/事件/四档风险档位变化时调用LED。Dino ready金呼吸、play stop/clear、蛋绿闪、100分金闪、over红2、pause蓝呼吸。Plane相同ready/pause，金币金闪、crash清危险Raw后红3；距上下壁<12px，最近3槽分18/40/65/90四档红色，离开清除，暂停/恢复重置缓存避免漏恢复风险灯。没有改物理、随机数、计分、碰撞或绘制算法。
+
+集中主机首轮`logs/led_final_host_20261208.txt`进程FAIL，仅新增rt用例4项失败：测试用了p/d/h/f等非设备按键，Runtime按a/b路由导致未走预期动作。改成真实A逐步驱动后只定点重跑rt（`logs/led_rt_fix_20261208.txt` **176/176**）。其余首轮组全部零失败；game相关改动只定点运行`logs/led_games_host_final_20261208.txt` **32/32**，原24个逻辑断言原样保留。HAL清理的定点`logs/led_hal_lifecycle_20261208.txt` **46/46**。没有重新跑未受影响的全套，不把原FAIL进程改写成退出0。
+
+游戏调用测量：Dino52次、每100帧最高9；Plane692次、每100帧最高66。上限80个Lua LED函数调用/100帧（一次风险档位写3颗+clear最多4调用，约20次档位更新），拒绝每帧写灯；重启ready再跑100帧调用次数不增。Host64位Plane峰值97199/98304，设备采样65975/98304，不能把两者直接等同。
+
+基线在L3a集中固件上、两款已装1.0.0各运行60s，`logs/led_games_before_20261208.txt`与`led_led_games_before_20261208.log`，PF连续：Dino均29.558、min29.3；Plane均29.633、min29.5。
+
+显式API升级：`logs/led_upgrade_20261208.txt`，两包HTTP200，设备确认1.1.0/API2/led=true（原1.0.0），未改自动升级策略、未发布在线目录。升级后同样各运行60个主机单调秒，`logs/led_games_after_20261208.txt`、原始`led_led_games_after_20261208.log`：ready读数top=app/breathe。初脚本捕获均值Dino28.900（降0.658）、Plane29.328（降0.305）、捕获min≥28.3，原脚本印PASS。
+
+**但不得把该性能结果整体写成通过**：发现PF序号缺口Dino6→178（171窗）、Plane199→274（74窗）；主机观察时间与设备时间存在空档，原因未确定。新增独立离线`logs/led_perf_capture_audit_20261208.json`，保留原文件不改分，补完整性口径后升级两款结果均FAIL。已把序号完整性检查加回perf工具；按用户只测一轮，不再自动重跑。后续R-LED-PERF-CAP，已捕获部分的FPS不代表缺失时段。
+
+最终固件`logs/led_final_build_catalog_20261208.txt`：app1858320B/2621440、ChipID13校验有效；`logs/led_final_catalog_flash_20261208.txt`写后校验。最终app SHA256：
+
+```text
+256cde192b3f4e0b3f0296fad09785c76d84a76171664f9afe8180521c251b73
+```
+
+最后一处目录job_id判定修正只影响系统前台下载/目录Busy选择，不改应用渲染/灯效路径。完整API与API2设备证据来自前述集中候选；性能采样来自`fe5e9ae182d4df19e82402216caee647eb7b1f139f571cd3154d899065c805d5`候选，完整性失败保留。最终固件的e_games全套运行中，结果完成后追加；不冒充重复跑过完整API或性能。
+
+
+最终固件游戏回归已结束：`DESK_HOST=192.168.0.104 caffeinate -i python Desk/test/e_games_test.py`，`logs/led_e_games_20261208.txt` **END all checks passed**（全套）。串口`logs/e_games_serial_20261208_203416.log`；两款各25s操控/暂停/恢复/长按退出、20次生命周期堆回归、更新保留最高分、卸载重装、并发状态轮询均完成，捕获窗口min Dino28.7/Plane28.6 FPS。该短测不替代前述缺口的60s对照，也不冒充E3。
+
+脚本把Dino临时升级到1.1.1验证存档后，收尾保留数据恢复正式1.1.0；`logs/led_final_restore_20261208.txt`确认两款1.1.0/API2/led=true，临时LED fixture已删除，当前launcher、无前台应用、计时idle。设置恢复为原值；e_games按既定脚本会改动测试游戏存档，未触及SD。
+
+后续包最终快照及全部对应源码/生成头/新日志/截图按32§6登记，审查栏明确“用户要求延期至下一阶段”，并非独立审查通过。L2b功能19:45起、L3a约19:49起、L3b19:57起，功能/测试及首次登记20:40左右完成；最终文档校正/映射核对时墙钟已21:19，文档收尾超过截止，记R-LED-TIMEBOX，不宣称全部收尾在一小时内；中间性能串口空档不改写为通过。最终遗留PERF（含并发安装show时延）、PERF-CAP、VISUAL、BUILTIN策略与延期独立审查。

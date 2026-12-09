@@ -1,0 +1,20 @@
+[INSTALL] [(200, b'{"ok":true,"error":"","message":"installed","id":"test.ledinstall","name":"LED install","version":"1.0.0","old_version":"","replaced":false,"bytes":2316,"ms":1670}')]
+[PASS] install accepted [(200, b'{"ok":true,"error":"","message":"installed","id":"test.ledinstall","name":"LED install","version":"1.0.0","old_version":"","replaced":false,"bytes":2316,"ms":1670}')]
+[PASS] install busy/progress visible [('system', 'marker'), ('system', 'progress'), ('system', 'progress'), ('system', 'progress'), ('system', 'progress'), ('system', 'progress'), ('system', 'progress'), ('system', 'progress'), ('system', 'progress'), ('system', 'progress'), ('system', 'progress'), ('system', 'progress'), ('system', 'progress'), ('system', 'progress'), ('system', 'progress'), ('feedback', 'flash'), ('feedback', 'flash'), ('feedback', 'flash'), ('feedback', 'flash'), ('feedback', 'flash'), ('system', 'marker'), ('system', 'marker'), ('system', 'marker')]
+[PASS] successful result flash 
+[INSTALL] [(400, b'{"ok":false,"error":"checksum","message":"package checksum mismatch","id":"test.ledinstall","name":"LED install","version":"1.0.1","old_version":"","replaced":false,"bytes":2316,"ms":1429}')]
+[PASS] negative install rejected [(400, b'{"ok":false,"error":"checksum","message":"package checksum mismatch","id":"test.ledinstall","name":"LED install","version":"1.0.1","old_version":"","replaced":false,"bytes":2316,"ms":1429}')]
+[PASS] install busy/progress visible [('system', 'marker'), ('system', 'progress'), ('system', 'progress'), ('system', 'progress'), ('system', 'progress'), ('system', 'progress'), ('system', 'progress'), ('system', 'progress'), ('system', 'progress'), ('system', 'progress'), ('system', 'progress'), ('system', 'progress'), ('system', 'progress'), ('feedback', 'flash'), ('feedback', 'flash'), ('feedback', 'flash'), ('feedback', 'flash'), ('feedback', 'flash'), ('system', 'marker'), ('system', 'marker'), ('system', 'marker')]
+[PASS] failed result flash 
+Traceback (most recent call last):
+  File "/Users/tangjiang/My project/esp32-c6/Desk/test/l_led_test.py", line 221, in <module>
+    if __name__=='__main__':sys.exit(main())
+  File "/Users/tangjiang/My project/esp32-c6/Desk/test/l_led_test.py", line 211, in main
+    if args.part in ('l2b','all'): l2b(d,args.tag)
+  File "/Users/tangjiang/My project/esp32-c6/Desk/test/l_led_test.py", line 175, in l2b
+    install(package('1.0.1'),foreground=True)
+  File "/Users/tangjiang/My project/esp32-c6/Desk/test/l_led_test.py", line 157, in install
+    rows.append(d.led());d.collect(.02)
+  File "/Users/tangjiang/My project/esp32-c6/Desk/test/l_led_test.py", line 42, in led
+    if not m: raise RuntimeError('missing :led response '+repr(data))
+RuntimeError: missing :led response b''

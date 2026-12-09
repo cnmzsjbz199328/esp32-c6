@@ -1,0 +1,8 @@
+f467d0cb6d5860bc67ec3b68c28fb99871d4dd7f8bcdf360404a353402587782  build/DeskOS/DeskOS.ino.merged.bin
+fe5e9ae182d4df19e82402216caee647eb7b1f139f571cd3154d899065c805d5  build/DeskOS/DeskOS.ino.bin
+Wrote 8192 bytes (47 compressed) at 0x0000e000 in 0.0 seconds (2036.3 kbit/s).
+Hash of data verified.
+Wrote 1858320 bytes (1127845 compressed) at 0x00010000 in 6.7 seconds (2209.9 kbit/s).
+Hash of data verified.
+[serial_capture] 1131 bytes in 1.1s, RTS reset, 0 port drop(s) -> Desk/logs/led_final_boot_20261208_200217.log
+log: Desk/logs/led_final_boot_20261208_200217.log

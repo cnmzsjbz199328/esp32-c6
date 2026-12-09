@@ -196,7 +196,7 @@ void doInstall(const char *id) {
     InstallResult res;
     InstallSession s;
     char err[96] = "";
-    bool ok = s.begin("catalog", e.sha, &res);
+    bool ok = s.begin("catalog", e.sha, &res, e.size);
     if (ok) {
         uint32_t got = 0;
         ok = httpGet(url, e.size, &got,

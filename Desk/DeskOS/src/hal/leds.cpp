@@ -8,7 +8,8 @@ namespace {
 CRGB s_out[DESK_LED_COUNT];
 struct Layer {
     desk::Rgb raw[8]; desk::FxSpec base, flash;
-    bool active, flashing;
+    bool active, flashing, has_flash_start;
+    uint32_t last_flash_start;
 };
 Layer s_layers[LED_LAYERS];
 uint8_t s_max=96, s_num=1, s_den=1;
@@ -37,6 +38,10 @@ void ledClear(LedLayer l) {
     s_layers[l].base.fx=desk::Fx::Raw;
     memset(s_layers[l].raw,0,sizeof(s_layers[l].raw));
 }
+void ledReset(LedLayer l) {
+    if (l >= LED_LAYERS) return;
+    ledClear(l); s_layers[l].flashing = false;
+}
 void ledActive(LedLayer l,bool on) { if(l<LED_LAYERS) s_layers[l].active=on; }
 void ledFx(LedLayer l,const desk::FxSpec &s) {
     if(l>=LED_LAYERS) return;
@@ -44,6 +49,9 @@ void ledFx(LedLayer l,const desk::FxSpec &s) {
 }
 void ledFlash(LedLayer l,const desk::FxSpec &s) {
     if(l>=LED_LAYERS) return;
+    auto &v = s_layers[l];
+    if (v.has_flash_start && uint32_t(s.start_ms - v.last_flash_start) < 1000) return;
+    v.has_flash_start = true; v.last_flash_start = s.start_ms;
     s_layers[l].flash=s; s_layers[l].flash.fx=desk::Fx::Flash;
     s_layers[l].flashing=true; s_layers[l].active=true;
 }
@@ -96,8 +104,14 @@ void ledsShow(uint32_t now) {
 }
 LedReading ledsRead() { return s_read; }
 void ledDebug(const desk::FxSpec &s) {
-    ledDebugStop(); s_debug=true;
-    ledFx(LED_FEEDBACK,s);
+    if (s.fx == desk::Fx::Flash) {
+        s_debug = true;
+        ledFx(LED_FEEDBACK, {desk::Fx::Off, {}, 0, 0, 0, 0, 0, 0});
+        ledFlash(LED_FEEDBACK, s);
+    } else {
+        ledDebugStop(); s_debug=true;
+        ledFx(LED_FEEDBACK,s);
+    }
 }
 void ledDebugStop() {
     if(!s_debug) return;

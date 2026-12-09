@@ -18,6 +18,8 @@ namespace sys {
 namespace {
 SemaphoreHandle_t s_mu = nullptr;  // one install/uninstall at a time
 TaskHandle_t s_loop = nullptr;
+portMUX_TYPE s_activity_mux = portMUX_INITIALIZER_UNLOCKED;
+InstallActivity s_activity;
 
 uint64_t freeFn(void *) { return fsFree(); }
 
@@ -37,6 +39,13 @@ void appsvcBegin(void *loop_task) {
     s_loop = static_cast<TaskHandle_t>(loop_task);
 }
 
+InstallActivity installActivity() {
+    portENTER_CRITICAL(&s_activity_mux);
+    const InstallActivity copy = s_activity;
+    portEXIT_CRITICAL(&s_activity_mux);
+    return copy;
+}
+
 bool installBusy() {
     if (xSemaphoreTake(s_mu, 0) == pdTRUE) {
         xSemaphoreGive(s_mu);
@@ -49,7 +58,7 @@ InstallSession::~InstallSession() {
     if (ins_) abort("session destroyed");
 }
 
-bool InstallSession::begin(const char *source, const uint8_t *expect_sha, InstallResult *res) {
+bool InstallSession::begin(const char *source, const uint8_t *expect_sha, InstallResult *res, uint32_t total) {
     res_ = res;
     *res_ = InstallResult();
     if (xSemaphoreTake(s_mu, pdMS_TO_TICKS(100)) != pdTRUE) {
@@ -59,6 +68,9 @@ bool InstallSession::begin(const char *source, const uint8_t *expect_sha, Instal
     }
     locked_ = true;
     t0_ = millis();
+    portENTER_CRITICAL(&s_activity_mux);
+    s_activity.busy = true; s_activity.got = 0; s_activity.total = total;
+    portEXIT_CRITICAL(&s_activity_mux);
     ins_ = new desk::Installer(kFsRoot);
     if (!ins_) {
         res_->err = desk::InstErr::Io;
@@ -79,7 +91,13 @@ bool InstallSession::begin(const char *source, const uint8_t *expect_sha, Instal
 
 bool InstallSession::write(const void *data, size_t n) {
     if (!ins_) return false;
-    if (ins_->write(data, n)) return true;
+    if (ins_->write(data, n)) {
+        const uint32_t got = ins_->received();
+        portENTER_CRITICAL(&s_activity_mux);
+        s_activity.got = got;
+        portEXIT_CRITICAL(&s_activity_mux);
+        return true;
+    }
     done(false);
     return false;
 }
@@ -114,6 +132,9 @@ void InstallSession::done(bool ok) {
         delete ins_;
         ins_ = nullptr;
     }
+    portENTER_CRITICAL(&s_activity_mux);
+    s_activity.busy = false; s_activity.last_ok = ok; ++s_activity.seq;
+    portEXIT_CRITICAL(&s_activity_mux);
     res_->ms = millis() - t0_;
     Serial.printf("[W] E %u %u\n", (unsigned)millis(), ok ? 1u : 0u);
     Serial.printf("[STORE] install %s %s: %s %s (%u B, %u ms, heap free=%u min=%u) t_ms=%u\n", res_->id[0] ? res_->id : "?",
@@ -133,7 +154,7 @@ void InstallSession::done(bool ok) {
 
 bool installBuffer(const uint8_t *data, size_t len, const char *source, InstallResult *res) {
     InstallSession s;
-    if (!s.begin(source, nullptr, res)) return false;
+    if (!s.begin(source, nullptr, res, len)) return false;
     for (size_t off = 0; off < len; off += 1024) {
         if (!s.write(data + off, len - off < 1024 ? len - off : 1024)) return false;
     }

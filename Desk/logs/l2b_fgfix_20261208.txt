@@ -1,0 +1,6 @@
+[INSTALL] [(200, b'{"ok":true,"error":"","message":"installed","id":"test.ledinstall","name":"LED install","version":"1.0.1","old_version":"","replaced":false,"bytes":2316,"ms":1620}')]
+[PASS] install accepted [(200, b'{"ok":true,"error":"","message":"installed","id":"test.ledinstall","name":"LED install","version":"1.0.1","old_version":"","replaced":false,"bytes":2316,"ms":1620}')]
+[PASS] install does not override APP [('app', 'raw'), ('app', 'raw'), ('app', 'raw'), ('app', 'raw'), ('app', 'raw'), ('app', 'raw'), ('app', 'raw'), ('app', 'raw'), ('app', 'raw'), ('app', 'raw'), ('app', 'raw'), ('app', 'raw'), ('app', 'raw'), ('app', 'raw'), ('app', 'raw'), ('app', 'raw'), ('app', 'raw'), ('app', 'raw'), ('app', 'raw'), ('app', 'raw'), ('app', 'raw'), ('app', 'raw')]
+[PASS] foreground result logged, not flashed 
+[PASS] restored idle/home 
+[LED] END passed=4 expected=4

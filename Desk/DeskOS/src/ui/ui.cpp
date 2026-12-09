@@ -9,6 +9,8 @@
 #include "../hal/display.h"
 #include "../hal/leds.h"
 #include "../sys/auth.h"
+#include "../sys/appsvc.h"
+#include "../sys/catalog.h"
 #include "../sys/clock.h"
 #include "../sys/net.h"
 #include "../sys/settings.h"
@@ -198,6 +200,17 @@ void updateSystemLeds() {
     hal::ledActive(hal::LED_APP, false);
     hal::ledActive(hal::LED_SYSTEM, true);
     hal::ledClear(hal::LED_SYSTEM);
+    const auto install = sys::installActivity();
+    const auto catalog = sys::catalogView();
+    const bool downloading = catalog.busy && catalog.job_id[0] && catalog.job_total;
+    const uint32_t total = downloading ? catalog.job_total : install.busy ? install.total : 0;
+    const uint32_t got = downloading ? catalog.job_got : install.got;
+    if (total || install.busy || catalog.busy) {
+        const uint16_t frac = !total ? 0 : got >= total ? 32768 : (uint64_t)got * 32768 / total;
+        hal::ledFx(hal::LED_SYSTEM, {total ? desk::Fx::Progress : desk::Fx::Busy,
+            desk::kLedSelect, desk::kLvlFocus, 0, frac, 1000, 0, 0});
+        return;
+    }
     desk::FxSpec fx{};
     if (s->ledFx(&fx, millis())) { hal::ledFx(hal::LED_SYSTEM, fx); return; }
     const int slot = s->ledSlot();
@@ -315,6 +328,17 @@ void loop(uint32_t now) {
         }
     handleEdges(now);
     updateHoldLeds(millis());
+    static uint32_t install_seq = 0;
+    const auto install = sys::installActivity();
+    if (install.seq != install_seq) {
+        install_seq = install.seq;
+        if (top() && top()->isApp()) {
+            Serial.printf("[LED] install result ok=%d (app foreground, not shown)\n", install.last_ok);
+        } else {
+            hal::ledFlash(hal::LED_FEEDBACK, {desk::Fx::Flash,
+                install.last_ok ? desk::kLedOk : desk::kLedBad, desk::kLvlMax, 0, 0, 0, 2, millis()});
+        }
+    }
     Screen *s = top();
     if (!s) return;
     // idle dimming (apps and the timer count as activity only through key presses)

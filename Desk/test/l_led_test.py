@@ -3,6 +3,10 @@
 DESK_HOST=192.168.0.104 python Desk/test/l_led_test.py --tag UNIQUE
 """
 import argparse
+import hashlib
+import http.client
+import json
+import threading
 import os
 from pathlib import Path
 import re
@@ -34,6 +38,9 @@ class Device:
         self.s.write((cmd+'\n').encode()); return self.collect(wait)
     def led(self):
         data=self.send(':led',.08)
+        deadline=time.monotonic()+.6
+        while b'[LED] top=' not in data and time.monotonic()<deadline:
+            data+=self.collect(.03)
         m=re.search(rb'top=(\w+) fx=(\w+) out=([0-9A-F ]+)',data)
         if not m: raise RuntimeError('missing :led response '+repr(data))
         colors=[bytes.fromhex(c.decode()) for c in m[3].split()]
@@ -124,15 +131,91 @@ def l2a(d,tag):
     check('cancel restores timer marker',r[:2]==('system','marker'),str(r))
     d.clock()
 
+def l2b(d, tag, only_foreground=False):
+    import mapk
+    app_id = 'test.ledinstall'
+    def package(version, corrupt=False):
+        src = b'function draw() gfx.clear(0) end\n--' + b'padding '*256
+        manifest = {'id':app_id, 'name':'LED install', 'version':version, 'api':1,
+                    'files':[{'path':'main.lua','size':len(src),'sha256':hashlib.sha256(src).hexdigest()}]}
+        data=bytearray(mapk.assemble(manifest,[src]))
+        if corrupt: data[-1] ^= 1
+        return bytes(data)
+    def install(data, foreground=False, bad=False):
+        reply=[]
+        def upload():
+            try:
+                conn=http.client.HTTPConnection(a.HOST,timeout=20)
+                conn.putrequest('POST','/api/apps/install')
+                conn.putheader('X-Desk-Token',a.TOKEN)
+                conn.putheader('Content-Type','application/octet-stream')
+                conn.putheader('Content-Length',str(len(data)));conn.endheaders()
+                for off in range(0,len(data),128):
+                    conn.send(data[off:off+128]);time.sleep(.07)
+                response=conn.getresponse();reply.append((response.status,response.read()));conn.close()
+            except Exception as e: reply.append(('exception',str(e)))
+        worker=threading.Thread(target=upload);worker.start()
+        rows=[];deadline=time.monotonic()+25
+        while (worker.is_alive() or not reply) and time.monotonic()<deadline:
+            rows.append(d.led());d.collect(.02)
+        worker.join(1)
+        for _ in range(7): rows.append(d.led());d.collect(.02)
+        print('[INSTALL] '+str(reply),flush=True)
+        check('negative install rejected' if bad else 'install accepted',bool(reply) and reply[0][0]==(400 if bad else 200),str(reply))
+        if foreground:
+            check('install does not override APP',all(r[0]=='app' for r in rows),str([(r[0],r[1]) for r in rows]))
+            check('foreground result logged, not flashed',b'(app foreground, not shown)' in Path(d.log.name).read_bytes())
+        else:
+            check('install busy/progress visible',any(r[0]=='system' and r[1] in ('busy','progress') for r in rows),str([(r[0],r[1]) for r in rows]))
+            want=bytes((90,0,0) if bad else (0,90,21))
+            check('failed result flash' if bad else 'successful result flash',any(r[:2]==('feedback','flash') and want in r[2] for r in rows))
+    if any(x['id']==app_id for x in a.req('GET','/api/apps')[1]['apps']):
+        raise RuntimeError('LED install fixture already exists; refusing to overwrite')
+    try:
+        d.clock()
+        if not only_foreground:
+            install(package('1.0.0'))
+            install(package('1.0.1',True),bad=True)
+        d.send(':launch desk.dino',.4)
+        install(package('1.0.1'),foreground=True)
+    finally:
+        d.send(':stop',.3);a.uninstall(app_id);d.clock()
+
+
+def l3a(d, tag):
+    app_id='test.ledfx'
+    if any(x['id']==app_id for x in a.req('GET','/api/apps')[1]['apps']):
+        raise RuntimeError('LED FX fixture already exists')
+    try:
+        code,_,_=a.install(a.build('ledfx'));check('API 2 fixture installed',code==200,str(code))
+        d.send(':launch '+app_id,.7)
+        r=d.led();check('API2 progress',r[:2]==('app','progress') and lit(r)==4,str(r))
+        for name in ('busy','breathe'):
+            d.send('a',.15);r=d.led();check('API2 '+name,r[:2]==('app',name),str(r))
+        d.send('a',.025);r=d.led();check('API2 flash green',r[:2]==('app','flash') and bytes((0,255,60)) in r[2],str(r))
+        d.collect(.3);r=d.led();check('flash preserves breathe base',r[:2]==('app','breathe'),str(r))
+        d.collect(.8);d.send('a',.025);r=d.led()
+        check('API2 flash red',r[:2]==('app','flash') and bytes((255,0,0)) in r[2],str(r))
+        d.collect(.55);d.send('a',.15);r=d.led()
+        check('API2 stop restores retained raw',r[:2]==('app','raw') and r[2]==[bytes((10,20,30))]*8,str(r))
+        d.send('a',.15);r=d.led();check('API2 clear',r[:2]==('app','raw') and not lit(r),str(r))
+    finally:
+        d.send(':stop',.2);a.uninstall(app_id);d.clock()
+
+
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--tag',default=time.strftime('%Y%m%d_%H%M%S'));args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--tag',default=time.strftime('%Y%m%d_%H%M%S'));p.add_argument('--part',choices=['l2a','l2b','l2b-foreground','l3a','all'],default='all');args=p.parse_args()
     orig=a.req('GET','/api/settings')[1];orig=orig.get('settings',orig)
     st=a.status()
     if st['app']['id'] or st['timer']['state']!='idle':raise RuntimeError('requires idle device')
     d=Device(args.tag)
     try:
         assert a.req('POST','/api/settings',{'dim_after_s':0,'led_max':255,'countdown_s':10})[0]==200
-        d.collect(.3);l2a(d,args.tag)
+        d.collect(.3)
+        if args.part in ('l2a','all'): l2a(d,args.tag)
+        if args.part in ('l2b','all'): l2b(d,args.tag)
+        if args.part=='l2b-foreground': l2b(d,args.tag,only_foreground=True)
+        if args.part in ('l3a','all'): l3a(d,args.tag)
     finally:
         d.send('U',.1);d.send(':stop',.2)
         a.req('POST','/api/timer?action=cancel')

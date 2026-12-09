@@ -8,6 +8,7 @@ void ledsBegin();
 void ledSet(LedLayer l, int slot, uint8_t r, uint8_t g, uint8_t b);
 void ledFill(LedLayer l, uint8_t r, uint8_t g, uint8_t b);
 void ledClear(LedLayer l);
+void ledReset(LedLayer l); // owner exit: clear Raw/base and cancel its one-shot flash
 void ledActive(LedLayer l, bool on);
 void ledFx(LedLayer l, const desk::FxSpec &spec);
 void ledFlash(LedLayer l, const desk::FxSpec &spec);
