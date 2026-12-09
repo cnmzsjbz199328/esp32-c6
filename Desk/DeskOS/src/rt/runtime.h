@@ -15,12 +15,13 @@
 #include <stdint.h>
 
 #include "rt_platform.h"
+#include "../core/pkg.h"
 
 struct lua_State;
 
 namespace rt {
 
-constexpr int kApiVersion = 1;
+constexpr int kApiVersion = desk::kHostApi;
 
 enum : uint32_t {
     CAP_LED = 1u << 0,

@@ -5,6 +5,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include "../core/led_fx.h"
 
 namespace rt {
 
@@ -52,6 +53,8 @@ public:
     // to physical LEDs and applies the system brightness cap.
     virtual void ledSet(int slot, uint8_t r, uint8_t g, uint8_t b) = 0;
     virtual void ledClear() = 0;
+    virtual void ledFx(const desk::FxSpec &spec) = 0;
+    virtual void ledFlash(const desk::FxSpec &spec) = 0;
     virtual size_t freeHeap() = 0;        // system heap left (safety floor check)
 };
 

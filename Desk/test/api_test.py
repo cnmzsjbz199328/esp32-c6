@@ -196,7 +196,7 @@ def t_bad_scripts():
 def t_bad_packages():
     good = build("echo")
     c, j, _ = install(build("bad_api"))
-    check("API 2 package rejected", c == 400 and j.get("error") == "incompatible_api", "%d %s" % (c, j.get("message")))
+    check("API 3 package rejected", c == 400 and j.get("error") == "incompatible_api", "%d %s" % (c, j.get("message")))
     bad = good[:-1] + bytes([good[-1] ^ 1])
     c, j, _ = install(bad)
     check("checksum error rejected", c == 400 and j.get("error") == "checksum", "%d %s" % (c, j.get("error")))

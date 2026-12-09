@@ -118,6 +118,12 @@ public:
     void appLog(const char *app_id, const char *msg) override;
     void ledSet(int slot, uint8_t r, uint8_t g, uint8_t b) override { hal::ledSet(hal::LED_APP, slot, r, g, b); }
     void ledClear() override { hal::ledClear(hal::LED_APP); }
+    void ledFx(const desk::FxSpec &spec) override {
+        auto s = spec; s.start_ms = millis(); hal::ledFx(hal::LED_APP,s);
+    }
+    void ledFlash(const desk::FxSpec &spec) override {
+        auto s = spec; s.start_ms = millis(); hal::ledFlash(hal::LED_APP,s);
+    }
     size_t freeHeap() override { return heap_caps_get_free_size(MALLOC_CAP_DEFAULT); }
 private:
     TickType_t deadline_tick_ = 0;
@@ -173,7 +179,7 @@ bool launch(const char *id, char *err, size_t errlen) {
     snprintf(s_name, sizeof(s_name), "%s", m->name);
     delete m;
 
-    hal::ledClear(hal::LED_APP);
+    hal::ledReset(hal::LED_APP);
     hal::ledActive(hal::LED_APP, true);
     hal::ledActive(hal::LED_SYSTEM, false);
     sys::bootGuardAppStarted(spec.id);
@@ -190,7 +196,7 @@ bool launch(const char *id, char *err, size_t errlen) {
         desk::repoLogError(sys::kFsRoot, spec.id, line);
         sys::bootGuardAppStopped();
         s_rt.stop();
-        hal::ledClear(hal::LED_APP);
+        hal::ledReset(hal::LED_APP);
         return false;
     }
     s_active = true;
@@ -208,7 +214,7 @@ void stop(const char *why) {
     snprintf(id, sizeof(id), "%s", s_rt.spec().id);
     s_rt.stop();
     s_active = false;
-    hal::ledClear(hal::LED_APP);
+    hal::ledReset(hal::LED_APP);
     sys::bootGuardAppStopped();
     Serial.printf("[RT] stop %s (%s)%s heap %u\n", id, why, failed ? " after failure" : "",
                   (unsigned)heap_caps_get_free_size(MALLOC_CAP_DEFAULT));

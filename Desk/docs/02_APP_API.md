@@ -1,6 +1,6 @@
-# 02 · C6 Desk mini-app API (API version 1)
+# 02 · C6 Desk mini-app API (API version 2)
 
-Written for: people writing apps for the device. Status: **API v1 candidate; phase-A gate pending independent re-acceptance (2026-12-06)**; later additions keep version 1 working (see §8).
+Written for: people writing apps for the device. Status: **API 2 implemented (2026-12-08); independent review deferred to the next phase**. API 1 apps remain compatible (see §8 and the API 2 additions below).
 
 A mini-app is a Lua 5.4 script (32-bit integers and floats) packaged as a `.mapk` file. It runs in a sandbox: it can only draw on the screen, read the two keys, set the LED ring, keep a small private store, and read the time. It cannot touch pins, the SD card, Wi-Fi, other apps' files or the system settings.
 
@@ -95,6 +95,8 @@ Holding **B for 1 s always exits the app**; the app cannot block or see it, and 
 | `led.set(slot, r, g, b)` | slot 0–7, 0 = 12 o'clock, clockwise; values 0–255 (the system caps brightness) |
 | `led.fill(r, g, b)`, `led.clear()` | |
 
+API 2 additions are listed at the end of this document and in 33 §6.
+
 Without the capability the `led` table does not exist. The system clears the ring when the app exits and may override it (timer alarm).
 
 ## 6. System (`sys`) and store (`store`)
@@ -164,3 +166,19 @@ include a traceback when the stack permits it.
 RTC 快照持续更新；有校验且 RTC 连续的软复位扣除重启耗时。NVS 在控制命令、阶段到时及运行中每 60 s 保存。无有效连续 RTC 时，NVS 中运行状态恢复为暂停并给出 `unknown_elapsed=true`，不计算断电耗时。实际完全断电验收另行记录，不用软重启代替。
 
 阶段 C 开发候选快照格式由 TIM1 改为 TIM2（增加未知耗时标志）；TIM1 候选检查点不迁移，校验不匹配时安全回到 idle。正式发布前的开发格式不承诺兼容。
+
+
+## App API 2 · LED additions (2026-12-08)
+
+API 1 apps remain compatible; API 3 is rejected. `sys.api` is now 2.
+Only apps declaring `"caps": ["led"]` receive the `led` table.
+
+| Function | Behavior |
+|---|---|
+| `led.progress(frac,r,g,b)` | Persistent clockwise progress; frac clamped to 0–1. |
+| `led.busy(r,g,b)` | Persistent 1000 ms comet. |
+| `led.breathe(r,g,b[,period_ms])` | Persistent triangle wave; default2000, clamp600–10000 ms. |
+| `led.flash(r,g,b[,n])` | Overlay 1–3 pulses (default1), then restore base; groups on APP at least1000 ms apart, newer request dropped within cooldown. |
+| `led.stop()` | End persistent effect and return to retained Raw buffer. |
+
+Colors truncate/clamp to0–255; nonfinite numbers and invalid types raise argument errors. Native rendering applies `led_max` and idle dimming. `set/fill/clear` end the persistent effect; Flash preserves it. Slots and effects follow [33 LED language](33_LED_LANGUAGE.md) §6.

@@ -279,7 +279,7 @@ static void test_corruption() {
     CHECK(!install(std::string("MAPK\x01\x00\x00\x00\x03\x00\x00\x00{{{", 15) + std::string(32, '\0'), &e) &&
           e == InstErr::Manifest);
     // newer API
-    CHECK(!install(make_pkg(fields("t.api", "1.0.0", 2), {{"main.lua", "x"}}), &e) && e == InstErr::Api);
+    CHECK(!install(make_pkg(fields("t.api", "1.0.0", 3), {{"main.lua", "x"}}), &e) && e == InstErr::Api);
     // too large: stream of 300 KB
     {
         Installer ins(g_root.c_str());

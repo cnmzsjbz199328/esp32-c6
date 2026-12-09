@@ -55,7 +55,7 @@ class MapkTest(unittest.TestCase):
 
         cases = {
             "illegal path": pkg({}, [("main.lua", b"x"), ("../x.lua", b"y")]),
-            "api": pkg({"api": 2}, [("main.lua", b"x")]),
+            "api": pkg({"api": 3}, [("main.lua", b"x")]),
             "caps": pkg({"caps": ["net"]}, [("main.lua", b"x")]),
             "entry": pkg({"entry": "nope.lua"}, [("main.lua", b"x")]),
         }

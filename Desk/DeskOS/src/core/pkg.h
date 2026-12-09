@@ -20,7 +20,7 @@ constexpr int kPkgFilesMax = 16;
 constexpr uint32_t kPkgFileMax = 128 * 1024;
 constexpr uint32_t kPkgHeader = 12;
 constexpr int kAppsMax = 24;
-constexpr int kHostApi = 1;
+constexpr int kHostApi = 2;
 
 enum : uint32_t { kCapLed = 1u << 0 };
 
