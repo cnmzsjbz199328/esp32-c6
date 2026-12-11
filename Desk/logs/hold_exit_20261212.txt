@@ -1,0 +1,22 @@
+# Desk/test/hold_exit_test.py on firmware 01ca3beb (app image 1,871,856 B), board 192.168.0.110, user led_max 40
+# run 1 (right after flash.sh RTS reset, no key pressed before check 1); checks after the 0.9 s hold are invalid:
+# the hold plus :led + screenshot exceeded 1 s and the game really exited (script timing), so holds were shortened.
+[PASS] boot: SYSTEM marker visible without a key press ('system', 'marker', ['00030A', '000000', '000000', '000000', '000000', '000000', '000000', '000000']) [POWER] status stage=0 off=0 backlight=80 sleeps=0 result=-1 cause=0
+# before the fix (firmware 0e1fc07, 2026-12-09, same check): top=feedback fx=raw, all 8 LEDs 000000
+# run 2 (skipboot), holds 0.40/0.55/0.70 s:
+[PASS] GAMES list open
+[PASS] game open from list
+[PASS] hold 0.40s: ring progress ('feedback', 'progress')
+[PASS] hold 0.40s: no top bar / no exit text on screen accent_px=0 white_px_top12=0 screen=app
+[PASS] hold 0.55s: ring progress ('feedback', 'progress')
+[PASS] hold 0.55s: no top bar / no exit text on screen accent_px=0 white_px_top12=0 screen=app
+[PASS] hold 0.70s: ring progress ('feedback', 'progress')
+[PASS] hold 0.70s: no top bar / no exit text on screen accent_px=0 white_px_top12=0 screen=app
+[PASS] long press returned to GAMES
+[PASS] list top rows are the header colour only [6344]
+[PASS] game reopened
+[PASS] led_max 0: fallback bar + HOLD B TO EXIT drawn bad_px=160 text_px=166
+restored led_max = 40
+12/12 passed
+# screenshots: docs/device/hold_exit_20261212_led_on.png, docs/device/hold_exit_20261212_led_off.png
+# regression: logs/home_ring_test_20261212_082851.log 28/28; host suite all passed (led_hal 51 checks)

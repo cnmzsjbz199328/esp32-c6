@@ -476,3 +476,9 @@ API2增加progress/busy/breathe/flash/stop，颜色/frac/周期/count有限值�
 物理BOOT/PLUS唤醒、首键不误操作、启动/预告观感、电流与续航留在24和R-PWR-*；未做独立审查、长测、SD访问、git操作。
 
 - 机身设置定点检查`logs/power_settings_20261209.txt`：新行显示Screen off 600s（截图`docs/device/power_settings_20261209.png`），按A保存为900秒，HTTP读取验证成功，再恢复600秒；2项通过。
+
+## 2026-12-12 开机灯环与应用内退出提示
+
+- 开机灯环被遮住：`setup()`结尾`ledReset(LED_FEEDBACK)`让FEEDBACK层成为"开着的全黑Raw"，挡住SYSTEM标记和应用灯，直到第一次长按B或进入熄屏预告才恢复（用户报告"要返回一次灯才亮"）。改为`hal::ledBootDone()`：清空后把FEEDBACK设为Off（透明）再闪一次。主机`led_hal_test`新增开机收尾用例（旧实现3项失败，新实现51项全过）；设备上RTS复位后不按键，`:led`为`top=system fx=marker`（修复前为`top=feedback fx=raw`、8颗全黑），见`logs/hold_exit_20261212.txt`。
+- 应用内按住B的2 px顶部金条：用户认为是灯环接管后遗留的屏幕提示，决定去掉（33第77行已改）。灯开着时屏幕不画退出提示，只由灯环显示；`led_max = 0`仍显示"HOLD B TO EXIT"和进度条。`Desk/test/hold_exit_test.py` 12/12（截图`docs/device/hold_exit_20261212_led_on.png`、`_led_off.png`），`home_ring_test` 28/28。
+- 自定义SDK所在的`/tmp/c6desk-toolchains`被macOS定期清理清空，已用`build_sdk.sh`在`~/Library/Caches/c6desk-toolchains`重建，`build/desk_sdk_path`随之更新。

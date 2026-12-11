@@ -74,7 +74,7 @@
 | 时钟页 | Marker slot 0 | 不变 |
 | 计时页 | 空闲：Marker slot 1；运行：Progress（剩余/总时长），`kLedAccent`，Focus；暂停：同一进度，Dim | 剩余越少，灯越少 |
 | 系统界面按住 B 返回（栈深 > 1） | FEEDBACK Progress，`kLedAccent`，Max；按住 200 ms 后开始，600 ms 填满 | 触发时 Flash ×1（Accent）；提前松手立刻熄灭；根界面（首页）按住 B 无反馈 |
-| 应用内按住 B 退出 | 同上，200 ms 开始，1000 ms 填满 | 灯开着时，屏幕只保留 2 px 顶部进度条、不再写字；`led_max = 0` 时保留现有完整提示条 |
+| 应用内按住 B 退出 | 同上，200 ms 开始，1000 ms 填满 | 灯开着时，屏幕上不画任何退出提示（与系统页面一致，只看灯环）；`led_max = 0` 时保留现有完整提示条。2026-12-12 用户决定去掉原先保留的 2 px 顶部进度条 |
 | 按住 A（上一项） | 无灯反馈 | 灯环只用来表示返回和退出这类长按 |
 | 安装 / 拉取目录（系统界面前台） | SYSTEM Busy，`kLedSelect`；有总字节数时改为 Progress | 优先于当前屏幕的 Marker |
 | 安装完成（系统界面前台） | FEEDBACK Flash ×2：成功 `kLedOk`，失败 `kLedBad` | |

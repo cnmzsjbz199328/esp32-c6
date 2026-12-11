@@ -55,6 +55,13 @@ void ledFlash(LedLayer l,const desk::FxSpec &s) {
     s_layers[l].flash=s; s_layers[l].flash.fx=desk::Fx::Flash;
     s_layers[l].flashing=true; s_layers[l].active=true;
 }
+void ledBootDone(uint32_t now) {
+    // A cleared layer is opaque black (Raw) and would hide SYSTEM/APP until
+    // something else reset FEEDBACK, so leave it transparent (Off).
+    ledReset(LED_FEEDBACK);
+    ledFx(LED_FEEDBACK, {desk::Fx::Off, {}, 0, 0, 0, 0, 0, 0});
+    ledFlash(LED_FEEDBACK, {desk::Fx::Flash, desk::kLedSelect, desk::kLvlDim, 0, 0, 0, 1, now});
+}
 void ledsMax(uint8_t max) { s_max=max; }
 void ledsDim(uint8_t num,uint8_t den) { s_den=den ? den : 1; s_num=num; }
 void ledsShow(uint32_t now) {

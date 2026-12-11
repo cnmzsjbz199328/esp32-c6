@@ -12,6 +12,7 @@ void ledReset(LedLayer l); // owner exit: clear Raw/base and cancel its one-shot
 void ledActive(LedLayer l, bool on);
 void ledFx(LedLayer l, const desk::FxSpec &spec);
 void ledFlash(LedLayer l, const desk::FxSpec &spec);
+void ledBootDone(uint32_t now_ms); // end the boot ring: FEEDBACK transparent, one dim flash
 void ledsMax(uint8_t max);
 void ledsDim(uint8_t num, uint8_t den);
 void ledsShow(uint32_t now_ms);

@@ -57,5 +57,14 @@ int main() {
     CHECK_EQ(ledsRead().fx,Fx::Raw); CHECK_EQ(ledsRead().out[0].r,0);
     flash.start_ms=0x3f0u; ledFlash(LED_SYSTEM,flash); ledsShow(0x408u);
     CHECK_EQ(ledsRead().fx,Fx::Raw); // owner reset cancels output, keeps layer cooldown
+    // Boot end (2026-12-12): the boot ring must not leave FEEDBACK opaque
+    // black, or the SYSTEM marker stays dark until the first B long press.
+    ledsBegin(); ledsMax(255); ledsDim(1,1);
+    ledFx(LED_FEEDBACK,{Fx::Progress,kLedSelect,kLvlDim,0,32768,0,0,0}); ledsShow(0x2000u);
+    CHECK_EQ(ledsRead().top,LED_FEEDBACK);
+    ledActive(LED_APP,false); ledFx(LED_SYSTEM,marker);
+    ledBootDone(0x2100u); ledsShow(0x2100u); CHECK_EQ(ledsRead().fx,Fx::Flash);
+    ledsShow(0x2600u); CHECK_EQ(ledsRead().top,LED_SYSTEM); CHECK_EQ(ledsRead().fx,Fx::Marker);
+    CHECK_EQ(ledsRead().out[3].b,70);
     return test_report("led_hal");
 }

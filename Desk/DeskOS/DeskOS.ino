@@ -534,8 +534,7 @@ void setup() {
                  bi.reason_name, bi.crashed_app);
         ui::push(ui::makeNotice("RECOVERED", body));
     }
-    hal::ledReset(hal::LED_FEEDBACK);
-    hal::ledFlash(hal::LED_FEEDBACK, {desk::Fx::Flash, desk::kLedSelect, desk::kLvlDim, 0, 0, 0, 1, millis()});
+    hal::ledBootDone(millis());
     printMem("ready");
     Serial.printf("[BOOT] ready in %lu ms\n", (unsigned long)(millis() - t0));
     help();

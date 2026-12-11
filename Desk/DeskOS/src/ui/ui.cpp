@@ -164,19 +164,19 @@ void updateHoldLeds(uint32_t now) {
     }
 }
 
+bool holdPromptOnScreen() { return s_set.led_max == 0 && top() && top()->isApp(); }
+
 void drawOverlays(Arduino_GFX *g, uint32_t now) {
-    // exit progress while B is held in an app
-    if (top() && top()->isApp() && s_g[1].held() && !s_g[1].longFired()) {
+    // Exit progress while B is held in an app. With the LED ring on, only the
+    // ring shows it (FEEDBACK layer, updateHoldLeds), as on system screens; the
+    // screen prompt is the fallback for led_max 0 (user decision 2026-12-12).
+    if (holdPromptOnScreen() && s_g[1].held() && !s_g[1].longFired()) {
         const uint32_t h = s_g[1].heldFor(now);
         if (h > 250) {
             const int w = (int)min<uint32_t>(128, (h - 250) * 128 / (kAppExitMs - 250));
-            if (s_set.led_max > 0) {
-                g->fillRect(0, 0, w, 2, col::ACCENT);
-            } else {
-                g->fillRect(0, 0, 128, 12, col::BG);
-                g->fillRect(0, 10, w, 2, col::BAD);
-                text(g, "HOLD B TO EXIT", 22, 2, col::TEXT);
-            }
+            g->fillRect(0, 0, 128, 12, col::BG);
+            g->fillRect(0, 10, w, 2, col::BAD);
+            text(g, "HOLD B TO EXIT", 22, 2, col::TEXT);
         }
     }
     if (s_pair_overlay) {
@@ -206,7 +206,7 @@ void drawOverlays(Arduino_GFX *g, uint32_t now) {
 
 bool overlaysActive(uint32_t now) {
     return s_pair_overlay || (s_toast[0] && (int32_t)(s_toast_until - now) > 0) ||
-           (top() && top()->isApp() && s_g[1].held());
+           (holdPromptOnScreen() && s_g[1].held());
 }
 
 void updateSystemLeds() {
