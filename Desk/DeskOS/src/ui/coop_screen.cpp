@@ -418,11 +418,16 @@ private:
             }
             relayart::astronaut(g,38,69,relayart::Hero::Nova);
             relayart::astronaut(g,90,69,relayart::Hero::Echo);
-            text(g,"NOVA",26,73,relayart::cyan);
-            text(g,"ECHO",78,73,relayart::amber);
+            text(g,"NOVA",26,71,relayart::cyan);
+            text(g,"ECHO",78,71,relayart::amber);
             textCenter(g,complete?"BOTH LEVELS CLEAR":next?"NEXT: BRIDGE":"RELAY 1/3",79,col::ACCENT);
             const bool mine=s.ready()&(1<<s.slot()), pal=s.ready()&(1<<(s.slot()^1));
-            textCenter(g,mine?(pal?"STARTING...":"WAITING FOR PAL"):(complete?"A REPLAY":next?"A CONTINUE":"GET READY"),96,col::TEXT);
+            if(s.linkLost()) {
+                textCenter(g,"PARTNER OFFLINE",96,col::BAD);
+                drawFooter(g,"HOLD B TO LEAVE");
+                return;
+            }
+            textCenter(g,!s.clockOk()?"SYNCING CLOCK...":mine?(pal?"STARTING...":"WAITING FOR PAL"):(complete?"A REPLAY":next?"A CONTINUE":"GET READY"),96,col::TEXT);
             drawFooter(g,complete?(mine?"WAIT FOR PAL":"A REPLAY  B HOME"):next?(mine?"PAL CONTINUES":"A CONTINUE"):"PAIRING COMPLETE");
             return;
         }
@@ -465,6 +470,11 @@ private:
         snprintf(who,sizeof(who),"YOU: %s",relayart::heroName(relayart::heroForSlot(s.slot())));
         textCenter(g,who,39,relayart::heroColor(relayart::heroForSlot(s.slot())));
         const bool lobby=s.phase()==Phase::Lobby;
+        if(s.linkLost()) {
+            textCenter(g,"PARTNER OFFLINE",53,col::BAD);
+            drawFooter(g,"HOLD B TO LEAVE");
+            return;
+        }
         const bool mine=s.ready()&(1<<s.slot()), pal=s.ready()&(1<<(s.slot()^1));
         drawFooter(g,lobby?(mine?(pal?"STARTING...":"WAIT FOR PARTNER"):
                    complete?"A REPLAY  B HOME":"A CONTINUE"):"POWERING THE LINK");
