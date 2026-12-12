@@ -152,6 +152,10 @@ public:
         }
         if (last_phase_ == Phase::Inviting && p == Phase::Discover) toast(rejectText(s.rejectWhy()));
         if (p == Phase::Ended && last_phase_ != Phase::Ended && s.endWhy() == End::PartnerLeft) toast("PARTNER LEFT");
+        if (p==Phase::RunEnd && last_phase_!=p && s.lastOutcome()==Outcome::LevelClear)
+            transition_at_=now;
+        else if (p==Phase::LevelClear && !transition_at_) transition_at_=now;
+        else if (p==Phase::Preparing) transition_at_=0;
         last_phase_ = p;
         const Session::Feedback &fb = s.feedback();
         if (fb.at != last_fb_) {  // LEDs add to the screen, never replace it
@@ -408,8 +412,14 @@ private:
             const auto &h=s.hostState();
             const bool complete=(h.cleared&3)==3, next=(h.cleared&1)!=0;
             textCenter(g,complete?"TOGETHER!":next?"RELAY CLEAR":"CONNECTED",12,relayart::white);
-            relayart::astronaut(g,38,69,true);
-            relayart::astronaut(g,90,69,false);
+            if(next||complete) {
+                drawChapterScene(g,s,now,complete);
+                return;
+            }
+            relayart::astronaut(g,38,69,relayart::Hero::Nova);
+            relayart::astronaut(g,90,69,relayart::Hero::Echo);
+            text(g,"NOVA",26,73,relayart::cyan);
+            text(g,"ECHO",78,73,relayart::amber);
             textCenter(g,complete?"BOTH LEVELS CLEAR":next?"NEXT: BRIDGE":"RELAY 1/3",79,col::ACCENT);
             const bool mine=s.ready()&(1<<s.slot()), pal=s.ready()&(1<<(s.slot()^1));
             textCenter(g,mine?(pal?"STARTING...":"WAITING FOR PAL"):(complete?"A REPLAY":next?"A CONTINUE":"GET READY"),96,col::TEXT);
@@ -447,6 +457,19 @@ private:
         drawFooter(g, "A SET  B NEXT");
     }
 
+    void drawChapterScene(Arduino_GFX *g,const Session &s,uint32_t now,bool complete) {
+        relayart::chapterScene(g,transition_at_?now-transition_at_:1600,complete);
+        textCenter(g,complete?"TOGETHER!":"POWER RESTORED",8,relayart::white);
+        textCenter(g,complete?"NOVA + ECHO":"TO THE BRIDGE",23,relayart::mint);
+        char who[24];
+        snprintf(who,sizeof(who),"YOU: %s",relayart::heroName(relayart::heroForSlot(s.slot())));
+        textCenter(g,who,39,relayart::heroColor(relayart::heroForSlot(s.slot())));
+        const bool lobby=s.phase()==Phase::Lobby;
+        const bool mine=s.ready()&(1<<s.slot()), pal=s.ready()&(1<<(s.slot()^1));
+        drawFooter(g,lobby?(mine?(pal?"STARTING...":"WAIT FOR PARTNER"):
+                   complete?"A REPLAY  B HOME":"A CONTINUE"):"POWERING THE LINK");
+    }
+
     // RELAY: two stations, a ball on an arc, the catch ring, 8 cells.
     void drawRelay(Arduino_GFX *g, const Session &s, uint32_t now) {
         const RunDesc &r = s.run();
@@ -463,6 +486,10 @@ private:
             else g->drawRect(x,15,11,5,relayart::steel);
         }
         const int me = s.slot();
+        char identity[20];
+        snprintf(identity,sizeof(identity),"YOU %s",relayart::heroName(relayart::heroForSlot(me)));
+        text(g,identity,4,25,relayart::heroColor(relayart::heroForSlot(me)));
+        relayart::airlock(g,116,93,charge>=c.cells,charge>=c.cells?9:0);
         const int sx[2] = {22, 106};  // [0] = my station, always on the left; [1] = partner
         const int sy = 86;
         const int32_t rms = r.committed ? s.runMs(now) : -100000;
@@ -479,7 +506,7 @@ private:
         const bool locked = r.committed && s.judge().locked(rms);
         for(int i=0;i<2;++i) {
             relayart::platform(g,i?88:4,93,i?36:37);
-            relayart::astronaut(g,sx[i],92,i==0,0,false);
+            relayart::astronaut(g,sx[i],92,relayart::heroForSlot(i==0?me:(me^1)),0,false);
         }
         const int cs=catcher==me?0:1;
         const int32_t left=arr-rms;
@@ -511,11 +538,18 @@ private:
         const BridgeCfg &b = config().bridge;
         const BridgeSeg &S = b.seg[r.segment];
         const BridgeState &c = s.bridge().cur();
-        const bool runner = bridgeRunner(r.segment, r.first) == s.slot();
+        const uint8_t runner_slot=bridgeRunner(r.segment,r.first);
+        const bool runner = runner_slot == s.slot();
+        const auto runner_hero=relayart::heroForSlot(runner_slot);
+        const auto builder_hero=relayart::heroForSlot(runner_slot^1);
         const int len = S.length;
         g->fillRect(2, 14, 124, 3, col::LINE);
         g->fillRect(2, 14, (int)(124 * (int64_t)(c.x < 0 ? 0 : c.x) / (len * 100)), 3, col::ACCENT);
-        text(g, runner ? "RUNNER" : "BUILDER", 4, 23, runner ? relayart::cyan : relayart::amber);
+        char identity[24];
+        snprintf(identity,sizeof(identity),"%s %s",relayart::heroName(relayart::heroForSlot(s.slot())),runner?"RUN":"BUILD");
+        text(g,identity,4,23,relayart::heroColor(relayart::heroForSlot(s.slot())));
+        relayart::builderPortrait(g,builder_hero);
+        text(g,relayart::heroName(builder_hero),98,24,relayart::heroColor(builder_hero));
         // pending (committed, not yet started) bridge -> preview on the next bridge gap
         bool pending = false;
         for (int i = 0; i < s.bridge().bridges(); ++i)
@@ -562,7 +596,21 @@ private:
         }
         // runner
         const int ry = gy - 9 - bridgeY(c) / 100 + (c.fell ? (int)((c.tick - c.end_tick) / 2) : 0);
-        if (ry < 112) relayart::astronaut(g,30,ry+9,runner,now/110,bridgeY(c)>0);
+        if (journey_ && r.segment==0 && r.attempt==0 && r.reason==Why::None) {
+            const int gate_x=-16-cam;  // world anchor: moves out of view as the runner proceeds
+            if(gate_x>=-8 && gate_x<128) {
+                relayart::platform(g,gate_x-10,gy,26);
+                relayart::airlock(g,gate_x,gy,true,9);
+            }
+        }
+        int runner_x=30;
+        const bool arrival=journey_ && r.segment==0 && r.attempt==0 && r.reason==Why::None &&
+                           (s.phase()==Phase::Preparing || s.phase()==Phase::Countdown);
+        if(arrival) {
+            const int32_t elapsed=3000+s.runMs(now);
+            runner_x=elapsed<=0?18:elapsed>=1200?30:18+elapsed/100;
+        }
+        if (ry < 112) relayart::astronaut(g,runner_x,ry+9,runner_hero,now/110,bridgeY(c)>0);
         // builder state
         if (!runner) {
             const char *st = c.bphase == BR_DEPLOY ? "OPENING" : c.bphase == BR_OPEN ? "OPEN" : c.bphase == BR_COOL ? "COOLDOWN" : pending ? "COMING" : "READY";
@@ -596,6 +644,12 @@ private:
             card(g, 44, 30);
             textCenter(g, "GET READY", 55, col::TEXT);
         } else if (p == Phase::Countdown) {
+            if(journey_ && s.run().attempt==0 && s.run().reason==Why::None) {
+                const int32_t left=-s.runMs(now);
+                snprintf(line,sizeof(line),"%d",left>0?(int)(left/1000+1):1);
+                textCenter(g,line,55,relayart::white,2);
+                return;
+            }
             const int32_t left = -s.runMs(now);
             snprintf(line, sizeof(line), "%d", (int)(left / 1000 + 1));
             card(g, 40, 40);
@@ -605,6 +659,10 @@ private:
             else if (r.reason != Why::None) textCenter(g, "RESUME", 72, col::MUTED);
         } else if (p == Phase::RunEnd) {
             const Outcome o = s.lastOutcome();
+            if(journey_ && o==Outcome::LevelClear) {
+                drawChapterScene(g,s,now,s.run().level==LEVEL_BRIDGE);
+                return;
+            }
             const char *w = o == Outcome::Miss ? "MISSED" : o == Outcome::Fall ? "FELL" : o == Outcome::SegClear ? "SECTION CLEAR" : "DOOR OPEN!";
             card(g, 44, 30);
             textCenter(g, w, 50, o == Outcome::Miss || o == Outcome::Fall ? col::BAD : kGreen);
@@ -621,6 +679,7 @@ private:
             textCenter(g, line, 64, col::TEXT);
             if (why != Why::Sync) textCenter(g, "A or B: READY", 78, col::MUTED);
         } else if (p == Phase::LevelClear) {
+            if(journey_) {drawChapterScene(g,s,now,s.run().level==LEVEL_BRIDGE);return;}
             card(g, 30, 66);
             textCenter(g, "CLEAR!", 36, kGreen, 2);
             const uint32_t ms = s.clearMs();
@@ -634,7 +693,7 @@ private:
     }
 
     bool journey_=false, reconnect_attempted_=false;
-    uint32_t auto_ready_session_=0;
+    uint32_t auto_ready_session_=0, transition_at_=0;
     Page page_ = Page::Menu;
     sys::CoopMode mode_ = sys::CoopMode::Off;
     int sel_ = 0, peer_sel_ = 0, row_ = 0;
