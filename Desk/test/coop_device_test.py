@@ -4,13 +4,13 @@
   DESK_HOST=<board ip> ~/.venvs/esp32-c6/bin/python Desk/test/coop_device_test.py OUTDIR [--only a,b] [--minutes 10]
 
 Steps (each bounded; failures are kept, nothing is re-run automatically):
-  entry     GAMES list ends with CO-OP; open it with keys; menu; B hold back
+  entry     GAMES list ends with CO-OP; open it with keys; direct radio search; B hold back
   practice  practice lobby with the bot, PRACTICE badge
   levels    RELAY and BRIDGE, both role assignments (swap), autoplay test hook;
             results labelled record=practice (never "duo")
   pause     B click pauses both, charge kept, B click readies, game resumes
   alert     a timer alarm covers the game: pause (alert), resume after ack (HTTP)
-  exit      B hold leaves the session, menu, B hold to GAMES; LED back to system
+  exit      one B hold leaves the session to its caller; LED back to system
   radio     5x radio mode: Wi-Fi lent (channel 6), broadcasts, stop -> station
             reconnects; refused while an app upload is held open
   cycles    20 practice enter/exit cycles: free heap / min / max block per exit
@@ -155,7 +155,7 @@ def grab(name):
                 row.extend(((r << 3) | (r >> 2), (g << 2) | (g >> 4), (b << 3) | (b >> 2)))
         for _ in range(3):
             rows.append(row)
-    path = os.path.join(ROOT, "Desk", "docs", "device", name)
+    path = os.path.join(OUT, name)
     with open(path, "wb") as f:
         f.write(shot.png_bytes(384, 384, rows))
     return True
@@ -210,10 +210,14 @@ if want("entry"):
         send("b", 0.25)
     grab("coop_games_list.png")
     send("a", 0.8)
-    check("GAMES -> CO-OP opens the native screen (%d games before it)" % games, screen() == "coop", screen())
-    grab("coop_menu.png")
+    st = status()  # Wi-Fi is lent: HTTP is deliberately unavailable here.
+    check("GAMES -> CO-OP directly searches over radio (%d games before it)" % games,
+          st.get("mode_name") == "radio" and st.get("radio_lent") == 1, st)
+    grab("coop_direct_search.png")
+    n = len(lines)
     send("B", 1.5)
-    check("B hold leaves the co-op menu", screen() == "applist", screen())
+    wait(r"\[NET\] connected, ip", 25.0, n)
+    check("single B hold returns to GAMES", screen() == "applist", screen())
     send(":home\n", 0.4)
 
 # ---------------------------------------------------------------- practice + levels
@@ -332,8 +336,8 @@ if want("exit"):
     st = status()
     check("service off after leaving", st.get("mode_name") == "off" and st.get("phase_name") == "idle",
           "%s %s" % (st.get("mode_name"), st.get("phase_name")))
-    grab("coop_left_menu.png")
-    send("B", 1.6)
+    grab("coop_left_caller.png")
+    check("single B hold returns to caller", screen() != "coop", screen())
     send(":home\n", 0.5)
     r = led()
     check("LED ring back to the system marker", r and r[0] == "system" and r[1] == "marker", r)

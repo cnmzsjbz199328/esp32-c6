@@ -1,5 +1,7 @@
 # 43 · 双星接力：实现、证据与未验矩阵
 
+> 当前更新：UX 配置 v3 已烧录两端，真实 ESP-NOW 配对/开局/暂停/退出/再连已有关键观察；见 §7f。原轮无线脚本整体失败保留，完整真人 P6 仍待验。历史正文按其固件版本解读。
+
 日期：2026-12-12（Australia/Adelaide）。范围：计划 [40](40_COOP_GAME_EXECUTION_PLAN.md) 的 P0–P5。
 **结论口径：C6 单机已验证范围（E1 主机/编译 + E2 C6 实测）+ S3 双机全部待验（PENDING）。** 不是联机通过。独立复核：[44](44_COOP_P0_P5_REVIEW.md)，结论"可以提交，带遗留"，无必须修复，建议修复 F1–F4。
 
@@ -250,3 +252,44 @@ S3 用户已认可设计并授权实施/烧录；计划见兄弟项目 docs/07_I
 核心新增可选 journey，配置 v3/9ed99135，格式不变；旧 v2/r5 须重建重刷才能配对。
 首轮 E1：S3 logs/ux_v2/core-host-first.txt，host 全套通过，session 390 项、0 失败；
 新增双人继续门槛/顺序推进/先手交换。此时尚未新版本上板，不追认旧 E2 为新 UX 证据。
+
+## 7f. UX v3 已烧录两端，真实无线关键流程留证（2026-12-12，E1/E2）
+
+实现/原生像素稿/证据汇总在兄弟项目 docs/07、08。C6 源码提交 8847aa5/f730618；
+S3 实现 c4d000a/6412ea9。增加共享 ui/coop_art.h，总计 27 个只读复用文件。
+核心 389f6731d1cd9acf40f6bc003c96197eb3c64348cc1a71a9dcab07f305004308，
+配置 v3/9ed99135，wire1.0 未变；旧 v2/r5 不能混用。
+
+两板完整8MB先备份；从板上旧app读回确认 C6 的确是r5（306319bf…7d9178），
+两板分区各自一致。只写 otadata/app0 后，r2文字/日志修订只写app0；所有写入哈希校验通过。
+最终板上 C6 app 1 949 728 B，Chip ID13，SHA-256
+9505573df0a764f4c1edca25eb9dbd61a33938c862170e5ed852bdd34f122689；
+S3 app 1 106 592 B，Chip ID9，SHA-256
+965d5324c478ca1a1e20ff71d07467242fa2e26209dc4a0031370be64e16f5dd。
+证据 logs/coop_ux_v2_build_{first,r2}_20261212.txt、coop_ux_v2_flash_r2_20261212.txt；
+完整双板备份与NVS只留S3的忽略目录，未提交任何凭据。
+
+E1：host全套通过，session390检查（新增旅程门槛/推进/先手交换），黄金15正7负通过。
+C6首次全量编译3条 FastLED PARLIO废弃API警告；非项目源码告警，不隐藏。
+E2 r1（同一核心，r2仅session日志/重玩短文案）：S3四组合practice全过、104个CPF序号连续、
+最低29.56FPS；旅程RELAY→A继续→BRIDGE→重玩换先手13/13；桌面设置17/17，
+AP起停/无线借出恢复/熄屏/首按仅唤醒/NVS重启保持。USB对端两端各27/27。
+C6 smoke11/11，原Dino/Plane版本不变；最终r2机身GAMES入口与单次B退出回归7/7。
+Desk/test/coop_device_test.py已适应直接搜索路径，借出时改用串口判断，截图保存本轮OUT。
+
+**真实ESP-NOW新证据**：独立文件 `logs/coop_ux_v2_radio_first_c6_20261212.log`
+与S3 `logs/ux_v2/radio-first/s3/serial.log` 对应。两端session1718555152，开局epoch2、
+暂停epoch3、恢复epoch4；再连新session978135348/epoch2；真实双向rx_queued增长、
+S3较小MAC主控，C6 RTT约5–10ms。观察到拒绝重邀、首次确认后自动倒计时、暂停/双方恢复、
+一次B退出及对方BYE、记住伙伴后自动重连、退出C6连回Laban/IP192.168.0.108且AP off。
+没有开启autoplay、没有 :crx、没有关卡通关/duo成绩。这是RF流程，不是完整真人双机验收。
+
+**失败原样保留**：无线脚本16个功能断言PASS后，末项把启动帮助文字 `autoplay on|off`
+误匹配成开启autoplay，原轮exit1；随后清理已关闭的端口又报PortNotOpenError，
+未生成results.json。原脚本/两端原文/result/异常全在S3 logs/ux_v2/radio-first，
+不重跑掩盖，不将整轮改判为17/17。独立原文核查 independent-log-audit.json 证明
+实际 `[COOP] autoplay on` 与 `result ... record=duo` 行均0；最终两端off/idle另行读回。
+
+P6仍未完成：真人两关两先手完整通关、按键手感/灯观感、真实掉电/重启/干扰与长测待验。
+S3手机正向配网正在等待用户输入凭据；AP起停证据不能代替路由器联网验收。
+历史§7/41中的“尚无空中收包”只描述旧轮次，当前关键项以本节为准，原失败不覆盖。
