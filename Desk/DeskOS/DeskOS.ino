@@ -26,6 +26,7 @@
 #include "src/sys/bus.h"
 #include "src/sys/catalog.h"
 #include "src/sys/clock.h"
+#include "src/sys/coop_link.h"
 #include "src/sys/ota.h"
 #include "src/sys/timer.h"
 #include "src/sys/net.h"
@@ -46,7 +47,7 @@ uint32_t s_last_status = 0, s_last_mem = 0;
 bool s_healthy = false;
 bool s_reload_apps = false;
 bool s_reset_failed = false;
-char s_line[256];
+char s_line[640];  // ":crx" carries up to 250 packet bytes as hex
 size_t s_line_len = 0;
 bool s_in_line = false;
 
@@ -65,7 +66,9 @@ void help() {
         "[help] :launch <id>  :stop  :home  :uninstall <id> [keep]  :addtoken <sha256hex>\n"
         "[help] :power-status  :power-test off|sleep (accelerated, sleep uses 2s timer wake)\n"
         "[help] :led  :ledfx <marker N|progress P|busy|flash ok|flash bad|alert|breathe|off>\n"
-        "[help] :wifi <hexssid> <hexpass>  :panic  :hang (boot-guard tests)  :fs  :smoke (H3 self-check)");
+        "[help] :wifi <hexssid> <hexpass>  :panic  :hang (boot-guard tests)  :fs  :smoke (H3 self-check)\n"
+        "[help] :coop open|practice|radio|serial|stop|status|invite <mac12>|accept|decline|level|swap|ready|autoplay on|off\n"
+        "[help] :crx <mac12> <hex>  (co-op USB test link)");
 }
 
 void listApps() {
@@ -110,7 +113,7 @@ void smoke() {
                (unsigned long long)fs_total, (unsigned long long)sys::fsUsed(), (unsigned long long)fs_free);
 
     const sys::Settings st = sys::settingsGet();
-    smokeCheck(t, "settings", st.schema == 1 && st.brightness >= 5 && st.brightness <= 100 && st.tz[0],
+    smokeCheck(t, "settings", st.schema == 2 && st.brightness >= 5 && st.brightness <= 100 && st.tz[0],
                "schema=%u brightness=%u countdown_s=%u tz_name=%s", st.schema, st.brightness, st.countdown_s,
                st.tz_name);
 
@@ -213,6 +216,47 @@ void smoke() {
     Serial.setTxTimeoutMs(0);
 }
 
+bool parseMac(const char *s, coop::Mac *m) { return strlen(s) == 12 && desk::fromHex(s, m->b, 6); }
+
+// ":coop ..." (USB test hooks; the device screen is the normal way in).
+void coopCommand(char *arg) {
+    char *rest = strchr(arg, ' ');
+    if (rest) *rest++ = 0;
+    const uint32_t now = millis();
+    coop::Session &s = sys::coopSession();
+    const int start = !strcmp(arg, "open") ? 0 : !strcmp(arg, "practice") ? 1 : !strcmp(arg, "radio") ? 2
+                      : !strcmp(arg, "serial") ? 3 : -1;
+    if (start >= 0) {
+        if (sys::timerAlert() || app::active()) {
+            Serial.println("[COOP] busy: close the app / alert first");
+            return;
+        }
+        ui::home();
+        ui::push(ui::makeCoop(start));
+    } else if (!strcmp(arg, "stop")) {
+        sys::coopStop("serial :coop stop");
+    } else if (!strcmp(arg, "status")) {
+        sys::coopStatus();
+    } else if (!strcmp(arg, "invite") && rest) {
+        coop::Mac m;
+        Serial.printf("[COOP] invite %s\n", parseMac(rest, &m) && s.invite(m, now) ? "sent" : "refused");
+    } else if (!strcmp(arg, "autoplay") && rest) {
+        sys::coopAutoplay(!strcmp(rest, "on"));
+    } else if (!strcmp(arg, "level")) {
+        s.lobbyLevel(now);
+    } else if (!strcmp(arg, "swap")) {
+        s.lobbySwap(now);
+    } else if (!strcmp(arg, "ready")) {
+        s.lobbyReady(now);
+    } else if (!strcmp(arg, "accept") || !strcmp(arg, "decline")) {
+        s.answerInvite(!strcmp(arg, "accept"), now);
+    } else {
+        Serial.println("[COOP] usage: :coop open|practice|radio|serial|stop|status|invite <mac12>|accept|decline|level|swap|ready|autoplay on|off");
+    }
+    sys::coopUserInput(now);
+    ui::dirty();
+}
+
 void lineCommand(char *cmd) {
     char *arg = strchr(cmd, ' ');
     if (arg) *arg++ = 0;
@@ -246,6 +290,20 @@ void lineCommand(char *cmd) {
             if (valid) hal::ledDebug(s);
         }
         Serial.printf("[LED] debug fx=%s\n", valid ? desk::fxName(s.fx) : "invalid");
+    } else if (strcmp(cmd, "coop") == 0 && arg) {
+        coopCommand(arg);
+    } else if (strcmp(cmd, "crx") == 0 && arg) {
+        // ":crx <src mac 12 hex> <packet hex>": a received co-op packet from the USB test link.
+        char *hx = strchr(arg, ' ');
+        if (hx) *hx++ = 0;
+        uint8_t mac[6], pkt[250];
+        const size_t n = hx ? strlen(hx) / 2 : 0;
+        if (strlen(arg) == 12 && desk::fromHex(arg, mac, 6) && hx && n <= sizeof(pkt) && desk::fromHex(hx, pkt, n))
+            sys::coopInject(mac, pkt, n);
+        else if (hx && n > sizeof(pkt) && strlen(arg) == 12 && desk::fromHex(arg, mac, 6))
+            sys::coopInject(mac, pkt, sizeof(pkt) + 1);  // counted as too long, never copied
+        else
+            Serial.println("[COOP] :crx rejected (expects <mac12> <hex>)");
     } else if (strcmp(cmd, "smoke-exit-app") == 0) {
         if (app::active() && !sys::timerAlert()) ui::home();
     } else if (strcmp(cmd, "smoke") == 0) {
@@ -546,6 +604,7 @@ void loop() {
     handleBus();
     sys::netLoop(now);
     if (!s_reset_failed) sys::timerLoop();
+    if (sys::coopLoop(millis())) ui::dirty();
     ui::loop(now);
     hal::ledsShow(millis());
     app::perfLog(now);

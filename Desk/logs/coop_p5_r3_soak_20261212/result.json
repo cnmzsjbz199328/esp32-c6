@@ -1,0 +1,45 @@
+{
+ "results": [
+  {
+   "name": "20 enter/exit cycles completed",
+   "ok": true,
+   "detail": "[159800, 159776, 159800, 159800, 159800, 159800, 159800, 159800, 159800, 159800, 159800, 159800, 159800, 159800, 159800, 159800, 159800, 159800, 159800, 159800]"
+  },
+  {
+   "name": "free heap after the last exit within 2 KB of the first",
+   "ok": true,
+   "detail": "first 159776 (after 1st) last 159800 min 133868"
+  },
+  {
+   "name": "no reset during the cycles",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "soak: 10.0 min of practice, 31 games cleared",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "soak: >= 95%% of valid 1 s windows at >= 25 FPS",
+   "ok": true,
+   "detail": "92/92 windows, fps min 29.5 median 29.8, render max 2404 us, flush max 11333 us, key latency max 0 ms, 463 paused windows excluded, seq gaps 0"
+  },
+  {
+   "name": "soak: no reset",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "soak: heap",
+   "ok": true,
+   "detail": "free first 159712 last 159800, min_free 133868, max block min 143348"
+  }
+ ],
+ "minutes": 10.0,
+ "only": [
+  "cycles",
+  "soak"
+ ],
+ "wall_s": 700.0
+}

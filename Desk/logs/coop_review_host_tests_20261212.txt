@@ -1,0 +1,61 @@
+- t.syntax
+- t.rterr
+- t.errobj
+- t.loop
+- t.initloop
+- t.toploop
+- t.sharedinit
+- t.pcallloop
+- t.xpcallloop
+- t.oom
+- t.oompcall
+- t.bigrep
+- t.patbomb
+- t.findbomb
+- t.nest
+- t.recurse
+- t.coord
+- t.binary
+- t.gcloop
+- t.closeloop
+- t.drawquota
+rt_test: 176 checks, 0 failed
+budget_tick_test: 12002 checks, 0 failed
+catalog_test: 54 checks, 0 failed
+bridge segment 0: 8340 ms to finish
+bridge segment 1: 10420 ms to finish
+bridge segment 2: 10420 ms to finish
+bridge press window (segment 1): 41..121 ticks before the gap = 810 ms
+jump window: -9..7 px around the aim (17 px = 354 ms)
+coop_game_test: 96 checks, 0 failed
+level 0 swap 0: clear 17483 ms (sim 17788 ms), runs 3, hash checks 0/82, clocks wrap
+level 0 swap 1: clear 17289 ms (sim 17562 ms), runs 3, hash checks 0/79, clocks wrap
+level 1 swap 0: clear 39262 ms (sim 39534 ms), runs 3, hash checks 0/167, clocks wrap
+level 1 swap 1: clear 39285 ms (sim 39526 ms), runs 3, hash checks 0/170, clocks wrap
+relay retry: playing again 1805 ms after the miss was committed
+bridge retry: playing again 1804 ms after the fall, restart x=180 px
+delayed commit: sync pauses host 1 client 1, then cleared
+catch-up: client limit hits 1, sync pauses host 1 client 1
+loss10 dup10 delay0-120 x100: 100 games, 100 cleared, 3 with safe pauses (4 sync, 0 link lost), 0 exited; packets 45520 sent 4596 lost 4043 duplicated, 745 retransmits; hash checks 0/7887, mismatches 0/0
+bursts 2-5 s x20: 20 games, 20 cleared, 16 with safe pauses (16 sync, 32 link lost), 0 exited; packets 15339 sent 904 lost 0 duplicated, 233 retransmits; hash checks 0/2614, mismatches 0/0
+coop_session_test: 289 checks, 0 failed
+config v1 hash de6629fd
+coop_wire_test: 167 checks, 0 failed
+float_math_test: worst error 1 ULP
+float_math_test: 2471236 checks, 0 failed
+  desk.dino: frames=2941 mem_peak=69647/98304 update_max=411us draw_max=1113us (host, -O1 UBSan)
+  desk.dino: led_calls=52 max_per_100=9 fx=20 flash=16
+  desk.plane: frames=2941 mem_peak=97199/98304 update_max=161us draw_max=137us (host, -O1 UBSan)
+  desk.plane: led_calls=692 max_per_100=66 fx=16 flash=47
+games_test: 32 checks, 0 failed
+gesture_test: 19 checks, 0 failed
+idle_power: 14 assertions passed
+led_fx: 50782 checks, 0 failed
+led_hal: 51 checks, 0 failed
+pair_window_test: 29 checks, 0 failed
+repo_test: 191 checks, 0 failed
+timer_test: 70 checks, 0 failed
+timezone_test: 33 checks, 0 failed
+host tests: all passed
+bash Desk/test/run_host_tests.sh  12.00s user 1.31s system 68% cpu 19.502 total
+exit=0

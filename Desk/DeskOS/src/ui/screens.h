@@ -18,6 +18,8 @@ Screen *makeTimer();
 void showTimerAlarm();
 Screen *makeStore();
 Screen *makeCatalogBrowse();  // phase G: signed online catalog
+// Star Relay co-op game: 0 menu, 1 practice, 2 radio search, 3 USB test link.
+Screen *makeCoop(int start = 0);
 
 // Launches an installed app (checks the crash counter first) and pushes the
 // app screen, or an error screen if it fails to start.

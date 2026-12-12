@@ -1,0 +1,155 @@
+{
+ "results": [
+  {
+   "name": "GAMES list open",
+   "ok": true,
+   "detail": "applist"
+  },
+  {
+   "name": "GAMES -> CO-OP opens the native screen (3 games before it)",
+   "ok": true,
+   "detail": "coop"
+  },
+  {
+   "name": "B hold leaves the co-op menu",
+   "ok": true,
+   "detail": "applist"
+  },
+  {
+   "name": "practice: lobby with the bot",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "practice: bot hosts (lower MAC), clock synced",
+   "ok": true,
+   "detail": "lobby"
+  },
+  {
+   "name": "relay swap 0 cleared in practice",
+   "ok": true,
+   "detail": "[COOP] result level=relay time_ms=15988 record=practice; 16.8 s wall, 0 runs, 0 retries"
+  },
+  {
+   "name": "bridge swap 0 cleared in practice",
+   "ok": true,
+   "detail": "[COOP] result level=bridge time_ms=39360 record=practice; 40.1 s wall, 0 runs, 0 retries"
+  },
+  {
+   "name": "relay swap 1 cleared in practice",
+   "ok": true,
+   "detail": "[COOP] result level=relay time_ms=15942 record=practice; 16.7 s wall, 0 runs, 0 retries"
+  },
+  {
+   "name": "bridge swap 1 cleared in practice",
+   "ok": true,
+   "detail": "[COOP] result level=bridge time_ms=39403 record=practice; 40.1 s wall, 0 runs, 0 retries"
+  },
+  {
+   "name": "no duo result recorded in practice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B click pauses the run",
+   "ok": true,
+   "detail": "paused"
+  },
+  {
+   "name": "no penalty while paused",
+   "ok": true,
+   "detail": "charge 0 -> 0"
+  },
+  {
+   "name": "both ready -> countdown -> playing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "resumed with the committed progress",
+   "ok": true,
+   "detail": "charge 0 level 1"
+  },
+  {
+   "name": "timer alarm over the game pauses it (alert)",
+   "ok": true,
+   "detail": "paused / [COOP] covered by a system screen in playing: pause requested (alert)"
+  },
+  {
+   "name": "after the alarm: back on the co-op screen",
+   "ok": true,
+   "detail": "coop"
+  },
+  {
+   "name": "alert pause resumes after both are ready",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B hold during play leaves (partner told, session cleared)",
+   "ok": true,
+   "detail": "[COOP] stop mode=practice why=\"B hold: leave\" tx=1742 rx=2562 retx=0 sync=0 link_lost=0 hash=0/804"
+  },
+  {
+   "name": "service off after leaving",
+   "ok": true,
+   "detail": "off idle"
+  },
+  {
+   "name": "LED ring back to the system marker",
+   "ok": true,
+   "detail": "('system', 'marker', ['000000', '000000', '000000', '00030A', '000000', '000000', '000000', '000000'])"
+  },
+  {
+   "name": "radio cycle 1: lent ch6, broadcasting, returned, station reconnected, no setup AP",
+   "ok": true,
+   "detail": "[NET] radio lent to co-op: channel 6, country 01 (1-11), station/AP/mDNS paused | 4 DISCOVER sent | [NET] connected, ip 192.168.0.110 rssi -50 | []"
+  },
+  {
+   "name": "radio cycle 2: lent ch6, broadcasting, returned, station reconnected, no setup AP",
+   "ok": true,
+   "detail": "[NET] radio lent to co-op: channel 6, country 01 (1-11), station/AP/mDNS paused | 3 DISCOVER sent | [NET] connected, ip 192.168.0.110 rssi -50 | []"
+  },
+  {
+   "name": "radio cycle 3: lent ch6, broadcasting, returned, station reconnected, no setup AP",
+   "ok": true,
+   "detail": "[NET] radio lent to co-op: channel 6, country 01 (1-11), station/AP/mDNS paused | 3 DISCOVER sent | [NET] connected, ip 192.168.0.110 rssi -49 | []"
+  },
+  {
+   "name": "radio cycle 4: lent ch6, broadcasting, returned, station reconnected, no setup AP",
+   "ok": true,
+   "detail": "[NET] radio lent to co-op: channel 6, country 01 (1-11), station/AP/mDNS paused | 3 DISCOVER sent | [NET] connected, ip 192.168.0.110 rssi -50 | []"
+  },
+  {
+   "name": "radio cycle 5: lent ch6, broadcasting, returned, station reconnected, no setup AP",
+   "ok": true,
+   "detail": "[NET] radio lent to co-op: channel 6, country 01 (1-11), station/AP/mDNS paused | 4 DISCOVER sent | [NET] connected, ip 192.168.0.110 rssi -50 | []"
+  },
+  {
+   "name": "test.h10 base installed for the busy check",
+   "ok": true,
+   "detail": "[h10] install test.h10 1.0.0 (198729 bytes): 200 installed"
+  },
+  {
+   "name": "held upload reached the installer",
+   "ok": true,
+   "detail": "[STORE] receiving package (local) t_ms=260445"
+  },
+  {
+   "name": "radio refused while an install upload is open",
+   "ok": true,
+   "detail": "[COOP] start refused: an install or update is running / mode off"
+  }
+ ],
+ "minutes": 10.0,
+ "only": [
+  "alert",
+  "entry",
+  "exit",
+  "levels",
+  "pause",
+  "practice",
+  "radio"
+ ],
+ "wall_s": 293.4
+}

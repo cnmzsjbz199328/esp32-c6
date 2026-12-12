@@ -1,0 +1,1119 @@
+
+[host 1797039672.544] ':coop stop\n'
+
+[host 1797039672.844] ':home\n'
+
+[host 1797039673.251] ':power-status\n'
+[POWER] status stage=2 off=1 backlight=0 sleeps=0 result=-1 cause=0
+
+[host 1797039673.564] ':home\n'
+
+[host 1797039673.872] ':coop practice\n'
+[COOP] start mode=practice self=b0:a6:04:8a:ce:dc proto=1.0 config=v1/de6629fd fw=c6-0.1.0
+[COOP] phase discover -> inviting epoch=0 host=0
+[COOP] note pair_confirmed a=0 b=0 epoch=1
+[COOP] phase inviting -> lobby epoch=1 host=0
+[POWER] stage=0
+[UI] wake: backlight 80%
+
+[host 1797039674.185] ':coop autoplay on\n'
+[COOP] autoplay on (test hook: presses are not physical keys)
+[COOP] phase lobby -> preparing epoch=2 host=0
+[COOP] phase preparing -> countdown epoch=2 host=0
+[CPF] seq=0 ms=1034 frames=31 render_max_us=1195 flush_max_us=9492 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[CPF] seq=1 ms=1011 frames=30 render_max_us=1179 flush_max_us=9465 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=2 host=0
+[CPF] seq=2 ms=1012 frames=30 render_max_us=1200 flush_max_us=10737 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[CPF] seq=3 ms=1005 frames=30 render_max_us=1267 flush_max_us=9408 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=2 host=0
+[CPF] seq=4 ms=1027 frames=31 render_max_us=1243 flush_max_us=9376 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=3 host=0
+[COOP] phase preparing -> countdown epoch=3 host=0
+[CPF] seq=5 ms=1024 frames=31 render_max_us=1197 flush_max_us=9427 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=3 host=0
+[CPF] seq=6 ms=1014 frames=31 render_max_us=1201 flush_max_us=10009 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[CPF] seq=7 ms=1015 frames=30 render_max_us=1078 flush_max_us=10757 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[CPF] seq=8 ms=1014 frames=30 render_max_us=1109 flush_max_us=9490 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=3 host=0
+[CPF] seq=9 ms=1004 frames=30 render_max_us=1188 flush_max_us=9478 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[CPF] seq=10 ms=1005 frames=30 render_max_us=1189 flush_max_us=9419 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=4 host=0
+[COOP] phase preparing -> countdown epoch=4 host=0
+[CPF] seq=11 ms=1032 frames=31 render_max_us=1049 flush_max_us=9452 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=4 host=0
+[CPF] seq=12 ms=1022 frames=31 render_max_us=1032 flush_max_us=9427 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[MEM] periodic free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+[COOP] phase playing -> run_end epoch=4 host=0
+[CPF] seq=13 ms=1031 frames=31 render_max_us=1149 flush_max_us=9426 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[CPF] seq=14 ms=1004 frames=30 render_max_us=1128 flush_max_us=9417 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] note level_clear a=0 b=16027 epoch=4
+[COOP] result level=relay time_ms=16027 record=practice
+[COOP] phase run_end -> level_clear epoch=4 host=0
+
+[host 1797039690.992] ':coop autoplay off\n'
+[COOP] autoplay off (test hook: presses are not physical keys)
+[CPF] seq=15 ms=1013 frames=32 render_max_us=1398 flush_max_us=9423 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[CPF] seq=16 ms=1034 frames=33 render_max_us=2260 flush_max_us=9861 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[CPF] seq=17 ms=1004 frames=32 render_max_us=1410 flush_max_us=9403 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[COOP] phase level_clear -> lobby epoch=4 host=0
+
+[host 1797039693.984] 'm'
+[MEM] now free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+
+[host 1797039694.294] ':coop level\n'
+
+[host 1797039694.595] ':coop autoplay on\n'
+[COOP] autoplay on (test hook: presses are not physical keys)
+[COOP] phase lobby -> preparing epoch=5 host=0
+[COOP] phase preparing -> countdown epoch=5 host=0
+[CPF] seq=18 ms=1034 frames=31 render_max_us=1396 flush_max_us=9421 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[CPF] seq=19 ms=1023 frames=31 render_max_us=2059 flush_max_us=10818 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=5 host=0
+[CPF] seq=20 ms=1031 frames=31 render_max_us=2416 flush_max_us=9405 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=21 ms=1024 frames=31 render_max_us=1252 flush_max_us=10854 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=22 ms=1014 frames=31 render_max_us=1184 flush_max_us=9535 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=23 ms=1028 frames=32 render_max_us=2493 flush_max_us=9536 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=24 ms=1031 frames=32 render_max_us=1202 flush_max_us=9516 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=25 ms=1022 frames=32 render_max_us=1240 flush_max_us=9645 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=26 ms=1018 frames=31 render_max_us=1232 flush_max_us=9525 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=27 ms=1007 frames=31 render_max_us=1237 flush_max_us=9551 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=5 host=0
+[CPF] seq=28 ms=1010 frames=31 render_max_us=1287 flush_max_us=10676 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=6 host=0
+[CPF] seq=29 ms=1014 frames=31 render_max_us=1316 flush_max_us=9404 key_lat_max_ms=0 level=1 phase=preparing paused=1 mode=practice
+[COOP] phase preparing -> countdown epoch=6 host=0
+[CPF] seq=30 ms=1006 frames=30 render_max_us=1257 flush_max_us=10273 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=6 host=0
+[CPF] seq=31 ms=1002 frames=30 render_max_us=1172 flush_max_us=9487 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=32 ms=1027 frames=31 render_max_us=1212 flush_max_us=10679 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=33 ms=1017 frames=31 render_max_us=1210 flush_max_us=9499 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=34 ms=1002 frames=31 render_max_us=1588 flush_max_us=9872 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=35 ms=1015 frames=31 render_max_us=1205 flush_max_us=10668 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=36 ms=1018 frames=32 render_max_us=1218 flush_max_us=10707 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=37 ms=1027 frames=31 render_max_us=1209 flush_max_us=9418 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=38 ms=1005 frames=31 render_max_us=1281 flush_max_us=10265 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=39 ms=1011 frames=31 render_max_us=1216 flush_max_us=11431 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=40 ms=1015 frames=31 render_max_us=1246 flush_max_us=9392 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=6 host=0
+[CPF] seq=41 ms=1006 frames=31 render_max_us=1305 flush_max_us=9462 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=7 host=0
+[COOP] phase preparing -> countdown epoch=7 host=0
+[CPF] seq=42 ms=1004 frames=31 render_max_us=1270 flush_max_us=9429 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[CPF] seq=43 ms=1013 frames=31 render_max_us=1140 flush_max_us=9484 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=7 host=0
+[CPF] seq=44 ms=1036 frames=31 render_max_us=1104 flush_max_us=9466 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=45 ms=1029 frames=31 render_max_us=1193 flush_max_us=10692 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=46 ms=1027 frames=31 render_max_us=1212 flush_max_us=10596 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=47 ms=1018 frames=31 render_max_us=1182 flush_max_us=10568 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=48 ms=1019 frames=31 render_max_us=1162 flush_max_us=10706 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=49 ms=1021 frames=31 render_max_us=1123 flush_max_us=9963 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=50 ms=1028 frames=31 render_max_us=1147 flush_max_us=9393 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=51 ms=1003 frames=30 render_max_us=1135 flush_max_us=9441 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=52 ms=1005 frames=31 render_max_us=1138 flush_max_us=9451 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=53 ms=1018 frames=30 render_max_us=1120 flush_max_us=9450 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=7 host=0
+[CPF] seq=54 ms=1004 frames=30 render_max_us=1153 flush_max_us=10675 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] note level_clear a=1 b=39361 epoch=7
+[COOP] result level=bridge time_ms=39361 record=practice
+[COOP] phase run_end -> level_clear epoch=7 host=0
+
+[host 1797039734.710] ':coop autoplay off\n'
+[COOP] autoplay off (test hook: presses are not physical keys)
+[CPF] seq=55 ms=1028 frames=32 render_max_us=1509 flush_max_us=9397 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[CPF] seq=56 ms=1028 frames=33 render_max_us=1525 flush_max_us=10588 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[CPF] seq=57 ms=1026 frames=33 render_max_us=1513 flush_max_us=9385 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[COOP] phase level_clear -> lobby epoch=7 host=0
+
+[host 1797039737.723] 'm'
+[MEM] now free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+
+[host 1797039738.034] ':coop level\n'
+
+[host 1797039738.345] ':coop swap\n'
+
+[host 1797039738.654] ':coop autoplay on\n'
+[COOP] autoplay on (test hook: presses are not physical keys)
+[COOP] phase lobby -> preparing epoch=8 host=0
+[COOP] phase preparing -> countdown epoch=8 host=0
+[CPF] seq=58 ms=1029 frames=31 render_max_us=2406 flush_max_us=10572 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[CPF] seq=59 ms=1015 frames=30 render_max_us=1175 flush_max_us=9509 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=8 host=0
+[CPF] seq=60 ms=1013 frames=31 render_max_us=1343 flush_max_us=9412 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[CPF] seq=61 ms=1008 frames=30 render_max_us=1232 flush_max_us=10786 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=8 host=0
+[CPF] seq=62 ms=1010 frames=31 render_max_us=1525 flush_max_us=10735 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=9 host=0
+[COOP] phase preparing -> countdown epoch=9 host=0
+[CPF] seq=63 ms=1014 frames=31 render_max_us=1919 flush_max_us=9468 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[CPF] seq=64 ms=1011 frames=30 render_max_us=1046 flush_max_us=10300 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=9 host=0
+[CPF] seq=65 ms=1002 frames=30 render_max_us=1060 flush_max_us=9484 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[MEM] periodic free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+[CPF] seq=66 ms=1015 frames=30 render_max_us=1116 flush_max_us=9480 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=9 host=0
+[CPF] seq=67 ms=1030 frames=31 render_max_us=1150 flush_max_us=10294 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[CPF] seq=68 ms=1013 frames=30 render_max_us=1077 flush_max_us=9380 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=10 host=0
+[COOP] phase preparing -> countdown epoch=10 host=0
+[CPF] seq=69 ms=1031 frames=31 render_max_us=1027 flush_max_us=9497 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=10 host=0
+[CPF] seq=70 ms=1022 frames=31 render_max_us=1062 flush_max_us=9327 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[COOP] phase playing -> run_end epoch=10 host=0
+[CPF] seq=71 ms=1003 frames=30 render_max_us=1129 flush_max_us=9506 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[CPF] seq=72 ms=1011 frames=30 render_max_us=1079 flush_max_us=10572 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] note level_clear a=0 b=16045 epoch=10
+[COOP] result level=relay time_ms=16045 record=practice
+[COOP] phase run_end -> level_clear epoch=10 host=0
+
+[host 1797039755.466] ':coop autoplay off\n'
+[COOP] autoplay off (test hook: presses are not physical keys)
+[CPF] seq=73 ms=1011 frames=32 render_max_us=1415 flush_max_us=10598 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[CPF] seq=74 ms=1000 frames=31 render_max_us=1414 flush_max_us=9425 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[CPF] seq=75 ms=1004 frames=32 render_max_us=1442 flush_max_us=9448 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[COOP] phase level_clear -> lobby epoch=10 host=0
+
+[host 1797039758.444] 'm'
+[MEM] now free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+
+[host 1797039758.749] ':coop level\n'
+
+[host 1797039759.060] ':coop autoplay on\n'
+[COOP] autoplay on (test hook: presses are not physical keys)
+[COOP] phase lobby -> preparing epoch=11 host=0
+[COOP] phase preparing -> countdown epoch=11 host=0
+[CPF] seq=76 ms=1030 frames=31 render_max_us=1423 flush_max_us=10653 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[CPF] seq=77 ms=1013 frames=30 render_max_us=1134 flush_max_us=9412 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=11 host=0
+[CPF] seq=78 ms=1011 frames=30 render_max_us=1101 flush_max_us=9597 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=79 ms=1018 frames=31 render_max_us=1190 flush_max_us=9431 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=80 ms=1029 frames=31 render_max_us=1099 flush_max_us=9487 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=81 ms=1009 frames=31 render_max_us=1099 flush_max_us=9365 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=82 ms=1014 frames=31 render_max_us=1151 flush_max_us=9546 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=83 ms=1016 frames=31 render_max_us=1134 flush_max_us=9527 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=84 ms=1025 frames=31 render_max_us=1135 flush_max_us=9413 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=85 ms=1016 frames=31 render_max_us=1138 flush_max_us=9373 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=11 host=0
+[CPF] seq=86 ms=1028 frames=31 render_max_us=1165 flush_max_us=9596 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[CPF] seq=87 ms=1002 frames=30 render_max_us=1203 flush_max_us=9370 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=12 host=0
+[COOP] phase preparing -> countdown epoch=12 host=0
+[CPF] seq=88 ms=1030 frames=31 render_max_us=1161 flush_max_us=9355 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=12 host=0
+[CPF] seq=89 ms=1005 frames=30 render_max_us=1114 flush_max_us=9484 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=90 ms=1030 frames=31 render_max_us=1316 flush_max_us=9901 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=91 ms=1010 frames=30 render_max_us=1116 flush_max_us=9761 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=92 ms=1001 frames=30 render_max_us=1136 flush_max_us=9513 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=93 ms=1012 frames=30 render_max_us=1133 flush_max_us=9534 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=94 ms=1007 frames=31 render_max_us=1532 flush_max_us=9552 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=95 ms=1014 frames=30 render_max_us=1113 flush_max_us=10754 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=96 ms=1018 frames=31 render_max_us=1123 flush_max_us=10641 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=97 ms=1030 frames=31 render_max_us=1254 flush_max_us=10292 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=98 ms=1003 frames=30 render_max_us=1222 flush_max_us=10457 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=12 host=0
+[CPF] seq=99 ms=1030 frames=32 render_max_us=1281 flush_max_us=9441 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=13 host=0
+[COOP] phase preparing -> countdown epoch=13 host=0
+[CPF] seq=100 ms=1021 frames=31 render_max_us=1223 flush_max_us=9389 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[CPF] seq=101 ms=1033 frames=31 render_max_us=2407 flush_max_us=10320 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=13 host=0
+[CPF] seq=102 ms=1003 frames=31 render_max_us=1185 flush_max_us=9491 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=103 ms=1018 frames=31 render_max_us=1208 flush_max_us=9375 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=104 ms=1031 frames=32 render_max_us=1514 flush_max_us=10809 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=105 ms=1024 frames=31 render_max_us=1532 flush_max_us=9875 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=106 ms=1022 frames=31 render_max_us=1207 flush_max_us=10362 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=107 ms=1016 frames=31 render_max_us=1239 flush_max_us=9459 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=108 ms=1033 frames=31 render_max_us=1222 flush_max_us=9442 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=109 ms=1008 frames=31 render_max_us=1244 flush_max_us=10809 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=110 ms=1010 frames=31 render_max_us=1222 flush_max_us=9492 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=111 ms=1012 frames=31 render_max_us=1265 flush_max_us=9450 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=13 host=0
+[CPF] seq=112 ms=1007 frames=31 render_max_us=1268 flush_max_us=9427 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] note level_clear a=1 b=39400 epoch=13
+[COOP] result level=bridge time_ms=39400 record=practice
+[COOP] phase run_end -> level_clear epoch=13 host=0
+
+[host 1797039799.215] ':coop autoplay off\n'
+[COOP] autoplay off (test hook: presses are not physical keys)
+[CPF] seq=113 ms=1022 frames=32 render_max_us=1598 flush_max_us=10205 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[CPF] seq=114 ms=1024 frames=33 render_max_us=1645 flush_max_us=10748 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[CPF] seq=115 ms=1023 frames=33 render_max_us=1925 flush_max_us=10799 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[COOP] phase level_clear -> lobby epoch=13 host=0
+
+[host 1797039802.214] 'm'
+[MEM] now free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+
+[host 1797039802.527] ':coop level\n'
+
+[host 1797039802.836] ':coop swap\n'
+
+[host 1797039803.147] ':coop autoplay on\n'
+[COOP] autoplay on (test hook: presses are not physical keys)
+[COOP] phase lobby -> preparing epoch=14 host=0
+[COOP] phase preparing -> countdown epoch=14 host=0
+[CPF] seq=116 ms=1025 frames=31 render_max_us=1567 flush_max_us=9485 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[CPF] seq=117 ms=1015 frames=30 render_max_us=1169 flush_max_us=9502 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=14 host=0
+[CPF] seq=118 ms=1026 frames=31 render_max_us=1164 flush_max_us=9463 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[CPF] seq=119 ms=1033 frames=31 render_max_us=1226 flush_max_us=10907 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=14 host=0
+[MEM] periodic free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+[CPF] seq=120 ms=1013 frames=31 render_max_us=1240 flush_max_us=9503 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=15 host=0
+[COOP] phase preparing -> countdown epoch=15 host=0
+[CPF] seq=121 ms=1025 frames=31 render_max_us=1170 flush_max_us=9348 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=15 host=0
+[CPF] seq=122 ms=1022 frames=31 render_max_us=1030 flush_max_us=9488 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[CPF] seq=123 ms=1004 frames=30 render_max_us=1147 flush_max_us=9930 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[CPF] seq=124 ms=1008 frames=30 render_max_us=1139 flush_max_us=9448 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=15 host=0
+[CPF] seq=125 ms=1028 frames=31 render_max_us=1989 flush_max_us=9909 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=16 host=0
+[COOP] phase preparing -> countdown epoch=16 host=0
+[CPF] seq=126 ms=1023 frames=31 render_max_us=1280 flush_max_us=10892 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[CPF] seq=127 ms=1011 frames=30 render_max_us=1028 flush_max_us=10554 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=16 host=0
+[CPF] seq=128 ms=1019 frames=31 render_max_us=1022 flush_max_us=9473 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[COOP] phase playing -> run_end epoch=16 host=0
+[CPF] seq=129 ms=1001 frames=30 render_max_us=1165 flush_max_us=9443 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[CPF] seq=130 ms=1007 frames=30 render_max_us=1148 flush_max_us=10664 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] note level_clear a=0 b=16000 epoch=16
+[COOP] result level=relay time_ms=16000 record=practice
+[COOP] phase run_end -> level_clear epoch=16 host=0
+
+[host 1797039819.901] ':coop autoplay off\n'
+[COOP] autoplay off (test hook: presses are not physical keys)
+[CPF] seq=131 ms=1026 frames=33 render_max_us=1393 flush_max_us=9435 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[CPF] seq=132 ms=1013 frames=32 render_max_us=1413 flush_max_us=9372 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[CPF] seq=133 ms=1011 frames=32 render_max_us=1446 flush_max_us=11099 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[COOP] phase level_clear -> lobby epoch=16 host=0
+
+[host 1797039822.895] 'm'
+[MEM] now free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+
+[host 1797039823.204] ':coop level\n'
+
+[host 1797039823.509] ':coop autoplay on\n'
+[COOP] autoplay on (test hook: presses are not physical keys)
+[COOP] phase lobby -> preparing epoch=17 host=0
+[COOP] phase preparing -> countdown epoch=17 host=0
+[CPF] seq=134 ms=1014 frames=31 render_max_us=1343 flush_max_us=10643 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[CPF] seq=135 ms=1027 frames=31 render_max_us=1212 flush_max_us=10258 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=17 host=0
+[CPF] seq=136 ms=1019 frames=31 render_max_us=1201 flush_max_us=9553 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=137 ms=1002 frames=31 render_max_us=1184 flush_max_us=9544 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=138 ms=1015 frames=31 render_max_us=1268 flush_max_us=10638 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=139 ms=1015 frames=31 render_max_us=1189 flush_max_us=9498 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=140 ms=1023 frames=32 render_max_us=1233 flush_max_us=9471 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=141 ms=1008 frames=31 render_max_us=1220 flush_max_us=9522 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=142 ms=1015 frames=31 render_max_us=1268 flush_max_us=10752 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=143 ms=1028 frames=31 render_max_us=1507 flush_max_us=9539 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=17 host=0
+[CPF] seq=144 ms=1001 frames=31 render_max_us=1237 flush_max_us=9507 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[CPF] seq=145 ms=1010 frames=31 render_max_us=2135 flush_max_us=10639 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=18 host=0
+[COOP] phase preparing -> countdown epoch=18 host=0
+[CPF] seq=146 ms=1002 frames=30 render_max_us=1241 flush_max_us=10721 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=18 host=0
+[CPF] seq=147 ms=1017 frames=31 render_max_us=1395 flush_max_us=9894 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=148 ms=1024 frames=31 render_max_us=1375 flush_max_us=10246 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=149 ms=1005 frames=31 render_max_us=1209 flush_max_us=9508 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=150 ms=1017 frames=31 render_max_us=1252 flush_max_us=10669 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=151 ms=1022 frames=32 render_max_us=1315 flush_max_us=9449 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=152 ms=1023 frames=31 render_max_us=1244 flush_max_us=9483 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=153 ms=1018 frames=31 render_max_us=1208 flush_max_us=10421 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=154 ms=1007 frames=31 render_max_us=1493 flush_max_us=9584 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=155 ms=1017 frames=32 render_max_us=1224 flush_max_us=10799 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=156 ms=1021 frames=31 render_max_us=1231 flush_max_us=9494 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=18 host=0
+[CPF] seq=157 ms=1024 frames=32 render_max_us=1268 flush_max_us=9589 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=19 host=0
+[COOP] phase preparing -> countdown epoch=19 host=0
+[CPF] seq=158 ms=1003 frames=31 render_max_us=1290 flush_max_us=10708 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[CPF] seq=159 ms=1011 frames=30 render_max_us=1112 flush_max_us=9429 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=19 host=0
+[CPF] seq=160 ms=1014 frames=31 render_max_us=1087 flush_max_us=9483 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=161 ms=1023 frames=31 render_max_us=1936 flush_max_us=9435 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=162 ms=1012 frames=31 render_max_us=1143 flush_max_us=10851 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=163 ms=1012 frames=31 render_max_us=1154 flush_max_us=9503 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=164 ms=1020 frames=31 render_max_us=2057 flush_max_us=10201 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=165 ms=1005 frames=30 render_max_us=1119 flush_max_us=9510 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=166 ms=1000 frames=30 render_max_us=1121 flush_max_us=9454 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=167 ms=1000 frames=30 render_max_us=1142 flush_max_us=10633 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=168 ms=1010 frames=30 render_max_us=1416 flush_max_us=11009 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=169 ms=1005 frames=30 render_max_us=1252 flush_max_us=10791 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=19 host=0
+[CPF] seq=170 ms=1027 frames=31 render_max_us=1176 flush_max_us=10796 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] note level_clear a=1 b=39403 epoch=19
+[COOP] result level=bridge time_ms=39403 record=practice
+[COOP] phase run_end -> level_clear epoch=19 host=0
+
+[host 1797039863.669] ':coop autoplay off\n'
+[COOP] autoplay off (test hook: presses are not physical keys)
+[CPF] seq=171 ms=1019 frames=32 render_max_us=1525 flush_max_us=9373 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[CPF] seq=172 ms=1006 frames=32 render_max_us=1507 flush_max_us=9436 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[CPF] seq=173 ms=1023 frames=33 render_max_us=1531 flush_max_us=9441 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[COOP] phase level_clear -> lobby epoch=19 host=0
+
+[host 1797039866.658] 'm'
+[MEM] now free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+
+[host 1797039866.966] ':coop level\n'
+
+[host 1797039867.276] ':coop swap\n'
+
+[host 1797039867.578] ':coop autoplay on\n'
+[COOP] autoplay on (test hook: presses are not physical keys)
+[COOP] phase lobby -> preparing epoch=20 host=0
+[COOP] phase preparing -> countdown epoch=20 host=0
+[MEM] periodic free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+[CPF] seq=174 ms=1031 frames=31 render_max_us=1554 flush_max_us=9465 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[CPF] seq=175 ms=1007 frames=30 render_max_us=1182 flush_max_us=10258 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=20 host=0
+[CPF] seq=176 ms=1030 frames=32 render_max_us=1405 flush_max_us=10282 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[CPF] seq=177 ms=1016 frames=31 render_max_us=2084 flush_max_us=10940 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=20 host=0
+[CPF] seq=178 ms=1023 frames=31 render_max_us=1334 flush_max_us=9464 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=21 host=0
+[COOP] phase preparing -> countdown epoch=21 host=0
+[CPF] seq=179 ms=1011 frames=31 render_max_us=1351 flush_max_us=10834 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=21 host=0
+[CPF] seq=180 ms=1007 frames=30 render_max_us=1022 flush_max_us=10270 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[CPF] seq=181 ms=1006 frames=30 render_max_us=1083 flush_max_us=9452 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[CPF] seq=182 ms=1009 frames=30 render_max_us=1118 flush_max_us=10571 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=21 host=0
+[CPF] seq=183 ms=1027 frames=31 render_max_us=1095 flush_max_us=10706 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=22 host=0
+[COOP] phase preparing -> countdown epoch=22 host=0
+[CPF] seq=184 ms=1017 frames=31 render_max_us=1044 flush_max_us=9471 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[CPF] seq=185 ms=1015 frames=30 render_max_us=977 flush_max_us=9451 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=22 host=0
+[CPF] seq=186 ms=1010 frames=30 render_max_us=1030 flush_max_us=9465 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[COOP] phase playing -> run_end epoch=22 host=0
+[CPF] seq=187 ms=1010 frames=31 render_max_us=1576 flush_max_us=11140 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[CPF] seq=188 ms=1012 frames=30 render_max_us=1075 flush_max_us=9437 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] note level_clear a=0 b=15996 epoch=22
+[COOP] result level=relay time_ms=15996 record=practice
+[COOP] phase run_end -> level_clear epoch=22 host=0
+
+[host 1797039884.319] ':coop autoplay off\n'
+[COOP] autoplay off (test hook: presses are not physical keys)
+[CPF] seq=189 ms=1024 frames=33 render_max_us=1429 flush_max_us=9542 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[CPF] seq=190 ms=1030 frames=32 render_max_us=1452 flush_max_us=10656 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[CPF] seq=191 ms=1018 frames=32 render_max_us=1592 flush_max_us=10482 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[COOP] phase level_clear -> lobby epoch=22 host=0
+
+[host 1797039887.305] 'm'
+[MEM] now free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+
+[host 1797039887.610] ':coop level\n'
+
+[host 1797039887.912] ':coop autoplay on\n'
+[COOP] autoplay on (test hook: presses are not physical keys)
+[COOP] phase lobby -> preparing epoch=23 host=0
+[COOP] phase preparing -> countdown epoch=23 host=0
+[CPF] seq=192 ms=1023 frames=31 render_max_us=1314 flush_max_us=9433 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[CPF] seq=193 ms=1007 frames=30 render_max_us=1156 flush_max_us=10649 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=23 host=0
+[CPF] seq=194 ms=1027 frames=31 render_max_us=1107 flush_max_us=9400 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=195 ms=1024 frames=31 render_max_us=1119 flush_max_us=9440 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=196 ms=1023 frames=31 render_max_us=1119 flush_max_us=9503 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=197 ms=1006 frames=31 render_max_us=1504 flush_max_us=9644 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=198 ms=1027 frames=31 render_max_us=1142 flush_max_us=10723 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=199 ms=1022 frames=31 render_max_us=1144 flush_max_us=10389 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=200 ms=1017 frames=31 render_max_us=1136 flush_max_us=9425 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=201 ms=1034 frames=31 render_max_us=1134 flush_max_us=9452 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=23 host=0
+[CPF] seq=202 ms=1022 frames=31 render_max_us=1206 flush_max_us=10370 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[CPF] seq=203 ms=1003 frames=30 render_max_us=1186 flush_max_us=10290 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=24 host=0
+[COOP] phase preparing -> countdown epoch=24 host=0
+[CPF] seq=204 ms=1023 frames=31 render_max_us=1477 flush_max_us=9836 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=24 host=0
+[CPF] seq=205 ms=1015 frames=31 render_max_us=1122 flush_max_us=10698 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=206 ms=1033 frames=31 render_max_us=1103 flush_max_us=11005 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=207 ms=1023 frames=31 render_max_us=1120 flush_max_us=9519 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=208 ms=1027 frames=31 render_max_us=1132 flush_max_us=10308 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=209 ms=1019 frames=31 render_max_us=1217 flush_max_us=10834 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=210 ms=1002 frames=30 render_max_us=2010 flush_max_us=10735 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=211 ms=1015 frames=31 render_max_us=1158 flush_max_us=9511 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=212 ms=1031 frames=31 render_max_us=1122 flush_max_us=10805 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=213 ms=1020 frames=31 render_max_us=1281 flush_max_us=10676 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=214 ms=1001 frames=30 render_max_us=1148 flush_max_us=9472 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=24 host=0
+[CPF] seq=215 ms=1033 frames=31 render_max_us=1166 flush_max_us=9564 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=25 host=0
+[COOP] phase preparing -> countdown epoch=25 host=0
+[CPF] seq=216 ms=1013 frames=31 render_max_us=1239 flush_max_us=10601 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[CPF] seq=217 ms=1025 frames=31 render_max_us=1228 flush_max_us=10854 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=25 host=0
+[CPF] seq=218 ms=1015 frames=31 render_max_us=1257 flush_max_us=9388 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=219 ms=1015 frames=31 render_max_us=2129 flush_max_us=10153 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=220 ms=1034 frames=32 render_max_us=1242 flush_max_us=9844 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=221 ms=1008 frames=31 render_max_us=1278 flush_max_us=10627 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=222 ms=1018 frames=31 render_max_us=1233 flush_max_us=9599 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=223 ms=1015 frames=31 render_max_us=1410 flush_max_us=9416 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=224 ms=1002 frames=31 render_max_us=1246 flush_max_us=9483 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=225 ms=1001 frames=31 render_max_us=1221 flush_max_us=10640 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=226 ms=1000 frames=31 render_max_us=1230 flush_max_us=10602 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=227 ms=1025 frames=32 render_max_us=1224 flush_max_us=10614 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=25 host=0
+[CPF] seq=228 ms=1024 frames=31 render_max_us=1637 flush_max_us=11409 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] note level_clear a=1 b=39423 epoch=25
+[COOP] result level=bridge time_ms=39423 record=practice
+[COOP] phase run_end -> level_clear epoch=25 host=0
+
+[host 1797039928.096] ':coop autoplay off\n'
+[COOP] autoplay off (test hook: presses are not physical keys)
+[CPF] seq=229 ms=1028 frames=33 render_max_us=1615 flush_max_us=10666 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[MEM] periodic free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+[CPF] seq=230 ms=1021 frames=33 render_max_us=1931 flush_max_us=10570 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[CPF] seq=231 ms=1028 frames=33 render_max_us=2506 flush_max_us=9440 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[COOP] phase level_clear -> lobby epoch=25 host=0
+
+[host 1797039931.098] 'm'
+[MEM] now free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+
+[host 1797039931.399] ':coop level\n'
+
+[host 1797039931.704] ':coop swap\n'
+
+[host 1797039932.010] ':coop autoplay on\n'
+[COOP] autoplay on (test hook: presses are not physical keys)
+[COOP] phase lobby -> preparing epoch=26 host=0
+[COOP] phase preparing -> countdown epoch=26 host=0
+[CPF] seq=232 ms=1029 frames=31 render_max_us=1549 flush_max_us=9832 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[CPF] seq=233 ms=1004 frames=30 render_max_us=2065 flush_max_us=9993 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=26 host=0
+[CPF] seq=234 ms=1023 frames=31 render_max_us=1194 flush_max_us=9455 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[CPF] seq=235 ms=1003 frames=30 render_max_us=1334 flush_max_us=10862 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=26 host=0
+[CPF] seq=236 ms=1025 frames=32 render_max_us=1368 flush_max_us=11165 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=27 host=0
+[COOP] phase preparing -> countdown epoch=27 host=0
+[CPF] seq=237 ms=1025 frames=31 render_max_us=1214 flush_max_us=9452 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=27 host=0
+[CPF] seq=238 ms=1018 frames=31 render_max_us=1043 flush_max_us=9535 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[CPF] seq=239 ms=1012 frames=30 render_max_us=1142 flush_max_us=9431 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[CPF] seq=240 ms=1017 frames=30 render_max_us=1095 flush_max_us=10746 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=27 host=0
+[CPF] seq=241 ms=1000 frames=30 render_max_us=1187 flush_max_us=9352 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=28 host=0
+[CPF] seq=242 ms=1005 frames=30 render_max_us=1185 flush_max_us=9434 key_lat_max_ms=0 level=0 phase=preparing paused=1 mode=practice
+[COOP] phase preparing -> countdown epoch=28 host=0
+[CPF] seq=243 ms=1009 frames=30 render_max_us=1041 flush_max_us=9483 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=28 host=0
+[CPF] seq=244 ms=1012 frames=30 render_max_us=1056 flush_max_us=10809 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[COOP] phase playing -> run_end epoch=28 host=0
+[CPF] seq=245 ms=1026 frames=31 render_max_us=1165 flush_max_us=10896 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[CPF] seq=246 ms=1001 frames=30 render_max_us=1142 flush_max_us=9490 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] note level_clear a=0 b=16075 epoch=28
+[COOP] result level=relay time_ms=16075 record=practice
+
+[host 1797039948.817] ':coop autoplay off\n'
+[COOP] phase run_end -> level_clear epoch=28 host=0
+[COOP] autoplay off (test hook: presses are not physical keys)
+[CPF] seq=247 ms=1006 frames=32 render_max_us=1451 flush_max_us=10587 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[CPF] seq=248 ms=1020 frames=32 render_max_us=1582 flush_max_us=10693 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[CPF] seq=249 ms=1033 frames=32 render_max_us=1634 flush_max_us=10527 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[COOP] phase level_clear -> lobby epoch=28 host=0
+
+[host 1797039951.853] 'm'
+[MEM] now free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+
+[host 1797039952.166] ':coop level\n'
+
+[host 1797039952.481] ':coop autoplay on\n'
+[COOP] autoplay on (test hook: presses are not physical keys)
+[COOP] phase lobby -> preparing epoch=29 host=0
+[COOP] phase preparing -> countdown epoch=29 host=0
+[CPF] seq=250 ms=1022 frames=31 render_max_us=1311 flush_max_us=9434 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[CPF] seq=251 ms=1004 frames=30 render_max_us=1173 flush_max_us=9440 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=29 host=0
+[CPF] seq=252 ms=1025 frames=31 render_max_us=1221 flush_max_us=9382 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=253 ms=1026 frames=31 render_max_us=1185 flush_max_us=9383 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=254 ms=1000 frames=31 render_max_us=1491 flush_max_us=10947 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=255 ms=1014 frames=31 render_max_us=1475 flush_max_us=9378 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=256 ms=1011 frames=31 render_max_us=1209 flush_max_us=9660 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=257 ms=1018 frames=31 render_max_us=1254 flush_max_us=10887 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=258 ms=1008 frames=31 render_max_us=1209 flush_max_us=9530 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=259 ms=1012 frames=31 render_max_us=1228 flush_max_us=10565 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=29 host=0
+[CPF] seq=260 ms=1019 frames=32 render_max_us=1245 flush_max_us=9441 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[CPF] seq=261 ms=1025 frames=31 render_max_us=1666 flush_max_us=9872 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=30 host=0
+[COOP] phase preparing -> countdown epoch=30 host=0
+[CPF] seq=262 ms=1032 frames=32 render_max_us=1243 flush_max_us=10652 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=30 host=0
+[CPF] seq=263 ms=1016 frames=31 render_max_us=1188 flush_max_us=9529 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=264 ms=1008 frames=30 render_max_us=1203 flush_max_us=10814 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=265 ms=1005 frames=31 render_max_us=1495 flush_max_us=10735 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=266 ms=1008 frames=31 render_max_us=1241 flush_max_us=10196 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=267 ms=1009 frames=31 render_max_us=1231 flush_max_us=9491 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=268 ms=1000 frames=31 render_max_us=1237 flush_max_us=9522 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=269 ms=1023 frames=31 render_max_us=1194 flush_max_us=9471 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=270 ms=1006 frames=31 render_max_us=1248 flush_max_us=9414 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=271 ms=1016 frames=31 render_max_us=2540 flush_max_us=9637 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=272 ms=1001 frames=31 render_max_us=1297 flush_max_us=9535 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=30 host=0
+[CPF] seq=273 ms=1025 frames=32 render_max_us=1303 flush_max_us=10551 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=31 host=0
+[COOP] phase preparing -> countdown epoch=31 host=0
+[CPF] seq=274 ms=1000 frames=31 render_max_us=1299 flush_max_us=10587 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[CPF] seq=275 ms=1014 frames=31 render_max_us=1164 flush_max_us=10860 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=31 host=0
+[CPF] seq=276 ms=1031 frames=32 render_max_us=1140 flush_max_us=10673 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=277 ms=1005 frames=30 render_max_us=2036 flush_max_us=9977 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=278 ms=1009 frames=30 render_max_us=1159 flush_max_us=9442 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=279 ms=1016 frames=31 render_max_us=1113 flush_max_us=9490 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=280 ms=1026 frames=31 render_max_us=1144 flush_max_us=9510 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=281 ms=1029 frames=31 render_max_us=1203 flush_max_us=10806 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=282 ms=1004 frames=30 render_max_us=1153 flush_max_us=10877 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[MEM] periodic free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+[CPF] seq=283 ms=1022 frames=31 render_max_us=1168 flush_max_us=11291 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=284 ms=1011 frames=31 render_max_us=1142 flush_max_us=10651 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=285 ms=1015 frames=31 render_max_us=1141 flush_max_us=9539 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=31 host=0
+[CPF] seq=286 ms=1002 frames=31 render_max_us=1435 flush_max_us=10677 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] note level_clear a=1 b=39351 epoch=31
+[COOP] result level=bridge time_ms=39351 record=practice
+[COOP] phase run_end -> level_clear epoch=31 host=0
+
+[host 1797039992.613] ':coop autoplay off\n'
+[COOP] autoplay off (test hook: presses are not physical keys)
+[CPF] seq=287 ms=1024 frames=32 render_max_us=1482 flush_max_us=9588 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[CPF] seq=288 ms=1013 frames=32 render_max_us=1532 flush_max_us=9490 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[CPF] seq=289 ms=1021 frames=32 render_max_us=1517 flush_max_us=9493 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[COOP] phase level_clear -> lobby epoch=31 host=0
+
+[host 1797039995.624] 'm'
+[MEM] now free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+
+[host 1797039995.933] ':coop level\n'
+
+[host 1797039996.240] ':coop swap\n'
+
+[host 1797039996.544] ':coop autoplay on\n'
+[COOP] autoplay on (test hook: presses are not physical keys)
+[COOP] phase lobby -> preparing epoch=32 host=0
+[COOP] phase preparing -> countdown epoch=32 host=0
+[CPF] seq=290 ms=1019 frames=31 render_max_us=2067 flush_max_us=10675 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[CPF] seq=291 ms=1008 frames=30 render_max_us=1176 flush_max_us=9466 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=32 host=0
+[CPF] seq=292 ms=1029 frames=31 render_max_us=1170 flush_max_us=9487 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[CPF] seq=293 ms=1000 frames=30 render_max_us=1232 flush_max_us=10758 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=32 host=0
+[CPF] seq=294 ms=1034 frames=32 render_max_us=2433 flush_max_us=10872 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=33 host=0
+[COOP] phase preparing -> countdown epoch=33 host=0
+[CPF] seq=295 ms=1008 frames=31 render_max_us=1253 flush_max_us=10103 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=33 host=0
+[CPF] seq=296 ms=1011 frames=30 render_max_us=1051 flush_max_us=10584 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[CPF] seq=297 ms=1008 frames=30 render_max_us=1270 flush_max_us=9441 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[CPF] seq=298 ms=1005 frames=30 render_max_us=1152 flush_max_us=10227 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=33 host=0
+[CPF] seq=299 ms=1034 frames=31 render_max_us=1125 flush_max_us=9353 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=34 host=0
+[COOP] phase preparing -> countdown epoch=34 host=0
+[CPF] seq=300 ms=1017 frames=31 render_max_us=1081 flush_max_us=9473 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[CPF] seq=301 ms=1011 frames=30 render_max_us=1062 flush_max_us=9417 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=34 host=0
+[CPF] seq=302 ms=1020 frames=30 render_max_us=1074 flush_max_us=10931 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[COOP] phase playing -> run_end epoch=34 host=0
+[CPF] seq=303 ms=1024 frames=31 render_max_us=1088 flush_max_us=9472 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[CPF] seq=304 ms=1011 frames=30 render_max_us=1432 flush_max_us=10744 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] note level_clear a=0 b=16030 epoch=34
+[COOP] result level=relay time_ms=16030 record=practice
+[COOP] phase run_end -> level_clear epoch=34 host=0
+
+[host 1797040013.350] ':coop autoplay off\n'
+[COOP] autoplay off (test hook: presses are not physical keys)
+[CPF] seq=305 ms=1013 frames=32 render_max_us=2306 flush_max_us=10056 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[CPF] seq=306 ms=1019 frames=32 render_max_us=1454 flush_max_us=10691 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[CPF] seq=307 ms=1020 frames=32 render_max_us=2263 flush_max_us=10769 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[COOP] phase level_clear -> lobby epoch=34 host=0
+
+[host 1797040016.332] 'm'
+[MEM] now free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+
+[host 1797040016.636] ':coop level\n'
+
+[host 1797040016.947] ':coop autoplay on\n'
+[COOP] autoplay on (test hook: presses are not physical keys)
+[COOP] phase lobby -> preparing epoch=35 host=0
+[COOP] phase preparing -> countdown epoch=35 host=0
+[CPF] seq=308 ms=1030 frames=31 render_max_us=1329 flush_max_us=9385 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[CPF] seq=309 ms=1011 frames=30 render_max_us=1108 flush_max_us=10657 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=35 host=0
+[CPF] seq=310 ms=1016 frames=30 render_max_us=1087 flush_max_us=9429 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=311 ms=1004 frames=30 render_max_us=1095 flush_max_us=9479 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=312 ms=1002 frames=30 render_max_us=1097 flush_max_us=9637 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=313 ms=1032 frames=32 render_max_us=1332 flush_max_us=9529 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=314 ms=1019 frames=31 render_max_us=1120 flush_max_us=11291 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=315 ms=1020 frames=31 render_max_us=1157 flush_max_us=9483 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=316 ms=1022 frames=31 render_max_us=1129 flush_max_us=9442 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=317 ms=1020 frames=31 render_max_us=1139 flush_max_us=9511 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=35 host=0
+[CPF] seq=318 ms=1018 frames=32 render_max_us=1145 flush_max_us=9971 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[CPF] seq=319 ms=1004 frames=30 render_max_us=1200 flush_max_us=9413 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=36 host=0
+[COOP] phase preparing -> countdown epoch=36 host=0
+[CPF] seq=320 ms=1021 frames=31 render_max_us=1200 flush_max_us=9478 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=36 host=0
+[CPF] seq=321 ms=1026 frames=31 render_max_us=1123 flush_max_us=9382 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=322 ms=1018 frames=31 render_max_us=1096 flush_max_us=9392 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=323 ms=1015 frames=31 render_max_us=1124 flush_max_us=10798 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=324 ms=1028 frames=31 render_max_us=2029 flush_max_us=9903 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=325 ms=1000 frames=30 render_max_us=1421 flush_max_us=9951 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=326 ms=1023 frames=30 render_max_us=1192 flush_max_us=10636 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=327 ms=1029 frames=31 render_max_us=1121 flush_max_us=9443 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=328 ms=1015 frames=30 render_max_us=1116 flush_max_us=10654 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=329 ms=1007 frames=30 render_max_us=1133 flush_max_us=9378 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=330 ms=1033 frames=31 render_max_us=1139 flush_max_us=9481 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=36 host=0
+[CPF] seq=331 ms=1027 frames=31 render_max_us=1189 flush_max_us=9496 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=37 host=0
+[COOP] phase preparing -> countdown epoch=37 host=0
+[CPF] seq=332 ms=1019 frames=31 render_max_us=2100 flush_max_us=9429 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[CPF] seq=333 ms=1024 frames=31 render_max_us=1198 flush_max_us=9939 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=37 host=0
+[CPF] seq=334 ms=1016 frames=31 render_max_us=1209 flush_max_us=9387 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=335 ms=1003 frames=31 render_max_us=1599 flush_max_us=10619 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=336 ms=1025 frames=32 render_max_us=1596 flush_max_us=9552 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[MEM] periodic free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+[CPF] seq=337 ms=1013 frames=31 render_max_us=1217 flush_max_us=10356 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=338 ms=1006 frames=31 render_max_us=1215 flush_max_us=9450 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=339 ms=1018 frames=31 render_max_us=1211 flush_max_us=10235 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=340 ms=1002 frames=31 render_max_us=1334 flush_max_us=9414 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=341 ms=1028 frames=32 render_max_us=1225 flush_max_us=9566 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=342 ms=1033 frames=31 render_max_us=1247 flush_max_us=9380 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=343 ms=1024 frames=32 render_max_us=1259 flush_max_us=9487 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=37 host=0
+[CPF] seq=344 ms=1006 frames=31 render_max_us=1278 flush_max_us=11070 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] note level_clear a=1 b=39370 epoch=37
+[COOP] result level=bridge time_ms=39370 record=practice
+[COOP] phase run_end -> level_clear epoch=37 host=0
+
+[host 1797040057.097] ':coop autoplay off\n'
+[COOP] autoplay off (test hook: presses are not physical keys)
+[CPF] seq=345 ms=1023 frames=33 render_max_us=2028 flush_max_us=10875 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[CPF] seq=346 ms=1018 frames=33 render_max_us=1623 flush_max_us=9477 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[CPF] seq=347 ms=1002 frames=32 render_max_us=1629 flush_max_us=10907 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[COOP] phase level_clear -> lobby epoch=37 host=0
+
+[host 1797040060.111] 'm'
+[MEM] now free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+
+[host 1797040060.417] ':coop level\n'
+
+[host 1797040060.719] ':coop swap\n'
+
+[host 1797040061.032] ':coop autoplay on\n'
+[COOP] autoplay on (test hook: presses are not physical keys)
+[COOP] phase lobby -> preparing epoch=38 host=0
+[COOP] phase preparing -> countdown epoch=38 host=0
+[CPF] seq=348 ms=1016 frames=31 render_max_us=2440 flush_max_us=9919 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[CPF] seq=349 ms=1004 frames=30 render_max_us=1185 flush_max_us=9466 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=38 host=0
+[CPF] seq=350 ms=1003 frames=30 render_max_us=1175 flush_max_us=9504 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[CPF] seq=351 ms=1004 frames=30 render_max_us=1238 flush_max_us=9485 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=38 host=0
+[CPF] seq=352 ms=1026 frames=31 render_max_us=1258 flush_max_us=9401 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=39 host=0
+[COOP] phase preparing -> countdown epoch=39 host=0
+[CPF] seq=353 ms=1009 frames=31 render_max_us=1477 flush_max_us=9531 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[CPF] seq=354 ms=1013 frames=30 render_max_us=1043 flush_max_us=10019 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=39 host=0
+[CPF] seq=355 ms=1012 frames=30 render_max_us=1097 flush_max_us=9602 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[CPF] seq=356 ms=1034 frames=31 render_max_us=1118 flush_max_us=10750 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=39 host=0
+[CPF] seq=357 ms=1024 frames=31 render_max_us=1190 flush_max_us=9517 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[CPF] seq=358 ms=1000 frames=30 render_max_us=1307 flush_max_us=9457 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=40 host=0
+[COOP] phase preparing -> countdown epoch=40 host=0
+[CPF] seq=359 ms=1015 frames=31 render_max_us=1029 flush_max_us=10744 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=40 host=0
+[CPF] seq=360 ms=1026 frames=31 render_max_us=997 flush_max_us=10735 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[COOP] phase playing -> run_end epoch=40 host=0
+[CPF] seq=361 ms=1023 frames=31 render_max_us=1338 flush_max_us=9806 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[CPF] seq=362 ms=1015 frames=30 render_max_us=1132 flush_max_us=9408 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] note level_clear a=0 b=16046 epoch=40
+[COOP] result level=relay time_ms=16046 record=practice
+[COOP] phase run_end -> level_clear epoch=40 host=0
+
+[host 1797040077.833] ':coop autoplay off\n'
+[COOP] autoplay off (test hook: presses are not physical keys)
+[CPF] seq=363 ms=1030 frames=32 render_max_us=1766 flush_max_us=10474 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[CPF] seq=364 ms=1021 frames=32 render_max_us=1803 flush_max_us=10957 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[CPF] seq=365 ms=1015 frames=32 render_max_us=1436 flush_max_us=9466 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[COOP] phase level_clear -> lobby epoch=40 host=0
+
+[host 1797040080.866] 'm'
+[MEM] now free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+
+[host 1797040081.174] ':coop level\n'
+
+[host 1797040081.474] ':coop autoplay on\n'
+[COOP] autoplay on (test hook: presses are not physical keys)
+[COOP] phase lobby -> preparing epoch=41 host=0
+[COOP] phase preparing -> countdown epoch=41 host=0
+[CPF] seq=366 ms=1011 frames=31 render_max_us=1407 flush_max_us=9473 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[CPF] seq=367 ms=1008 frames=30 render_max_us=1217 flush_max_us=9471 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=41 host=0
+[CPF] seq=368 ms=1014 frames=31 render_max_us=1206 flush_max_us=10283 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=369 ms=1005 frames=31 render_max_us=1212 flush_max_us=10070 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=370 ms=1025 frames=31 render_max_us=1281 flush_max_us=11115 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=371 ms=1005 frames=31 render_max_us=1286 flush_max_us=9537 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=372 ms=1031 frames=32 render_max_us=1209 flush_max_us=10719 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=373 ms=1022 frames=32 render_max_us=1259 flush_max_us=10932 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=374 ms=1013 frames=31 render_max_us=1224 flush_max_us=10004 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=375 ms=1011 frames=31 render_max_us=1230 flush_max_us=10754 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=41 host=0
+[CPF] seq=376 ms=1004 frames=31 render_max_us=1231 flush_max_us=11256 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[CPF] seq=377 ms=1005 frames=30 render_max_us=1270 flush_max_us=9336 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=42 host=0
+[COOP] phase preparing -> countdown epoch=42 host=0
+[CPF] seq=378 ms=1014 frames=31 render_max_us=1227 flush_max_us=9352 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=42 host=0
+[CPF] seq=379 ms=1014 frames=31 render_max_us=1241 flush_max_us=9393 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=380 ms=1018 frames=31 render_max_us=1190 flush_max_us=9565 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=381 ms=1001 frames=31 render_max_us=1194 flush_max_us=10686 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=382 ms=1006 frames=31 render_max_us=1240 flush_max_us=9477 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=383 ms=1005 frames=31 render_max_us=1214 flush_max_us=10959 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=384 ms=1020 frames=32 render_max_us=1640 flush_max_us=10664 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=385 ms=1031 frames=31 render_max_us=1203 flush_max_us=9445 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=386 ms=1002 frames=31 render_max_us=1535 flush_max_us=9486 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=387 ms=1030 frames=32 render_max_us=1208 flush_max_us=9491 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=388 ms=1028 frames=31 render_max_us=1328 flush_max_us=9391 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=42 host=0
+[CPF] seq=389 ms=1013 frames=31 render_max_us=1247 flush_max_us=10691 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=43 host=0
+[COOP] phase preparing -> countdown epoch=43 host=0
+[CPF] seq=390 ms=1030 frames=32 render_max_us=2217 flush_max_us=9835 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[MEM] periodic free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+[CPF] seq=391 ms=1034 frames=31 render_max_us=1127 flush_max_us=10776 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=43 host=0
+[CPF] seq=392 ms=1018 frames=31 render_max_us=1133 flush_max_us=10665 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=393 ms=1002 frames=30 render_max_us=1486 flush_max_us=9559 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=394 ms=1013 frames=31 render_max_us=2094 flush_max_us=10981 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=395 ms=1003 frames=31 render_max_us=1132 flush_max_us=9648 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=396 ms=1029 frames=31 render_max_us=1560 flush_max_us=9942 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=397 ms=1034 frames=31 render_max_us=1114 flush_max_us=9371 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=398 ms=1032 frames=31 render_max_us=1128 flush_max_us=10213 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=399 ms=1023 frames=31 render_max_us=1139 flush_max_us=9686 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=400 ms=1029 frames=31 render_max_us=1138 flush_max_us=9522 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=401 ms=1020 frames=31 render_max_us=1202 flush_max_us=10685 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=43 host=0
+[CPF] seq=402 ms=1003 frames=30 render_max_us=1319 flush_max_us=10282 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] note level_clear a=1 b=39394 epoch=43
+[COOP] result level=bridge time_ms=39394 record=practice
+[COOP] phase run_end -> level_clear epoch=43 host=0
+
+[host 1797040121.631] ':coop autoplay off\n'
+[COOP] autoplay off (test hook: presses are not physical keys)
+[CPF] seq=403 ms=1023 frames=32 render_max_us=1472 flush_max_us=9438 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[CPF] seq=404 ms=1001 frames=32 render_max_us=1950 flush_max_us=9526 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[CPF] seq=405 ms=1033 frames=33 render_max_us=1952 flush_max_us=10979 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[COOP] phase level_clear -> lobby epoch=43 host=0
+
+[host 1797040124.649] 'm'
+[MEM] now free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+
+[host 1797040124.958] ':coop level\n'
+
+[host 1797040125.261] ':coop swap\n'
+
+[host 1797040125.565] ':coop autoplay on\n'
+[COOP] autoplay on (test hook: presses are not physical keys)
+[COOP] phase lobby -> preparing epoch=44 host=0
+[COOP] phase preparing -> countdown epoch=44 host=0
+[CPF] seq=406 ms=1026 frames=31 render_max_us=1532 flush_max_us=10601 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[CPF] seq=407 ms=1011 frames=30 render_max_us=1215 flush_max_us=9402 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=44 host=0
+[CPF] seq=408 ms=1021 frames=31 render_max_us=1381 flush_max_us=9481 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[CPF] seq=409 ms=1000 frames=30 render_max_us=1242 flush_max_us=10561 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=44 host=0
+[CPF] seq=410 ms=1012 frames=31 render_max_us=1346 flush_max_us=10587 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=45 host=0
+[COOP] phase preparing -> countdown epoch=45 host=0
+[CPF] seq=411 ms=1016 frames=31 render_max_us=1229 flush_max_us=10565 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=45 host=0
+[CPF] seq=412 ms=1005 frames=30 render_max_us=1141 flush_max_us=9405 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[CPF] seq=413 ms=1002 frames=30 render_max_us=1528 flush_max_us=11032 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[CPF] seq=414 ms=1032 frames=31 render_max_us=1140 flush_max_us=11135 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=45 host=0
+[CPF] seq=415 ms=1007 frames=30 render_max_us=1141 flush_max_us=9477 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[CPF] seq=416 ms=1032 frames=31 render_max_us=1104 flush_max_us=10695 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=46 host=0
+[COOP] phase preparing -> countdown epoch=46 host=0
+[CPF] seq=417 ms=1017 frames=31 render_max_us=1060 flush_max_us=9495 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=46 host=0
+[CPF] seq=418 ms=1010 frames=31 render_max_us=1389 flush_max_us=9879 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[COOP] phase playing -> run_end epoch=46 host=0
+[CPF] seq=419 ms=1010 frames=30 render_max_us=1117 flush_max_us=10576 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[CPF] seq=420 ms=1010 frames=30 render_max_us=1050 flush_max_us=9337 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] note level_clear a=0 b=15990 epoch=46
+[COOP] result level=relay time_ms=15990 record=practice
+[COOP] phase run_end -> level_clear epoch=46 host=0
+
+[host 1797040142.344] ':coop autoplay off\n'
+[COOP] autoplay off (test hook: presses are not physical keys)
+[CPF] seq=421 ms=1030 frames=33 render_max_us=1448 flush_max_us=9439 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[CPF] seq=422 ms=1030 frames=32 render_max_us=2286 flush_max_us=9438 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[CPF] seq=423 ms=1004 frames=32 render_max_us=1950 flush_max_us=9496 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[COOP] phase level_clear -> lobby epoch=46 host=0
+
+[host 1797040145.302] 'm'
+[MEM] now free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+
+[host 1797040145.603] ':coop level\n'
+
+[host 1797040145.908] ':coop autoplay on\n'
+[COOP] autoplay on (test hook: presses are not physical keys)
+[COOP] phase lobby -> preparing epoch=47 host=0
+[COOP] phase preparing -> countdown epoch=47 host=0
+[CPF] seq=424 ms=1026 frames=31 render_max_us=1377 flush_max_us=9663 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[CPF] seq=425 ms=1020 frames=30 render_max_us=1126 flush_max_us=9483 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=47 host=0
+[CPF] seq=426 ms=1017 frames=31 render_max_us=1156 flush_max_us=9483 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=427 ms=1022 frames=31 render_max_us=1132 flush_max_us=10618 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=428 ms=1011 frames=31 render_max_us=1094 flush_max_us=9467 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=429 ms=1019 frames=31 render_max_us=1123 flush_max_us=9372 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=430 ms=1031 frames=31 render_max_us=1125 flush_max_us=9377 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=431 ms=1032 frames=31 render_max_us=1124 flush_max_us=9426 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=432 ms=1034 frames=32 render_max_us=2466 flush_max_us=11046 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=433 ms=1012 frames=31 render_max_us=1413 flush_max_us=10336 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=47 host=0
+[CPF] seq=434 ms=1011 frames=31 render_max_us=1156 flush_max_us=9432 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[CPF] seq=435 ms=1033 frames=31 render_max_us=1602 flush_max_us=9529 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=48 host=0
+[COOP] phase preparing -> countdown epoch=48 host=0
+[CPF] seq=436 ms=1028 frames=31 render_max_us=1135 flush_max_us=9659 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=48 host=0
+[CPF] seq=437 ms=1014 frames=30 render_max_us=1183 flush_max_us=9486 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=438 ms=1005 frames=30 render_max_us=1099 flush_max_us=9473 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=439 ms=1005 frames=30 render_max_us=1117 flush_max_us=9529 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=440 ms=1025 frames=31 render_max_us=1234 flush_max_us=10687 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=441 ms=1007 frames=30 render_max_us=1201 flush_max_us=9494 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=442 ms=1003 frames=30 render_max_us=1149 flush_max_us=9492 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=443 ms=1006 frames=30 render_max_us=1122 flush_max_us=10564 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[MEM] periodic free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+[CPF] seq=444 ms=1030 frames=30 render_max_us=1127 flush_max_us=9509 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=445 ms=1018 frames=31 render_max_us=1120 flush_max_us=9373 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=446 ms=1021 frames=30 render_max_us=1118 flush_max_us=9456 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=48 host=0
+[CPF] seq=447 ms=1022 frames=31 render_max_us=1203 flush_max_us=11037 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=49 host=0
+[COOP] phase preparing -> countdown epoch=49 host=0
+[CPF] seq=448 ms=1006 frames=31 render_max_us=1412 flush_max_us=9350 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[CPF] seq=449 ms=1003 frames=30 render_max_us=1232 flush_max_us=9422 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=49 host=0
+[CPF] seq=450 ms=1032 frames=31 render_max_us=1215 flush_max_us=9511 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=451 ms=1020 frames=31 render_max_us=1212 flush_max_us=10341 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=452 ms=1005 frames=31 render_max_us=1243 flush_max_us=9486 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=453 ms=1031 frames=32 render_max_us=1216 flush_max_us=10685 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=454 ms=1018 frames=31 render_max_us=1215 flush_max_us=9348 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=455 ms=1029 frames=32 render_max_us=1240 flush_max_us=10705 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=456 ms=1000 frames=31 render_max_us=1213 flush_max_us=9622 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=457 ms=1020 frames=31 render_max_us=1220 flush_max_us=9445 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=458 ms=1006 frames=31 render_max_us=1237 flush_max_us=10905 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=459 ms=1022 frames=32 render_max_us=2141 flush_max_us=11288 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=49 host=0
+[CPF] seq=460 ms=1010 frames=31 render_max_us=2506 flush_max_us=9608 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] note level_clear a=1 b=39459 epoch=49
+[COOP] result level=bridge time_ms=39459 record=practice
+[COOP] phase run_end -> level_clear epoch=49 host=0
+
+[host 1797040186.121] ':coop autoplay off\n'
+[COOP] autoplay off (test hook: presses are not physical keys)
+[CPF] seq=461 ms=1015 frames=32 render_max_us=1604 flush_max_us=9393 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[CPF] seq=462 ms=1010 frames=32 render_max_us=1865 flush_max_us=10589 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[CPF] seq=463 ms=1027 frames=33 render_max_us=1619 flush_max_us=9420 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[COOP] phase level_clear -> lobby epoch=49 host=0
+
+[host 1797040189.149] 'm'
+[MEM] now free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+
+[host 1797040189.458] ':coop level\n'
+
+[host 1797040189.762] ':coop swap\n'
+
+[host 1797040190.063] ':coop autoplay on\n'
+[COOP] autoplay on (test hook: presses are not physical keys)
+[COOP] phase lobby -> preparing epoch=50 host=0
+[COOP] phase preparing -> countdown epoch=50 host=0
+[CPF] seq=464 ms=1015 frames=31 render_max_us=1584 flush_max_us=9506 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[CPF] seq=465 ms=1026 frames=31 render_max_us=1194 flush_max_us=10975 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=50 host=0
+[CPF] seq=466 ms=1016 frames=31 render_max_us=1188 flush_max_us=10805 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[CPF] seq=467 ms=1026 frames=31 render_max_us=1495 flush_max_us=10621 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=50 host=0
+[CPF] seq=468 ms=1018 frames=31 render_max_us=1451 flush_max_us=9480 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=51 host=0
+[COOP] phase preparing -> countdown epoch=51 host=0
+[CPF] seq=469 ms=1021 frames=31 render_max_us=1167 flush_max_us=10555 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=51 host=0
+[CPF] seq=470 ms=1022 frames=31 render_max_us=1621 flush_max_us=9504 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[CPF] seq=471 ms=1008 frames=30 render_max_us=1141 flush_max_us=9448 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[CPF] seq=472 ms=1008 frames=30 render_max_us=1094 flush_max_us=10582 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=51 host=0
+[CPF] seq=473 ms=1034 frames=31 render_max_us=1181 flush_max_us=9391 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=52 host=0
+[COOP] phase preparing -> countdown epoch=52 host=0
+[CPF] seq=474 ms=1022 frames=31 render_max_us=1106 flush_max_us=9381 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[CPF] seq=475 ms=1012 frames=30 render_max_us=1035 flush_max_us=10253 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=52 host=0
+[CPF] seq=476 ms=1011 frames=30 render_max_us=987 flush_max_us=9419 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[COOP] phase playing -> run_end epoch=52 host=0
+[CPF] seq=477 ms=1002 frames=30 render_max_us=1145 flush_max_us=10189 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[CPF] seq=478 ms=1014 frames=30 render_max_us=1154 flush_max_us=9384 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] note level_clear a=0 b=16049 epoch=52
+[COOP] result level=relay time_ms=16049 record=practice
+[COOP] phase run_end -> level_clear epoch=52 host=0
+
+[host 1797040206.856] ':coop autoplay off\n'
+[COOP] autoplay off (test hook: presses are not physical keys)
+[CPF] seq=479 ms=1005 frames=32 render_max_us=2615 flush_max_us=9398 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[CPF] seq=480 ms=1004 frames=32 render_max_us=1694 flush_max_us=10599 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[CPF] seq=481 ms=1007 frames=32 render_max_us=1426 flush_max_us=10533 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[COOP] phase level_clear -> lobby epoch=52 host=0
+
+[host 1797040209.876] 'm'
+[MEM] now free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+
+[host 1797040210.184] ':coop level\n'
+
+[host 1797040210.491] ':coop autoplay on\n'
+[COOP] autoplay on (test hook: presses are not physical keys)
+[COOP] phase lobby -> preparing epoch=53 host=0
+[COOP] phase preparing -> countdown epoch=53 host=0
+[CPF] seq=482 ms=1021 frames=31 render_max_us=1340 flush_max_us=9442 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[CPF] seq=483 ms=1007 frames=30 render_max_us=1202 flush_max_us=10572 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=53 host=0
+[CPF] seq=484 ms=1027 frames=31 render_max_us=1359 flush_max_us=9431 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=485 ms=1020 frames=32 render_max_us=1181 flush_max_us=9501 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=486 ms=1033 frames=32 render_max_us=1189 flush_max_us=9530 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=487 ms=1000 frames=31 render_max_us=1204 flush_max_us=10640 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=488 ms=1025 frames=31 render_max_us=1288 flush_max_us=11009 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=489 ms=1006 frames=31 render_max_us=1231 flush_max_us=10926 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=490 ms=1014 frames=32 render_max_us=1291 flush_max_us=10605 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=491 ms=1029 frames=31 render_max_us=1240 flush_max_us=9410 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=53 host=0
+[CPF] seq=492 ms=1030 frames=32 render_max_us=1238 flush_max_us=9424 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[CPF] seq=493 ms=1028 frames=31 render_max_us=1296 flush_max_us=9477 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=54 host=0
+[COOP] phase preparing -> countdown epoch=54 host=0
+[CPF] seq=494 ms=1016 frames=31 render_max_us=1275 flush_max_us=11241 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=54 host=0
+[CPF] seq=495 ms=1010 frames=31 render_max_us=1189 flush_max_us=9494 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=496 ms=1023 frames=30 render_max_us=1189 flush_max_us=10949 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=497 ms=1005 frames=31 render_max_us=1207 flush_max_us=9375 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[MEM] periodic free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+[CPF] seq=498 ms=1031 frames=32 render_max_us=2229 flush_max_us=9459 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=499 ms=1022 frames=31 render_max_us=1206 flush_max_us=9461 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=500 ms=1006 frames=31 render_max_us=1227 flush_max_us=9494 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=501 ms=1017 frames=31 render_max_us=1320 flush_max_us=9345 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=502 ms=1023 frames=32 render_max_us=1226 flush_max_us=9527 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=503 ms=1015 frames=31 render_max_us=1213 flush_max_us=9507 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=504 ms=1011 frames=31 render_max_us=1475 flush_max_us=10248 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=54 host=0
+[CPF] seq=505 ms=1005 frames=31 render_max_us=1284 flush_max_us=9481 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=55 host=0
+[COOP] phase preparing -> countdown epoch=55 host=0
+[CPF] seq=506 ms=1034 frames=32 render_max_us=2034 flush_max_us=10288 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[CPF] seq=507 ms=1016 frames=30 render_max_us=1115 flush_max_us=9464 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=55 host=0
+[CPF] seq=508 ms=1013 frames=31 render_max_us=1128 flush_max_us=9491 key_lat_max_ms=0 level=1 phase=playing paused=1 mode=practice
+[CPF] seq=509 ms=1028 frames=31 render_max_us=1189 flush_max_us=10786 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=510 ms=1000 frames=30 render_max_us=2416 flush_max_us=9391 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=511 ms=1007 frames=30 render_max_us=1201 flush_max_us=9445 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=512 ms=1000 frames=30 render_max_us=1907 flush_max_us=9487 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=513 ms=1029 frames=31 render_max_us=1114 flush_max_us=9431 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=514 ms=1009 frames=31 render_max_us=2068 flush_max_us=11161 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=515 ms=1009 frames=30 render_max_us=2379 flush_max_us=10760 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=516 ms=1015 frames=31 render_max_us=1139 flush_max_us=10680 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[CPF] seq=517 ms=1021 frames=31 render_max_us=1116 flush_max_us=10912 key_lat_max_ms=0 level=1 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=55 host=0
+[CPF] seq=518 ms=1034 frames=31 render_max_us=1155 flush_max_us=10590 key_lat_max_ms=0 level=1 phase=run_end paused=1 mode=practice
+[COOP] note level_clear a=1 b=39379 epoch=55
+[COOP] result level=bridge time_ms=39379 record=practice
+[COOP] phase run_end -> level_clear epoch=55 host=0
+
+[host 1797040250.624] ':coop autoplay off\n'
+[COOP] autoplay off (test hook: presses are not physical keys)
+[CPF] seq=519 ms=1017 frames=32 render_max_us=1726 flush_max_us=9981 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[CPF] seq=520 ms=1028 frames=33 render_max_us=2880 flush_max_us=9470 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[CPF] seq=521 ms=1023 frames=33 render_max_us=2339 flush_max_us=9776 key_lat_max_ms=0 level=1 phase=level_clear paused=1 mode=practice
+[COOP] phase level_clear -> lobby epoch=55 host=0
+
+[host 1797040253.639] 'm'
+[MEM] now free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+
+[host 1797040253.940] ':coop level\n'
+
+[host 1797040254.252] ':coop swap\n'
+
+[host 1797040254.553] ':coop autoplay on\n'
+[COOP] autoplay on (test hook: presses are not physical keys)
+[COOP] phase lobby -> preparing epoch=56 host=0
+[COOP] phase preparing -> countdown epoch=56 host=0
+[CPF] seq=522 ms=1034 frames=31 render_max_us=1489 flush_max_us=9471 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[CPF] seq=523 ms=1016 frames=30 render_max_us=1178 flush_max_us=9423 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=56 host=0
+[CPF] seq=524 ms=1004 frames=30 render_max_us=1143 flush_max_us=9466 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[CPF] seq=525 ms=1016 frames=30 render_max_us=1188 flush_max_us=9489 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=56 host=0
+[CPF] seq=526 ms=1013 frames=31 render_max_us=1312 flush_max_us=9409 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=57 host=0
+[COOP] phase preparing -> countdown epoch=57 host=0
+[CPF] seq=527 ms=1013 frames=31 render_max_us=1168 flush_max_us=9484 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=57 host=0
+[CPF] seq=528 ms=1012 frames=30 render_max_us=1051 flush_max_us=10725 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[CPF] seq=529 ms=1016 frames=30 render_max_us=1059 flush_max_us=9482 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[CPF] seq=530 ms=1013 frames=30 render_max_us=1196 flush_max_us=9411 key_lat_max_ms=0 level=0 phase=playing paused=0 mode=practice
+[COOP] phase playing -> run_end epoch=57 host=0
+[CPF] seq=531 ms=1008 frames=30 render_max_us=1147 flush_max_us=10601 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] phase run_end -> preparing epoch=58 host=0
+[COOP] phase preparing -> countdown epoch=58 host=0
+[CPF] seq=532 ms=1014 frames=31 render_max_us=1053 flush_max_us=10031 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[CPF] seq=533 ms=1034 frames=31 render_max_us=1064 flush_max_us=10692 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=58 host=0
+[CPF] seq=534 ms=1000 frames=30 render_max_us=1015 flush_max_us=9387 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+[COOP] phase playing -> run_end epoch=58 host=0
+[CPF] seq=535 ms=1008 frames=30 render_max_us=1162 flush_max_us=9594 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[CPF] seq=536 ms=1015 frames=30 render_max_us=1037 flush_max_us=10288 key_lat_max_ms=0 level=0 phase=run_end paused=1 mode=practice
+[COOP] note level_clear a=0 b=15991 epoch=58
+[COOP] result level=relay time_ms=15991 record=practice
+[COOP] phase run_end -> level_clear epoch=58 host=0
+
+[host 1797040271.309] ':coop autoplay off\n'
+[COOP] autoplay off (test hook: presses are not physical keys)
+[CPF] seq=537 ms=1032 frames=32 render_max_us=1363 flush_max_us=9462 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[CPF] seq=538 ms=1010 frames=32 render_max_us=1452 flush_max_us=10232 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[CPF] seq=539 ms=1034 frames=33 render_max_us=1439 flush_max_us=10602 key_lat_max_ms=0 level=0 phase=level_clear paused=1 mode=practice
+[COOP] phase level_clear -> lobby epoch=58 host=0
+
+[host 1797040274.331] 'm'
+[MEM] now free=159752 max_alloc=143348 min_free=71884 loop_stack_free=26112
+
+[host 1797040274.642] ':coop autoplay off\n'
+[COOP] autoplay off (test hook: presses are not physical keys)
+
+[host 1797040274.843] ':coop stop\n'
+[COOP] status mode=off phase=ended host=0 slot=1 epoch=58 link_lost=0 rtt=10 off=0 level=0 seg=2 attempt=0 charge=8 resolved=1 peers=1
+[COOP] stats rx=39947 tx=27259 dec_short=0 dec_long=0 dec_magic=2 dec_version=6 dec_len=3 dec_type=3 dec_payload=3 wrong_session=9 wrong_peer=0 stale_epoch=3 dup_rel=3 gap_rel=0 dup_action=0 retx=85 rel_overflow=0 hash=0/12903 result_mismatch=0 sync=0 link_lost=3 late_events=0 catchup=0
+[COOP] link rx_queued=143 rx_short=3 rx_long=2 rx_full=0 rx_max_depth=1 tx_ok=67082 tx_fail=0 tx_err=0 peers=0 starts=38 stops=38 radio_lent=0
+[COOP] stop mode=practice why="serial :coop stop" tx=27259 rx=39947 retx=85 sync=0 link_lost=3 hash=0/12903
+
+[host 1797040275.254] ':home\n'
+
+[host 1797040275.666] 'm'
+[MEM] now free=159836 max_alloc=143348 min_free=71884 loop_stack_free=26112
+
+[host 1797040275.985] ':coop stop\n'
+
+[host 1797040276.297] ':home\n'
+
+[host 1797040276.698] ':coop status\n'
+[COOP] status mode=off phase=idle host=0 slot=0 epoch=0 link_lost=0 rtt=0 off=0 level=0 seg=0 attempt=0 charge=8 resolved=0 peers=0
+[COOP] stats rx=39947 tx=27259 dec_short=0 dec_long=0 dec_magic=2 dec_version=6 dec_len=3 dec_type=3 dec_payload=3 wrong_session=9 wrong_peer=0 stale_epoch=3 dup_rel=3 gap_rel=0 dup_action=0 retx=85 rel_overflow=0 hash=0/12903 result_mismatch=0 sync=0 link_lost=3 late_events=0 catchup=0
+[COOP] link rx_queued=143 rx_short=3 rx_long=2 rx_full=0 rx_max_depth=1 tx_ok=67082 tx_fail=0 tx_err=0 peers=0 starts=38 stops=38 radio_lent=0

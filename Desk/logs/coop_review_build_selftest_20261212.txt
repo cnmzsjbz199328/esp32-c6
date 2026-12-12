@@ -1,0 +1,12 @@
+# coop_peer.py --selftest (review 44, 2026-12-12)
+[coop_peer selftest] 15 ok samples, 7 negative samples, 0 failures (exit 0)
+
+# build reproducibility: OUT=<scratch> bash Desk/tools/build.sh
+app image: 1942640 bytes of 2621440 (74% of one OTA slot)
+Chip ID: 13 (ESP32-C6)
+Validation hash: 46e271fefbfc498a955c716c66f38c59acde2410e4b7dde4064ee66ef542736f (valid)
+exit=0
+ad85ee58b2b64059d91ddf0eaf13f43610f3723e8db6f44cc090aec6128d0ec1  <scratch>/DeskOS.ino.bin
+expected r3 ad85ee58b2b64059d91ddf0eaf13f43610f3723e8db6f44cc090aec6128d0ec1
+compile warnings: 0
+git status before/after build identical: yes

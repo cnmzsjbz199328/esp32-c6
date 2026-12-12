@@ -1,0 +1,38 @@
+_stack_free=26784
+[MEM] periodic free=175504 max_alloc=159732 min_free=110424 loop_stack_free=26784
+[MEM] periodic free=175536 max_alloc=159732 min_free=110424 loop_stack_free=26784
+[MEM] periodic free=175536 max_alloc=159732 min_free=110424 loop_stack_free=26784
+[POWER] stage=1
+[POWER] stage=2
+[UI] screen off: backlight 0%
+[MEM] periodic free=175528 max_alloc=159732 min_free=110424 loop_stack_free=26784
+[MEM] periodic free=175528 max_alloc=159732 min_free=110424 loop_stack_free=26784
+[MEM] periodic free=175528 max_alloc=159732 min_free=110424 loop_stack_free=26784
+[MEM] periodic free=175528 max_alloc=159732 min_free=110424 loop_stack_free=26784
+[MEM] periodic free=175528 max_alloc=159732 min_free=110424 loop_stack_free=26784
+[MEM] periodic free=175528 max_alloc=159732 min_free=110424 loop_stack_free=26784
+[MEM] periodic free=175528 max_alloc=159732 min_free=110424 loop_stack_free=26784
+[MEM] periodic free=175528 max_alloc=159732 min_free=110424 loop_stack_free=26784
+[MEM] periodic free=175528 max_alloc=159732 min_free=110424 loop_stack_free=26784
+[MEM] periodic free=175528 max_alloc=159732 min_free=110424 loop_stack_free=26784
+[MEM] periodic free=175528 max_alloc=159732 min_free=110424 loop_stack_free=26784
+[MEM] periodic free=175528 max_alloc=159732 min_free=110424 loop_stack_free=26784
+[MEM] periodic free=175528 max_alloc=159732 min_free=110424 loop_stack_free=26784
+[MEM] periodic free=175528 max_alloc=159732 min_free=110424 loop_stack_free=26784
+[MEM] periodic free=175528 max_alloc=159732 min_free=110424 loop_stack_free=26784
+[MEM] periodic free=175528 max_alloc=159732 min_free=110424 loop_stack_free=26784
+[host] 'm'
+[MEM] now free=175528 max_alloc=159732 min_free=110424 loop_stack_free=26784
+[host] ':net\n'
+[NET] state connected ip 192.168.0.110 ssid 'Laban' ap off err ''
+[host] ':power-status\n'
+[POWER] status stage=2 off=1 backlight=0 sleeps=0 result=-1 cause=0
+[host] ':led\n'
+[LED] top=system fx=marker out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2184 max=3957 count=491
+[host] 'l'
+[APPS] demo.counter 1.0.0 "Counter" tool crashes=0
+[APPS] desk.dino 1.1.0 "Dino Jump" game crashes=0
+[APPS] desk.plane 1.1.0 "Airplane" game crashes=0
+[APPS] test.bench 1.0.0 "Bench" game crashes=0
+[APPS] 4 installed, fs 163840/3014656

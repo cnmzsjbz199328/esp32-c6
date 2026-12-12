@@ -1,0 +1,6 @@
+[FAIL] input latency measured (injected A down -> end of the frame that showed it) windows 4, max per window: [10, 10, 10, 10], worst 10 ms
+[PASS] soak: 10.0 min of practice, 19 games cleared, both levels relay 9 bridge 10
+[PASS] soak: >= 95%% of valid 1 s windows at >= 25 FPS 284/284 windows, fps min 29.3 median 30.5, render max 2674 us, flush max 11540 us, key latency max 0 ms, 285 paused windows excluded, seq gaps 2
+[PASS] soak: no reset []
+[PASS] soak: heap free first 159712 last 159804, min_free 133868, max block min 143348
+[COOP-DEV] END passed=4 expected=5

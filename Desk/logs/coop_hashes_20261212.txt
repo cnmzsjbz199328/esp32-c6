@@ -1,0 +1,17 @@
+# SHA-256 of the co-op shared core, fixture and C6 adapters (2026-12-12, firmware r3)
+7f58a7cf4320686d1915ec78a3bad42e500eeda044cac7afaed31288a0080131  DeskOS/src/core/coop/coop_bot.cpp
+85f8cc7f60e08c22827c4380cf240545ff3b182eae4ef907f95ce6036c5c8425  DeskOS/src/core/coop/coop_bot.h
+f9ce4d14721579dadcc80335da8250ddbe1ad6a9300d4a6284c81b57088f2c05  DeskOS/src/core/coop/coop_config.cpp
+3a2e5f11a38b7cf62406bd2e56c4d48067dfac50c029f1d6dd7dae53e0b0d492  DeskOS/src/core/coop/coop_config.h
+f8bcc3612c2947f1fcb3f6af438096882fcfb0ddbe16725a569786a54864e341  DeskOS/src/core/coop/coop_game.cpp
+7005c23381f2a455fe31648b4ec0d4db74d6e4cb16d7fcbcd872aeb9004589af  DeskOS/src/core/coop/coop_game.h
+989fcab6652834f2eb38dcf9bb1a0e31c95194cd0adedc12820e5489ca4523d4  DeskOS/src/core/coop/coop_session.cpp
+d7dbfb0f1e286430fa432a9de7684b64b2c0430fdea2eec0a71cbcfc1de35b58  DeskOS/src/core/coop/coop_session.h
+0b7a817810d27ea464e560fc93cc759348d4fc0bc24fc5f083f6ed79230b131b  DeskOS/src/core/coop/coop_wire.cpp
+f106d03da1296d1f3fe60a04eb1c55004b40d38266bcef96e9880f5321bde284  DeskOS/src/core/coop/coop_wire.h
+57d8706c0cad98fdfb807fa7f58583285ec7f3ac7c9a7a55c8a7cb57a7ec1b39  test/fixtures/coop/golden_v1.txt
+c84b4ef187a9a9ba76acedfcd142651a8196e1a897f3169c0a314def2a976999  DeskOS/src/sys/coop_link.cpp
+5e2d30eeee459bf4a56054d2f5c6fd4e2c9b81fbeef0b1a9ea4424dc478b3162  DeskOS/src/sys/coop_link.h
+722c40da006b813156750cd472a73e3f09d9f9238ed3bc3c508dd51ef35ac869  DeskOS/src/ui/coop_screen.cpp
+core tree (cat *.h *.cpp): 39407dfe408ade9e42821be719f1294b7f12aa293b4de1d47a6faa5e9cad76da  -
+firmware r3 app: ad85ee58b2b64059d91ddf0eaf13f43610f3723e8db6f44cc090aec6128d0ec1  ../build/DeskOS/DeskOS.ino.bin

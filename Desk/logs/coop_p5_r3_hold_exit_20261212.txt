@@ -1,0 +1,15 @@
+user led_max = 40
+[PASS] GAMES list open 
+[PASS] game open from list 
+[PASS] hold 0.40s: ring progress ('feedback', 'progress')
+[PASS] hold 0.40s: no top bar / no exit text on screen accent_px=0 white_px_top12=0 screen=app
+[PASS] hold 0.55s: ring progress ('feedback', 'progress')
+[PASS] hold 0.55s: no top bar / no exit text on screen accent_px=0 white_px_top12=0 screen=app
+[PASS] hold 0.70s: ring progress ('feedback', 'progress')
+[PASS] hold 0.70s: no top bar / no exit text on screen accent_px=0 white_px_top12=0 screen=app
+[PASS] long press returned to GAMES 
+[PASS] list top rows are the header colour only [6344]
+[PASS] game reopened 
+[PASS] led_max 0: fallback bar + HOLD B TO EXIT drawn bad_px=162 text_px=166
+restored led_max = 40
+12/12 passed

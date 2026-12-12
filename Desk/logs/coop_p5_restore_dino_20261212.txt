@@ -1,0 +1,7 @@
+before {'demo.counter': ('1.0.0', 27), 'desk.dino': ('1.1.1', 15), 'desk.plane': ('1.1.0', 12), 'test.bench': ('1.0.0', 0)}
+['[STORE] uninstall desk.dino (keep data): OK ']
+Traceback (most recent call last):
+  File "<stdin>", line 14, in <module>
+ValueError: too many values to unpack (expected 2)
+install_builtin 200 {'ok': True, 'message': 'Reinstalled desk.dino 1.1.0'}
+after {'demo.counter': ('1.0.0', 27, 1, True), 'desk.dino': ('1.1.0', 15, 2, True), 'desk.plane': ('1.1.0', 12, 2, True), 'test.bench': ('1.0.0', 0, 1, False)}

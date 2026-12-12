@@ -40,5 +40,8 @@ void otaBootReport();      // logs running slot, state, and a rollback that just
 void otaConfirmIfPending(); // call at the health point
 const char *otaRunningSlot();
 const char *otaRunningState();  // "valid" | "pending" | "undefined" | ...
+// A firmware upload is being written (any task). Stays true after a successful
+// upload until the restart, so nothing else takes the radio meanwhile.
+bool otaBusy();
 
 }  // namespace sys

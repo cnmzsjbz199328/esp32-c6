@@ -23,6 +23,7 @@ struct NetStatus {
     int ap_clients;
     char last_error[64];
     uint32_t connects, disconnects;
+    bool lent;  // the radio is lent to the co-op game (ESP-NOW, fixed channel)
 };
 
 void netBegin(bool safe_mode);
@@ -36,5 +37,15 @@ void netRequestConnect(const char *ssid, const char *pass);
 void netRequestAp();          // start provisioning AP
 void netRequestForget();      // drop saved credentials, AP only
 bool netOnline();             // station has an IP
+
+// Exclusive radio for the co-op game (loop task only). Refused in safe mode and
+// while an app install, catalog job or firmware upload is running. Stops the
+// station (no reconnects), SoftAP and mDNS, keeps the saved credentials, and
+// parks the STA interface on `channel`. netLoop() and light sleep leave the
+// radio alone until netReleaseRadio() restores the previous policy
+// (reconnect the saved network, or the setup AP).
+bool netAcquireRadio(uint8_t channel, char *err, size_t cap);
+void netReleaseRadio();
+bool netRadioLent();
 
 }  // namespace sys

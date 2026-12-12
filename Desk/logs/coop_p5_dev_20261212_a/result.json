@@ -1,0 +1,61 @@
+{
+ "results": [
+  {
+   "name": "GAMES list open",
+   "ok": true,
+   "detail": "applist"
+  },
+  {
+   "name": "GAMES -> CO-OP opens the native screen (3 games before it)",
+   "ok": true,
+   "detail": "coop"
+  },
+  {
+   "name": "B hold leaves the co-op menu",
+   "ok": true,
+   "detail": "applist"
+  },
+  {
+   "name": "practice: lobby with the bot",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "practice: bot hosts (lower MAC), clock synced",
+   "ok": true,
+   "detail": "lobby"
+  },
+  {
+   "name": "relay swap 0 cleared in practice",
+   "ok": true,
+   "detail": "[COOP] result level=relay time_ms=15944 record=practice; 16.7 s wall, 0 runs, 0 retries"
+  },
+  {
+   "name": "bridge swap 0 cleared in practice",
+   "ok": true,
+   "detail": "[COOP] result level=bridge time_ms=39314 record=practice; 40.1 s wall, 0 runs, 0 retries"
+  },
+  {
+   "name": "relay swap 1 cleared in practice",
+   "ok": true,
+   "detail": "[COOP] result level=relay time_ms=16046 record=practice; 16.8 s wall, 0 runs, 0 retries"
+  },
+  {
+   "name": "bridge swap 1 cleared in practice",
+   "ok": true,
+   "detail": "[COOP] result level=bridge time_ms=39391 record=practice; 40.2 s wall, 0 runs, 0 retries"
+  },
+  {
+   "name": "no duo result recorded in practice",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "minutes": 10.0,
+ "only": [
+  "entry",
+  "levels",
+  "practice"
+ ],
+ "wall_s": 140.9
+}

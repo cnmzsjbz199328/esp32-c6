@@ -1,0 +1,159 @@
+
+[host 1797033724.009] ':coop stop\n'
+
+[host 1797033724.316] ':home\n'
+
+[host 1797033724.725] ':power-status\n'
+[POWER] status stage=0 off=0 backlight=80 sleeps=0 result=-1 cause=0
+
+[host 1797033725.092] ':home\n'
+
+[host 1797033725.402] ':coop radio\n'
+[NET] radio lent to co-op: channel 6, country 01 (1-11), station/AP/mDNS paused
+[COOP] start mode=radio self=b0:a6:04:8a:ce:dc proto=1.0 config=v1/de6629fd fw=c6-0.1.0
+
+[host 1797033728.415] ':coop status\n'
+[COOP] status mode=radio phase=discover host=0 slot=0 epoch=0 link_lost=0 rtt=0 off=0 level=0 seg=0 attempt=0 charge=4 resolved=0 peers=0
+[COOP] stats rx=2231 tx=1513 dec_short=0 dec_long=0 dec_magic=0 dec_version=0 dec_len=0 dec_type=0 dec_payload=0 wrong_session=0 wrong_peer=0 stale_epoch=0 dup_rel=0 gap_rel=0 dup_action=0 retx=0 rel_overflow=0 hash=0/709 result_mismatch=0 sync=0 link_lost=0 late_events=0 catchup=0
+[COOP] link rx_queued=0 rx_short=0 rx_long=0 rx_full=0 rx_max_depth=0 tx_ok=3745 tx_fail=0 tx_err=0 peers=0 starts=4 stops=3 radio_lent=1
+
+[SHOT] END
+
+[host 1797033728.814] ':coop stop\n'
+[NET] connecting to 'Laban'
+[NET] radio returned: reconnecting the saved network
+[COOP] status mode=off phase=ended host=0 slot=0 epoch=0 link_lost=0 rtt=0 off=0 level=0 seg=0 attempt=0 charge=4 resolved=0 peers=0
+[COOP] stats rx=2231 tx=1514 dec_short=0 dec_long=0 dec_magic=0 dec_version=0 dec_len=0 dec_type=0 dec_payload=0 wrong_session=0 wrong_peer=0 stale_epoch=0 dup_rel=0 gap_rel=0 dup_action=0 retx=0 rel_overflow=0 hash=0/709 result_mismatch=0 sync=0 link_lost=0 late_events=0 catchup=0
+[COOP] link rx_queued=0 rx_short=0 rx_long=0 rx_full=0 rx_max_depth=0 tx_ok=3746 tx_fail=0 tx_err=0 peers=0 starts=4 stops=4 radio_lent=0
+[COOP] stop mode=radio why="serial :coop stop" tx=1514 rx=2231 retx=0 sync=0 link_lost=0 hash=0/709
+[NET] failed: Laban: timeout (reason 0)
+[NET] AP C6Desk-CEDD up at 192.168.4.1
+[NET] connected, ip 192.168.0.110 rssi -60
+
+[host 1797033732.826] ':home\n'
+
+[host 1797033733.136] ':coop radio\n'
+[NET] AP off
+[NET] radio lent to co-op: channel 6, country 01 (1-11), station/AP/mDNS paused
+[COOP] start mode=radio self=b0:a6:04:8a:ce:dc proto=1.0 config=v1/de6629fd fw=c6-0.1.0
+
+[host 1797033736.150] ':coop status\n'
+[COOP] status mode=radio phase=discover host=0 slot=0 epoch=0 link_lost=0 rtt=0 off=0 level=0 seg=0 attempt=0 charge=4 resolved=0 peers=0
+[COOP] stats rx=2231 tx=1517 dec_short=0 dec_long=0 dec_magic=0 dec_version=0 dec_len=0 dec_type=0 dec_payload=0 wrong_session=0 wrong_peer=0 stale_epoch=0 dup_rel=0 gap_rel=0 dup_action=0 retx=0 rel_overflow=0 hash=0/709 result_mismatch=0 sync=0 link_lost=0 late_events=0 catchup=0
+[COOP] link rx_queued=0 rx_short=0 rx_long=0 rx_full=0 rx_max_depth=0 tx_ok=3749 tx_fail=0 tx_err=0 peers=0 starts=5 stops=4 radio_lent=1
+
+[host 1797033736.459] ':coop stop\n'
+[NET] connecting to 'Laban'
+[NET] AP C6Desk-CEDD up at 192.168.4.1
+[NET] radio returned: reconnecting the saved network
+[COOP] status mode=off phase=ended host=0 slot=0 epoch=0 link_lost=0 rtt=0 off=0 level=0 seg=0 attempt=0 charge=4 resolved=0 peers=0
+[COOP] stats rx=2231 tx=1518 dec_short=0 dec_long=0 dec_magic=0 dec_version=0 dec_len=0 dec_type=0 dec_payload=0 wrong_session=0 wrong_peer=0 stale_epoch=0 dup_rel=0 gap_rel=0 dup_action=0 retx=0 rel_overflow=0 hash=0/709 result_mismatch=0 sync=0 link_lost=0 late_events=0 catchup=0
+[COOP] link rx_queued=0 rx_short=0 rx_long=0 rx_full=0 rx_max_depth=0 tx_ok=3750 tx_fail=0 tx_err=0 peers=0 starts=5 stops=5 radio_lent=0
+[COOP] stop mode=radio why="serial :coop stop" tx=1518 rx=2231 retx=0 sync=0 link_lost=0 hash=0/709
+[NET] failed: Laban: timeout (reason 0)
+[NET] connected, ip 192.168.0.110 rssi -51
+
+[host 1797033740.454] ':home\n'
+
+[host 1797033740.761] ':coop radio\n'
+[NET] AP off
+[NET] radio lent to co-op: channel 6, country 01 (1-11), station/AP/mDNS paused
+[COOP] start mode=radio self=b0:a6:04:8a:ce:dc proto=1.0 config=v1/de6629fd fw=c6-0.1.0
+
+[host 1797033743.777] ':coop status\n'
+[COOP] status mode=radio phase=discover host=0 slot=0 epoch=0 link_lost=0 rtt=0 off=0 level=0 seg=0 attempt=0 charge=4 resolved=0 peers=0
+[COOP] stats rx=2231 tx=1521 dec_short=0 dec_long=0 dec_magic=0 dec_version=0 dec_len=0 dec_type=0 dec_payload=0 wrong_session=0 wrong_peer=0 stale_epoch=0 dup_rel=0 gap_rel=0 dup_action=0 retx=0 rel_overflow=0 hash=0/709 result_mismatch=0 sync=0 link_lost=0 late_events=0 catchup=0
+[COOP] link rx_queued=0 rx_short=0 rx_long=0 rx_full=0 rx_max_depth=0 tx_ok=3753 tx_fail=0 tx_err=0 peers=0 starts=6 stops=5 radio_lent=1
+
+[host 1797033744.081] ':coop stop\n'
+[NET] connecting to 'Laban'
+[NET] AP C6Desk-CEDD up at 192.168.4.1
+[NET] radio returned: reconnecting the saved network
+[COOP] status mode=off phase=ended host=0 slot=0 epoch=0 link_lost=0 rtt=0 off=0 level=0 seg=0 attempt=0 charge=4 resolved=0 peers=0
+[COOP] stats rx=2231 tx=1522 dec_short=0 dec_long=0 dec_magic=0 dec_version=0 dec_len=0 dec_type=0 dec_payload=0 wrong_session=0 wrong_peer=0 stale_epoch=0 dup_rel=0 gap_rel=0 dup_action=0 retx=0 rel_overflow=0 hash=0/709 result_mismatch=0 sync=0 link_lost=0 late_events=0 catchup=0
+[COOP] link rx_queued=0 rx_short=0 rx_long=0 rx_full=0 rx_max_depth=0 tx_ok=3754 tx_fail=0 tx_err=0 peers=0 starts=6 stops=6 radio_lent=0
+[COOP] stop mode=radio why="serial :coop stop" tx=1522 rx=2231 retx=0 sync=0 link_lost=0 hash=0/709
+[NET] failed: Laban: timeout (reason 0)
+[NET] connected, ip 192.168.0.110 rssi -50
+
+[host 1797033748.064] ':home\n'
+
+[host 1797033748.376] ':coop radio\n'
+[NET] AP off
+[NET] radio lent to co-op: channel 6, country 01 (1-11), station/AP/mDNS paused
+[COOP] start mode=radio self=b0:a6:04:8a:ce:dc proto=1.0 config=v1/de6629fd fw=c6-0.1.0
+[MEM] periodic free=166672 max_alloc=139252 min_free=99264 loop_stack_free=26112
+
+[host 1797033751.382] ':coop status\n'
+[COOP] status mode=radio phase=discover host=0 slot=0 epoch=0 link_lost=0 rtt=0 off=0 level=0 seg=0 attempt=0 charge=4 resolved=0 peers=0
+[COOP] stats rx=2231 tx=1525 dec_short=0 dec_long=0 dec_magic=0 dec_version=0 dec_len=0 dec_type=0 dec_payload=0 wrong_session=0 wrong_peer=0 stale_epoch=0 dup_rel=0 gap_rel=0 dup_action=0 retx=0 rel_overflow=0 hash=0/709 result_mismatch=0 sync=0 link_lost=0 late_events=0 catchup=0
+[COOP] link rx_queued=0 rx_short=0 rx_long=0 rx_full=0 rx_max_depth=0 tx_ok=3757 tx_fail=0 tx_err=0 peers=0 starts=7 stops=6 radio_lent=1
+
+[host 1797033751.687] ':coop stop\n'
+[NET] connecting to 'Laban'
+[NET] AP C6Desk-CEDD up at 192.168.4.1
+[NET] radio returned: reconnecting the saved network
+[COOP] status mode=off phase=ended host=0 slot=0 epoch=0 link_lost=0 rtt=0 off=0 level=0 seg=0 attempt=0 charge=4 resolved=0 peers=0
+[COOP] stats rx=2231 tx=1526 dec_short=0 dec_long=0 dec_magic=0 dec_version=0 dec_len=0 dec_type=0 dec_payload=0 wrong_session=0 wrong_peer=0 stale_epoch=0 dup_rel=0 gap_rel=0 dup_action=0 retx=0 rel_overflow=0 hash=0/709 result_mismatch=0 sync=0 link_lost=0 late_events=0 catchup=0
+[COOP] link rx_queued=0 rx_short=0 rx_long=0 rx_full=0 rx_max_depth=0 tx_ok=3758 tx_fail=0 tx_err=0 peers=0 starts=7 stops=7 radio_lent=0
+[COOP] stop mode=radio why="serial :coop stop" tx=1526 rx=2231 retx=0 sync=0 link_lost=0 hash=0/709
+[NET] failed: Laban: timeout (reason 0)
+[NET] connected, ip 192.168.0.110 rssi -51
+
+[host 1797033755.668] ':home\n'
+
+[host 1797033755.971] ':coop radio\n'
+[NET] AP off
+[NET] radio lent to co-op: channel 6, country 01 (1-11), station/AP/mDNS paused
+[COOP] start mode=radio self=b0:a6:04:8a:ce:dc proto=1.0 config=v1/de6629fd fw=c6-0.1.0
+
+[host 1797033758.981] ':coop status\n'
+[COOP] status mode=radio phase=discover host=0 slot=0 epoch=0 link_lost=0 rtt=0 off=0 level=0 seg=0 attempt=0 charge=4 resolved=0 peers=0
+[COOP] stats rx=2231 tx=1529 dec_short=0 dec_long=0 dec_magic=0 dec_version=0 dec_len=0 dec_type=0 dec_payload=0 wrong_session=0 wrong_peer=0 stale_epoch=0 dup_rel=0 gap_rel=0 dup_action=0 retx=0 rel_overflow=0 hash=0/709 result_mismatch=0 sync=0 link_lost=0 late_events=0 catchup=0
+[COOP] link rx_queued=0 rx_short=0 rx_long=0 rx_full=0 rx_max_depth=0 tx_ok=3761 tx_fail=0 tx_err=0 peers=0 starts=8 stops=7 radio_lent=1
+
+[host 1797033759.285] ':coop stop\n'
+[NET] connecting to 'Laban'
+[NET] AP C6Desk-CEDD up at 192.168.4.1
+[NET] radio returned: reconnecting the saved network
+[COOP] status mode=off phase=ended host=0 slot=0 epoch=0 link_lost=0 rtt=0 off=0 level=0 seg=0 attempt=0 charge=4 resolved=0 peers=0
+[COOP] stats rx=2231 tx=1530 dec_short=0 dec_long=0 dec_magic=0 dec_version=0 dec_len=0 dec_type=0 dec_payload=0 wrong_session=0 wrong_peer=0 stale_epoch=0 dup_rel=0 gap_rel=0 dup_action=0 retx=0 rel_overflow=0 hash=0/709 result_mismatch=0 sync=0 link_lost=0 late_events=0 catchup=0
+[COOP] link rx_queued=0 rx_short=0 rx_long=0 rx_full=0 rx_max_depth=0 tx_ok=3762 tx_fail=0 tx_err=0 peers=0 starts=8 stops=8 radio_lent=0
+[COOP] stop mode=radio why="serial :coop stop" tx=1530 rx=2231 retx=0 sync=0 link_lost=0 hash=0/709
+[NET] failed: Laban: timeout (reason 0)
+[NET] connected, ip 192.168.0.110 rssi -50
+
+[host 1797033763.294] ':home\n'
+
+[host 1797033767.609] ':coop radio\n'
+[NET] AP off
+[NET] radio lent to co-op: channel 6, country 01 (1-11), station/AP/mDNS paused
+[COOP] start mode=radio self=b0:a6:04:8a:ce:dc proto=1.0 config=v1/de6629fd fw=c6-0.1.0
+
+[host 1797033770.445] ':coop status\n'
+[COOP] status mode=radio phase=discover host=0 slot=0 epoch=0 link_lost=0 rtt=0 off=0 level=0 seg=0 attempt=0 charge=4 resolved=0 peers=0
+[COOP] stats rx=2231 tx=1533 dec_short=0 dec_long=0 dec_magic=0 dec_version=0 dec_len=0 dec_type=0 dec_payload=0 wrong_session=0 wrong_peer=0 stale_epoch=0 dup_rel=0 gap_rel=0 dup_action=0 retx=0 rel_overflow=0 hash=0/709 result_mismatch=0 sync=0 link_lost=0 late_events=0 catchup=0
+[COOP] link rx_queued=0 rx_short=0 rx_long=0 rx_full=0 rx_max_depth=0 tx_ok=3765 tx_fail=0 tx_err=0 peers=0 starts=9 stops=8 radio_lent=1
+
+[host 1797033805.767] ':home\n'
+[COOP] covered by a system screen: pause requested (alert)
+[NET] connecting to 'Laban'
+[NET] AP C6Desk-CEDD up at 192.168.4.1
+[NET] radio returned: reconnecting the saved network
+[COOP] status mode=off phase=ended host=0 slot=0 epoch=0 link_lost=0 rtt=0 off=0 level=0 seg=0 attempt=0 charge=4 resolved=0 peers=0
+[COOP] stats rx=2231 tx=1569 dec_short=0 dec_long=0 dec_magic=0 dec_version=0 dec_len=0 dec_type=0 dec_payload=0 wrong_session=0 wrong_peer=0 stale_epoch=0 dup_rel=0 gap_rel=0 dup_action=0 retx=0 rel_overflow=0 hash=0/709 result_mismatch=0 sync=0 link_lost=0 late_events=0 catchup=0
+[COOP] link rx_queued=0 rx_short=0 rx_long=0 rx_full=0 rx_max_depth=0 tx_ok=3801 tx_fail=0 tx_err=0 peers=0 starts=9 stops=9 radio_lent=0
+[COOP] stop mode=radio why="screen closed" tx=1569 rx=2231 retx=0 sync=0 link_lost=0 hash=0/709
+[NET] failed: Laban: timeout (reason 0)
+
+[host 1797033806.079] ':net\n'
+[NET] state failed ip  ssid 'Laban' ap C6Desk-CEDD err 'Laban: timeout'
+
+[host 1797033806.384] ':coop stop\n'
+
+[host 1797033806.692] ':home\n'
+
+[host 1797033807.104] ':coop status\n'
+[COOP] status mode=off phase=idle host=0 slot=0 epoch=0 link_lost=0 rtt=0 off=0 level=0 seg=0 attempt=0 charge=4 resolved=0 peers=0
+[COOP] stats rx=2231 tx=1569 dec_short=0 dec_long=0 dec_magic=0 dec_version=0 dec_len=0 dec_type=0 dec_payload=0 wrong_session=0 wrong_peer=0 stale_epoch=0 dup_rel=0 gap_rel=0 dup_action=0 retx=0 rel_overflow=0 hash=0/709 result_mismatch=0 sync=0 link_lost=0 late_events=0 catchup=0
+[COOP] link rx_queued=0 rx_short=0 rx_long=0 rx_full=0 rx_max_depth=0 tx_ok=3801 tx_fail=0 tx_err=0 peers=0 starts=9 stops=9 radio_lent=0

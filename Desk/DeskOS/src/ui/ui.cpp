@@ -17,6 +17,7 @@
 #include "../sys/appsvc.h"
 #include "../sys/catalog.h"
 #include "../sys/clock.h"
+#include "../sys/coop_link.h"
 #include "../sys/net.h"
 #include "../sys/settings.h"
 #include "screens.h"
@@ -92,9 +93,21 @@ void routeApp(uint8_t key, uint8_t ev, uint32_t t, uint32_t measured = 0) {
     // Failures/exit requests are handled by AppScreen::tick
 }
 
+// Native game screens: A down/up and B click; B long arrives after kAppExitMs.
+void routeRaw(uint8_t key, uint8_t ev, uint32_t t) {
+    if (key == hal::KEY_A) {
+        if (ev & desk::Gesture::DOWN) deliver(Key::A, Ev::Down, t);
+        if (ev & desk::Gesture::UP) deliver(Key::A, Ev::Up, t);
+    } else {
+        if (ev & desk::Gesture::CLICK) deliver(Key::B, Ev::Click, t);
+        if (ev & desk::Gesture::LONG) deliver(Key::B, Ev::Long, t);
+    }
+}
+
 void handleEdges(uint32_t now) {
     hal::BtnEdge e;
     const bool app_top = top() && top()->isApp();
+    const bool raw_top = !app_top && top() && top()->rawKeys();
     while (hal::buttonsPop(&e)) {
         if (!e.injected) hal::ledDebugStop();
         s_last_input = now;
@@ -111,7 +124,7 @@ void handleEdges(uint32_t now) {
             }
             continue;
         }
-        const uint32_t lim = (app_top && e.key == hal::KEY_B) ? kAppExitMs : kSysLongMs;
+        const uint32_t lim = ((app_top || raw_top) && e.key == hal::KEY_B) ? kAppExitMs : kSysLongMs;
         if (!e.down) {
             // A slow loop can see the release after the long threshold passed:
             // judge the long press by the release's edge time, before the release.
@@ -119,8 +132,9 @@ void handleEdges(uint32_t now) {
             if (lp) {
                 Serial.printf("[key] %s long\n", e.key == hal::KEY_A ? "A" : "B");
                 if (app_top) routeApp(e.key, lp, e.t_ms, e.measurement);
+                else if (raw_top) routeRaw(e.key, lp, e.t_ms);
                 else deliver(e.key == hal::KEY_A ? Key::A : Key::B, Ev::Long, e.t_ms);
-                if (top() && top()->isApp() != app_top) {  // the long press left the app
+                if (top() && (top()->isApp() != app_top || (!top()->rawKeys() && raw_top))) {  // the long press left
                     s_g[e.key].onUp(e.t_ms, kClickMaxMs);
                     continue;
                 }
@@ -135,22 +149,24 @@ void handleEdges(uint32_t now) {
         if (ev & desk::Gesture::CLICK)
             Serial.printf("[key] %s click%s\n", e.key == hal::KEY_A ? "A" : "B", e.injected ? " (injected)" : "");
         if (app_top) routeApp(e.key, ev, e.t_ms, e.measurement);
+        else if (raw_top) routeRaw(e.key, ev, e.t_ms);
         else if (ev & desk::Gesture::CLICK) deliver(e.key == hal::KEY_A ? Key::A : Key::B, Ev::Click, e.t_ms);
     }
     // long presses
     for (uint8_t k = 0; k < 2; ++k) {
-        const uint32_t lim = (app_top && k == hal::KEY_B) ? kAppExitMs : kSysLongMs;
+        const uint32_t lim = ((app_top || raw_top) && k == hal::KEY_B) ? kAppExitMs : kSysLongMs;
         const uint8_t ev = s_g[k].poll(now, lim);
         if (!ev) continue;
         Serial.printf("[key] %s long\n", k == hal::KEY_A ? "A" : "B");
         if (app_top) routeApp(k, ev, now);
+        else if (raw_top) routeRaw(k, ev, now);
         else deliver(k == hal::KEY_A ? Key::A : Key::B, Ev::Long, now);
     }
     if (app_top) app::setHeld(s_g[0].held(), s_g[1].held());
 }
 
 void updateHoldLeds(uint32_t now) {
-    const bool app_top = top() && top()->isApp();
+    const bool app_top = top() && (top()->isApp() || top()->rawKeys());
     const uint32_t held = s_g[1].heldFor(now);
     if ((app_top || s_depth > 1) && s_g[1].held() && !s_g[1].longFired() && held >= 200) {
         const uint32_t end = app_top ? kAppExitMs : kSysLongMs;
@@ -164,7 +180,7 @@ void updateHoldLeds(uint32_t now) {
     }
 }
 
-bool holdPromptOnScreen() { return s_set.led_max == 0 && top() && top()->isApp(); }
+bool holdPromptOnScreen() { return s_set.led_max == 0 && top() && (top()->isApp() || top()->rawKeys()); }
 
 void drawOverlays(Arduino_GFX *g, uint32_t now) {
     // Exit progress while B is held in an app. With the LED ring on, only the
@@ -372,8 +388,11 @@ void loop(uint32_t now) {
     const bool alarm = sys::timerAlert();
     if (alarm && !was_alarm) wake();
     was_alarm = alarm;
+    // A co-op run with a partner counts as activity; holding the radio (even while
+    // searching) only blocks light sleep, which would cut the link.
+    if (sys::coopKeepAwake()) s_last_input = millis();
     const bool inhibit = sys::timerModel().state() == desk::Timer::State::Running || alarm ||
-        install.busy || sys::catalogView().busy || s_g[0].held() || s_g[1].held();
+        install.busy || sys::catalogView().busy || s_g[0].held() || s_g[1].held() || sys::coopHoldsRadio();
     const auto stage = alarm ? desk::IdleStage::Awake : desk::idleStage(millis(), s_last_input, s_set.dim_after_s, inhibit);
     if (stage != s_idle_stage) {
         hal::ledFx(hal::LED_FEEDBACK, {desk::Fx::Off, {}, 0, 0, 0, 0, 0, 0});

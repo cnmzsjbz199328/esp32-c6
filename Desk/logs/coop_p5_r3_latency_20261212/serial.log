@@ -1,0 +1,503 @@
+868 loop_stack_free=28200
+[MEM] periodic free=159804 max_alloc=143348 min_free=133868 loop_stack_free=28200
+[MEM] periodic free=159804 max_alloc=143348 min_free=133868 loop_stack_free=28200
+[MEM] periodic free=159804 max_alloc=143348 min_free=133868 loop_stack_free=28200
+[MEM] periodic free=159804 max_alloc=143348 min_free=133868 loop_stack_free=28200
+[MEM] periodic free=159804 max_alloc=143348 min_free=133868 loop_stack_free=28200
+
+[host 1797036779.445] ':coop stop\n'
+
+[host 1797036779.754] ':home\n'
+
+[host 1797036780.165] ':power-status\n'
+[POWER] status stage=2 off=1 backlight=0 sleeps=0 result=-1 cause=0
+
+[host 1797036780.465] ':home\n'
+
+[host 1797036780.768] ':coop practice\n'
+[COOP] start mode=practice self=b0:a6:04:8a:ce:dc proto=1.0 config=v1/de6629fd fw=c6-0.1.0
+[COOP] phase discover -> inviting epoch=0 host=0
+[COOP] note pair_confirmed a=0 b=0 epoch=1
+[COOP] phase inviting -> lobby epoch=1 host=0
+[POWER] stage=0
+[UI] wake: backlight 80%
+
+[host 1797036781.070] ':coop ready\n'
+[COOP] phase lobby -> preparing epoch=2 host=0
+[COOP] phase preparing -> countdown epoch=2 host=0
+[CPF] seq=0 ms=1033 frames=31 render_max_us=1186 flush_max_us=9359 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[CPF] seq=1 ms=1012 frames=30 render_max_us=1194 flush_max_us=9446 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=2 host=0
+[CPF] seq=2 ms=1011 frames=30 render_max_us=1397 flush_max_us=9493 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=practice
+
+[SHOT] END
+
+[host 1797036785.498] ':coop stop\n'
+[COOP] status mode=off phase=ended host=0 slot=1 epoch=2 link_lost=0 rtt=10 off=0 level=0 seg=0 attempt=0 charge=0 resolved=0 peers=1
+[COOP] stats rx=19262 tx=13270 dec_short=0 dec_long=0 dec_magic=2 dec_version=6 dec_len=3 dec_type=3 dec_payload=3 wrong_session=9 wrong_peer=0 stale_epoch=3 dup_rel=3 gap_rel=0 dup_action=0 retx=85 rel_overflow=0 hash=0/6207 result_mismatch=0 sync=0 link_lost=3 late_events=0 catchup=0
+[COOP] link rx_queued=143 rx_short=3 rx_long=2 rx_full=0 rx_max_depth=1 tx_ok=32408 tx_fail=0 tx_err=0 peers=0 starts=34 stops=34 radio_lent=0
+[COOP] stop mode=practice why="serial :coop stop" tx=13270 rx=19262 retx=85 sync=0 link_lost=3 hash=0/6207
+
+[host 1797036785.799] ':home\n'
+
+[host 1797036786.109] ':coop practice\n'
+[COOP] start mode=practice self=b0:a6:04:8a:ce:dc proto=1.0 config=v1/de6629fd fw=c6-0.1.0
+[COOP] phase discover -> inviting epoch=0 host=0
+[COOP] note pair_confirmed a=0 b=0 epoch=1
+[COOP] phase inviting -> lobby epoch=1 host=0
+
+[host 1797036786.413] ':coop level\n'
+
+[host 1797036786.714] ':coop ready\n'
+[COOP] phase lobby -> preparing epoch=2 host=0
+[COOP] phase preparing -> countdown epoch=2 host=0
+[CPF] seq=0 ms=1018 frames=31 render_max_us=1303 flush_max_us=9406 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[CPF] seq=1 ms=1008 frames=30 render_max_us=1214 flush_max_us=9471 key_lat_max_ms=0 level=1 phase=countdown paused=1 mode=practice
+[COOP] phase countdown -> playing epoch=2 host=0
+
+[host 1797036790.054] 'd'
+[CPF] seq=2 ms=1015 frames=31 render_max_us=1187 flush_max_us=10252 key_lat_max_ms=10 level=1 phase=playing paused=1 mode=practice
+
+[host 1797036790.180] 'u'
+[key] A click (injected)
+
+[host 1797036790.315] 'd'
+
+[host 1797036790.437] 'u'
+[key] A click (injected)
+
+[host 1797036790.570] 'd'
+
+[host 1797036790.692] 'u'
+[key] A click (injected)
+
+[host 1797036790.823] 'd'
+
+[host 1797036790.953] 'u'
+[key] A click (injected)
+
+[host 1797036791.094] 'd'
+[CPF] seq=3 ms=1037 frames=34 render_max_us=1204 flush_max_us=9566 key_lat_max_ms=10 level=1 phase=playing paused=0 mode=practice
+
+[host 1797036791.220] 'u'
+[key] A click (injected)
+
+[host 1797036791.355] 'd'
+
+[host 1797036791.478] 'u'
+[key] A click (injected)
+
+[host 1797036791.621] 'd'
+
+[host 1797036791.752] 'u'
+[key] A click (injected)
+
+[host 1797036791.891] 'd'
+
+[host 1797036792.013] 'u'
+[key] A click (injected)
+
+[host 1797036792.153] 'd'
+[CPF] seq=4 ms=1032 frames=33 render_max_us=1194 flush_max_us=9535 key_lat_max_ms=10 level=1 phase=playing paused=0 mode=practice
+
+[host 1797036792.274] 'u'
+[key] A click (injected)
+
+[host 1797036792.414] 'd'
+
+[host 1797036792.536] 'u'
+[key] A click (injected)
+
+[host 1797036792.667] 'd'
+
+[host 1797036792.796] 'u'
+[key] A click (injected)
+
+[host 1797036792.926] 'd'
+
+[host 1797036793.047] 'u'
+[key] A click (injected)
+
+[host 1797036793.183] 'd'
+[CPF] seq=5 ms=1013 frames=33 render_max_us=1227 flush_max_us=11242 key_lat_max_ms=10 level=1 phase=playing paused=0 mode=practice
+
+[host 1797036793.314] 'u'
+[key] A click (injected)
+
+[host 1797036793.450] 'd'
+
+[host 1797036793.584] 'u'
+[key] A click (injected)
+
+[host 1797036793.727] 'd'
+
+[host 1797036793.853] 'u'
+[key] A click (injected)
+
+[host 1797036793.987] 'd'
+
+[host 1797036794.112] 'u'
+[key] A click (injected)
+
+[host 1797036794.243] 'd'
+[CPF] seq=6 ms=1027 frames=33 render_max_us=1207 flush_max_us=9498 key_lat_max_ms=10 level=1 phase=playing paused=0 mode=practice
+
+[host 1797036794.378] 'u'
+[key] A click (injected)
+
+[host 1797036794.519] 'd'
+
+[host 1797036794.641] 'u'
+[key] A click (injected)
+
+[host 1797036794.778] 'd'
+
+[host 1797036794.908] 'u'
+[key] A click (injected)
+
+[host 1797036795.044] 'd'
+
+[host 1797036795.169] 'u'
+[key] A click (injected)
+
+[host 1797036795.302] 'd'
+[COOP] phase playing -> run_end epoch=2 host=0
+[CPF] seq=7 ms=1003 frames=34 render_max_us=1346 flush_max_us=9665 key_lat_max_ms=10 level=1 phase=run_end paused=1 mode=practice
+
+[host 1797036795.425] 'u'
+[key] A click (injected)
+
+[host 1797036795.566] 'd'
+
+[host 1797036795.700] 'u'
+[key] A click (injected)
+
+[host 1797036795.836] 'd'
+
+[host 1797036795.967] 'u'
+[key] A click (injected)
+
+[host 1797036796.106] 'd'
+[COOP] phase run_end -> preparing epoch=3 host=0
+[COOP] phase preparing -> countdown epoch=3 host=0
+
+[host 1797036796.231] 'u'
+[key] A click (injected)
+
+[host 1797036796.361] 'd'
+[CPF] seq=8 ms=1013 frames=36 render_max_us=1413 flush_max_us=9424 key_lat_max_ms=10 level=1 phase=countdown paused=1 mode=practice
+
+[host 1797036796.486] 'u'
+[key] A click (injected)
+
+[host 1797036796.620] 'd'
+
+[host 1797036796.741] 'u'
+[key] A click (injected)
+
+[host 1797036796.885] 'd'
+
+[host 1797036797.009] 'u'
+[key] A click (injected)
+
+[host 1797036797.142] 'd'
+[COOP] phase countdown -> playing epoch=3 host=0
+
+[host 1797036797.265] 'u'
+[key] A click (injected)
+
+[host 1797036797.397] 'd'
+[CPF] seq=9 ms=1010 frames=34 render_max_us=1287 flush_max_us=10712 key_lat_max_ms=10 level=1 phase=playing paused=1 mode=practice
+
+[host 1797036797.521] 'u'
+[key] A click (injected)
+
+[host 1797036797.652] 'd'
+
+[host 1797036797.780] 'u'
+[key] A click (injected)
+
+[host 1797036797.915] 'd'
+
+[host 1797036798.047] 'u'
+[key] A click (injected)
+
+[host 1797036798.187] 'd'
+
+[host 1797036798.316] 'u'
+[key] A click (injected)
+
+[host 1797036798.450] 'd'
+[CPF] seq=10 ms=1014 frames=34 render_max_us=1238 flush_max_us=9557 key_lat_max_ms=10 level=1 phase=playing paused=0 mode=practice
+
+[host 1797036798.571] 'u'
+[key] A click (injected)
+
+[host 1797036798.703] 'd'
+
+[host 1797036798.831] 'u'
+[key] A click (injected)
+
+[host 1797036798.969] 'd'
+
+[host 1797036799.102] 'u'
+[key] A click (injected)
+
+[host 1797036799.244] 'd'
+
+[host 1797036799.371] 'u'
+[key] A click (injected)
+
+[host 1797036799.515] 'd'
+[CPF] seq=11 ms=1010 frames=34 render_max_us=1216 flush_max_us=9453 key_lat_max_ms=10 level=1 phase=playing paused=0 mode=practice
+
+[host 1797036799.638] 'u'
+[key] A click (injected)
+
+[host 1797036799.771] 'd'
+
+[host 1797036799.897] 'u'
+[key] A click (injected)
+
+[host 1797036800.030] 'd'
+
+[host 1797036800.158] 'u'
+[key] A click (injected)
+
+[host 1797036800.295] 'd'
+
+[host 1797036800.417] 'u'
+[key] A click (injected)
+
+[host 1797036800.552] 'd'
+[CPF] seq=12 ms=1000 frames=33 render_max_us=1271 flush_max_us=9848 key_lat_max_ms=10 level=1 phase=playing paused=0 mode=practice
+
+[host 1797036800.674] 'u'
+[key] A click (injected)
+
+[host 1797036800.808] 'd'
+
+[host 1797036800.931] 'u'
+[key] A click (injected)
+
+[host 1797036801.069] 'd'
+
+[host 1797036801.193] 'u'
+[key] A click (injected)
+
+[host 1797036801.330] 'd'
+
+[host 1797036801.459] 'u'
+[key] A click (injected)
+
+[host 1797036801.594] 'd'
+[CPF] seq=13 ms=1035 frames=34 render_max_us=1237 flush_max_us=9500 key_lat_max_ms=11 level=1 phase=playing paused=0 mode=practice
+
+[host 1797036801.726] 'u'
+[key] A click (injected)
+[COOP] phase playing -> run_end epoch=3 host=0
+
+[host 1797036801.864] 'd'
+
+[host 1797036801.986] 'u'
+[key] A click (injected)
+
+[host 1797036802.125] 'd'
+
+[host 1797036802.253] 'u'
+[key] A click (injected)
+
+[host 1797036802.396] 'd'
+
+[host 1797036802.519] 'u'
+[key] A click (injected)
+
+[host 1797036802.660] 'd'
+[CPF] seq=14 ms=1030 frames=35 render_max_us=1264 flush_max_us=10490 key_lat_max_ms=11 level=1 phase=run_end paused=1 mode=practice
+
+[host 1797036802.789] 'u'
+[key] A click (injected)
+
+[host 1797036802.932] 'd'
+[COOP] phase run_end -> preparing epoch=4 host=0
+[COOP] phase preparing -> countdown epoch=4 host=0
+
+[host 1797036803.053] 'u'
+[key] A click (injected)
+
+[host 1797036803.196] 'd'
+
+[host 1797036803.320] 'u'
+[key] A click (injected)
+
+[host 1797036803.463] 'd'
+
+[host 1797036803.595] 'u'
+[key] A click (injected)
+
+[host 1797036803.729] 'd'
+[CPF] seq=15 ms=1001 frames=35 render_max_us=1238 flush_max_us=9501 key_lat_max_ms=10 level=1 phase=countdown paused=1 mode=practice
+
+[host 1797036803.850] 'u'
+[key] A click (injected)
+
+[host 1797036803.989] 'd'
+
+[host 1797036804.116] 'u'
+[key] A click (injected)
+
+[host 1797036804.255] 'd'
+
+[host 1797036804.376] 'u'
+[key] A click (injected)
+[COOP] phase countdown -> playing epoch=4 host=0
+
+[host 1797036804.510] 'd'
+
+[host 1797036804.635] 'u'
+[key] A click (injected)
+
+[host 1797036804.769] 'd'
+[CPF] seq=16 ms=1012 frames=33 render_max_us=1195 flush_max_us=9409 key_lat_max_ms=10 level=1 phase=playing paused=1 mode=practice
+
+[host 1797036804.903] 'u'
+[key] A click (injected)
+
+[host 1797036805.035] 'd'
+
+[host 1797036805.162] 'u'
+[key] A click (injected)
+
+[host 1797036805.299] 'd'
+
+[host 1797036805.424] 'u'
+[key] A click (injected)
+
+[host 1797036805.566] 'd'
+
+[host 1797036805.700] 'u'
+[key] A click (injected)
+
+[host 1797036805.840] 'd'
+[CPF] seq=17 ms=1008 frames=34 render_max_us=1173 flush_max_us=9478 key_lat_max_ms=10 level=1 phase=playing paused=0 mode=practice
+
+[host 1797036805.970] 'u'
+[key] A click (injected)
+
+[host 1797036806.111] 'd'
+
+[host 1797036806.242] 'u'
+[key] A click (injected)
+
+[host 1797036806.377] 'd'
+
+[host 1797036806.500] 'u'
+[key] A click (injected)
+
+[host 1797036806.631] 'd'
+
+[host 1797036806.754] 'u'
+[key] A click (injected)
+
+[host 1797036806.884] 'd'
+[CPF] seq=18 ms=1008 frames=34 render_max_us=1211 flush_max_us=10611 key_lat_max_ms=10 level=1 phase=playing paused=0 mode=practice
+
+[host 1797036807.008] 'u'
+[key] A click (injected)
+
+[host 1797036807.147] 'd'
+
+[host 1797036807.278] 'u'
+[key] A click (injected)
+
+[host 1797036807.413] 'd'
+
+[host 1797036807.540] 'u'
+[key] A click (injected)
+
+[host 1797036807.676] 'd'
+
+[host 1797036807.810] 'u'
+[key] A click (injected)
+[CPF] seq=19 ms=1024 frames=35 render_max_us=1279 flush_max_us=9564 key_lat_max_ms=10 level=1 phase=playing paused=0 mode=practice
+
+[host 1797036807.951] 'd'
+
+[host 1797036808.072] 'u'
+[key] A click (injected)
+
+[host 1797036808.210] 'd'
+
+[host 1797036808.341] 'u'
+[key] A click (injected)
+[MEM] periodic free=159716 max_alloc=143348 min_free=133868 loop_stack_free=28200
+
+[host 1797036808.480] 'd'
+
+[host 1797036808.613] 'u'
+[key] A click (injected)
+
+[host 1797036808.753] 'd'
+
+[host 1797036808.874] 'u'
+[key] A click (injected)
+[CPF] seq=20 ms=1007 frames=33 render_max_us=1420 flush_max_us=10622 key_lat_max_ms=11 level=1 phase=playing paused=0 mode=practice
+
+[host 1797036809.006] 'd'
+
+[host 1797036809.129] 'u'
+[key] A click (injected)
+
+[host 1797036809.265] 'd'
+
+[host 1797036809.396] 'u'
+[key] A click (injected)
+
+[host 1797036809.531] 'd'
+
+[host 1797036809.651] 'u'
+[key] A click (injected)
+
+[host 1797036809.787] 'd'
+
+[host 1797036809.909] 'u'
+[key] A click (injected)
+[CPF] seq=21 ms=1007 frames=35 render_max_us=1233 flush_max_us=9496 key_lat_max_ms=11 level=1 phase=playing paused=0 mode=practice
+
+[host 1797036810.040] 'd'
+
+[host 1797036810.163] 'u'
+[key] A click (injected)
+
+[host 1797036810.296] 'd'
+
+[host 1797036810.421] 'u'
+[key] A click (injected)
+
+[host 1797036810.553] 'd'
+
+[host 1797036810.681] 'u'
+[key] A click (injected)
+
+[host 1797036810.822] 'd'
+
+[host 1797036810.952] 'u'
+[key] A click (injected)
+[CPF] seq=22 ms=1008 frames=35 render_max_us=1223 flush_max_us=9498 key_lat_max_ms=11 level=1 phase=playing paused=0 mode=practice
+
+[host 1797036811.092] ':coop stop\n'
+[COOP] status mode=off phase=ended host=0 slot=1 epoch=4 link_lost=0 rtt=10 off=0 level=1 seg=1 attempt=0 charge=0 resolved=0 peers=1
+[COOP] stats rx=19670 tx=13573 dec_short=0 dec_long=0 dec_magic=2 dec_version=6 dec_len=3 dec_type=3 dec_payload=3 wrong_session=9 wrong_peer=0 stale_epoch=3 dup_rel=3 gap_rel=0 dup_action=0 retx=85 rel_overflow=0 hash=0/6312 result_mismatch=0 sync=0 link_lost=3 late_events=0 catchup=0
+[COOP] link rx_queued=143 rx_short=3 rx_long=2 rx_full=0 rx_max_depth=1 tx_ok=33119 tx_fail=0 tx_err=0 peers=0 starts=35 stops=35 radio_lent=0
+[COOP] stop mode=practice why="serial :coop stop" tx=13573 rx=19670 retx=85 sync=0 link_lost=3 hash=0/6312
+
+[host 1797036811.397] ':home\n'
+
+[host 1797036811.699] ':coop stop\n'
+
+[host 1797036812.005] ':home\n'
+
+[host 1797036812.420] ':coop status\n'
+[COOP] status mode=off phase=idle host=0 slot=0 epoch=0 link_lost=0 rtt=0 off=0 level=0 seg=0 attempt=0 charge=0 resolved=0 peers=0
+[COOP] stats rx=19670 tx=13573 dec_short=0 dec_long=0 dec_magic=2 dec_version=6 dec_len=3 dec_type=3 dec_payload=3 wrong_session=9 wrong_peer=0 stale_epoch=3 dup_rel=3 gap_rel=0 dup_action=0 retx=85 rel_overflow=0 hash=0/6312 result_mismatch=0 sync=0 link_lost=3 late_events=0 catchup=0
+[COOP] link rx_queued=143 rx_short=3 rx_long=2 rx_full=0 rx_max_depth=1 tx_ok=33119 tx_fail=0 tx_err=0 peers=0 starts=35 stops=35 radio_lent=0

@@ -1,10 +1,11 @@
 # 双星接力 · S3 交接入口
 
-先读 [PLAN](PLAN.md) 与 [S3_GUIDE](S3_GUIDE.md)。当前是计划交接包，游戏尚未实现。
+先读 [PLAN](PLAN.md) 与 [S3_GUIDE](S3_GUIDE.md)。C6 侧已实现并在 C6 单机验证（P0–P5），协议见 `C6_DOCS/42_COOP_PROTOCOL.md`，证据与未验矩阵见 `C6_DOCS/43_COOP_EVIDENCE.md`。**S3 未到位，真实无线双机（P6）全部待验。**
 
 - `C6_FIRMWARE/` → 当前 C6 DeskOS 完整源码，仅供参考；不能整体当 S3 固件编译。
 - `C6_APPS/` → 当前飞机、恐龙 Lua 小程序参考。
-- `C6_DOCS/` → 规范与验收记录；实施后 42 为协议，43 为实际证据。
+- `C6_DOCS/` → 规范与验收记录；42 为协议，43 为实际证据。
+- 共享核心：`C6_FIRMWARE/src/core/coop/`（标准 C++，S3 显式编译这几份源，不要递归编译整个 `src/`）；黄金样例在 C6 仓库 `Desk/test/fixtures/coop/golden_v1.txt`（不在本交接包的链接范围内，需从 C6 仓库取同一 commit）。
 - `PLAN.md`、`S3_GUIDE.md` → 当前执行计划与未来 S3 适配指南。
 
 这些是相对软链接，编辑其内容会改动 C6 原文件。当前尚未获知 S3 固件项目路径，S3 项目内的入口尚未安装。

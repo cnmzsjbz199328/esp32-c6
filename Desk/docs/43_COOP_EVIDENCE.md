@@ -1,0 +1,154 @@
+# 43 · 双星接力：实现、证据与未验矩阵
+
+日期：2026-12-12（Australia/Adelaide）。范围：计划 [40](40_COOP_GAME_EXECUTION_PLAN.md) 的 P0–P5。
+**结论口径：C6 单机已验证范围（E1 主机/编译 + E2 C6 实测）+ S3 双机全部待验（PENDING）。** 不是联机通过。独立复核：[44](44_COOP_P0_P5_REVIEW.md)，结论"可以提交，带遗留"，无必须修复，建议修复 F1–F4。
+
+等级：E1 = 主机测试/编译/日志；E2 = C6 单板实测（串口注入按键、autoplay 测试钩子、USB 测试链路，均非实体按键、非无线对端）；PENDING = 需要 S3 或真人。
+
+## 0. 计划完成标准对照（40 §6）
+
+| 计划条目 | 完成标准 | 状态 | 证据 |
+|---|---|---|---|
+| P0 基线 | HEAD、端口、C6 身份、启动槽、数据保留策略；不回退他人改动；现有游戏基线能运行 | 完成（E2） | §2 |
+| P1 契约 | core/coop、42；两主机实例完成发现/邀请/拒绝/准备/重试/退出；字节样例两端同读 | 完成（E1） | §3、§4 E1；fixture 由 C++ 与 Python 两套解码器读取 |
+| P2 游戏 | 两关逻辑与原生渲染；A down/up、B 暂停/退出；角色交换；练习对端可开关且标 PRACTICE；两角色两关走完；只有真人联机标双人成绩 | 完成（E1 + E2 练习模式）；"DUO 成绩"路径只有代码与标签，真实无线成绩待 P6 | §4 E2、§6 |
+| P3 无线与系统 | ESP-NOW 队列、独占无线、恢复、提醒/电源/LED 生命周期；反复进退后管理 Wi-Fi 恢复；无后台重连改信道；离开清空 session/LED/输入；无线对端路径标待验 | 完成（E2 单板）：借出/归还 5 次、安装忙拒绝、提醒覆盖、退出清理；无线对端 PENDING | §4 E2、§7 |
+| P4 自动验证 | 主机双实例与串口注入、损坏/丢包/重复/乱序/延迟、构建回归；更新 S3 指南与协议文档 | 完成（E1 + E2 USB 测试对端） | §4、41、42 |
+| P5 C6 烧录 | Chip ID 13、镜像符合 0x280000 槽；启动正常、两关可回放、退出恢复；实体观感与真人按键未做则明确待验 | 完成（E2）；实体/真人 PENDING | §1、§4 E2、§6、§7 |
+| P6 S3 | 真实双机 | **PENDING**（无 S3） | 41 |
+
+测试矩阵（40 §6）：
+
+| # | 内容 | 状态 |
+|---|---|---|
+| 1 | 短包/超长/未知类型/未知版本/错误 session；golden bytes；tick/seq 回绕；重复动作不重复加分 | E1 全部；E2 USB 回放 7 类畸形包与重复/旧 epoch |
+| 2 | 先后准备、同时邀请、拒绝、版本/配置不符、换角色、检查点重试可解无软锁 | E1 |
+| 3 | 固定种子 100 局 10% 丢包+重复+乱序+0–120 ms；2–5 s 突发中断；报告完成/暂停/退出 | E1：100/100 与 20/20 通关，暂停数量见 §4，0 退出、0 状态分叉 |
+| 4 | 窗口边界、按住不连发、乱按限制、追帧上限、暂停不扣血、提交点哈希一致 | E1；暂停不扣分另有 E2 |
+| 5 | 提醒覆盖、B 退出、正常结束、异常失败、网络初始化失败、队列满时释放资源并恢复 Wi-Fi；无对端不通关 | 提醒/退出/正常结束/Wi-Fi 恢复/无对端不通关：E2；断链与重同步：E1 + E2（USB 对端）；**ESP-NOW 初始化失败与接收队列满：仅 E0 代码审阅**（单板无法触发） |
+| 6 | 既有 dino/plane、启动/退出、LED、计时提醒回归；全部主机测试与构建；30 FPS、帧耗时、输入延迟；≥95% 有效窗口 ≥25 FPS，缺日志不算通过 | E2：回归全过；练习 #5 日志完整，255/255 有效窗口 ≥25 FPS、540/540 全部窗口 ≥29.1 FPS；输入延迟为注入路径 11 ms |
+| 7 | 练习模式连续 10 分钟、≥20 次进退，堆/最低堆/最大块/重启/错误；不自动重跑掩盖失败 | E2：20 次进退（日志完整，§6）与练习 #5（日志完整）；#1–#4 的不足与中止原样保留在 §6，未删除、未改判 |
+
+## 1. 版本与哈希
+
+| 项 | 值 |
+|---|---|
+| 起点 | 分支 `feat/miniapp-platform`，HEAD `19fde80`；工作区原有未提交：`Desk/README.md` 修改，`AGENTS.md`、`Desk/coop_handoff/`、40、41、`Desk/tools/link_coop_s3.py` 未跟踪（均保留，未回退） |
+| 协议 / 配置 | 协议 1.0；配置 v1，`configHash() = de6629fd` |
+| 共享核心 `core/coop/`（10 个文件，`cat *.h *.cpp` 后 SHA-256） | `39407dfe408ade9e42821be719f1294b7f12aa293b4de1d47a6faa5e9cad76da` |
+| 各文件 SHA-256 | 全部逐文件值见 `Desk/logs/coop_hashes_20261212.txt`（核心 10 个文件、fixture、适配层、r3 app） |
+| 黄金样例 `test/fixtures/coop/golden_v1.txt` | `57d8706c0cad98fdfb807fa7f58583285ec7f3ac7c9a7a55c8a7cb57a7ec1b39` |
+| C6 适配层 | `sys/coop_link.cpp` `c84b4ef187a9a9ba76acedfcd142651a8196e1a897f3169c0a314def2a976999`；`sys/coop_link.h` `5e2d30eeee459bf4a56054d2f5c6fd4e2c9b81fbeef0b1a9ea4424dc478b3162`；`ui/coop_screen.cpp` `722c40da006b813156750cd472a73e3f09d9f9238ed3bc3c508dd51ef35ac869` |
+| 工具链 | arduino-cli 1.6.0，esp32 core 3.3.11 + 自定义 SDK（IDF 5.5.5，`build/desk_sdk_path` → `~/Library/Caches/c6desk-toolchains/...`），GFX 1.6.7，FastLED 3.10.10，esptool 5.7.0，Apple clang 17（UBSan） |
+| 设备 | ESP32-C6FH8 (QFN32) rev v0.2，8 MB，STA MAC `b0:a6:04:8a:ce:dc`（屏显码 `CEDC`），端口 `/dev/cu.usbmodem21201`（唯一、无占用） |
+| 最终烧录固件 r3 | app `DeskOS.ino.bin` 1 942 640 B（2 621 440 B 槽的 74%），Chip ID 13，SHA-256 `ad85ee58b2b64059d91ddf0eaf13f43610f3723e8db6f44cc090aec6128d0ec1`；merged `ee57ec5a…0d5cab`（未使用） |
+| 中间固件 | r1 `9d1eaf83…6fe3`（未烧录）；r2 `20ae6606…f9e9`（10:27 烧录，发现 3 个问题后被 r3 取代，见 §5） |
+
+## 2. P0 基线
+
+- 设备读取（不复位）：DeskOS 0.1.0，Wi-Fi 已连 Laban 192.168.0.110，熄屏态；4 个应用（counter、dino 1.1.0、plane 1.1.0、test.bench）。`logs/coop_p0_probe_20261212.log`。
+- 启动槽：app0（OTA 状态 undefined = USB 写入），`logs/coop_p0_boot_20261212.log`；运行中 app0 与本地 `build/DeskOS/DeskOS.ino.bin`（19fde80 构建）逐字节相同，SHA `54bf2760…40d1`。
+- 备份（`build/backup/coop_p0_20261212/`，git 忽略）：NVS+otadata（0x9000–0xFFFF）、app0 与 app1 整槽、分区表 0x8000、基线 app `baseline_app_19fde80.bin`、r1–r3 app。分区表与构建产物逐字节一致（3072 B）。
+- 数据保留：只用 `flash.sh` 默认模式（otadata=启动 app0 + app0），不 FULL、不擦除；NVS、appfs、app1 未写。
+- 基线测试：主机测试全过（`logs/coop_p0_host_baseline_20261212.txt`）；设备 `:smoke` 10/11，唯一失败为既有陈旧断言（settings 期望 schema 1，P-IDLE 后为 2，`logs/h3_smoke_coop_p0_baseline_20261212_085851.log`）；dino 运行检查通过 = 现有游戏基线能运行。该断言在本次改为 2，新固件 11/11。
+
+## 3. 实现（P1–P3）
+
+| 阶段 | 文件 | 内容 |
+|---|---|---|
+| P1 契约 | `core/coop/coop_wire.*`、`coop_config.*`、`coop_game.*`、`coop_session.*`、`coop_bot.*`；`docs/42_COOP_PROTOCOL.md`；fixture | 显式小端编码、13 种包、版本/配置/能力握手、MAC 排序主控、可靠通道、时钟偏差、PREPARE/READY/COMMIT、epoch、暂停/重同步/断链、RELAY 本地判定+主控幂等提交、BRIDGE 回滚历史+确认水位 |
+| P2 游戏 | `ui/coop_screen.cpp`；`ui/screens.cpp`（GAMES 列表末尾加 CO-OP 行，原有游戏顺序不变）；`ui/screens.h` | 菜单、Wi-Fi 暂离提示、搜索/邀请、大厅（关卡、先手、准备）、RELAY/BRIDGE 画面、倒计时/暂停/断链/重同步/通关浮层、PRACTICE 徽标、成绩标签（DUO / PRACTICE-NOT SAVED / TEST LINK），LED 进度/呼吸/闪烁，`[CPF]` 每秒帧统计 |
+| P3 系统 | `sys/coop_link.*`；`sys/net.*`（`netAcquireRadio/netReleaseRadio`、netLoop/浅睡在借出期间不动无线、连接超时改有符号比较）；`sys/ota.*`（`otaBusy()`）；`ui/ui.*`（`rawKeys()` 原生游戏按键路由、会话保持亮屏、持有无线禁止浅睡）；`DeskOS.ino`（`coopLoop`、`:coop`/`:crx` 命令、串口行缓冲 640 B、smoke schema 2） | ESP-NOW 单播/广播、16 深度接收队列（回调只查长度并复制）、练习伙伴环回、USB 测试链路、NVS 记伙伴、空闲自动归还无线、提醒覆盖处理 |
+
+工具与测试：`test/host/coop_{wire,game,session}_test.cpp`（由 `run_host_tests.sh` 自动发现）、`tools/coop_peer.py`（独立 Python 解码 selftest + USB 测试对端）、`test/coop_device_test.py`（C6 单板 E2）。
+
+## 4. 测试结果
+
+### E1 主机（`bash Desk/test/run_host_tests.sh`，UBSan，全部通过）
+
+| 测试 | 结果 | 要点 |
+|---|---|---|
+| coop_wire_test | 167 项 0 失败 | 15 个黄金样例逐字节一致、7 类畸形样例、小端偏移、次版本前向兼容、Writer/Reader 越界保护 |
+| coop_game_test | 96 项 0 失败 | 接球窗口 ±180/±70 边界、每球一次、按住不算、提前按 250 ms 恢复且不自动命中；BRIDGE 三段回放可解（8.34/10.42/10.42 s），单桥按键窗口 810 ms、跳跃窗口 17 px（354 ms），迟到输入回滚结果一致、64 tick 历史边界、追帧上限 50、重试位置 |
+| coop_session_test | 289 项 0 失败 | 见下 |
+| `coop_peer.py --selftest` | 15 正 + 7 负样例 0 失败 | 第二套独立解码器读同一 fixture |
+
+coop_session_test（两个/三个 Session，独立回绕时钟 `0xFFFFF000`/`0x7FFFFFF0` 等，模拟无线）：握手与 MAC 排序主控、配对记录、退出通知；拒绝、忙、无应答 12 s；同时邀请收敛为同一会话；配置不符本地拒邀并对强行邀请明确回绝、主版本 2 回 Version；四种关卡×先手组合全部通关（RELAY 17.3–17.5 s，BRIDGE 39.3 s，0 次重同步）；RELAY/BRIDGE 失败后 1.80 s 重新开始（≤2 s）并回到检查点；用户暂停与提醒暂停不扣分、需双方准备；3 s 断链 → LINK LOST → 双方准备继续；7 s 断链 → 回大厅保留检查点 → 重开当前检查点；无对端不通关；延迟 COMMIT → 重同步后通关；客户端卡顿 0.7 s → 追帧超限/重同步后通关；重复包与重放动作只结算一次；66 000 条可靠消息使 ID 回绕后仍逐条交付。
+
+故障矩阵（同一会话连续多局，seq 回绕）：
+
+| 条件 | 局数 | 通关 | 经历安全暂停 | 退出 | 哈希核对 / 不一致 |
+|---|---|---|---|---|---|
+| 10% 丢包 + 10% 重复 + 0–120 ms 随机延迟（乱序） | 100 | 100 | 3（4 次重同步，0 次断链） | 0 | 7887 / 0 |
+| 每局一次 2–5 s 全断 | 20 | 20 | 16（16 次重同步，32 次断链） | 0 | 2614 / 0 |
+
+这些用的是同一份核心逻辑和模拟链路，不代表 ESP-NOW 的实际丢包/延迟分布。
+
+### E2 C6 实测（固件 r3）
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 烧录与启动 | otadata+app0 写入校验通过；从 app0 启动 619 ms；ready 堆 172 448 B | `logs/coop_p5_flash_r3_20261212.txt`、`logs/coop_p5_r3_boot_20261212_103527.log` |
+| H3 smoke | r2 11/11；r3 复跑 11/11 | `logs/h3_smoke_coop_p5_20261212_102742.log`、`logs/h3_smoke_coop_p5_r3_20261212_112430.log` |
+| GAMES → CO-OP | 列表末行（3 个已装游戏之后）打开原生页；B 按住返回列表 | `logs/coop_p5_r3_dev_20261212/`、`docs/device/coop_games_list.png`、`coop_menu.png` |
+| 练习模式两关 × 两种先手 | RELAY 15.9 s / 15.9 s，BRIDGE 39.4 s / 39.4 s，全部 `record=practice`，无 duo | 同上；`coop_practice_{lobby,relay_swap0,relay_swap1,bridge_swap0,bridge_swap1}.png` |
+| 暂停 | B 单击暂停；3 s 内进度不变；B 单击准备 + 伙伴准备 → 倒计时继续 | `coop_practice_paused.png` |
+| 提醒覆盖 | 10 s 倒计时在游戏中到点，提醒页覆盖 → `covered ... in playing: pause requested (alert)` → 暂停；HTTP ack 后回到 co-op 页，双方准备后继续 | `coop_practice_alert.png` |
+| 退出 | 游戏中 B 按住 1 s：`[COOP] stop ... why="B hold: leave"`，服务 off/idle，返回菜单；回首页后 LED 为 system marker | `coop_left_menu.png` |
+| 无线借出/归还 ×5 | `channel 6, country 01 (1-11)`，搜索页广播 3–4 次，停止后 `radio returned`，Laban 重连，无误开配网 AP | `coop_radio_search.png` |
+| 安装忙时拒绝 | 保持 test.h10 上传不结束（`[STORE] receiving package`）时 `:coop radio` → `start refused: an install or update is running`；结束后卸载 test.h10 | `logs/coop_p5_r3_dev_20261212/serial.log` |
+| USB 测试对端 | 27/27：DISCOVER、7 类黄金畸形包各计数 +1 且仍在搜索、配置不符/主版本 2 的邀请被明确拒绝、错误 session 计数、邀请→接受、PONG、设备为主控、双方准备 → PREPARE → READY → COMMIT（未来 start）、重复可靠包与旧 epoch 输入被丢弃、静默 3 s → LINK LOST 且暂停不通关、恢复 → link back、BYE → partner left、无 duo 成绩 | `logs/coop_p4_peer_r3_20261212/`（result.txt、serial.log、5 张截图） |
+| 20 次进退 / 10 分钟练习 / 输入延迟 / 既有回归 | 见 §6 | |
+| 游戏中画面 | RELAY 球在飞行、接球环收缩（早期环会超出右边缘，UI 待打磨） | `docs/device/coop_practice_relay_flight.png` |
+
+## 5. 过程中的失败与修正（保留，不改写）
+
+| 发现 | 原因 | 处理 |
+|---|---|---|
+| 首次编译：`'HWCDCSerial' is not a member of 'sys::CoopMode'` | Arduino `Serial` 是宏 | 枚举改名 `UsbLink` |
+| 主机：StateMsg 声明 40 B 实为 38 B | 常量写错，黄金测试发现 | 改为实际长度；后加 clears 字段为 39 B，重生成样例 |
+| 主机：BRIDGE 状态哈希不一致、跑者掉坑 | 主控跑者的跳跃从未发给客户端 | 新增 EVENT Jump；STATE 记主控事件数，事件数相同才核对哈希 |
+| 主机：突发断网 20 局中 1 局主控结算两次 | 断网盖住整个 3 s 通关展示，客户端不知道已通关 | STATE 增加通关计数 clears，客户端据计数提示通关 |
+| 设备 r2：提醒到点时会话仍在大厅，随后新一轮在提醒页背后开始 | 覆盖时只调用一次暂停，大厅阶段被忽略 | r3：覆盖期间服务持续撤回大厅准备、每个 epoch 暂停一次、停 autoplay |
+| 设备 r2：归还无线后立即 `[NET] failed: Laban: timeout` 并打开配网 AP | 串口命令在 netLoop 之前归还无线，`beginConnect(millis())` 晚于本轮 `now`，无符号差回绕 | r3：连接超时改有符号比较；5 轮复测无误开 AP |
+| 设备 r2：关闭页面时误记"被覆盖" | pop 也会调用 leave() | 只在本页仍为栈顶（被 push 覆盖）时视为覆盖 |
+| 设备 r2：RELAY 中"YOU"画在右侧、教学提示超出 128 px | 布局按 slot 而非本机 | 本机固定左侧；提示改为 `A ON GREEN RING` |
+| 测试：首轮 too_long / bad_magic 未计数 | 520 字符命令溢出设备 256 B USB 接收缓冲并与下一行粘连（设备拒绝了粘连行） | 工具分 64 B 发送后 27/27 |
+| 测试：安装忙检查首轮未生效 | `slow_upload.py hold` 需要先 `install-base`，脚本漏了 | 补上后通过 |
+| 板子 09:36–约 10:25 无响应 | 见 16 R-COOP-HANG | 用户按键后 power-on 复位，原因未定 |
+
+## 6. 20 次进退与 10 分钟练习（r3）
+
+命令：`DESK_HOST=192.168.0.110 ~/.venvs/esp32-c6/bin/python Desk/test/coop_device_test.py OUTDIR --only cycles,soak --minutes 10`（练习模式 + autoplay 测试钩子，串口注入，非实体按键）。
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 20 次进入练习 → 大厅 → 开局 → `:coop stop` → 回首页 | 20/20 完成，无复位；每次退出后 free 159 800 B（仅第 2 次为 159 776 B），最大块 143 348 B 不变；开机以来最低 free 133 868 B | `logs/coop_p5_r3_soak_20261212/cycles.json`、`serial.log` |
+| 首次使用后常驻增量 | ready 172 448 B → 每次退出后 159 800 B，差值稳定不随次数增长（接收队列 16×257 B 一次性创建、Wi-Fi/ESP-NOW 驱动缓冲） | 同上 |
+| 10 分钟练习 #1 | 31 局全部通关、无复位、堆稳定；**但只玩了 RELAY**：脚本在 3 s 通关画面仍显示时发送换关/换先手命令，被大厅外状态忽略。555 个 1 s 窗口全部 ≥29.4 FPS（中位 30.1），无 <28 FPS 窗口；纯游戏窗口 92/92 ≥25 FPS；render 最大 3.0 ms，flush 最大 11.7 ms；`[CPF]` 序号无缺口 | `logs/coop_p5_r3_soak_20261212.txt`、`cpf.json`；按原样记为"仅 RELAY 的 10 分钟练习"，不当作两关长测 |
+| 10 分钟练习 #2（修正脚本后，两关×两先手轮换） | 19 局全部通关（RELAY 9、BRIDGE 10），无复位，堆稳定（退出后 159 712–159 804 B）。已捕获 569 个 1 s 窗口全部 ≥29.3 FPS（中位 30.4），纯游戏窗口 284/284 ≥25 FPS（RELAY 26 个、BRIDGE 258 个），render 最大 2.7 ms、flush 最大 11.5 ms。**串口捕获不完整**：`[CPF]` 516–587（约 72 s，含一行被截断）与 612 缺失；窗口序号在同一页面实例内从 515 直接到 588，说明期间没有重启，但缺失时段的帧率未观测，按计划"缺日志不算通过"，本轮不作为帧率通过证据 | `logs/coop_p5_r3_soak2_20261212.txt`、`logs/coop_p5_r3_soak2_20261212/{serial.log,cpf.json}` |
+| 10 分钟练习 #3 | **中止，不计**：前 5 局正常（RELAY/BRIDGE 交替）后，测试主机进程 11:32–11:48 共 973 s 没有任何动作（脚本逻辑最多 150 s 就会发命令），串口输出溢出丢失 `[CPF]` 234–489；板子期间继续自动对局（epoch 26→69，窗口序号连续，无重启），5 分钟无按键/命令后由 co-op 空闲规则正确退出并熄屏。停顿起止与本 agent 空闲等待、被重新唤起的时刻吻合，判断为主机侧进程被挂起；#2 的 72 s 缺口很可能同因 | `logs/coop_p5_r3_soak3_20261212.txt`、`logs/coop_p5_r3_soak3_20261212/serial.log`（`[host ...]` 时间戳 1797037323 → 1797038296） |
+| 10 分钟练习 #4 | **中止，不计**：同 #3，11:53–12:10 主机侧 1026 s 无动作（连每分钟打印一次的监视循环也停止输出），丢 `[CPF]` 192–454，设备 5 分钟空闲退出 | `logs/coop_p5_r3_soak4_20261212*` |
+| **10 分钟练习 #5（采用）** | 后台跑测试、前台保持一个观察调用全程打开（避免主机挂起）。19 局全部通关（RELAY 10、BRIDGE 9，两种先手轮换），无复位、无错误退出；**540 个 1 s 窗口序号 0–539 连续、全部 ≥29.1 FPS（中位 30.4），纯游戏窗口 255/255 ≥25 FPS（RELAY 30、BRIDGE 225）**，render 最大 2.5 ms、flush 最大 11.4 ms；堆：每局后 free 159 752–159 836 B，最大块 143 348 B 不变；开机以来最低 free 71 884 B 不是 co-op 造成：co-op 输入延迟步骤结束时仍为 133 868 B，随后 B 长按退出回归（运行 Dino）降到 94 624 B、dino/plane 回归（游戏中安装更新）降到 71 884 B，#5 期间未再降低（仍高于项目 60 KB 底线）；主机最长间隔 40 s | `logs/coop_p5_r3_soak5_20261212.txt`、`logs/coop_p5_r3_soak5_20261212/{serial.log,cpf.json}` |
+| 环境复原 | dino/plane 回归会把 desk.dino 升到 1.1.1：已按以往做法"卸载保留数据 + 重装内置"恢复为 1.1.0（存档 15 B 保留）；test.h10 已卸载；countdown 300 s、led_max 40、熄屏 600 s 为原值；板子回到首页 | `logs/coop_p5_restore_dino_20261212.txt` |
+| 输入延迟（注入 A 按下 → 显示该次按键的帧 flush 结束） | 首次在 RELAY 测：注入按键导致漏接，只有 4 个游戏窗口含按键（各 10 ms），未达脚本自设的 ≥5 窗口，记 FAIL；改在 BRIDGE 测：17 个窗口，每窗口最大 10–11 ms，最坏 11 ms。注入从队列直达，不含实体按键约 25–30 ms 去抖 | `logs/coop_p5_r3_soak2_20261212.txt`（FAIL 行）、`logs/coop_p5_r3_latency_20261212/` |
+| 既有回归（r3） | 首页圆环 28/28；B 长按退出 12/12（led_max 恢复为用户的 40）；`:smoke` 11/11；dino/plane 游戏回归全过（每 5 s 窗口 28.5–29.0 FPS，20 次启动/退出堆 159 840 → 159 836 B） | `logs/coop_p5_r3_home_ring_20261212.txt`、`logs/coop_p5_r3_hold_exit_20261212*`、`logs/h3_smoke_coop_p5_r3_20261212_112430.log`、`logs/coop_p5_r3_e_games_20261212.txt` |
+
+### 复核补充的证据口径（44）
+
+- 练习伙伴 MAC `02:00:00:00:b0:7a` 小于本机，所以**练习模式里 C6 玩家始终是客户端**（#5 全部 `host=0`）。设备作为主控只经 USB 测试对端走到 COMMIT 与断链暂停；主控一侧的完整对局只在板内伙伴的 Session 中运行。
+- 20 次进退用 `:coop stop` + `:home` 退出；页面内 B 长按退出在 r3 上只测了 1 次（exit 步骤）。
+- 静态占用：ready 空闲堆从 P0 基线 183 456 B（启动日志）降到 r3 的 172 448 B，约 11 KB 不打开 co-op 也常驻（两个 Session、练习环回缓冲）；首次进入后每次退出稳定在约 159 800 B。仍高于 60 KB 底线。
+- 输入延迟 11 ms 是注入路径；实体按键还要加 25 ms 去抖、≤5 ms 轮询和一个 loop 周期，复核估算最坏约 50–55 ms，超过 r3 的 40 ms 余量（F3）。
+
+## 7. 未验矩阵
+
+| 项 | 状态 | 说明 |
+|---|---|---|
+| 真实 ESP-NOW 双机：发现、邀请/拒绝、握手不兼容提示、双角色、两关通关、伙伴重启再连 | PENDING S3 | 本机只验证了无线借出、广播发送、归还；没有任何空中接收 |
+| 真无线下的断连/掉电/干扰/隔墙、RTT 与帧率、30 分钟双机长测 | PENDING S3 | 主机故障矩阵是模拟 |
+| 实体按键手感、真人接球时机、灯环可见度、无声游玩体验 | PENDING 用户 | 自动注入与截图不是实体验收 |
+| ESP-NOW 初始化失败、接收队列满在设备上的路径 | E0 代码审阅 | 代码释放并归还无线；未能在单板上触发 |
+| 安全：配对密钥、加密/认证 | 未实现 | v1 明确不加密（42 §2，R-COOP-AUTH） |
+| 后续关卡（风洞、双城机关、护送火种、双核守卫） | 未开始 | 按 40 不阻塞首版 |
+| 独立复核 | 已做（44） | 可以提交，带遗留；F1–F4 建议修复、L1–L9 低风险，另行处理 |

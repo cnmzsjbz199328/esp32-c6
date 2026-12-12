@@ -1,0 +1,9 @@
+20ae660686b8e41c61942feb823f090fb7c8933caf8b7fd46dac0b10b8c3f9e9  build/DeskOS/DeskOS.ino.bin
+cf87ced511143851296228bb07134948aa6a29afff40538f20f7ba5014af581a  build/DeskOS/DeskOS.ino.merged.bin
+20ae660686b8e41c61942feb823f090fb7c8933caf8b7fd46dac0b10b8c3f9e9  build/DeskOS/DeskOS.ino.bin
+Wrote 8192 bytes (47 compressed) at 0x0000e000 in 0.0 seconds (2031.2 kbit/s).
+Hash of data verified.
+Wrote 1942336 bytes (1179513 compressed) at 0x00010000 in 6.9 seconds (2251.6 kbit/s).
+Hash of data verified.
+[serial_capture] 1380 bytes in 1.1s, RTS reset, 0 port drop(s) -> Desk/logs/coop_p5_boot_20261212_102729.log
+log: Desk/logs/coop_p5_boot_20261212_102729.log
