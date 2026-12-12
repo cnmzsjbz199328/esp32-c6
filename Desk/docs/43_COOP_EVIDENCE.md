@@ -163,7 +163,7 @@ coop_session_test（两个/三个 Session，独立回绕时钟 `0xFFFFF000`/`0x7
 
 证据：`logs/coop_fix_host_20261212.txt`（主机全套，coop_session 350 项）、`logs/coop_fix_build_r4_20261212.txt`、`logs/coop_fix_build_r5_20261212.txt`（r5 app 1 944 624 B、Chip ID 13、0 告警、SHA-256 `306319bf8828f3accb52f7cfa0b87324aaea5467c22776779d6018f8447d9178`）、`logs/coop_hashes_r5_20261212.txt`（核心树 `dadf6913790504a26885ccdea2087887989f272ecb51d2e18d21e521ee3b75d1`）。
 
-设备复测待做（需要按键唤醒板子）：烧录 r5 后重跑 smoke、`coop_device_test.py`（含 B 取消邀请无法单板验证）、USB 测试对端、完整日志的 10 分钟练习，以及**用实体按键**试 RELAY 时机（F3 的真正验收）。
+2026-12-12 18:36 再次检查板子仍无响应；用户决定暂不唤醒，r3 留在板上，r5 的设备复测按用户方便另行安排。设备复测待做（需要按键唤醒板子）：烧录 r5 后重跑 smoke、`coop_device_test.py`（含 B 取消邀请无法单板验证）、USB 测试对端、完整日志的 10 分钟练习，以及**用实体按键**试 RELAY 时机（F3 的真正验收）。
 
 ## 7b. P6 准备：S3 兄弟项目（E1，2026-12-12）
 
