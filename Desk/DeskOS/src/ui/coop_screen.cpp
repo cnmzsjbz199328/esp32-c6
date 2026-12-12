@@ -362,7 +362,8 @@ private:
             if (on) g->drawRoundRect(3, y, 122, 17, 4, col::ACCENT);
             char code[5];
             macCode(pe.mac, code);
-            snprintf(line, sizeof(line), "%s %s%s", pe.hello.fw[0] ? (strncmp(pe.hello.fw, "c6", 2) ? "S3?" : "C6") : "  ",
+            snprintf(line, sizeof(line), "%s %s%s", strncmp(pe.hello.fw, "c6-", 3) == 0 ? "C6" :
+                     strncmp(pe.hello.fw, "s3-", 3) == 0 ? "S3" : "?",
                      code, sys::coopIsPal(pe.mac) ? " *" : "");
             text(g, line, 8, y + 5, pe.why == Reject::None ? col::TEXT : col::MUTED);
             if (pe.why != Reject::None) text(g, "!", 116, y + 5, col::BAD);

@@ -14,6 +14,11 @@
 #include "settings.h"
 #include "web.h"
 
+// Informational Hello label only; the game/protocol configuration is unchanged.
+#ifndef COOP_BOARD_TAG
+#define COOP_BOARD_TAG "c6"
+#endif
+
 namespace sys {
 
 namespace {
@@ -176,7 +181,7 @@ bool coopStart(CoopMode mode, char *err, size_t cap) {
     if (mode == CoopMode::Off) return true;
     const uint32_t now = millis();
     esp_read_mac(s_self.b, ESP_MAC_WIFI_STA);
-    snprintf(s_fw, sizeof(s_fw), "c6-%s", kFirmwareVersion);
+    snprintf(s_fw, sizeof(s_fw), "%s-%s", COOP_BOARD_TAG, kFirmwareVersion);
     if (!s_rx) s_rx = xQueueCreate(kRxDepth, sizeof(RxPkt));
     if (!s_rx) {
         snprintf(err, cap, "out of memory");
