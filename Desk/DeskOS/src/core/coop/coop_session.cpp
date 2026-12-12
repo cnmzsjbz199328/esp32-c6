@@ -86,6 +86,7 @@ void Session::reset() {
     session_ = 0;
     memset(&partner_, 0, sizeof(partner_));
     host_ = false;
+    journey_ = false;
     slot_ = 0;
     epoch_ = 0;
     nout_ = 0;
@@ -801,6 +802,16 @@ void Session::hostTick(uint32_t now) {
     switch (phase_) {
         case Phase::Lobby:
             if ((hs_.ready & 3) == 3 && !link_lost_) {
+                // Only the host advances the itinerary, after BOTH players explicitly
+                // ready in this lobby. A reconnect at a checkpoint never skips a level.
+                if (journey_) {
+                    if ((hs_.cleared & 3) == 3) {
+                        hs_.cleared = 0;
+                        hs_.progress[0] = hs_.progress[1] = 0;
+                        hs_.swap ^= 1;
+                    }
+                    hs_.level = (hs_.cleared & 1) ? LEVEL_BRIDGE : LEVEL_RELAY;
+                }
                 const uint8_t level = hs_.level % LEVEL_COUNT, seg = hs_.progress[level] % kSegments;
                 level_t0_ = stime(now);
                 hs_.ready = 0;

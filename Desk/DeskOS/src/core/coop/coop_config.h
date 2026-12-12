@@ -1,4 +1,4 @@
-// Star Relay shared game parameters (config version 1). Both devices must have
+// Star Relay shared game parameters (config version 3). Both devices must have
 // the same values: the handshake compares kConfigVersion and configHash().
 // Initial values from Desk/docs/40 §3; they still need hands-on tuning, and
 // any change here bumps kConfigVersion and means rebuilding both firmwares.
@@ -8,7 +8,7 @@
 
 namespace coop {
 
-constexpr uint16_t kConfigVersion = 2;  // 2: session timing below joined the hash (review 44 L9)
+constexpr uint16_t kConfigVersion = 3;  // 3: host-authoritative two-level journey, confirmed at each lobby
 constexpr uint32_t kTickMs = 10;  // fixed logic step
 
 // Session timing. Both devices must use the same values, so configHash()

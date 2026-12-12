@@ -82,6 +82,8 @@ public:
     static constexpr int kOutbox = 16;
 
     void begin(const Mac &self, uint32_t nonce, const char *fw, Transport *t, uint32_t now);
+    void setJourney(bool enabled) { journey_ = enabled; }  // host selects the RELAY -> BRIDGE itinerary
+    bool journey() const { return journey_; }
     void setHello(const Hello &h);  // tests: pretend another build (version/config mismatch)
     // Worst-case time from a key edge to actionDown() on this device (debounce, polling,
     // one loop pass). Each device protects its own presses with it; default 70 ms.
@@ -234,7 +236,7 @@ private:
     uint32_t reply_next_ = 0;
     // session
     uint32_t session_ = 0;
-    bool host_ = false;
+    bool host_ = false, journey_ = false;
     uint8_t slot_ = 0;
     uint16_t seq_ = 0, epoch_ = 0;
     uint32_t last_rx_ = 0, lost_since_ = 0, last_hb_ = 0, last_state_tx_ = 0;

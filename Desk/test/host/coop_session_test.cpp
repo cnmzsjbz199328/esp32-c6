@@ -371,6 +371,38 @@ void testFullGames() {
         }
 }
 
+// Product itinerary: one player's continue never starts the other player's level.
+void testJourney() {
+    World w;
+    Dev &a = w.add(1, 0xFFFFF000, 71), &b = w.add(2, 0x7FFFFFF0, 72);
+    CHECK(connect(w, a, b));
+    a.s.setJourney(true);
+    b.s.setJourney(true);
+    a.bot.skill().auto_lobby = b.bot.skill().auto_lobby = false;
+    const int levels[] = {LEVEL_RELAY, LEVEL_BRIDGE, LEVEL_RELAY};
+    for (int round = 0; round < 3; ++round) {
+        a.use_bot = b.use_bot = false;
+        CHECK_EQ((int)a.s.phase(), (int)Phase::Lobby);
+        const uint16_t epoch = a.s.epoch();
+        a.s.lobbyReady(w.local(a));
+        w.step(750);
+        CHECK_EQ((int)a.s.phase(), (int)Phase::Lobby);
+        CHECK_EQ(a.s.epoch(), epoch);
+        b.s.lobbyReady(w.local(b));
+        CHECK(w.until([&] { return a.s.phase() == Phase::Playing && b.s.phase() == Phase::Playing; }, 6000));
+        CHECK_EQ(a.s.run().level, levels[round]);
+        CHECK_EQ(b.s.run().level, levels[round]);
+        CHECK_EQ(a.s.run().first, round == 2 ? 1 : 0);
+        CHECK_EQ(a.s.run().first, b.s.run().first);
+        a.use_bot = b.use_bot = true;
+        const int clears = a.clears;
+        CHECK(w.until([&] { return a.clears > clears && b.clears > clears; }, 100000, 2));
+        CHECK(w.until([&] { return a.s.phase() == Phase::Lobby && b.s.phase() == Phase::Lobby; }, 6000));
+        checkConsistent(a, b, "journey");
+        CHECK_EQ(a.s.stats().hash_mismatch + b.s.stats().hash_mismatch, 0);
+    }
+}
+
 void testRetry() {
     // RELAY: the client misses one ball, the run restarts from the checkpoint within 2 s.
     World w;
@@ -803,6 +835,7 @@ int main(int argc, char **argv) {
     testSimultaneous();
     testMismatch();
     testFullGames();
+    testJourney();
     testRetry();
     testPause();
     testLinkLoss();

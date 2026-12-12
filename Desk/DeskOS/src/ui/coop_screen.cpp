@@ -11,6 +11,7 @@
 #include "../hal/leds.h"
 #include "../sys/coop_link.h"
 #include "screens.h"
+#include "coop_art.h"
 
 namespace ui {
 
@@ -36,7 +37,9 @@ const char *rejectText(Reject r) {
 class CoopScreen : public Screen {
 public:
     explicit CoopScreen(int start) {
-        if (start == 1) begin(sys::CoopMode::Practice);
+        journey_ = start == 0 || start == 4;
+        if (journey_) begin(start == 4 ? sys::CoopMode::Practice : sys::CoopMode::Radio);
+        else if (start == 1) begin(sys::CoopMode::Practice);
         else if (start == 2) begin(sys::CoopMode::Radio);
         else if (start == 3) begin(sys::CoopMode::UsbLink);
     }
@@ -87,14 +90,9 @@ public:
         const uint32_t now = millis();
         sys::coopUserInput(now);
         if (e.key == Key::B && e.ev == Ev::Long) {
-            if (page_ == Page::Session) {
-                sys::coopStop("B hold: leave");
-                page_ = Page::Menu;
-                toast("LEFT CO-OP");
-            } else {
-                closing_ = true;
-                pop();
-            }
+            closing_ = true;
+            sys::coopStop("B hold: leave");
+            pop();
             return;
         }
         const bool a = e.key == Key::A && e.ev == Ev::Down;
@@ -106,6 +104,7 @@ public:
         if (!a && !b) return;
         switch (page_) {
             case Page::Menu:
+                if(journey_){if(a)begin(sys::CoopMode::Radio);return;}
                 if (b) sel_ = (sel_ + 1) % 3;
                 else if (sel_ == 0) page_ = Page::Notice;
                 else if (sel_ == 1) begin(sys::CoopMode::Practice);
@@ -123,12 +122,34 @@ public:
     void tick(uint32_t now) override {
         if (page_ != Page::Session) return;
         if (sys::coopMode() == sys::CoopMode::Off) {  // stopped by the idle rule
+            if(journey_){closing_=true;pop();return;}
             page_ = Page::Menu;
             toast("CO-OP CLOSED");
             return;
         }
         Session &s = sys::coopSession();
         const Phase p = s.phase();
+        if (journey_ && !covered_) {
+            if (p == Phase::Discover) {
+                for (int i=0;i<s.peerCount();++i) {
+                    const Peer &peer=s.peer(i);
+                    if (peer.why==Reject::None && sys::coopIsPal(peer.mac) && macCmp(s.self(),peer.mac)<0 &&
+                        !reconnect_attempted_) {
+                        reconnect_attempted_=true;
+                        s.invite(peer.mac,now);
+                        break;
+                    }
+                }
+            } else if (p==Phase::Invited && sys::coopIsPal(s.inviter()) && !reconnect_attempted_) {
+                reconnect_attempted_=true;
+                s.answerInvite(true,now);
+            }
+            if (p==Phase::Lobby && s.clockOk() && !s.linkLost() && auto_ready_session_!=s.session() &&
+                s.hostState().clears==0) {
+                auto_ready_session_=s.session();
+                if (!(s.ready() & (1<<s.slot()))) s.lobbyReady(now);
+            }
+        }
         if (last_phase_ == Phase::Inviting && p == Phase::Discover) toast(rejectText(s.rejectWhy()));
         if (p == Phase::Ended && last_phase_ != Phase::Ended && s.endWhy() == End::PartnerLeft) toast("PARTNER LEFT");
         last_phase_ = p;
@@ -165,6 +186,7 @@ private:
             toast(err);
             return;
         }
+        sys::coopJourney(journey_);
         mode_ = mode;
         page_ = Page::Session;
         peer_sel_ = row_ = 0;
@@ -197,6 +219,13 @@ private:
                 return;
             case Phase::Invited: s.answerInvite(a, now); return;
             case Phase::Lobby:
+                if (journey_) {
+                    if (a && !(s.ready() & (1<<s.slot()))) s.lobbyReady(now);
+                    else if (!a && (s.hostState().cleared & 3)==3) {
+                        closing_=true; sys::coopStop("journey complete"); pop();
+                    }
+                    return;
+                }
                 if (!a) row_ = (row_ + 1) % 3;
                 else if (row_ == 0) s.lobbyLevel(now);
                 else if (row_ == 1) s.lobbySwap(now);
@@ -274,6 +303,7 @@ private:
     }
 
     void drawMenu(Arduino_GFX *g) const {
+        if(journey_){topBar(g,"STAR RELAY");textCenter(g,"LINK NOT READY",48,col::MUTED);drawFooter(g,"A RETRY  HOLD B BACK");return;}
         topBar(g, "CO-OP");
         textCenter(g, "STAR RELAY", 18, col::ACCENT, 1);
         textCenter(g, "two players, one key", 30, col::MUTED);
@@ -317,7 +347,8 @@ private:
         topBar(g, sys::coopMode() == sys::CoopMode::Practice ? "PRACTICE" : "FIND PARTNER");
         char me[5], line[32];
         macCode(s.self(), me);
-        snprintf(line, sizeof(line), "YOU %s  CH %u", me, sys::kCoopChannel);
+        if(journey_) snprintf(line,sizeof(line),"YOU %s  LOCAL LINK",me);
+        else snprintf(line, sizeof(line), "YOU %s  CH %u", me, sys::kCoopChannel);
         text(g, line, 3, 15, col::MUTED);
         const Phase p = s.phase();
         if (p == Phase::Invited) {
@@ -349,7 +380,7 @@ private:
                 textCenter(g, "open CO-OP on the", 76, col::MUTED);
                 textCenter(g, "other board too", 86, col::MUTED);
             } else {
-                textCenter(g, "NO PARTNER FOUND", 54, col::BAD);
+                textCenter(g, "WAITING FOR PAL", 54, col::MUTED);
             }
             drawFooter(g, s.discovering(now) ? "HOLD B LEAVE" : "A SEARCH AGAIN");
             return;
@@ -372,6 +403,19 @@ private:
     }
 
     void drawLobby(Arduino_GFX *g, const Session &s, uint32_t now) {
+        if (journey_) {
+            relayart::stars(g);
+            const auto &h=s.hostState();
+            const bool complete=(h.cleared&3)==3, next=(h.cleared&1)!=0;
+            textCenter(g,complete?"TOGETHER!":next?"RELAY CLEAR":"CONNECTED",12,relayart::white);
+            relayart::astronaut(g,38,69,true);
+            relayart::astronaut(g,90,69,false);
+            textCenter(g,complete?"BOTH LEVELS CLEAR":next?"NEXT: BRIDGE":"RELAY 1/3",79,col::ACCENT);
+            const bool mine=s.ready()&(1<<s.slot()), pal=s.ready()&(1<<(s.slot()^1));
+            textCenter(g,mine?(pal?"STARTING...":"WAITING FOR PAL"):(next?"A CONTINUE":"GET READY"),96,col::TEXT);
+            drawFooter(g,complete?(mine?"WAIT FOR PAL":"A REPLAY  B HOME"):next?(mine?"PAL CONTINUES":"A CONTINUE"):"PAIRING COMPLETE");
+            return;
+        }
         topBar(g, "LOBBY");
         const StateMsg &h = s.hostState();
         char line[32], code[5];
@@ -410,11 +454,13 @@ private:
         snprintf(t, sizeof(t), "RELAY %u/3", r.segment + 1);
         topBar(g, t);
         const RelayCfg &c = config().relay;
+        relayart::stars(g);
+        topBar(g,t);
         const int charge = s.charge();
-        for (int i = 0; i < c.cells; ++i) {
-            const int x = 4 + i * 15;
-            if (i < charge) g->fillRect(x, 14, 13, 6, col::ACCENT);
-            else g->drawRect(x, 14, 13, 6, col::LINE);
+        for(int i=0;i<8;++i) {
+            int x=4+i*15;
+            if(i<charge) g->fillRect(x,15,11,5,relayart::amber);
+            else g->drawRect(x,15,11,5,relayart::steel);
         }
         const int me = s.slot();
         const int sx[2] = {22, 106};  // [0] = my station, always on the left; [1] = partner
@@ -430,30 +476,29 @@ private:
         const int x0 = catcher == me ? sx[1] : sx[0], x1 = catcher == me ? sx[0] : sx[1];
         const int bx = x0 + (x1 - x0) * f / 1024;
         const int by = sy - 6 - 44 * 4 * f * (1024 - f) / (1024 * 1024);
-        // stations and the catch ring on the catcher
         const bool locked = r.committed && s.judge().locked(rms);
-        for (int i = 0; i < 2; ++i) {
-            const bool mine = i == 0;
-            g->fillCircle(sx[i], sy, 8, mine ? (locked ? kDim : col::BLUE) : col::LINE);
-            text(g, mine ? "YOU" : "PAL", sx[i] - 8, sy + 12, mine ? col::TEXT : col::MUTED);
+        for(int i=0;i<2;++i) {
+            relayart::platform(g,i?88:4,93,i?36:37);
+            relayart::astronaut(g,sx[i],92,i==0,0,false);
         }
-        const int cs = catcher == me ? 0 : 1;
-        const int32_t left = arr - rms;
-        if (s.phase() == Phase::Playing && left < 700 && left > -(int32_t)c.normal_ms) {
-            const bool window = left <= (int32_t)c.normal_ms;
-            const int rr = 10 + (left > 0 ? left / 40 : 0);
-            g->drawCircle(sx[cs], sy, rr, window ? kGreen : col::MUTED);
-            g->drawCircle(sx[cs], sy, rr + 1, window ? kGreen : col::MUTED);
+        const int cs=catcher==me?0:1;
+        const int32_t left=arr-rms;
+        const bool window=left<=(int32_t)c.normal_ms && left>=-(int32_t)c.normal_ms;
+        if(s.phase()==Phase::Playing && left<700 && left>-(int32_t)c.normal_ms)
+            relayart::brackets(g,sx[cs],sy-6,window && !locked);
+        if(s.phase()==Phase::Playing || s.phase()==Phase::Countdown) {
+            g->fillCircle(bx,by,3,relayart::white);
+            g->drawPixel(bx+(cs? -5:5),by,relayart::amber);
         }
-        if (s.phase() == Phase::Playing || s.phase() == Phase::Countdown) g->fillCircle(bx, by, 4, col::ACCENT);
-        if (locked) text(g, "WAIT", sx[0] - 11, sy - 22, col::MUTED);
-        const Session::Feedback &fb = s.feedback();
-        if (fb.ball != 0xffff && now - fb.at < 700) {
-            const char *w = fb.result == RES_PERFECT ? "PERFECT" : fb.result == RES_NORMAL ? "GOOD" : "MISS";
-            text(g, w, 6, 40, fb.result == RES_MISS ? col::BAD : fb.result == RES_PERFECT ? kGreen : col::TEXT);
+        const Session::Feedback &fb=s.feedback();
+        if(fb.ball!=0xffff && now-fb.at<550) {
+            const char *w=fb.result==RES_PERFECT?"PERFECT +2":fb.result==RES_NORMAL?"GOOD +1":"TRY AGAIN";
+            textCenter(g,w,103,fb.result==RES_MISS?col::BAD:relayart::mint);
+            if(fb.result!=RES_MISS) relayart::burst(g,22,79,relayart::mint,(now-fb.at)/100);
         }
-        if (r.segment == 0 && rms < 6000) textCenter(g, "A ON GREEN RING", 28, col::MUTED);
-        if (s.phase() == Phase::Playing) drawFooter(g, catcher == me ? "A CATCH  B PAUSE" : "PAL CATCHES  B PAUSE");
+        if(s.phase()==Phase::Playing)
+            drawFooter(g,locked?"WAIT":catcher!=me?"PAL CATCHES":window?"A CATCH":"WATCH THE ORB");
+
     }
 
     // BRIDGE: side view, camera follows the runner.
@@ -461,6 +506,7 @@ private:
         const RunDesc &r = s.run();
         char t[24];
         snprintf(t, sizeof(t), "BRIDGE %u/3", r.segment + 1);
+        relayart::stars(g);
         topBar(g, t);
         const BridgeCfg &b = config().bridge;
         const BridgeSeg &S = b.seg[r.segment];
@@ -469,7 +515,7 @@ private:
         const int len = S.length;
         g->fillRect(2, 14, 124, 3, col::LINE);
         g->fillRect(2, 14, (int)(124 * (int64_t)(c.x < 0 ? 0 : c.x) / (len * 100)), 3, col::ACCENT);
-        text(g, runner ? "YOU RUN  A JUMP" : "YOU BUILD  A BRIDGE", 3, 21, runner ? col::TEXT : col::ACCENT);
+        text(g, runner ? "RUNNER" : "BUILDER", 4, 23, runner ? relayart::cyan : relayart::amber);
         // pending (committed, not yet started) bridge -> preview on the next bridge gap
         bool pending = false;
         for (int i = 0; i < s.bridge().bridges(); ++i)
@@ -484,15 +530,16 @@ private:
             }
         // ground with gaps
         int x = cam < 0 ? 0 : cam;
-        g->fillRect(0, gy, 128, 12, kGround);
+        relayart::platform(g,0,gy,128);
         if (cam < 0) g->fillRect(0, gy, -cam, 12, col::BG);
         for (int gi = 0; gi < S.ngaps; ++gi) {
             const Gap &gp = S.gaps[gi];
             const int x0 = gp.x - cam, x1 = gp.x + gp.w - cam;
             if (x1 < 0 || x0 > 127) continue;
             g->fillRect(x0, gy, gp.w, 12, col::BG);
+            g->fillRect(x0,gy,gp.w,18,col::BG);
             if (gp.kind == GAP_BRIDGE) {
-                g->drawFastVLine(x0, gy, 12, col::BAD);
+                g->drawFastVLine(x0, gy, 12, relayart::amber);
                 g->drawFastVLine(x1 - 1, gy, 12, col::BAD);
                 const bool covered = c.bgap == gi;
                 if (covered && c.bphase == BR_DEPLOY)
@@ -503,7 +550,7 @@ private:
                     const int open_ticks = b.open_ms / kTickMs;
                     if (c.bticks > open_ticks - 50 && (now / 120) % 2) g->fillRect(x0, gy, gp.w, 3, col::BAD);
                 } else if (pending && gi == next_bridge && (now / 150) % 2) {
-                    g->drawRect(x0, gy, gp.w, 3, col::ACCENT);  // preview: a bridge is coming
+                    for(int q=0;q<gp.w;q+=6) g->drawFastHLine(x0+q,gy,3,col::ACCENT);
                 }
             }
         }
@@ -515,13 +562,13 @@ private:
         }
         // runner
         const int ry = gy - 9 - bridgeY(c) / 100 + (c.fell ? (int)((c.tick - c.end_tick) / 2) : 0);
-        if (ry < 128) g->fillRect(27, ry, 6, 9, c.fell ? col::BAD : runner ? col::BLUE : col::TEXT);
+        if (ry < 112) relayart::astronaut(g,30,ry+9,runner,now/110,bridgeY(c)>0);
         // builder state
         if (!runner) {
             const char *st = c.bphase == BR_DEPLOY ? "OPENING" : c.bphase == BR_OPEN ? "OPEN" : c.bphase == BR_COOL ? "COOLDOWN" : pending ? "COMING" : "READY";
             text(g, st, 3, 32, c.bphase == BR_IDLE && !pending ? kGreen : col::MUTED);
         }
-        if (s.phase() == Phase::Playing) drawFooter(g, "B PAUSE  HOLD B LEAVE");
+        if (s.phase() == Phase::Playing) drawFooter(g,runner?"A JUMP":"A BUILD");
     }
 
     void card(Arduino_GFX *g, int y, int h) const {
@@ -586,6 +633,8 @@ private:
         }
     }
 
+    bool journey_=false, reconnect_attempted_=false;
+    uint32_t auto_ready_session_=0;
     Page page_ = Page::Menu;
     sys::CoopMode mode_ = sys::CoopMode::Off;
     int sel_ = 0, peer_sel_ = 0, row_ = 0;

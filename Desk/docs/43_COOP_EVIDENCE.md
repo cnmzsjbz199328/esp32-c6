@@ -243,3 +243,10 @@ s3_smoke_20261212/；汇总 docs/05_DEVICE_EVIDENCE.md，执行单 docs/03_BENCH
 C6 本轮未接入、未重刷，板上 r5 仍只沿用 §7a 历史记录。
 S3 LCD 物理四边、逐键、灯方向/GRB、PWR/电池关机与真人手感待用户。
 **P6 仍待验：这些全部是单板，不是 ESP-NOW 双机通过。** 不覆盖以前的失败或未验记录。
+
+## 7e. 已批准 UX 优化实施（进行中，2026-12-12）
+
+S3 用户已认可设计并授权实施/烧录；计划见兄弟项目 docs/07_IMPLEMENTATION_PLAN.md。
+核心新增可选 journey，配置 v3/9ed99135，格式不变；旧 v2/r5 须重建重刷才能配对。
+首轮 E1：S3 logs/ux_v2/core-host-first.txt，host 全套通过，session 390 项、0 失败；
+新增双人继续门槛/顺序推进/先手交换。此时尚未新版本上板，不追认旧 E2 为新 UX 证据。

@@ -38,6 +38,7 @@ volatile CoopMode s_mode = CoopMode::Off;
 CoopLinkStats s_ls = {};
 coop::Session s_player, s_partner;  // s_partner: practice bot only
 coop::Bot s_bot, s_auto;
+bool s_journey = false;
 bool s_autoplay = false, s_covered = false, s_withdrawn = false;
 uint16_t s_cover_epoch = 0;
 coop::Mac s_self = {}, s_pal = {};
@@ -189,7 +190,7 @@ bool coopStart(CoopMode mode, char *err, size_t cap) {
     }
     xQueueReset(s_rx);
     s_loop_r = s_loop_n = 0;
-    s_have_pal = nvsGetBlob("coop_pal", s_pal.b, 6);
+    s_have_pal = nvsGetBlob("coop_pal", s_pal.b, 6) && !s_pal.zero();
     coop::Transport *t = &s_serial_link;
     if (mode == CoopMode::Radio) {
         if (!netAcquireRadio(kCoopChannel, err, cap)) return false;
@@ -221,6 +222,7 @@ bool coopStart(CoopMode mode, char *err, size_t cap) {
         s_partner.startDiscovery(now);
         s_auto_invite = true;
     }
+    s_journey = false;
     s_player.begin(s_self, esp_random(), s_fw, t, now);
     // C6 key path: 25 ms debounce + 5 ms polling + up to one loop pass before ui::loop
     // hands the edge to the session (render ~3 ms, flush ~12 ms, LEDs ~3 ms, 5 ms yield):
@@ -257,6 +259,7 @@ void coopStop(const char *why) {
     s_player.reset();
     s_partner.reset();
     s_auto_invite = false;
+    s_journey = false;
     s_autoplay = false;
     s_covered = false;
     s_loop_r = s_loop_n = 0;
@@ -388,6 +391,21 @@ void coopAutoplay(bool on) {
 }
 
 bool coopAutoplaying() { return s_autoplay; }
+void coopJourney(bool on) {
+    s_journey = on;
+    s_player.setJourney(on);
+    s_partner.setJourney(on);
+    Serial.printf("[COOP] journey %s\n", on ? "on" : "off");
+}
+bool coopJourneyEnabled() { return s_journey; }
+bool coopForgetPal() {
+    if (s_mode != CoopMode::Off) return false;
+    const uint8_t empty[6] = {};
+    if (!nvsPutBlob("coop_pal", empty, sizeof(empty))) return false;
+    s_have_pal = false;
+    s_pal = {};
+    return true;
+}
 
 bool coopHoldsRadio() { return s_mode == CoopMode::Radio; }
 

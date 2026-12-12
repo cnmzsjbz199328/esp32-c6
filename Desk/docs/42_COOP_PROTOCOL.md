@@ -1,6 +1,6 @@
 # 42 · 双星接力（Star Relay）联机协议 v1.0
 
-日期：2026-12-12。状态：P1 契约，已按 C6 实际实现与主机测试校正（E1）；无线双机未验（P6）。复核 44 后修订：配置版本 2（会话时序常量纳入哈希）、输入余量改为每台设备各自设定、取消邀请发 BYE、迟到建桥请求改为重同步、冻结客户端不推进输入水位。线格式与黄金样例未变。
+日期：2026-12-12。状态：P1 契约，已按 C6 实际实现与主机测试校正（E1）；无线双机未验（P6）。复核 44 后修订：配置版本 3（含主控旅程推进；v2 起会话时序常量纳入哈希）、输入余量改为每台设备各自设定、取消邀请发 BYE、迟到建桥请求改为重同步、冻结客户端不推进输入水位。线格式与黄金样例未变。
 规范来源：`Desk/DeskOS/src/core/coop/`（C6 为规范实现，S3 复用同一份源码，不另写一套）。黄金样例：`Desk/test/fixtures/coop/golden_v1.txt`。
 
 ## 1. 版本与兼容
@@ -9,7 +9,7 @@
 |---|---|---|
 | 协议主/次版本 | 1.0（包头字节 2/3） | 主版本不同：解码即拒绝（`bad_version`），对 INVITE 回 `Reject::Version`。次版本只允许在载荷末尾追加可选字段；接收端按最小长度解码、忽略多余尾部 |
 | 游戏 ID | `0x52545344`（字节 "DSTR"） | 不同即 `Reject::Game` |
-| 关卡配置 | 版本 2，FNV-1a 哈希 `bbbdba54`（`configHash()`，覆盖 `coop_config.h` 的关卡参数与 `timing::` 会话时序常量；版本 1 / `de6629fd` 是 r3 固件） | 版本或哈希任一不同即 `Reject::Config`，不勉强开局。调参必须改版本并重建两端 |
+| 关卡配置 | 版本 3，FNV-1a 哈希 `9ed99135`（`configHash()`，覆盖 `coop_config.h` 的关卡参数与 `timing::` 会话时序常量；版本 1 / `de6629fd` 是 r3 固件） | 版本或哈希任一不同即 `Reject::Config`，不勉强开局。调参必须改版本并重建两端 |
 | 能力位 | bit0 RELAY，bit1 BRIDGE，必须两者都有 | 缺少即 `Reject::Caps` |
 | 固件标识 | Hello.fw 14 字节（例 `c6-0.1.0`、`s3-0.1.0`；编译期 `COOP_BOARD_TAG` 默认 `c6`） | 仅追踪，不参与兼容判断 |
 
@@ -120,3 +120,16 @@ Idle → Discover ⇄ Inviting / Invited → Lobby → Preparing → Countdown �
 ## 9. S3 接入须知
 
 共享文件：`core/coop/coop_wire.*`、`coop_config.*`、`coop_game.*`、`coop_session.*`、`coop_bot.*` 与 fixture；不得改动以适配 S3（改动先在 C6 落地并升版本）。S3 需要自己的：ESP-NOW 收发队列与无线所有权（参照 `sys/coop_link.cpp`、`sys/net.cpp` 的 loan 接口）、屏幕与按键（参照 `ui/coop_screen.cpp`）。每次交付记录 [43](43_COOP_EVIDENCE.md) 中的共享文件哈希。
+
+## 10. v3 产品旅程（2026-12-12）
+
+配置升 v3/9ed99135，拒绝旧 v2；包头/载荷/黄金字节未改变。可选 Session::setJourney(true)
+由双端产品页面在建立会话前启用。主控大厅双方 ready=3 后才选择下一关：初次 RELAY；
+已通 RELAY 后 BRIDGE；两关都过后清 cleared/progress 并翻转 swap，从 RELAY 重玩。
+客户端只使用现有可靠 LobbyReady，不自行推进。诊断 practice/USB 默认维持手动选关，
+产品流程首次配对确认后自动提交初次 ready；后续关卡/重玩必须双方再次确认。
+断链恢复/用户暂停不会自动代替玩家准备。页面取消诊断菜单与 Wi-Fi 阻塞提示，
+老伙伴仅在双方进入搜索后尝试重连，B 按住一次退出。
+
+主机新增 testJourney：单人 continue 不推进、双人开始、RELAY/BRIDGE/重玩顺序、
+先手交换、哈希一致；390 checks 当前全过。画面更新不修改接球/跳跃/桥的时序参数。
