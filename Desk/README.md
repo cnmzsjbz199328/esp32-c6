@@ -4,6 +4,11 @@ A small desk-gadget platform for the Waveshare ESP32-C6-LCD-0.85 (128 × 128 LCD
 
 Status and acceptance matrix: [`docs/00_PLAN.md`](docs/00_PLAN.md). Evidence per phase: [`docs/06_EVIDENCE.md`](docs/06_EVIDENCE.md).
 
+Two-device co-op game (design/handoff, not implemented yet):
+[`execution plan`](docs/40_COOP_GAME_EXECUTION_PLAN.md),
+[`S3 porting guide`](docs/41_S3_COOP_PORTING_GUIDE.md), and
+[`live C6 reference links`](coop_handoff/README.md).
+
 ## Layout
 
 | Path | What |
