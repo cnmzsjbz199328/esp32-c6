@@ -1,0 +1,63 @@
+[host] :home
+>|accept|decline|level|swap|ready|autoplay on|off
+[help] :crx <mac12> <hex>  (co-op USB test link)
+[NET] connected, ip 192.168.0.108 rssi -50
+[TIME] SNTP sync 1797083658
+[MEM] periodic free=163904 max_alloc=147444 min_free=160536 loop_stack_free=29156
+[MEM] periodic free=163936 max_alloc=147444 min_free=160536 loop_stack_free=29156
+[host] :coop open
+[NET] radio lent to co-op: channel 6, country 01 (1-11), station/AP/mDNS paused
+[COOP] start mode=radio self=b0:a6:04:8a:ce:dc proto=1.0 config=v3/9ed99135 fw=c6-0.1.0
+[COOP] journey on
+[COOP] note invite_in a=0 b=0 epoch=0
+[COOP] phase discover -> invited epoch=0 host=0
+[COOP] note pair_confirmed a=0 b=0 epoch=1
+[COOP] partner 10:51:db:39:7f:60 remembered=1 host=0
+[COOP] phase lobby -> preparing epoch=2 host=0
+[COOP] phase preparing -> countdown epoch=2 host=0
+[host] :coop status
+[COOP] status mode=radio phase=countdown host=0 slot=1 epoch=2 session=1229020215 link_lost=0 rtt=6 off=2024 level=0 seg=0 attempt=0 charge=0 resolved=0 peers=1
+[COOP] stats rx=17 tx=12 dec_short=0 dec_long=0 dec_magic=0 dec_version=0 dec_len=0 dec_type=0 dec_payload=0 wrong_session=0 wrong_peer=0 stale_epoch=0 dup_rel=0 gap_rel=0 dup_action=0 retx=0 rel_overflow=0 hash=0/4 result_mismatch=0 sync=0 link_lost=0 late_events=0 catchup=0
+[COOP] link rx_queued=17 rx_short=0 rx_long=0 rx_full=0 rx_max_depth=3 tx_ok=12 tx_fail=0 tx_err=0 peers=1 starts=1 stops=0 radio_lent=1
+[host] :coop status
+[CPF] seq=0 ms=1009 frames=34 render_max_us=1977 flush_max_us=9754 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=radio
+[COOP] status mode=radio phase=countdown host=0 slot=1 epoch=2 session=1229020215 link_lost=0 rtt=5 off=2023 level=0 seg=0 attempt=0 charge=0 resolved=0 peers=1
+[COOP] stats rx=26 tx=19 dec_short=0 dec_long=0 dec_magic=0 dec_version=0 dec_len=0 dec_type=0 dec_payload=0 wrong_session=0 wrong_peer=0 stale_epoch=0 dup_rel=0 gap_rel=0 dup_action=0 retx=0 rel_overflow=0 hash=0/6 result_mismatch=0 sync=0 link_lost=0 late_events=0 catchup=0
+[COOP] link rx_queued=26 rx_short=0 rx_long=0 rx_full=0 rx_max_depth=3 tx_ok=19 tx_fail=0 tx_err=0 peers=1 starts=1 stops=0 radio_lent=1
+[host] :coop status
+[COOP] status mode=radio phase=countdown host=0 slot=1 epoch=2 session=1229020215 link_lost=0 rtt=5 off=2024 level=0 seg=0 attempt=0 charge=0 resolved=0 peers=1
+[COOP] stats rx=35 tx=26 dec_short=0 dec_long=0 dec_magic=0 dec_version=0 dec_len=0 dec_type=0 dec_payload=0 wrong_session=0 wrong_peer=0 stale_epoch=0 dup_rel=0 gap_rel=0 dup_action=0 retx=0 rel_overflow=0 hash=0/9 result_mismatch=0 sync=0 link_lost=0 late_events=0 catchup=0
+[COOP] link rx_queued=36 rx_short=0 rx_long=0 rx_full=0 rx_max_depth=3 tx_ok=26 tx_fail=0 tx_err=0 peers=1 starts=1 stops=0 radio_lent=1
+[CPF] seq=1 ms=1000 frames=34 render_max_us=1944 flush_max_us=9507 key_lat_max_ms=0 level=0 phase=countdown paused=1 mode=radio
+[host] :coop status
+[COOP] status mode=radio phase=countdown host=0 slot=1 epoch=2 session=1229020215 link_lost=0 rtt=5 off=2023 level=0 seg=0 attempt=0 charge=0 resolved=0 peers=1
+[COOP] stats rx=45 tx=32 dec_short=0 dec_long=0 dec_magic=0 dec_version=0 dec_len=0 dec_type=0 dec_payload=0 wrong_session=0 wrong_peer=0 stale_epoch=0 dup_rel=0 gap_rel=0 dup_action=0 retx=0 rel_overflow=0 hash=0/12 result_mismatch=0 sync=0 link_lost=0 late_events=0 catchup=0
+[COOP] link rx_queued=45 rx_short=0 rx_long=0 rx_full=0 rx_max_depth=3 tx_ok=32 tx_fail=0 tx_err=0 peers=1 starts=1 stops=0 radio_lent=1
+[COOP] phase countdown -> playing epoch=2 host=0
+[CPF] seq=2 ms=1003 frames=34 render_max_us=1974 flush_max_us=9448 key_lat_max_ms=0 level=0 phase=playing paused=1 mode=radio
+[host] :coop status
+[COOP] status mode=radio phase=playing host=0 slot=1 epoch=2 session=1229020215 link_lost=0 rtt=5 off=2024 level=0 seg=0 attempt=0 charge=0 resolved=0 peers=1
+[COOP] stats rx=55 tx=39 dec_short=0 dec_long=0 dec_magic=0 dec_version=0 dec_len=0 dec_type=0 dec_payload=0 wrong_session=0 wrong_peer=0 stale_epoch=0 dup_rel=0 gap_rel=0 dup_action=0 retx=0 rel_overflow=0 hash=0/15 result_mismatch=0 sync=0 link_lost=0 late_events=0 catchup=0
+[COOP] link rx_queued=55 rx_short=0 rx_long=0 rx_full=0 rx_max_depth=3 tx_ok=39 tx_fail=0 tx_err=0 peers=1 starts=1 stops=0 radio_lent=1
+
+[SHOT] END
+[COOP] phase playing -> paused epoch=3 host=0
+[CPF] seq=3 ms=1016 frames=33 render_max_us=2284 flush_max_us=9503 key_lat_max_ms=0 level=0 phase=paused paused=1 mode=radio
+[host] :coop status
+[COOP] status mode=radio phase=paused host=0 slot=1 epoch=3 session=1229020215 link_lost=0 rtt=5 off=2024 level=0 seg=0 attempt=0 charge=0 resolved=0 peers=1
+[COOP] stats rx=67 tx=46 dec_short=0 dec_long=0 dec_magic=0 dec_version=0 dec_len=0 dec_type=0 dec_payload=0 wrong_session=0 wrong_peer=0 stale_epoch=0 dup_rel=0 gap_rel=0 dup_action=0 retx=0 rel_overflow=0 hash=0/17 result_mismatch=0 sync=0 link_lost=0 late_events=0 catchup=0
+[COOP] link rx_queued=67 rx_short=0 rx_long=0 rx_full=0 rx_max_depth=3 tx_ok=46 tx_fail=0 tx_err=0 peers=1 starts=1 stops=0 radio_lent=1
+[CPF] seq=4 ms=1026 frames=34 render_max_us=2487 flush_max_us=9424 key_lat_max_ms=0 level=0 phase=paused paused=1 mode=radio
+[host] :coop stop
+[COOP] note partner_left a=1 b=0 epoch=3
+[COOP] phase paused -> ended epoch=3 host=0
+[NET] connecting to 'Laban'
+[NET] radio returned: reconnecting the saved network
+[COOP] status mode=off phase=ended host=0 slot=1 epoch=3 session=1229020215 link_lost=0 rtt=5 off=2024 level=0 seg=0 attempt=0 charge=0 resolved=0 peers=1
+[COOP] stats rx=70 tx=46 dec_short=0 dec_long=0 dec_magic=0 dec_version=0 dec_len=0 dec_type=0 dec_payload=0 wrong_session=2 wrong_peer=0 stale_epoch=0 dup_rel=0 gap_rel=0 dup_action=0 retx=0 rel_overflow=0 hash=0/17 result_mismatch=0 sync=0 link_lost=0 late_events=0 catchup=0
+[COOP] link rx_queued=70 rx_short=0 rx_long=0 rx_full=0 rx_max_depth=3 tx_ok=46 tx_fail=0 tx_err=0 peers=1 starts=1 stops=1 radio_lent=0
+[COOP] stop mode=radio why="serial :coop stop" tx=46 rx=70 retx=0 sync=0 link_lost=0 hash=0/17
+[host] :home
+[NET] connected, ip 192.168.0.108 rssi -51
+[host] :net
+[NET] state connected ip 192.168.0.108 ssid 'Laban' ap off err ''
