@@ -138,8 +138,8 @@ static void test_failures() {
 static void test_api_and_load() {
     {
         Fixture f;
-        rt::AppSpec s = make_app("t.api2", "function init() end");
-        s.api = 2;
+        rt::AppSpec s = make_app("t.api3", "function init() end");
+        s.api = 3;
         CHECK(!f.rt.start(s));
         CHECK(f.rt.fail() == rt::Fail::Api);
     }
@@ -166,7 +166,7 @@ static void test_sandbox() {
             assert(load == nil, "load") assert(dofile == nil, "dofile") assert(loadfile == nil, "loadfile")
             assert(package == nil, "package") assert(string.dump == nil, "dump") assert(coroutine == nil, "co")
             assert(led == nil, "led without cap")
-            assert(sys.api == 1)
+            assert(sys.api == 2)
             assert(sys.app_id == "t.sandbox")
             local m = require("util")
             assert(m.twice(21) == 42)
@@ -214,6 +214,50 @@ static void test_led_cap_and_input() {
     f.rt.frame(33);
     CHECK(f.gfx.last_text == "a:down;a:up;b:click;");
     f.rt.stop();
+}
+
+static void test_led_api2() {
+    Fixture f;
+    f.plat.fake_us = 1234000;
+    auto s = make_app("t.ledfx", R"(
+        local action=0
+        function init()
+            assert(sys.api == 2)
+            for _,name in ipairs({'progress','busy','breathe','flash','stop'}) do assert(type(led[name])=='function') end
+            for _,f in ipairs({function() led.progress(0/0,1,2,3) end,
+                function() led.busy({},2,3) end, function() led.breathe(1,2,3,1/0) end,
+                function() led.flash(1,2,3,{}) end}) do assert(not pcall(f)) end
+            led.progress(2,-1,300,10.9)
+        end
+        function on_key(k)
+            action=action+1
+            if action==1 then led.breathe(1,2,3,5); led.flash(9,8,7,99)
+            elseif action==2 then led.set(0,4,5,6)
+            elseif action==3 then led.progress(-1,1,2,3)
+            elseif action==4 then led.breathe(1,2,3)
+            elseif action==5 then led.breathe(1,2,3,99999)
+            elseif action==6 then led.flash(1,2,3,0)
+            elseif action==7 then led.stop()
+            end
+        end
+    )",rt::CAP_LED);
+    s.api=2; CHECK_MSG(f.rt.start(s),f.rt.error());
+    CHECK_EQ(f.plat.led_base.fx,desk::Fx::Progress); CHECK_EQ(f.plat.led_base.frac_q15,32768);
+    CHECK_EQ(f.plat.led_base.color.r,0); CHECK_EQ(f.plat.led_base.color.g,255); CHECK_EQ(f.plat.led_base.color.b,10);
+    CHECK_EQ(f.plat.led_base.start_ms,1234);
+    f.rt.key('a',"click"); CHECK_EQ(f.plat.led_base.fx,desk::Fx::Breathe);
+    CHECK_EQ(f.plat.led_base.period_ms,600); CHECK_EQ(f.plat.led_flashes.back().count,3);
+    CHECK_EQ(f.plat.led_flashes.back().start_ms,1234);
+    f.rt.key('a',"click"); CHECK_EQ(f.plat.led_base.fx,desk::Fx::Raw);
+    f.rt.key('a',"click"); CHECK_EQ(f.plat.led_base.frac_q15,0);
+    f.rt.key('a',"click"); CHECK_EQ(f.plat.led_base.period_ms,2000);
+    f.rt.key('a',"click"); CHECK_EQ(f.plat.led_base.period_ms,10000);
+    f.rt.key('a',"click"); CHECK_EQ(f.plat.led_flashes.back().count,1);
+    CHECK_EQ(f.plat.led_base.fx,desk::Fx::Breathe); // flash did not replace base
+    f.rt.key('a',"click"); CHECK_EQ(f.plat.led_base.fx,desk::Fx::Raw);
+    f.rt.stop();
+    // API 1 still gets the compatible table; no capability gets no table (sandbox test).
+    s.api=1; CHECK(f.rt.start(s)); f.rt.stop();
 }
 
 static void test_store_quota() {
@@ -499,6 +543,7 @@ int main() {
     test_api_and_load();
     test_sandbox();
     test_led_cap_and_input();
+    test_led_api2();
     test_store_quota();
     test_store_saved_on_failure();
     test_exit_loop_bounded();

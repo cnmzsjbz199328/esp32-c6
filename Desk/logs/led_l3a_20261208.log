@@ -1,0 +1,65 @@
+[host] :launch test.ledfx
+[W] B 99371
+[STORE] receiving package (local) t_ms=99371
+[W] E 99735 1
+[STORE] install test.ledfx 1.0.0: OK  (941 B, 371 ms, heap free=183176 min=111336) t_ms=99735
+[UI] 5 apps installed
+[APP test.ledfx] LED progress
+[RT] start test.ledfx 1.0.0: ok init=28976 us mem=19332/65536 heap 183672 -> 154348
+[host] :led
+[LED] top=app fx=progress out=1450FF 1450FF 1450FF 1450FF 000000 000000 000000 000000
+[LED] show_us last=2285 max=114192 count=76
+[host] a
+[key] A click (injected)
+[APP test.ledfx] LED busy
+[host] :led
+[LED] top=app fx=busy out=082066 1450FF 000000 000000 000000 000000 000000 030C26
+[LED] show_us last=2341 max=114192 count=78
+[host] a
+[key] A click (injected)
+[APP test.ledfx] LED breathe
+[host] :led
+[LED] top=app fx=breathe out=1F1100 1F1100 1F1100 1F1100 1F1100 1F1100 1F1100 1F1100
+[LED] show_us last=2156 max=114192 count=84
+[host] a
+[key] A click (injected)
+[APP test.ledfx] LED flash ok
+[host] :led
+[LED] top=app fx=flash out=00FF3C 00FF3C 00FF3C 00FF3C 00FF3C 00FF3C 00FF3C 00FF3C
+[LED] show_us last=2339 max=114192 count=88
+[host] :led
+[LED] top=app fx=breathe out=A25900 A25900 A25900 A25900 A25900 A25900 A25900 A25900
+[LED] show_us last=2130 max=114192 count=97
+[host] a
+[key] A click (injected)
+[APP test.ledfx] LED flash bad
+[host] :led
+[LED] top=app fx=flash out=FF0000 FF0000 FF0000 FF0000 FF0000 FF0000 FF0000 FF0000
+[LED] show_us last=2110 max=114192 count=133
+[host] a
+[key] A click (injected)
+[APP test.ledfx] LED raw
+[host] :led
+[LED] top=app fx=raw out=0A141E 0A141E 0A141E 0A141E 0A141E 0A141E 0A141E 0A141E
+[LED] show_us last=2212 max=114192 count=145
+[host] a
+[key] A click (injected)
+[APP test.ledfx] LED off
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2365 max=114192 count=146
+[host] :stop
+[RT] stop test.ledfx (serial :stop) heap 183700
+[host] :home
+[STORE] uninstall test.ledfx (delete data): OK 
+[UI] 4 apps installed
+[host] :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2273 max=114192 count=147
+[host] U
+[host] :stop
+[host] :home
+[TIMER] action=cancel mono_us=104645019 left_us=10000000
+[host] :led
+[LED] top=system fx=marker out=00030A 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=1769 max=114192 count=148

@@ -1,0 +1,39 @@
+[host] :home
+[host] :led
+[LED] top=system fx=marker out=00030A 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2156 max=2867 count=14
+[host] b
+[key] B click (injected)
+[UI] launcher -> TIMER
+[host] b
+[key] B click (injected)
+[UI] launcher -> GAMES
+[host] b
+[key] B click (injected)
+[UI] launcher -> APPS
+[host] b
+[key] B click (injected)
+[UI] launcher -> STORE
+[host] b
+[key] B click (injected)
+[UI] launcher -> SETTINGS
+[host] a
+[key] A click (injected)
+[UI] launcher -> SETTINGS
+[host] b
+[key] B click (injected)
+[host] b
+[key] B click (injected)
+[host] b
+[key] B click (injected)
+[host] b
+[key] B click (injected)
+[host] b
+[key] B click (injected)
+[host] b
+[key] B click (injected)
+[host] a
+
+[SHOT] END
+[key] A click (injected)
+[host] :home

@@ -1,0 +1,15 @@
+[host] ':coop practice\n'
+[COOP] start mode=practice self=b0:a6:04:8a:ce:dc proto=1.0 config=v2/bbbdba54 fw=c6-0.1.0
+[COOP] phase discover -> inviting epoch=0 host=0
+[COOP] note pair_confirmed a=0 b=0 epoch=1
+[COOP] phase inviting -> lobby epoch=1 host=0
+[host] ':coop status\n'
+[COOP] status mode=practice phase=lobby host=0 slot=1 epoch=1 link_lost=0 rtt=20 off=5 level=0 seg=0 attempt=0 charge=0 resolved=0 peers=1
+[COOP] stats rx=14 tx=8 dec_short=0 dec_long=0 dec_magic=0 dec_version=0 dec_len=0 dec_type=0 dec_payload=0 wrong_session=0 wrong_peer=0 stale_epoch=0 dup_rel=0 gap_rel=0 dup_action=0 retx=0 rel_overflow=0 hash=0/0 result_mismatch=0 sync=0 link_lost=0 late_events=0 catchup=0
+[COOP] link rx_queued=0 rx_short=0 rx_long=0 rx_full=0 rx_max_depth=0 tx_ok=22 tx_fail=0 tx_err=0 peers=0 starts=1 stops=0 radio_lent=0
+[host] ':coop stop\n'
+[COOP] status mode=off phase=ended host=0 slot=1 epoch=1 link_lost=0 rtt=10 off=0 level=0 seg=0 attempt=0 charge=0 resolved=0 peers=1
+[COOP] stats rx=18 tx=13 dec_short=0 dec_long=0 dec_magic=0 dec_version=0 dec_len=0 dec_type=0 dec_payload=0 wrong_session=0 wrong_peer=0 stale_epoch=0 dup_rel=0 gap_rel=0 dup_action=0 retx=0 rel_overflow=0 hash=0/0 result_mismatch=0 sync=0 link_lost=0 late_events=0 catchup=0
+[COOP] link rx_queued=0 rx_short=0 rx_long=0 rx_full=0 rx_max_depth=0 tx_ok=31 tx_fail=0 tx_err=0 peers=0 starts=1 stops=1 radio_lent=0
+[COOP] stop mode=practice why="serial :coop stop" tx=13 rx=18 retx=0 sync=0 link_lost=0 hash=0/0
+[host] ':home\n'

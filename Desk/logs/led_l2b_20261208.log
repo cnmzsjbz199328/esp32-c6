@@ -1,0 +1,247 @@
+[host] :home
+[TIME] SNTP sync 1796721729
+[host] :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=3005 max=3005 count=2
+[host] :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=3005 max=3005 count=2
+[W] B 5905
+[STORE] receiving package (local) t_ms=5905
+[host] :led
+[LED] top=system fx=progress out=04123D 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2318 max=3005 count=4
+[host] :led
+[LED] top=system fx=progress out=051546 010616 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2312 max=3005 count=5
+[host] :led
+[LED] top=system fx=progress out=051546 051546 01040E 000000 000000 000000 000000 000000
+[LED] show_us last=2262 max=3315 count=7
+[host] :led
+[LED] top=system fx=progress out=051546 051546 030D2D 000000 000000 000000 000000 000000
+[LED] show_us last=2365 max=3315 count=8
+[host] :led
+[LED] top=system fx=progress out=051546 051546 051546 020B25 000000 000000 000000 000000
+[LED] show_us last=2294 max=3315 count=10
+[host] :led
+[LED] top=system fx=progress out=051546 051546 051546 041444 000000 000000 000000 000000
+[LED] show_us last=2292 max=3315 count=11
+[host] :led
+[LED] top=system fx=progress out=051546 051546 051546 051546 04123C 000000 000000 000000
+[LED] show_us last=2341 max=3315 count=13
+[host] :led
+[LED] top=system fx=progress out=051546 051546 051546 051546 051546 010615 000000 000000
+[LED] show_us last=2358 max=3315 count=14
+[host] :led
+[LED] top=system fx=progress out=051546 051546 051546 051546 051546 051546 00030D 000000
+[LED] show_us last=1939 max=3315 count=16
+[host] :led
+[LED] top=system fx=progress out=051546 051546 051546 051546 051546 051546 030D2C 000000
+[LED] show_us last=1963 max=3315 count=17
+[host] :led
+[LED] top=system fx=progress out=051546 051546 051546 051546 051546 051546 051546 020A24
+[LED] show_us last=3278 max=3315 count=19
+[host] :led
+[LED] top=system fx=progress out=051546 051546 051546 051546 051546 051546 051546 041443
+[LED] show_us last=2354 max=3315 count=20
+[host] :led
+[LED] top=system fx=progress out=051546 051546 051546 051546 051546 051546 051546 051546
+[LED] show_us last=114192 max=114192 count=21
+[host] :led
+[LED] top=system fx=progress out=051546 051546 051546 051546 051546 051546 051546 051546
+[LED] show_us last=114192 max=114192 count=21
+[W] E 7569 1
+[STORE] install test.ledinstall 1.0.0: OK  (2316 B, 1670 ms, heap free=183140 min=158900) t_ms=7569
+[host] :led
+[UI] 5 apps installed
+[LED] top=feedback fx=flash out=005A15 005A15 005A15 005A15 005A15 005A15 005A15 005A15
+[LED] show_us last=3117 max=114192 count=22
+[host] :led
+[LED] top=feedback fx=flash out=005A15 005A15 005A15 005A15 005A15 005A15 005A15 005A15
+[LED] show_us last=3117 max=114192 count=22
+[host] :led
+[LED] top=feedback fx=flash out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2336 max=114192 count=23
+[host] :led
+[LED] top=feedback fx=flash out=005A15 005A15 005A15 005A15 005A15 005A15 005A15 005A15
+[LED] show_us last=2144 max=114192 count=24
+[host] :led
+[LED] top=feedback fx=flash out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2138 max=114192 count=25
+[host] :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2199 max=114192 count=26
+[host] :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2199 max=114192 count=26
+[host] :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2199 max=114192 count=26
+[host] :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2199 max=114192 count=26
+[W] B 8570
+[STORE] receiving package (local) t_ms=8570
+[host] :led
+[LED] top=system fx=progress out=04123D 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2339 max=114192 count=29
+[host] :led
+[LED] top=system fx=progress out=051546 010616 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2373 max=114192 count=30
+[host] :led
+[LED] top=system fx=progress out=051546 051546 01040E 000000 000000 000000 000000 000000
+[LED] show_us last=2313 max=114192 count=32
+[host] :led
+[LED] top=system fx=progress out=051546 051546 030D2D 000000 000000 000000 000000 000000
+[LED] show_us last=2348 max=114192 count=33
+[host] :led
+[LED] top=system fx=progress out=051546 051546 051546 000106 000000 000000 000000 000000
+[LED] show_us last=2310 max=114192 count=34
+[host] :led
+[LED] top=system fx=progress out=051546 051546 051546 041444 000000 000000 000000 000000
+[LED] show_us last=2346 max=114192 count=36
+[host] :led
+[LED] top=system fx=progress out=051546 051546 051546 051546 02081D 000000 000000 000000
+[LED] show_us last=2344 max=114192 count=37
+[host] :led
+[LED] top=system fx=progress out=051546 051546 051546 051546 051546 010615 000000 000000
+[LED] show_us last=2322 max=114192 count=39
+[host] :led
+[LED] top=system fx=progress out=051546 051546 051546 051546 051546 030F34 000000 000000
+[LED] show_us last=2173 max=114192 count=40
+[host] :led
+[LED] top=system fx=progress out=051546 051546 051546 051546 051546 051546 030D2C 000000
+[LED] show_us last=2395 max=114192 count=42
+[host] :led
+[LED] top=system fx=progress out=051546 051546 051546 051546 051546 051546 051546 000105
+[LED] show_us last=2267 max=114192 count=43
+[host] :led
+[LED] top=system fx=progress out=051546 051546 051546 051546 051546 051546 051546 041443
+[LED] show_us last=2324 max=114192 count=45
+[W] E 9992 0
+[STORE] install test.ledinstall 1.0.1: checksum package checksum mismatch (2316 B, 1429 ms, heap free=183148 min=158900) t_ms=9992
+[host] :led
+[LED] top=feedback fx=flash out=5A0000 5A0000 5A0000 5A0000 5A0000 5A0000 5A0000 5A0000
+[LED] show_us last=2119 max=114192 count=47
+[host] :led
+[LED] top=feedback fx=flash out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2331 max=114192 count=48
+[host] :led
+[LED] top=feedback fx=flash out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2331 max=114192 count=48
+[host] :led
+[LED] top=feedback fx=flash out=5A0000 5A0000 5A0000 5A0000 5A0000 5A0000 5A0000 5A0000
+[LED] show_us last=2140 max=114192 count=49
+[host] :led
+[LED] top=feedback fx=flash out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2147 max=114192 count=50
+[host] :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2120 max=114192 count=51
+[host] :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2120 max=114192 count=51
+[host] :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2120 max=114192 count=51
+[host] :launch desk.dino
+[APP desk.dino] best 3293
+[RT] start desk.dino 1.1.1: ok init=64041 us mem=45069/98304 heap 183704 -> 123028
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2592 max=114192 count=52
+[W] B 11377
+[STORE] receiving package (local) t_ms=11377
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2592 max=114192 count=52
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2592 max=114192 count=52
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2592 max=114192 count=52
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2592 max=114192 count=52
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2592 max=114192 count=52
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2592 max=114192 count=52
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2592 max=114192 count=52
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2592 max=114192 count=52
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2592 max=114192 count=52
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2592 max=114192 count=52
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2592 max=114192 count=52
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2592 max=114192 count=52
+[host] :led
+[host] :stop
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2592 max=114192 count=52
+[RT] stop desk.dino (serial :stop) heap 176356
+[W] E 13056 1
+[STORE] install test.ledinstall 1.0.1: OK  (2316 B, 1685 ms, heap free=183176 min=111340) t_ms=13056
+[UI] 5 apps installed
+[host] :home
+[STORE] uninstall test.ledinstall (delete data): OK 
+[UI] 4 apps installed
+[host] :led
+[LED] top=feedback fx=flash out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2338 max=114192 count=57
+[host] b
+[key] B click (injected)
+[UI] launcher -> TIMER
+[host] :led
+[LED] top=system fx=marker out=000000 051546 000000 000000 000000 000000 000000 000000
+[LED] show_us last=1775 max=114192 count=59
+[host] b
+[key] B click (injected)
+[UI] launcher -> GAMES
+[host] :led
+[LED] top=system fx=marker out=000000 000000 000000 051546 000000 000000 000000 000000
+[LED] show_us last=2023 max=114192 count=60
+[host] b
+[key] B click (injected)
+[UI] launcher -> APPS
+[host] :led
+[LED] top=system fx=marker out=000000 000000 000000 000000 051546 000000 000000 000000
+[LED] show_us last=2000 max=114192 count=61
+[host] b
+[key] B click (injected)
+[UI] launcher -> STORE
+[host] :led
+[LED] top=system fx=marker out=000000 000000 000000 000000 000000 051546 000000 000000
+[LED] show_us last=2216 max=114192 count=62
+[host] b
+[key] B click (injected)
+[UI] launcher -> SETTINGS
+[host] :led
+[LED] top=system fx=marker out=000000 000000 000000 000000 000000 000000 000000 051546
+[LED] show_us last=2154 max=114192 count=63
+[host] b
+[key] B click (injected)
+[UI] launcher -> CLOCK
+[host] :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2117 max=114192 count=64
+[host] U
+[host] :stop
+[host] :home
+[TIMER] action=cancel mono_us=16044015 left_us=10000000
+[host] :led
+[LED] top=system fx=marker out=00030A 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2950 max=114192 count=65

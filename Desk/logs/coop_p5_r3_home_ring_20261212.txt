@@ -1,0 +1,29 @@
+[PASS] starts on the launcher launcher
+[PASS] LED marker for CLOCK ('system', 'marker', [0]) (want slot 0)
+[PASS] A opens CLOCK clock
+[PASS] B hold back from CLOCK launcher
+[PASS] B click -> TIMER 
+[PASS] LED marker for TIMER ('system', 'marker', [1]) (want slot 1)
+[PASS] A opens TIMER timer
+[PASS] B hold back from TIMER launcher
+[PASS] B click -> GAMES 
+[PASS] LED marker for GAMES ('system', 'marker', [3]) (want slot 3)
+[PASS] A opens GAMES applist
+[PASS] B hold back from GAMES launcher
+[PASS] B click -> APPS 
+[PASS] LED marker for APPS ('system', 'marker', [4]) (want slot 4)
+[PASS] A opens APPS applist
+[PASS] B hold back from APPS launcher
+[PASS] B click -> STORE 
+[PASS] LED marker for STORE ('system', 'marker', [5]) (want slot 5)
+[PASS] A opens STORE store
+[PASS] B hold back from STORE launcher
+[PASS] B click -> SETTINGS 
+[PASS] LED marker for SETTINGS ('system', 'marker', [7]) (want slot 7)
+[PASS] A opens SETTINGS settings
+[PASS] B hold back from SETTINGS launcher
+[PASS] B click wraps to CLOCK 
+[PASS] A hold steps back to SETTINGS 
+[PASS] LED marker follows A hold ('system', 'marker', [7])
+[PASS] B click returns to CLOCK 
+[HOME] END passed=28 expected=28  log: Desk/logs/home_ring_test_20261212_112339.log

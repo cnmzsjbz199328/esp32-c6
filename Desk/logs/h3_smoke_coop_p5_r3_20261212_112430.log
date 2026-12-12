@@ -1,0 +1,17 @@
+[host] sent ':smoke' to /dev/cu.usbmodem21201 at 20261212_112430
+[SMOKE] BEGIN fw=0.1.0 uptime_s=2942
+[SMOKE] PASS boot reset=usb streak=0 safe_mode=0 reset_failed=0
+[SMOKE] PASS appfs total=3014656 used=163840 free=2850816 (need >= 65536 free)
+[SMOKE] PASS settings schema=2 brightness=80 countdown_s=300 tz_name=Australia/Adelaide
+[SMOKE] PASS builtins desk.dino=1.1.0 desk.plane=1.1.0
+[APP desk.dino] best 2064
+[RT] start desk.dino 1.1.0: ok init=65291 us mem=46621/98304 heap 159800 -> 96916
+[RT] stop desk.dino (screen closed) heap 159780
+[SMOKE] PASS runtime desk.dino started=1 frames=30 in 1013 ms lua_peak=46621 stopped=1 heap 159800 -> 159800 (+0, limit +-1024)
+[SMOKE] PASS timer state=idle
+[SMOKE] PASS wifi state=connected ip=192.168.0.110 rssi=-49 ap=off
+[SMOKE] PASS web http server listening on :80
+[SMOKE] PASS catalog service=running configured=0 verified=0 busy=0
+[SMOKE] PASS ota slot=app0 state=undefined
+[SMOKE] PASS heap free=159800 max_alloc=108532 min_free=94252 (need free/min_free >= 61440, max_alloc >= 32768)
+[SMOKE] END passed=11 expected=11

@@ -1,0 +1,14 @@
+{
+ "results": [
+  {
+   "name": "input latency measured (injected A down -> end of the frame that showed it)",
+   "ok": true,
+   "detail": "windows 17, max per window: [10, 10, 10, 10, 10, 10, 10, 10, 10, 11, 10, 10, 10, 10, 11, 11, 11], worst 11 ms"
+  }
+ ],
+ "minutes": 10.0,
+ "only": [
+  "latency"
+ ],
+ "wall_s": 33.3
+}

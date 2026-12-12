@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "settings.h"
+#include "../core/timer_record.h"
 #include "../ui/screens.h"
 #include "../hal/leds.h"
 
@@ -15,25 +16,8 @@ namespace {
 desk::Timer model;
 bool unknown = false, alarm_shown = false;
 uint64_t last_checkpoint = 0;
-// Plain POD with no initializer: startup must not overwrite retained RTC data.
-struct Record {
-    uint32_t magic;
-    uint32_t checksum;
-    uint64_t rtc_us;
-    desk::Timer::Snapshot snapshot;
-    uint8_t flags;
-};
-RTC_NOINIT_ATTR Record retained;
-constexpr uint32_t magic = 0x54494d32;
-uint32_t checksum(const Record &r) {
-    uint32_t h = 2166136261u;
-    auto add = [&h](uint64_t value, unsigned bytes) {
-        for (unsigned i = 0; i < bytes; ++i) { h = (h ^ (uint8_t)value) * 16777619u; value >>= 8; }
-    };
-    add(r.rtc_us, 8); add(r.snapshot.remaining_us, 8); add(r.snapshot.completed, 4);
-    add(r.snapshot.phase, 1); add(r.snapshot.state, 1); add(r.flags, 1);
-    return h;
-}
+using namespace desk::timer_record;
+RTC_NOINIT_ATTR Record retained; // no constructor: preserve RTC bytes across reset
 uint64_t nowUs() { return esp_timer_get_time(); }
 void configure() {
     auto s = settingsGet();
@@ -45,7 +29,6 @@ Record capture() {
     r.magic = magic; r.rtc_us = esp_rtc_get_time_us(); r.snapshot = model.snapshot(nowUs()); r.flags = unknown ? 1 : 0;
     r.checksum = checksum(r); return r;
 }
-bool valid(const Record &r) { return r.magic == magic && r.checksum == checksum(r); }
 void checkpoint() {
     retained = capture();
     if (!nvsPutBlob("timer", &retained, sizeof(retained))) Serial.println("[TIMER] checkpoint failed");
@@ -76,6 +59,10 @@ void timerInvalidateRetention() { retained.magic = 0; }
 void timerBegin() {
     configure();
     Record r = retained;
+    if (!valid(r)) {
+        LegacyRecord old{}; memcpy(&old, &retained, sizeof(old));
+        migrate(old, &r);
+    }
     const auto reason = esp_reset_reason();
     const uint64_t rtc = esp_rtc_get_time_us();
     const bool soft = reason != ESP_RST_POWERON && reason != ESP_RST_BROWNOUT && reason != ESP_RST_UNKNOWN;
@@ -85,7 +72,12 @@ void timerBegin() {
     if (restored) unknown = r.flags & 1;
     if (!restored) {
         r = {};
-        if (nvsGetBlob("timer", &r, sizeof(r)) && valid(r)) {
+        bool have = nvsGetBlob("timer", &r, sizeof(r)) && valid(r);
+        if (!have) {
+            LegacyRecord old{};
+            have = nvsGetBlob("timer", &old, sizeof(old)) && migrate(old, &r);
+        }
+        if (have) {
             restored = model.restore(r.snapshot, nowUs(), 0, false);
             unknown = restored && ((r.flags & 1) || r.snapshot.state == (uint8_t)desk::Timer::State::Running);
         }

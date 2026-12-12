@@ -1,0 +1,87 @@
+[host] ':power-status\n'
+[POWER] status stage=0 off=0 backlight=80 sleeps=0 result=-1 cause=0
+[host] ':led\n'
+[LED] top=system fx=marker out=00030A 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2065 max=524446 count=5742
+[host] ':home\n'
+[host] ':led\n'
+[LED] top=system fx=marker out=00030A 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2065 max=524446 count=5742
+[host] 'b'
+[key] B click (injected)
+[UI] launcher -> TIMER
+[host] ':led\n'
+[LED] top=system fx=marker out=000000 00030A 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2142 max=524446 count=5743
+[host] 'b'
+[key] B click (injected)
+[UI] launcher -> GAMES
+[host] ':led\n'
+[LED] top=system fx=marker out=000000 000000 000000 00030A 000000 000000 000000 000000
+[LED] show_us last=1923 max=524446 count=5744
+[host] 'a'
+[key] A click (injected)
+[UI] launcher -> GAMES
+[host] 'a'
+[key] A click (injected)
+[APP desk.dino] best 2064
+[RT] start desk.dino 1.1.0: ok init=65727 us mem=46621/98304 heap 159132 -> 96272
+[host] 'a'
+[key] A click (injected)
+
+[SHOT] END
+[host] 'D'
+[host] ':led\n'
+[LED] top=feedback fx=progress out=0E0700 080400 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2570 max=524446 count=5780
+
+[SHOT] END
+[key] B click (injected)
+[host] 'a'
+[key] A click (injected)
+
+[SHOT] END
+[host] 'D'
+[PF] 1 140 5014 1107 3521 9393 24
+[PH] 1 103996 77812 94624 39480 98304 46621
+[PERF] desk.dino fps=27.9 update avg=1107 max=1849 draw avg=3521 max=5542 flush avg=9393 max=11059 us key_lat_max=24 ms lua=39480/98304 peak=46621 heap free=103996 max_alloc=77812 min_free=94624 frames=140 window_ms=5014
+[host] ':led\n'
+[LED] top=feedback fx=progress out=0E0700 0E0700 0E0700 060300 000000 000000 000000 000000
+[LED] show_us last=1799 max=524446 count=5836
+
+[SHOT] END
+[APP desk.dino] over score=31 eggs=0 best=2064
+[host] 'a'
+[key] A click (injected)
+
+[SHOT] END
+[host] 'D'
+[host] ':led\n'
+[LED] top=feedback fx=progress out=0E0700 0E0700 0E0700 0E0700 0A0500 000000 000000 000000
+[LED] show_us last=2133 max=524446 count=5858
+
+[SHOT] END
+[APP desk.dino] over score=31 eggs=0 best=2064
+[host] 'D'
+[PF] 2 141 5000 1144 3784 9382 24
+[PH] 2 103756 77812 94624 39697 98304 46621
+[PERF] desk.dino fps=28.2 update avg=1144 max=1996 draw avg=3784 max=6364 flush avg=9382 max=10702 us key_lat_max=24 ms lua=39697/98304 peak=46621 heap free=103756 max_alloc=77812 min_free=94624 frames=141 window_ms=5000
+[key] B long
+[RT] stop desk.dino (user exit (B hold)) heap 159660
+[host] 'U'
+
+[SHOT] END
+[host] 'a'
+[key] A click (injected)
+[APP desk.dino] best 2064
+[RT] start desk.dino 1.1.0: ok init=64501 us mem=46621/98304 heap 159660 -> 96796
+[host] 'a'
+[key] A click (injected)
+[host] 'D'
+
+[SHOT] END
+[host] 'U'
+[MEM] periodic free=104220 max_alloc=77812 min_free=94624 loop_stack_free=26784
+[host] ':home\n'
+[APP desk.dino] over score=31 eggs=0 best=2064
+[RT] stop desk.dino (screen closed) heap 159632

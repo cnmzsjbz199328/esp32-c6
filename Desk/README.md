@@ -4,6 +4,13 @@ A small desk-gadget platform for the Waveshare ESP32-C6-LCD-0.85 (128 × 128 LCD
 
 Status and acceptance matrix: [`docs/00_PLAN.md`](docs/00_PLAN.md). Evidence per phase: [`docs/06_EVIDENCE.md`](docs/06_EVIDENCE.md).
 
+Two-device co-op game **Star Relay** (GAMES → CO-OP; C6 side implemented and checked on one
+board with a practice bot and a USB test peer; real two-board radio play is still pending, S3 not
+available): [`execution plan`](docs/40_COOP_GAME_EXECUTION_PLAN.md),
+[`protocol`](docs/42_COOP_PROTOCOL.md), [`evidence`](docs/43_COOP_EVIDENCE.md),
+[`S3 porting guide`](docs/41_S3_COOP_PORTING_GUIDE.md), and
+[`live C6 reference links`](coop_handoff/README.md).
+
 ## Layout
 
 | Path | What |

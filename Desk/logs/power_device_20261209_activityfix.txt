@@ -1,0 +1,7 @@
+TAG power_alarm_20261209_101655
+[PASS] timer keeps aged device awake enough to cancel remotely 
+[PASS] cancel counts as activity, no immediate sleep b'[POWER] status stage=0 off=0 backlight=80 sleeps=0 result=-1 cause=0\n[TIME] SNTP sync 1796773618\n'
+[PASS] alarm wakes display without sleeping b'[POWER] status stage=0 off=0 backlight=80 sleeps=0 result=-1 cause=0\n'
+[PASS] alarm LEDs visible 
+[SHOT] Desk/docs/device/power_alarm_20261209_101655_alarm.png
+RESULT 4/4

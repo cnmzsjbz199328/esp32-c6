@@ -658,7 +658,39 @@ int l_clear(lua_State *L) {
     return 0;
 }
 
-const luaL_Reg kLed[] = {{"set", l_set}, {"fill", l_fill}, {"clear", l_clear}, {nullptr, nullptr}};
+desk::Rgb ledColor(lua_State *L, int first) {
+    return {(uint8_t)clamp255(L,first), (uint8_t)clamp255(L,first+1), (uint8_t)clamp255(L,first+2)};
+}
+int ledBound(lua_State *L, int arg, int fallback, int lo, int hi) {
+    if (lua_isnoneornil(L,arg)) return fallback;
+    const lua_Number value = luaL_checknumber(L,arg);
+    if (!isfinite(value)) return luaL_argerror(L,arg,"must be finite");
+    return value <= lo ? lo : value >= hi ? hi : (int)value;
+}
+int l_progress(lua_State *L) {
+    const lua_Number frac = luaL_checknumber(L,1);
+    if (!isfinite(frac)) return luaL_argerror(L,1,"fraction must be finite");
+    const uint16_t q = frac <= 0 ? 0 : frac >= 1 ? 32768 : (uint16_t)(frac*32768);
+    get(L)->plat->ledFx({desk::Fx::Progress,ledColor(L,2),255,0,q,0,0,0}); return 0;
+}
+int l_busy(lua_State *L) {
+    get(L)->plat->ledFx({desk::Fx::Busy,ledColor(L,1),255,0,0,1000,0,0}); return 0;
+}
+int l_breathe(lua_State *L) {
+    const auto color = ledColor(L,1);
+    const uint16_t period = ledBound(L,4,2000,600,10000);
+    get(L)->plat->ledFx({desk::Fx::Breathe,color,255,0,0,period,0,0}); return 0;
+}
+int l_flash(lua_State *L) {
+    const auto color = ledColor(L,1);
+    const uint8_t count = ledBound(L,4,1,1,3);
+    get(L)->plat->ledFlash({desk::Fx::Flash,color,255,0,0,0,count,0}); return 0;
+}
+int l_led_stop(lua_State *L) {
+    get(L)->plat->ledFx({desk::Fx::Raw,{},255,0,0,0,0,0}); return 0;
+}
+const luaL_Reg kLed[] = {{"set",l_set},{"fill",l_fill},{"clear",l_clear},
+    {"progress",l_progress},{"busy",l_busy},{"breathe",l_breathe},{"flash",l_flash},{"stop",l_led_stop},{nullptr,nullptr}};
 
 // ---------------------------------------------------------------- sys
 

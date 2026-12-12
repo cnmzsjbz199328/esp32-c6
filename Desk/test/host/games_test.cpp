@@ -26,6 +26,7 @@ static rt::AppSpec spec_for(const char *id, const char *dir) {
     snprintf(s.entry, sizeof(s.entry), "main.lua");
     mkdir(s.data_dir, 0775);
     s.mem_limit = (getenv("GAMES_MEM_KB") ? atoi(getenv("GAMES_MEM_KB")) : 96) * 1024;   // app.json mem_kb (host is 64-bit: peaks overstate the device)
+    s.api = 2; s.caps = rt::CAP_LED;
     s.storage_limit = 1024;    // app.json storage_kb
     return s;
 }
@@ -60,7 +61,7 @@ static void play(const char *id, const char *dir, bool hold_style) {
     CHECK(f.gfx.calls > 20);
 
     bool held = false;
-    int ran = 0;
+    int ran = 0, led_window = f.plat.led_calls, led_max_window = 0;
     auto alive = [&] { return f.rt.state() == rt::State::Running || f.rt.state() == rt::State::Paused; };
     for (int i = 0; i < 3000 && alive(); ++i, ++ran) {
         // Scripted player: dino taps/holds periodically, plane holds in bursts.
@@ -78,6 +79,11 @@ static void play(const char *id, const char *dir, bool hold_style) {
         if (i == 1260) f.rt.resume();
         const uint32_t dt = (i % 97 == 0) ? 250 : (i % 13 == 0 ? 70 : (i % 5 == 0 ? 10 : 33));
         f.rt.frame(dt);
+        if ((i+1)%100 == 0) {
+            const int calls = f.plat.led_calls - led_window;
+            if (calls > led_max_window) led_max_window = calls;
+            led_window = f.plat.led_calls;
+        }
     }
     CHECK_MSG(f.rt.state() == rt::State::Running, f.rt.error());
     CHECK(ran == 3000);
@@ -88,6 +94,12 @@ static void play(const char *id, const char *dir, bool hold_style) {
     printf("  %s: frames=%u mem_peak=%u/%u update_max=%uus draw_max=%uus (host, -O1 UBSan)\n", id,
            (unsigned)st.frames, (unsigned)st.mem_peak, (unsigned)s.mem_limit, (unsigned)st.update_us_max,
            (unsigned)st.draw_us_max);
+    CHECK(f.plat.led_fx_calls > 0);
+    CHECK(f.plat.led_flash_calls > 0);
+    // Each danger-band update writes up to 4 Raw calls. This cap rejects per-frame writes.
+    CHECK_MSG(led_max_window <= 80, "LED calls bounded per 100 frames");
+    printf("  %s: led_calls=%d max_per_100=%d fx=%d flash=%d\n", id,
+           f.plat.led_calls,led_max_window,f.plat.led_fx_calls,f.plat.led_flash_calls);
     f.rt.stop();
     CHECK(f.rt.state() == rt::State::Idle);
     const long stored = dir_bytes(s.data_dir);
@@ -98,6 +110,9 @@ static void play(const char *id, const char *dir, bool hold_style) {
     CHECK_MSG(g.rt.start(s), g.rt.error());
     for (int i = 0; i < 60; ++i) g.rt.frame(33);
     CHECK(g.rt.state() == rt::State::Running);
+    const int ready_calls = g.plat.led_calls;
+    for (int i=0;i<100;++i) g.rt.frame(33);
+    CHECK_EQ(g.plat.led_calls,ready_calls); // ready breathe does not call Lua LED every frame
     g.rt.stop();
 }
 

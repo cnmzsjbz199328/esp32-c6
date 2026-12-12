@@ -12,6 +12,8 @@ extern "C" bool verifyRollbackLater() { return true; }
 
 namespace sys {
 namespace {
+volatile bool s_busy = false;
+
 const char *stateName(esp_ota_img_states_t s) {
     switch (s) {
         case ESP_OTA_IMG_NEW: return "new";
@@ -46,6 +48,7 @@ bool OtaSession::begin(size_t total, OtaResult *res) {
     handle_ = h;
     part_ = next;
     open_ = true;
+    s_busy = true;
     Serial.printf("[OTA] receiving %u bytes into %s\n", (unsigned)total, next->label);
     return true;
 }
@@ -65,6 +68,10 @@ bool OtaSession::write(const void *data, size_t n) {
 bool OtaSession::finish() {
     if (!open_) return false;
     open_ = false;
+    struct Done {  // a failed finish frees the radio again; a good one restarts
+        const OtaResult *r;
+        ~Done() { if (!r->ok) s_busy = false; }
+    } done{res_};
     res_->bytes = got_;
     if (got_ != total_) {
         esp_ota_abort((esp_ota_handle_t)handle_);
@@ -94,10 +101,13 @@ bool OtaSession::finish() {
 void OtaSession::abort(const char *why) {
     if (!open_) return;
     open_ = false;
+    s_busy = false;
     esp_ota_abort((esp_ota_handle_t)handle_);
     if (res_ && res_->msg[0] == 0) snprintf(res_->msg, sizeof(res_->msg), "%s", why);
     Serial.printf("[OTA] aborted after %u bytes: %s\n", (unsigned)got_, why);
 }
+
+bool otaBusy() { return s_busy; }
 
 const char *otaRunningSlot() {
     const esp_partition_t *p = esp_ota_get_running_partition();

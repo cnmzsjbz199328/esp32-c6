@@ -16,17 +16,19 @@ public:
         uint64_t remaining_us;
         uint32_t completed;
         uint8_t phase, state;
+        uint64_t total_us; // 0 only when migrating an older snapshot
     };
     Config config;
     State state() const { return state_; }
     Phase phase() const { return phase_; }
+    uint64_t total() const { return total_; }
     uint32_t completed() const { return completed_; }
     uint64_t remaining(uint64_t now) const {
         return state_ == State::Running ? (now < deadline_ ? deadline_ - now : 0) : left_;
     }
     void select(bool pomodoro) {
         state_ = State::Idle; phase_ = pomodoro ? Phase::Focus : Phase::Countdown;
-        completed_ = 0; left_ = duration();
+        completed_ = 0; total_ = left_ = duration();
     }
     void toggle(uint64_t now) {
         tick(now);
@@ -34,7 +36,7 @@ public:
         if (state_ == State::Running) {
             left_ = remaining(now); state_ = State::Paused;
         } else {
-            if (state_ == State::Idle) left_ = duration();
+            if (state_ == State::Idle) total_ = left_ = duration();
             deadline_ = now + left_; state_ = State::Running;
         }
     }
@@ -47,21 +49,23 @@ public:
     }
     void acknowledge(uint64_t now) {
         if (state_ != State::Alarm) return;
-        if (phase_ == Phase::Countdown) { state_ = State::Idle; left_ = duration(); return; }
+        if (phase_ == Phase::Countdown) { state_ = State::Idle; total_ = left_ = duration(); return; }
         phase_ = phase_ == Phase::Focus
             ? (completed_ % (config.cycles ? config.cycles : 1) == 0 ? Phase::LongBreak : Phase::ShortBreak)
             : Phase::Focus;
-        left_ = duration();
+        total_ = left_ = duration();
         state_ = config.auto_next ? State::Running : State::Paused;
         deadline_ = now + left_;
     }
     Snapshot snapshot(uint64_t now) const {
-        return {remaining(now), completed_, (uint8_t)phase_, (uint8_t)state_};
+        return {remaining(now), completed_, (uint8_t)phase_, (uint8_t)state_, total_};
     }
     bool restore(const Snapshot &s, uint64_t now, uint64_t elapsed, bool continuous) {
-        if (s.phase > 3 || s.state > 3 || s.remaining_us > 86400000000ULL) return false;
+        if (s.phase > 3 || s.state > 3 || s.remaining_us > 86400000000ULL ||
+            s.total_us > 86400000000ULL || (s.total_us && s.remaining_us > s.total_us)) return false;
         phase_ = (Phase)s.phase; state_ = (State)s.state; completed_ = s.completed;
         left_ = s.remaining_us;
+        total_ = s.total_us ? s.total_us : (left_ > duration() ? left_ : duration());
         if (state_ == State::Running) {
             if (continuous) {
                 deadline_ = now + (elapsed < left_ ? left_ - elapsed : 0);
@@ -79,7 +83,7 @@ private:
     }
     State state_ = State::Idle;
     Phase phase_ = Phase::Countdown;
-    uint64_t left_ = 300000000, deadline_ = 0;
+    uint64_t left_ = 300000000, deadline_ = 0, total_ = 300000000;
     uint32_t completed_ = 0;
 };
 }  // namespace desk

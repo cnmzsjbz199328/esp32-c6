@@ -1,0 +1,44 @@
+- t.syntax
+- t.rterr
+- t.errobj
+- t.loop
+- t.initloop
+- t.toploop
+- t.sharedinit
+- t.pcallloop
+- t.xpcallloop
+- t.oom
+- t.oompcall
+- t.bigrep
+- t.patbomb
+- t.findbomb
+- t.nest
+- t.recurse
+- t.coord
+- t.binary
+- t.gcloop
+- t.closeloop
+FAIL test/host/rt_test.cpp:251: f.plat.led_base.period_ms == 2000 (600 vs 2000)
+FAIL test/host/rt_test.cpp:252: f.plat.led_base.period_ms == 10000 (600 vs 10000)
+FAIL test/host/rt_test.cpp:253: f.plat.led_flashes.back().count == 1 (3 vs 1)
+FAIL test/host/rt_test.cpp:254: f.plat.led_base.fx == desk::Fx::Breathe (1 vs 7)
+- t.drawquota
+rt_test: 176 checks, 4 failed
+*** rt_test FAILED
+budget_tick_test: 12002 checks, 0 failed
+catalog_test: 54 checks, 0 failed
+float_math_test: worst error 1 ULP
+float_math_test: 2471236 checks, 0 failed
+  desk.dino: frames=2941 mem_peak=69647/98304 update_max=381us draw_max=154us (host, -O1 UBSan)
+  desk.dino: led_calls=52 max_per_100=9 fx=20 flash=16
+  desk.plane: frames=2941 mem_peak=97158/98304 update_max=135us draw_max=134us (host, -O1 UBSan)
+  desk.plane: led_calls=679 max_per_100=66 fx=16 flash=47
+games_test: 32 checks, 0 failed
+gesture_test: 19 checks, 0 failed
+led_fx: 50782 checks, 0 failed
+led_hal: 43 checks, 0 failed
+pair_window_test: 29 checks, 0 failed
+repo_test: 191 checks, 0 failed
+timer_test: 70 checks, 0 failed
+timezone_test: 33 checks, 0 failed
+host tests: FAILED

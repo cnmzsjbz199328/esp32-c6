@@ -1,0 +1,142 @@
+# Independent review (doc 44) scratch reproductions, 2026-12-12. Core tree sha256 39407dfe...cad76da (unmodified).
+# Build: c++ -std=c++17 UBSan -O1; harness = Desk/test/host/coop_session_test.cpp lines 6-177 (World/Dev/connect/setup), scenarios below.
+# E1 simulation of the shared logic only; not ESP-NOW, not a two-device test.
+
+## output
+F2 one-way loss, client runner (BRIDGE):
+  [one-way] host committed FALL at +2604 ms; client frozen=1 linkLost=1 host linkLost=0 phase(host)=run_end
+  [one-way] after 3.5 s: fall=1 client_was_frozen=1 host phase=preparing host link_lost=0 sync_pauses(host)=0
+  [symmetric] after 3.5 s: fall=0 client_was_frozen=1 host phase=paused host link_lost=1 sync_pauses(host)=1
+F3 key edge latency (RELAY, host catcher, dt=+170):
+  latency  30 ms: press dt=+170 -> feedback ball=0 result=GOOD, run_end_miss=0
+  latency  45 ms: press dt=+170 -> feedback ball=0 result=GOOD, run_end_miss=0
+  latency  55 ms: press dt=+170 -> feedback ball=0 result=MISS, run_end_miss=1
+F1 invitation cancelled with reset():
+  invitee 2 s after the cancel: phase=invited
+  invitee 8 s after accepting: phase=lobby inSession=1 linkLost=1 partnerLeft=0; inviter phase=discover wrong_session(inviter)=107
+F4 late client bridge request:
+  client BridgeReq delayed 450 ms: host fall=1 too_old_inputs=1 sync_pauses=0 link_lost=0
+
+## scenario source (after the harness include)
+bool noteRunEnd(const Dev &d, Outcome o, size_t from) {
+    for (size_t i = from; i < d.notes.size(); ++i)
+        if (d.notes[i].kind == NoteKind::RunEnd && d.notes[i].a == (int32_t)o) return true;
+    return false;
+}
+
+// F2: client is the BRIDGE runner; host->client packets are lost one way.
+// The client freezes after 2 s, its bot cannot jump, but its PINGs keep the
+// input horizon moving, so the host may judge the frozen runner.
+void oneWay(bool symmetric) {
+    World w;
+    Dev &a = w.add(0x01, 0x00001000, 3), &b = w.add(0x02, 0x7FFFFFF0, 3);
+    CHECK(connect(w, a, b));
+    CHECK(a.s.isHost());
+    setup(w, a, LEVEL_BRIDGE, 1);  // swap 1: first = 1 -> segment 0 runner = slot 1 = client
+    CHECK(w.until([&] { return a.s.phase() == Phase::Playing && b.s.phase() == Phase::Playing; }, 8000));
+    CHECK(bridgeRunner(a.s.run().segment, a.s.run().first) == 1);
+    const size_t n0 = a.notes.size();
+    const uint64_t t0 = w.t;
+    if (symmetric) w.down = true;
+    else w.drop = [](int from, int to, const Bytes &) { return from == 0 && to == 1; };
+    bool b_frozen = false, fall = false;
+    while (w.t - t0 < 3500) {
+        w.step(1);
+        b_frozen |= b.s.frozen() || b.s.linkLost();
+        if (!fall && noteRunEnd(a, Outcome::Fall, n0)) {
+            fall = true;
+            printf("  [%s] host committed FALL at +%u ms; client frozen=%d linkLost=%d host linkLost=%d phase(host)=%s\n",
+                   symmetric ? "symmetric" : "one-way", (unsigned)(w.t - t0), b.s.frozen(), b.s.linkLost(),
+                   a.s.linkLost(), phaseName(a.s.phase()));
+        }
+    }
+    printf("  [%s] after 3.5 s: fall=%d client_was_frozen=%d host phase=%s host link_lost=%u sync_pauses(host)=%u\n",
+           symmetric ? "symmetric" : "one-way", fall, b_frozen, phaseName(a.s.phase()),
+           (unsigned)a.s.stats().link_lost, (unsigned)a.s.stats().sync_pauses);
+}
+
+// F3: the session ticks before the key edge is handled (DeskOS.ino: coopLoop
+// before ui::loop). A RELAY press 170 ms after arrival (inside +-180) that
+// reaches the session `lat` ms after its edge.
+void lateKey(uint32_t lat) {
+    World w;
+    Dev &a = w.add(0x01, 0x00001000, 5), &b = w.add(0x02, 0x80000000, 5);
+    CHECK(connect(w, a, b));
+    setup(w, a, LEVEL_RELAY, 0);  // first = 0: host catches ball 0 in segment 0
+    a.use_bot = false;
+    a.s.lobbyReady(w.local(a));
+    CHECK(w.until([&] { return a.s.phase() == Phase::Playing; }, 8000));
+    CHECK(relay::catcher(0, a.s.run().first, 0) == 0);
+    const int32_t arr = relay::arrival(0, 0);
+    const int32_t edge_rms = arr + 170;
+    w.until([&] { return a.s.runMs(w.local(a)) >= edge_rms + (int32_t)lat; }, 10000);
+    const uint32_t now = w.local(a);
+    const uint32_t edge = now - (uint32_t)(a.s.runMs(now) - edge_rms);
+    const size_t n0 = a.notes.size();
+    a.s.actionDown(edge, now);
+    w.step(5);
+    const auto &fb = a.s.feedback();
+    printf("  latency %3u ms: press dt=+170 -> feedback ball=%u result=%s, run_end_miss=%d\n", (unsigned)lat,
+           fb.ball, fb.result == RES_MISS ? "MISS" : fb.result == RES_PERFECT ? "PERFECT" : "GOOD",
+           noteRunEnd(a, Outcome::Miss, 0) || noteRunEnd(a, Outcome::Miss, n0));
+}
+
+// F1: the screen cancels an outgoing invitation with reset() (no BYE).
+void cancelInvite() {
+    World w;
+    Dev &a = w.add(0x01, 0x00001000, 7), &b = w.add(0x02, 0x80000000, 7);
+    a.use_bot = b.use_bot = false;
+    a.s.startDiscovery(w.local(a));
+    b.s.startDiscovery(w.local(b));
+    CHECK(w.until([&] { return a.s.peerCount() && b.s.peerCount(); }, 2000));
+    a.s.invite(b.mac, w.local(a));
+    CHECK(w.until([&] { return b.s.phase() == Phase::Invited; }, 1000));
+    a.s.reset();  // what coop_screen.cpp:196 does on B
+    a.s.startDiscovery(w.local(a));
+    w.step(2000);
+    printf("  invitee 2 s after the cancel: phase=%s\n", phaseName(b.s.phase()));
+    b.s.answerInvite(true, w.local(b));
+    w.step(8000);
+    printf("  invitee 8 s after accepting: phase=%s inSession=%d linkLost=%d partnerLeft=%d; inviter phase=%s "
+           "wrong_session(inviter)=%u\n",
+           phaseName(b.s.phase()), b.s.inSession(), b.s.linkLost(), b.noted(NoteKind::PartnerLeft), phaseName(a.s.phase()),
+           (unsigned)a.s.stats().wrong_session);
+}
+
+// F4: the client's BRIDGE request is delayed > 400 ms (three lost retransmissions).
+void lateBridgeReq() {
+    World w;
+    Dev &a = w.add(0x01, 0x00001000, 9), &b = w.add(0x02, 0x80000000, 9);
+    CHECK(connect(w, a, b));
+    setup(w, a, LEVEL_BRIDGE, 0);  // first = 0 -> segment 0 runner = host, client builds
+    CHECK(w.until([&] { return a.s.phase() == Phase::Playing; }, 8000));
+    const size_t n0 = a.notes.size();
+    uint64_t press_at = 0;
+    w.tap = [&](int from, int to, const Bytes &d) {
+        if (from == 1 && d.size() > 4 && d[4] == (uint8_t)Type::Input && !press_at) press_at = w.t;
+    };
+    w.drop = [&](int from, int to, const Bytes &d) {
+        return from == 1 && to == 0 && press_at && w.t - press_at < 450;  // client -> host silent for 450 ms
+    };
+    w.until([&] { return noteRunEnd(a, Outcome::Fall, n0) || noteRunEnd(a, Outcome::SegClear, n0); }, 15000);
+    printf("  client BridgeReq delayed 450 ms: host fall=%d too_old_inputs=%u sync_pauses=%u link_lost=%u\n",
+           noteRunEnd(a, Outcome::Fall, n0), (unsigned)a.s.stats().too_old_inputs, (unsigned)a.s.stats().sync_pauses,
+           (unsigned)a.s.stats().link_lost);
+}
+
+}  // namespace
+
+int main() {
+    puts("F2 one-way loss, client runner (BRIDGE):");
+    oneWay(false);
+    oneWay(true);
+    puts("F3 key edge latency (RELAY, host catcher, dt=+170):");
+    lateKey(30);
+    lateKey(45);
+    lateKey(55);
+    puts("F1 invitation cancelled with reset():");
+    cancelInvite();
+    puts("F4 late client bridge request:");
+    lateBridgeReq();
+    return 0;
+}

@@ -1,0 +1,557 @@
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 4 apps installed
+[W] B 104299
+[STORE] receiving package (local) t_ms=104299
+[W] E 104566 1
+[STORE] install test.echo 1.0.0: OK  (654 B, 272 ms, heap free=183212 min=118120) t_ms=104566
+[UI] 5 apps installed
+[APP test.echo] echo init n=0
+[RT] start test.echo 1.0.0: ok init=27598 us mem=17829/65536 heap 182824 -> 152804
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=1
+[RT] stop test.echo (user exit (B hold)) heap 183732
+[APP test.echo] echo init n=1
+[RT] start test.echo 1.0.0: ok init=32287 us mem=17845/65536 heap 183236 -> 155704
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=2
+[RT] stop test.echo (user exit (B hold)) heap 183736
+[APP test.echo] echo init n=2
+[RT] start test.echo 1.0.0: ok init=33050 us mem=17845/65536 heap 182852 -> 152836
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=3
+[RT] stop test.echo (user exit (B hold)) heap 183772
+[APP test.echo] echo init n=3
+[RT] start test.echo 1.0.0: ok init=33425 us mem=17845/65536 heap 183164 -> 155640
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=4
+[RT] stop test.echo (user exit (B hold)) heap 183752
+[APP test.echo] echo init n=4
+[RT] start test.echo 1.0.0: ok init=34069 us mem=17845/65536 heap 181608 -> 154060
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=5
+[RT] stop test.echo (user exit (B hold)) heap 183760
+[APP test.echo] echo init n=5
+[RT] start test.echo 1.0.0: ok init=34546 us mem=17845/65536 heap 183240 -> 155704
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[MEM] periodic free=155836 max_alloc=135156 min_free=118120 loop_stack_free=27328
+[key] B long
+[APP test.echo] echo exit n=6
+[RT] stop test.echo (user exit (B hold)) heap 183740
+[APP test.echo] echo init n=6
+[RT] start test.echo 1.0.0: ok init=36840 us mem=17845/65536 heap 182876 -> 152820
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=7
+[RT] stop test.echo (user exit (B hold)) heap 183784
+[APP test.echo] echo init n=7
+[RT] start test.echo 1.0.0: ok init=38754 us mem=17845/65536 heap 183016 -> 152840
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=8
+[RT] stop test.echo (user exit (B hold)) heap 183772
+[APP test.echo] echo init n=8
+[RT] start test.echo 1.0.0: ok init=31899 us mem=17845/65536 heap 183184 -> 155648
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=9
+[RT] stop test.echo (user exit (B hold)) heap 183776
+[APP test.echo] echo init n=9
+[RT] start test.echo 1.0.0: ok init=33414 us mem=17845/65536 heap 182848 -> 152812
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=10
+[RT] stop test.echo (user exit (B hold)) heap 183780
+[APP test.echo] echo init n=10
+[RT] start test.echo 1.0.0: ok init=34163 us mem=17847/65536 heap 182880 -> 152852
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=11
+[RT] stop test.echo (user exit (B hold)) heap 183756
+[APP test.echo] echo init n=11
+[RT] start test.echo 1.0.0: ok init=33861 us mem=17847/65536 heap 183272 -> 155752
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=12
+[RT] stop test.echo (user exit (B hold)) heap 183736
+[APP test.echo] echo init n=12
+[RT] start test.echo 1.0.0: ok init=34185 us mem=17847/65536 heap 183172 -> 155652
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=13
+[RT] stop test.echo (user exit (B hold)) heap 183784
+[APP test.echo] echo init n=13
+[RT] start test.echo 1.0.0: ok init=37537 us mem=17847/65536 heap 182872 -> 152840
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=14
+[RT] stop test.echo (user exit (B hold)) heap 183776
+[APP test.echo] echo init n=14
+[RT] start test.echo 1.0.0: ok init=35624 us mem=17847/65536 heap 181616 -> 154092
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=15
+[RT] stop test.echo (user exit (B hold)) heap 183776
+[APP test.echo] echo init n=15
+[RT] start test.echo 1.0.0: ok init=35843 us mem=17847/65536 heap 181600 -> 154084
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=16
+[RT] stop test.echo (user exit (B hold)) heap 183772
+[APP test.echo] echo init n=16
+[RT] start test.echo 1.0.0: ok init=31799 us mem=17847/65536 heap 180360 -> 152828
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=17
+[RT] stop test.echo (user exit (B hold)) heap 183784
+[APP test.echo] echo init n=17
+[RT] start test.echo 1.0.0: ok init=32620 us mem=17847/65536 heap 180368 -> 152832
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=18
+[RT] stop test.echo (user exit (B hold)) heap 183772
+[APP test.echo] echo init n=18
+[RT] start test.echo 1.0.0: ok init=34359 us mem=17847/65536 heap 182868 -> 152844
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=19
+[RT] stop test.echo (user exit (B hold)) heap 183784
+[APP test.echo] echo init n=19
+[RT] start test.echo 1.0.0: ok init=34729 us mem=17847/65536 heap 182852 -> 152820
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=20
+[RT] stop test.echo (user exit (B hold)) heap 183796
+[APP test.echo] echo init n=20
+[RT] start test.echo 1.0.0: ok init=37221 us mem=17847/65536 heap 182872 -> 150292
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=21
+[RT] stop test.echo (user exit (B hold)) heap 183776
+[APP test.echo] echo init n=21
+[RT] start test.echo 1.0.0: ok init=35830 us mem=17847/65536 heap 182876 -> 152844
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=22
+[RT] stop test.echo (user exit (B hold)) heap 183780
+[APP test.echo] echo init n=22
+[RT] start test.echo 1.0.0: ok init=37891 us mem=17847/65536 heap 182892 -> 150356
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=23
+[RT] stop test.echo (user exit (B hold)) heap 183784
+[APP test.echo] echo init n=23
+[RT] start test.echo 1.0.0: ok init=35835 us mem=17847/65536 heap 181604 -> 154084
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=24
+[RT] stop test.echo (user exit (B hold)) heap 183768
+[APP test.echo] echo init n=24
+[RT] start test.echo 1.0.0: ok init=31962 us mem=17847/65536 heap 183256 -> 155704
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=25
+[RT] stop test.echo (user exit (B hold)) heap 183776
+[APP test.echo] echo init n=25
+[RT] start test.echo 1.0.0: ok init=32523 us mem=17847/65536 heap 180368 -> 152836
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[MEM] periodic free=153900 max_alloc=131060 min_free=118120 loop_stack_free=27328
+[key] B long
+[APP test.echo] echo exit n=26
+[RT] stop test.echo (user exit (B hold)) heap 183784
+[APP test.echo] echo init n=26
+[RT] start test.echo 1.0.0: ok init=33022 us mem=17847/65536 heap 183260 -> 155728
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=27
+[RT] stop test.echo (user exit (B hold)) heap 183780
+[APP test.echo] echo init n=27
+[RT] start test.echo 1.0.0: ok init=33715 us mem=17847/65536 heap 180372 -> 152832
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=28
+[RT] stop test.echo (user exit (B hold)) heap 183788
+[APP test.echo] echo init n=28
+[RT] start test.echo 1.0.0: ok init=38863 us mem=17847/65536 heap 181712 -> 152860
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=29
+[RT] stop test.echo (user exit (B hold)) heap 183784
+[APP test.echo] echo init n=29
+[RT] start test.echo 1.0.0: ok init=35017 us mem=17847/65536 heap 180384 -> 152848
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B long
+[APP test.echo] echo exit n=30
+[RT] stop test.echo (user exit (B hold)) heap 183800
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 4 apps installed
+[STORE] uninstall test.echo (delete data): FAILED app 'test.echo' is not installed
+[W] B 194662
+[STORE] receiving package (local) t_ms=194662
+[W] E 194930 1
+[STORE] install test.echo 1.0.0: OK  (654 B, 273 ms, heap free=183256 min=118120) t_ms=194930
+[UI] 5 apps installed
+[APP test.echo] echo init n=0
+[RT] start test.echo 1.0.0: ok init=26789 us mem=17829/65536 heap 182860 -> 152848
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[APP test.echo] key a down
+[key] A click (injected)
+[APP test.echo] key a up
+[APP test.echo] key a click
+[key] B click (injected)
+[APP test.echo] key b click
+[key] B long
+[APP test.echo] echo exit n=3
+[RT] stop test.echo (user exit (B hold)) heap 183768
+[APP test.echo] echo init n=3
+[RT] start test.echo 1.0.0: ok init=33572 us mem=17845/65536 heap 182868 -> 152824
+[key] B long
+[APP test.echo] echo exit n=3
+[RT] stop test.echo (user exit (B hold)) heap 183772
+[STORE] uninstall test.echo (delete data): OK 
+[UI] 4 apps installed
+[W] B 201079
+[STORE] receiving package (local) t_ms=201079
+[W] E 201319 1
+[STORE] install bad.syntax 1.0.0: OK  (262 B, 247 ms, heap free=183252 min=118120) t_ms=201320
+[UI] 5 apps installed
+[APP bad.syntax] FAILED (syntax): main.lua:2: ')' expected near 'this'
+[RT] start bad.syntax 1.0.0: syntax init=0 us mem=0/65536 heap 182848 -> 180360
+[key] B click (injected)
+[STORE] uninstall bad.syntax (delete data): OK 
+[UI] 4 apps installed
+[W] B 202752
+[STORE] receiving package (local) t_ms=202752
+[W] E 203008 1
+[STORE] install bad.runtime 1.0.0: OK  (380 B, 263 ms, heap free=183264 min=118120) t_ms=203008
+[UI] 5 apps installed
+[RT] stop bad.syntax (launch another) after failure heap 181612
+[RT] start bad.runtime 1.0.0: ok init=24930 us mem=16483/65536 heap 183188 -> 157532
+[APP bad.runtime] FAILED (runtime): main.lua:4: attempt to index a nil value (local 't')
+stack traceback:
+	main.lua:4: in function 'update'
+	[C]: in ?
+[RT] stop bad.runtime (failed) after failure heap 183744
+[key] B click (injected)
+[STORE] uninstall bad.runtime (delete data): OK 
+[UI] 4 apps installed
+[W] B 204751
+[STORE] receiving package (local) t_ms=204751
+[W] E 205000 1
+[STORE] install bad.loop 1.0.0: OK  (263 B, 256 ms, heap free=183152 min=118120) t_ms=205000
+[UI] 5 apps installed
+[RT] stop bad.runtime (launch another) after failure heap 180112
+[RT] start bad.loop 1.0.0: ok init=24557 us mem=15488/65536 heap 182856 -> 155904
+[APP bad.loop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.loop (failed) after failure heap 177472
+[key] B click (injected)
+[STORE] uninstall bad.loop (delete data): OK 
+[UI] 4 apps installed
+[W] B 206673
+[STORE] receiving package (local) t_ms=206673
+[W] E 206910 1
+[STORE] install bad.pcallloop 1.0.0: OK  (312 B, 244 ms, heap free=183240 min=118120) t_ms=206910
+[UI] 5 apps installed
+[RT] stop bad.loop (launch another) after failure heap 180100
+[RT] start bad.pcallloop 1.0.0: ok init=25135 us mem=15626/65536 heap 180356 -> 155664
+[APP bad.pcallloop] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pcallloop (failed) after failure heap 180384
+[key] B click (injected)
+[STORE] uninstall bad.pcallloop (delete data): OK 
+[UI] 4 apps installed
+[W] B 208629
+[STORE] receiving package (local) t_ms=208629
+[W] E 208914 1
+[STORE] install bad.memory 1.0.0: OK  (343 B, 292 ms, heap free=183252 min=118120) t_ms=208914
+[UI] 5 apps installed
+[RT] stop bad.pcallloop (launch another) after failure heap 181596
+[RT] start bad.memory 1.0.0: ok init=26497 us mem=15962/65536 heap 183176 -> 158100
+[APP bad.memory] FAILED (memory): not enough memory
+[RT] stop bad.memory (failed) after failure heap 181664
+[key] B click (injected)
+[STORE] uninstall bad.memory (delete data): OK 
+[UI] 4 apps installed
+[W] B 210411
+[STORE] receiving package (local) t_ms=210411
+[W] E 210666 1
+[STORE] install bad.bigstring 1.0.0: OK  (287 B, 262 ms, heap free=183244 min=106128) t_ms=210666
+[UI] 5 apps installed
+[RT] stop bad.memory (launch another) after failure heap 180096
+[APP bad.bigstring] FAILED (memory): not enough memory
+[RT] start bad.bigstring 1.0.0: memory init=0 us mem=0/65536 heap 182848 -> 180356
+[key] B click (injected)
+[STORE] uninstall bad.bigstring (delete data): OK 
+[UI] 4 apps installed
+[W] B 212157
+[STORE] receiving package (local) t_ms=212157
+[W] E 212433 1
+[STORE] install bad.pattern 1.0.0: OK  (298 B, 283 ms, heap free=183264 min=106128) t_ms=212433
+[UI] 5 apps installed
+[RT] stop bad.bigstring (launch another) after failure heap 180124
+[RT] start bad.pattern 1.0.0: ok init=27085 us mem=15598/65536 heap 180376 -> 155804
+[APP bad.pattern] FAILED (timeout): killed: update exceeded its 250 ms time budget
+[RT] stop bad.pattern (failed) after failure heap 180100
+[key] B click (injected)
+[STORE] uninstall bad.pattern (delete data): OK 
+[UI] 4 apps installed
+[W] B 214241
+[STORE] receiving package (local) t_ms=214241
+[W] E 214281 0
+[STORE] install bad.api 1.0.0: incompatible_api needs API 2, this device supports API 1 (255 B, 48 ms, heap free=183272 min=106128) t_ms=214282
+[W] B 214313
+[STORE] receiving package (local) t_ms=214313
+[W] E 214345 0
+[STORE] install test.echo 1.0.0: checksum package checksum mismatch (654 B, 38 ms, heap free=183272 min=106128) t_ms=214345
+[W] B 214377
+[STORE] receiving package (local) t_ms=214377
+[W] E 214389 0
+[STORE] install t.path 1.0.0: bad_manifest files[1]: illegal path (325 B, 18 ms, heap free=181720 min=106128) t_ms=214389
+[STORE] rejected upload of 307200 bytes (limit 262144)
+[W] B 215371
+[STORE] receiving package (local) t_ms=215371
+[W] E 215410 0
+[STORE] install ? : bad_header not a MAPK package (bad magic) (700 B, 47 ms, heap free=181720 min=106128) t_ms=215410
+[W] B 215441
+[STORE] receiving package (local) t_ms=215441
+[W] E 215471 0
+[STORE] install ? : bad_header manifest size 8000 out of range (max 4096) (1536 B, 37 ms, heap free=172028 min=106128) t_ms=215471
+[W] B 215597
+[STORE] receiving package (local) t_ms=215597
+[W] E 216110 0
+[STORE] install test.echo 1.0.0: aborted upload interrupted (connection closed or timed out) (327 B, 519 ms, heap free=181720 min=106128) t_ms=216110
+[W] B 228732
+[STORE] receiving package (local) t_ms=228732
+[W] E 229040 1
+[STORE] install test.busy 1.0.0: OK  (487 B, 316 ms, heap free=183272 min=106128) t_ms=229040
+[UI] 5 apps installed
+[RT] stop bad.pattern (launch another) after failure heap 180136
+[RT] start test.busy 1.0.0: ok init=28286 us mem=16829/65536 heap 180384 -> 154388
+[PF] 1 27 5137 149926 653 9300 0
+[PH] 1 157740 131060 106128 16865 65536 17320
+[PERF] test.busy fps=5.2 update avg=149926 max=150126 draw avg=653 max=775 flush avg=9300 max=10737 us key_lat_max=0 ms lua=16865/65536 peak=17320 heap free=157740 max_alloc=131060 min_free=106128 frames=27 window_ms=5137
+[key] B long
+[RT] stop test.busy (user exit (B hold)) heap 183740
+[STORE] uninstall test.busy (delete data): OK 
+[UI] 4 apps installed
+[W] B 237907
+[STORE] receiving package (local) t_ms=237907
+[W] E 238306 1
+[STORE] install demo.counter 1.0.0: OK  (1906 B, 406 ms, heap free=183244 min=106128) t_ms=238306
+[UI] 4 apps installed
+[RT] start demo.counter 1.0.0: ok init=37603 us mem=20449/32768 heap 180344 -> 149432
+[key] A click (injected)
+[W] B 238618
+[STORE] receiving package (local) t_ms=238618
+[W] E 238956 1
+[STORE] install test.echo 1.0.0: OK  (654 B, 345 ms, heap free=152048 min=106128) t_ms=238957
+[STORE] uninstall test.echo (delete data): OK 
+[key] A click (injected)
+[W] B 239333
+[STORE] receiving package (local) t_ms=239333
+[W] E 239710 1
+[STORE] install test.echo 1.0.0: OK  (654 B, 383 ms, heap free=151956 min=106128) t_ms=239710
+[MEM] periodic free=151612 max_alloc=129012 min_free=106128 loop_stack_free=27316
+[STORE] uninstall test.echo (delete data): OK 
+[key] A click (injected)
+[W] B 240150
+[STORE] receiving package (local) t_ms=240150
+[W] E 240681 1
+[STORE] install test.echo 1.0.0: OK  (654 B, 537 ms, heap free=151884 min=106128) t_ms=240681
+[STORE] uninstall test.echo (delete data): OK 
+[key] A click (injected)
+[W] B 241102
+[STORE] receiving package (local) t_ms=241102
+[W] E 241471 1
+[STORE] install test.echo 1.0.0: OK  (654 B, 388 ms, heap free=151800 min=106128) t_ms=241471
+[STORE] uninstall test.echo (delete data): OK 
+[key] A click (injected)
+[W] B 241886
+[STORE] receiving package (local) t_ms=241886
+[W] E 242260 1
+[STORE] install test.echo 1.0.0: OK  (654 B, 381 ms, heap free=151700 min=106128) t_ms=242260
+[STORE] uninstall test.echo (delete data): OK 
+[key] A click (injected)
+[W] B 242728
+[STORE] receiving package (local) t_ms=242728
+[W] E 243161 1
+[STORE] install test.echo 1.0.0: OK  (654 B, 440 ms, heap free=151628 min=106128) t_ms=243161
+[PF] 2 148 5000 280 2447 9934 37
+[PH] 2 151260 129012 106128 20840 32768 20840
+[PERF] demo.counter fps=29.6 update avg=280 max=1761 draw avg=2447 max=9201 flush avg=9934 max=18371 us key_lat_max=37 ms lua=20840/32768 peak=20840 heap free=151260 max_alloc=129012 min_free=106128 frames=148 window_ms=5000
+[STORE] uninstall test.echo (delete data): OK 
+[key] A click (injected)
+[W] B 243705
+[STORE] receiving package (local) t_ms=243705
+[W] E 244043 1
+[STORE] install test.echo 1.0.0: OK  (654 B, 344 ms, heap free=151552 min=106128) t_ms=244043
+[STORE] uninstall test.echo (delete data): OK 
+[key] A click (injected)
+[W] B 244452
+[STORE] receiving package (local) t_ms=244452
+[W] E 244822 1
+[STORE] install test.echo 1.0.0: OK  (654 B, 375 ms, heap free=151480 min=106128) t_ms=244823
+[STORE] uninstall test.echo (delete data): OK 
+[key] A click (injected)
+[W] B 245268
+[STORE] receiving package (local) t_ms=245268
+[W] E 245670 1
+[STORE] install test.echo 1.0.0: OK  (654 B, 409 ms, heap free=151380 min=106128) t_ms=245670
+[STORE] uninstall test.echo (delete data): OK 
+[key] A click (injected)
+[W] B 246118
+[STORE] receiving package (local) t_ms=246118
+[W] E 246526 1
+[STORE] install test.echo 1.0.0: OK  (654 B, 415 ms, heap free=151300 min=106128) t_ms=246527
+[STORE] uninstall test.echo (delete data): OK 
+[PF] 3 144 5003 217 2290 10117 33
+[PH] 3 151820 129012 106128 21020 32768 21020
+[PERF] demo.counter fps=28.7 update avg=217 max=1723 draw avg=2290 max=24541 flush avg=10117 max=20299 us key_lat_max=33 ms lua=21020/32768 peak=21020 heap free=151820 max_alloc=129012 min_free=106128 frames=144 window_ms=5003
+[PF] 4 140 5004 137 1507 9303 0
+[PH] 4 151804 129012 106128 21020 32768 21020
+[PERF] demo.counter fps=27.9 update avg=137 max=408 draw avg=1507 max=3535 flush avg=9303 max=12657 us key_lat_max=0 ms lua=21020/32768 peak=21020 heap free=151804 max_alloc=129012 min_free=106128 frames=140 window_ms=5004
+[key] B long
+[RT] stop demo.counter (user exit (B hold)) heap 183808
+[UI] 4 apps installed
+[STORE] uninstall test.storealpha (delete data): FAILED app 'test.storealpha' is not installed
+[STORE] uninstall test.storebeta (delete data): FAILED app 'test.storebeta' is not installed
+[W] B 254474
+[STORE] receiving package (local) t_ms=254474
+[W] E 254796 1
+[STORE] install test.storealpha 1.0.0: OK  (536 B, 327 ms, heap free=183136 min=106128) t_ms=254796
+[UI] 5 apps installed
+[APP test.storealpha] storage quota ok test.storealpha
+[RT] start test.storealpha 1.0.0: ok init=47763 us mem=18326/65536 heap 180364 -> 154148
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 183712
+[W] B 256804
+[STORE] receiving package (local) t_ms=256804
+[W] E 257115 1
+[STORE] install test.storebeta 1.0.0: OK  (533 B, 318 ms, heap free=183260 min=106128) t_ms=257115
+[UI] 6 apps installed
+[APP test.storebeta] storage quota ok test.storebeta
+[RT] start test.storebeta 1.0.0: ok init=48320 us mem=18324/65536 heap 181648 -> 154048
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 183724
+[W] B 258908
+[STORE] receiving package (local) t_ms=258908
+[W] E 259274 1
+[STORE] install test.storealpha 1.0.1: OK  (390 B, 373 ms, heap free=183212 min=106128) t_ms=259274
+[UI] 6 apps installed
+[APP test.storealpha] private persisted test.storealpha
+[RT] start test.storealpha 1.0.1: ok init=34445 us mem=16535/65536 heap 182836 -> 154656
+[key] B long
+[RT] stop test.storealpha (user exit (B hold)) heap 183716
+[W] B 261096
+[STORE] receiving package (local) t_ms=261096
+[W] E 261445 1
+[STORE] install test.storebeta 1.0.1: OK  (387 B, 355 ms, heap free=183152 min=106128) t_ms=261445
+[UI] 6 apps installed
+[APP test.storebeta] private persisted test.storebeta
+[RT] start test.storebeta 1.0.1: ok init=37469 us mem=16533/65536 heap 181696 -> 154676
+[key] B long
+[RT] stop test.storebeta (user exit (B hold)) heap 183736
+[STORE] uninstall test.storealpha (delete data): OK 
+[UI] 5 apps installed
+[STORE] uninstall test.storebeta (delete data): OK 
+[UI] 4 apps installed

@@ -1,0 +1,3 @@
+[SHOT] Desk/docs/device/power_settings_20261209.png
+[PASS] device setting changes 600 -> 900 seconds
+[PASS] original delay restored

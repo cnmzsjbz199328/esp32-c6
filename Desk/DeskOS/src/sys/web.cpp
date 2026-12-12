@@ -373,7 +373,7 @@ esp_err_t hInstall(httpd_req_t *req) {
         return sendInstall(req, res);
     }
     InstallSession s;
-    if (!s.begin("local", nullptr, &res)) return sendInstall(req, res);
+    if (!s.begin("local", nullptr, &res, req->content_len)) return sendInstall(req, res);
     char *buf = static_cast<char *>(malloc(1536));
     if (!buf) {
         s.abort("out of memory");

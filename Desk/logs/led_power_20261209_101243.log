@@ -1,0 +1,38 @@
+[host] :home
+[NET] connected, ip 192.168.0.104 rssi -54
+[host] a
+[key] A click (injected)
+[UI] launcher -> CLOCK
+[host] :home
+[host] :power-test off
+[TIMER] action=cancel mono_us=5727039 left_us=300000000
+[POWER] accelerated test screen off
+[POWER] stage=1
+[host] :led
+[LED] top=feedback fx=progress out=000105 000105 000105 000105 000105 000105 000105 000002
+[LED] show_us last=2166 max=2356 count=8
+[TIME] SNTP sync 1796773369
+[POWER] stage=2
+[UI] screen off: backlight 0%
+[host] :led
+[LED] top=system fx=marker out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2126 max=2372 count=52
+[host] b
+[host] :led
+[UI] wake: backlight 80%
+[key] B click (injected)
+[UI] launcher -> TIMER
+[POWER] stage=0
+[LED] top=feedback fx=flash out=000105 000105 000105 000105 000105 000105 000105 000105
+[LED] show_us last=1788 max=2372 count=53
+[host] :home
+[host] :power-test sleep
+[POWER] accelerated test sleep (2s timer wake)
+[POWER] stage=3
+[UI] screen off: backlight 0%
+[host] :led
+[LED] top=feedback fx=progress out=050200 050200 050200 050200 050200 050200 050200 040100
+[LED] show_us last=2132 max=3879 count=58
+[POWER] stage=4
+[POWER] light sleep; BOOT/PLUS to wake
+[host] :home

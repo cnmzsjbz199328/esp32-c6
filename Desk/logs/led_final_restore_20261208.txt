@@ -1,0 +1,5 @@
+restore desk.dino 200 {'ok': True, 'error': '', 'message': 'installed', 'id': 'desk.dino', 'name': 'Dino Jump', 'version': '1.1.0', 'old_version': '', 'replaced': False, 'bytes': 12804, 'ms': 447}
+desk.dino {'version': '1.1.0', 'api': 2, 'led': True, 'data_bytes': 13}
+desk.plane {'version': '1.1.0', 'api': 2, 'led': True, 'data_bytes': 12}
+final {'screen': 'launcher', 'app': {'id': '', 'state': '', 'fps10': 0, 'update_us': 0, 'draw_us': 0, 'flush_us': 0, 'mem': 0, 'mem_limit': 0}, 'timer': {'state': 'idle', 'phase': 'countdown', 'remaining_ms': 10000, 'completed': 0, 'unknown_elapsed': False}}
+[PASS] Final games1.1.0, idle/home, temporary LED fixtures removed

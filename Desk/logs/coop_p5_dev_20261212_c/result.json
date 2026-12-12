@@ -1,0 +1,39 @@
+{
+ "results": [
+  {
+   "name": "radio cycle 1: lent ch6, broadcasting, returned, station reconnected",
+   "ok": true,
+   "detail": "[NET] radio lent to co-op: channel 6, country 01 (1-11), station/AP/mDNS paused | tx_ok=3745 | [NET] connected, ip 192.168.0.110 rssi -60"
+  },
+  {
+   "name": "radio cycle 2: lent ch6, broadcasting, returned, station reconnected",
+   "ok": true,
+   "detail": "[NET] radio lent to co-op: channel 6, country 01 (1-11), station/AP/mDNS paused | tx_ok=3749 | [NET] connected, ip 192.168.0.110 rssi -51"
+  },
+  {
+   "name": "radio cycle 3: lent ch6, broadcasting, returned, station reconnected",
+   "ok": true,
+   "detail": "[NET] radio lent to co-op: channel 6, country 01 (1-11), station/AP/mDNS paused | tx_ok=3753 | [NET] connected, ip 192.168.0.110 rssi -50"
+  },
+  {
+   "name": "radio cycle 4: lent ch6, broadcasting, returned, station reconnected",
+   "ok": true,
+   "detail": "[NET] radio lent to co-op: channel 6, country 01 (1-11), station/AP/mDNS paused | tx_ok=3757 | [NET] connected, ip 192.168.0.110 rssi -51"
+  },
+  {
+   "name": "radio cycle 5: lent ch6, broadcasting, returned, station reconnected",
+   "ok": true,
+   "detail": "[NET] radio lent to co-op: channel 6, country 01 (1-11), station/AP/mDNS paused | tx_ok=3761 | [NET] connected, ip 192.168.0.110 rssi -50"
+  },
+  {
+   "name": "radio refused while an install upload is open",
+   "ok": false,
+   "detail": "None / mode radio"
+  }
+ ],
+ "minutes": 10.0,
+ "only": [
+  "radio"
+ ],
+ "wall_s": 83.4
+}

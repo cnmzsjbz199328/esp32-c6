@@ -1,0 +1,766 @@
+[host] :launch desk.dino
+[APP desk.dino] best 31
+[RT] start desk.dino 1.1.0: ok init=66323 us mem=46617/98304 heap 183204 -> 120344
+[host] :led
+[LED] top=app fx=breathe out=030200 030200 030200 030200 030200 030200 030200 030200
+[LED] show_us last=2034 max=108828 count=17
+[host] a
+[UI] wake: backlight 80%
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.dino] over score=31 eggs=0 best=31
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[PF] 1 148 5004 1077 3403 9373 29
+[PH] 1 128560 102388 118704 39086 98304 46617
+[PERF] desk.dino fps=29.5 update avg=1077 max=1715 draw avg=3403 max=4944 flush avg=9373 max=11068 us key_lat_max=29 ms lua=39086/98304 peak=46617 heap free=128560 max_alloc=102388 min_free=118704 frames=148 window_ms=5004
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.dino] over score=31 eggs=0 best=31
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[PF] 2 148 5002 1116 3231 9356 30
+[PH] 2 128256 102388 118704 39312 98304 46617
+[PERF] desk.dino fps=29.5 update avg=1116 max=2628 draw avg=3231 max=4503 flush avg=9356 max=10914 us key_lat_max=30 ms lua=39312/98304 peak=46617 heap free=128256 max_alloc=102388 min_free=118704 frames=148 window_ms=5002
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.dino] over score=31 eggs=0 best=31
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.dino] over score=31 eggs=0 best=31
+[host] a
+[key] A click (injected)
+[PF] 3 146 5003 1117 3650 9388 31
+[PH] 3 127592 102388 118704 39857 98304 46617
+[PERF] desk.dino fps=29.1 update avg=1117 max=1701 draw avg=3650 max=5018 flush avg=9388 max=10886 us key_lat_max=31 ms lua=39857/98304 peak=46617 heap free=127592 max_alloc=102388 min_free=118704 frames=146 window_ms=5003
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.dino] over score=31 eggs=0 best=31
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[PF] 4 149 5001 1094 3280 9353 29
+[PH] 4 128336 102388 118704 39254 98304 46617
+[PERF] desk.dino fps=29.7 update avg=1094 max=1690 draw avg=3280 max=4843 flush avg=9353 max=10372 us key_lat_max=29 ms lua=39254/98304 peak=46617 heap free=128336 max_alloc=102388 min_free=118704 frames=149 window_ms=5001
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.dino] over score=31 eggs=0 best=31
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[PF] 5 148 5009 1120 3326 9360 30
+[PH] 5 127876 102388 118704 39634 98304 46617
+[PERF] desk.dino fps=29.5 update avg=1120 max=1700 draw avg=3326 max=4716 flush avg=9360 max=10400 us key_lat_max=30 ms lua=39634/98304 peak=46617 heap free=127876 max_alloc=102388 min_free=118704 frames=148 window_ms=5009
+[APP desk.dino] over score=31 eggs=0 best=31
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.dino] over score=31 eggs=0 best=31
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[PF] 6 147 5006 1079 3515 9367 29
+[PH] 6 128600 102388 118704 39086 98304 46617
+[PERF] desk.dino fps=29.3 update avg=1079 max=1686 draw avg=3515 max=4876 flush avg=9367 max=10701 us key_lat_max=29 ms lua=39086/98304 peak=46617 heap free=128600 max_alloc=102388 min_free=118704 frames=147 window_ms=5006
+[host] a
+[key] A click (injected)
+ 177 143 5018 940 4624 9380 0
+[PH] 177 127836 102388 117884 39697 98304 46617
+[PERF] desk.dino fps=28.4 update avg=940 max=1161 draw avg=4624 max=5439 flush avg=9380 max=10796 us key_lat_max=0 ms lua=39697/98304 peak=46617 heap free=127836 max_alloc=102388 min_free=117884 frames=143 window_ms=5018
+[PF] 178 143 5001 935 4644 9366 0
+[PH] 178 127836 102388 117884 39697 98304 46617
+[PERF] desk.dino fps=28.5 update avg=935 max=1090 draw avg=4644 max=6437 flush avg=9366 max=10264 us key_lat_max=0 ms lua=39697/98304 peak=46617 heap free=127836 max_alloc=102388 min_free=117884 frames=143 window_ms=5001
+[PF] 179 143 5002 943 4615 9356 0
+[PH] 179 127836 102388 117884 39697 98304 46617
+[PERF] desk.dino fps=28.5 update avg=943 max=1066 draw avg=4615 max=5144 flush avg=9356 max=10647 us key_lat_max=0 ms lua=39697/98304 peak=46617 heap free=127836 max_alloc=102388 min_free=117884 frames=143 window_ms=5002
+[PF] 180 143 5008 944 4631 9392 0
+[PH] 180 127836 102388 117884 39697 98304 46617
+[PERF] desk.dino fps=28.5 update avg=944 max=1969 draw avg=4631 max=5441 flush avg=9392 max=11248 us key_lat_max=0 ms lua=39697/98304 peak=46617 heap free=127836 max_alloc=102388 min_free=117884 frames=143 window_ms=5008
+[PF] 181 143 5004 957 4598 9357 0
+[PH] 181 127836 102388 117884 39697 98304 46617
+[PERF] desk.dino fps=28.5 update avg=957 max=1246 draw avg=4598 max=4820 flush avg=9357 max=9669 us key_lat_max=0 ms lua=39697/98304 peak=46617 heap free=127836 max_alloc=102388 min_free=117884 frames=143 window_ms=5004
+[PF] 182 142 5002 948 4631 9388 0
+[PH] 182 127836 102388 117884 39697 98304 46617
+[PF] 183 143 5014 954 4603 9371 0
+[PH] 183 127836 102388 117884 39697 98304 46617
+[PERF] desk.dino fps=28.5 update avg=954 max=1275 draw avg=4603 max=5191 flush avg=9371 max=10593 us key_lat_max=0 ms lua=39697/98304 peak=46617 heap free=127836 max_alloc=102388 min_free=117884 frames=143 window_ms=5014
+[PF] 184 143 5000 952 4632 9382 0
+[PH] 184 127836 102388 117884 39697 98304 46617
+[PERF] desk.dino fps=28.6 update avg=952 max=1312 draw avg=4632 max=6496 flush avg=9382 max=10774 us key_lat_max=0 ms lua=39697/98304 peak=46617 heap free=127836 max_alloc=102388 min_free=117884 frames=143 window_ms=5000
+[PF] 185 142 5002 954 4624 9381 0
+[PH] 185 127836 102388 117884 39697 98304 46617
+[PERF] desk.dino fps=28.3 update avg=954 max=1860 draw avg=4624 max=5811 flush avg=9381 max=10888 us key_lat_max=0 ms lua=39697/98304 peak=46617 heap free=127836 max_alloc=102388 min_free=117884 frames=142 window_ms=5002
+[PF] 186 143 5011 958 4619 9362 0
+[PH] 186 127836 102388 117884 39697 98304 46617
+[PERF] desk.dino fps=28.5 update avg=958 max=1976 draw avg=4619 max=5546 flush avg=9362 max=9901 us key_lat_max=0 ms lua=39697/98304 peak=46617 heap free=127836 max_alloc=102388 min_free=117884 frames=143 window_ms=5011
+[PF] 187 142 5001 954 4650 9368 0
+[PH] 187 127836 102388 117884 39697 98304 46617
+[PERF] desk.dino fps=28.3 update avg=954 max=2469 draw avg=4650 max=6373 flush avg=9368 max=10614 us key_lat_max=0 ms lua=39697/98304 peak=46617 heap free=127836 max_alloc=102388 min_free=117884 frames=142 window_ms=5001
+[PF] 188 143 5009 943 4605 9380 0
+[PH] 188 127836 102388 117884 39697 98304 46617
+[PERF] desk.dino fps=28.5 update avg=943 max=1085 draw avg=4605 max=4770 flush avg=9380 max=10750 us key_lat_max=0 ms lua=39697/98304 peak=46617 heap free=127836 max_alloc=102388 min_free=117884 frames=143 window_ms=5009
+[MEM] periodic free=127836 max_alloc=102388 min_free=117884 loop_stack_free=27328
+[PF] 189 142 5002 948 4616 9359 0
+[PH] 189 127836 102388 117884 39697 98304 46617
+[PERF] desk.dino fps=28.3 update avg=948 max=1072 draw avg=4616 max=6342 flush avg=9359 max=9559 us key_lat_max=0 ms lua=39697/98304 peak=46617 heap free=127836 max_alloc=102388 min_free=117884 frames=142 window_ms=5002
+[PF] 190 143 5015 944 4656 9405 0
+[PH] 190 127836 102388 117884 39697 98304 46617
+[PERF] desk.dino fps=28.5 update avg=944 max=1261 draw avg=4656 max=6246 flush avg=9405 max=11014 us key_lat_max=0 ms lua=39697/98304 peak=46617 heap free=127836 max_alloc=102388 min_free=117884 frames=143 window_ms=5015
+[host] a
+[UI] wake: backlight 80%
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.dino] over score=31 eggs=0 best=31
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[PF] 191 145 5000 1078 3700 9429 31
+[PH] 191 128580 102388 117884 39108 98304 46617
+[PERF] desk.dino fps=29.0 update avg=1078 max=2119 draw avg=3700 max=5660 flush avg=9429 max=10864 us key_lat_max=31 ms lua=39108/98304 peak=46617 heap free=128580 max_alloc=102388 min_free=117884 frames=145 window_ms=5000
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.dino] over score=31 eggs=0 best=31
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[PF] 192 148 5003 1101 3220 9371 31
+[PH] 192 128376 102388 117884 39276 98304 46617
+[PERF] desk.dino fps=29.5 update avg=1101 max=1981 draw avg=3220 max=4593 flush avg=9371 max=10839 us key_lat_max=31 ms lua=39276/98304 peak=46617 heap free=128376 max_alloc=102388 min_free=117884 frames=148 window_ms=5003
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.dino] over score=31 eggs=0 best=31
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.dino] over score=31 eggs=0 best=31
+[PF] 193 147 5014 1128 3441 9383 30
+[PH] 193 128060 102388 117884 39521 98304 46617
+[PERF] desk.dino fps=29.3 update avg=1128 max=1978 draw avg=3441 max=5410 flush avg=9383 max=10592 us key_lat_max=30 ms lua=39521/98304 peak=46617 heap free=128060 max_alloc=102388 min_free=117884 frames=147 window_ms=5014
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.dino] over score=31 eggs=0 best=31
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[PF] 194 147 5000 1078 3444 9400 29
+[PH] 194 128592 102388 117884 39108 98304 46617
+[PERF] desk.dino fps=29.4 update avg=1078 max=1661 draw avg=3444 max=4710 flush avg=9400 max=10847 us key_lat_max=29 ms lua=39108/98304 peak=46617 heap free=128592 max_alloc=102388 min_free=117884 frames=147 window_ms=5000
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.dino] over score=31 eggs=0 best=31
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[PF] 195 148 5001 1106 3287 9354 30
+[PH] 195 128424 102388 117884 39254 98304 46617
+[PERF] desk.dino fps=29.5 update avg=1106 max=1688 draw avg=3287 max=5800 flush avg=9354 max=10599 us key_lat_max=30 ms lua=39254/98304 peak=46617 heap free=128424 max_alloc=102388 min_free=117884 frames=148 window_ms=5001
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.dino] over score=31 eggs=0 best=31
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.dino] over score=31 eggs=0 best=31
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[PF] 196 147 5015 1103 3481 9370 31
+[PH] 196 128648 102388 117884 39086 98304 46617
+[PERF] desk.dino fps=29.3 update avg=1103 max=2463 draw avg=3481 max=4811 flush avg=9370 max=10766 us key_lat_max=31 ms lua=39086/98304 peak=46617 heap free=128648 max_alloc=102388 min_free=117884 frames=147 window_ms=5015
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] p
+[host] :stop
+[RT] stop desk.dino (serial :stop) heap 183760
+[host] :launch desk.plane
+[APP desk.plane] best 545
+[RT] start desk.plane 1.1.0: ok init=78968 us mem=65975/98304 heap 183776 -> 100092
+[host] :led
+[LED] top=app fx=breathe out=170D00 170D00 170D00 170D00 170D00 170D00 170D00 170D00
+[LED] show_us last=3204 max=108828 count=105
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[PF] 197 146 5014 1443 8297 9393 30
+[PH] 197 108896 81908 99988 56709 98304 65975
+[PERF] desk.plane fps=29.1 update avg=1443 max=4357 draw avg=8297 max=20546 flush avg=9393 max=11407 us key_lat_max=30 ms lua=56709/98304 peak=65975 heap free=108896 max_alloc=81908 min_free=99988 frames=146 window_ms=5014
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[PF] 198 148 5021 1458 7875 9373 29
+[PH] 198 113148 81908 99988 53189 98304 65975
+[PERF] desk.plane fps=29.4 update avg=1458 max=4326 draw avg=7875 max=8478 flush avg=9373 max=11342 us key_lat_max=29 ms lua=53189/98304 peak=65975 heap free=113148 max_alloc=81908 min_free=99988 frames=148 window_ms=5021
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[PF] 199 148 5023 1495 7893 9378 30
+[PH] 199 113052 81908 99988 53253 98304 65975
+[PERF] desk.plane fps=29.4 update avg=1495 max=4963 draw avg=7893 max=9832 flush avg=9378 max=10739 us key_lat_max=30 ms lua=53253/98304 peak=65975 heap free=113052 max_alloc=81908 min_free=99988 frames=148 window_ms=5023
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+18
+[PF] 274 147 5013 1048 8585 9349 0
+[PH] 274 108896 81908 98840 56709 98304 65975
+[PERF] desk.plane fps=29.3 update avg=1048 max=1184 draw avg=8585 max=10547 flush avg=9349 max=10011 us key_lat_max=0 ms lua=56709/98304 peak=65975 heap free=108896 max_alloc=81908 min_free=98840 frames=147 window_ms=5013
+[PF] 275 147 5007 1042 8544 9367 0
+[PH] 275 108896 81908 98840 56709 98304 65975
+[PERF] desk.plane fps=29.3 update avg=1042 max=1151 draw avg=8544 max=10190 flush avg=9367 max=10714 us key_lat_max=0 ms lua=56709/98304 peak=65975 heap free=108896 max_alloc=81908 min_free=98840 frames=147 window_ms=5007
+[PF] 276 147 5000 1053 8445 9363 0
+[PH] 276 108896 81908 98840 56709 98304 65975
+[PERF] desk.plane fps=29.4 update avg=1053 max=1163 draw avg=8445 max=8727 flush avg=9363 max=10344 us key_lat_max=0 ms lua=56709/98304 peak=65975 heap free=108896 max_alloc=81908 min_free=98840 frames=147 window_ms=5000
+[PF] 277 147 5009 1058 8513 9347 0
+[PH] 277 108896 81908 98840 56709 98304 65975
+[PERF] desk.plane fps=29.3 update avg=1058 max=2105 draw avg=8513 max=10418 flush avg=9347 max=9857 us key_lat_max=0 ms lua=56709/98304 peak=65975 heap free=108896 max_alloc=81908 min_free=98840 frames=147 window_ms=5009
+[PF] 278 147 5006 1044 8539 9362 0
+[PH] 278 108896 81908 98840 56709 98304 65975
+[PERF] desk.plane fps=29.3 update avg=1044 max=1177 draw avg=8539 max=10756 flush avg=9362 max=10802 us key_lat_max=0 ms lua=56709/98304 peak=65975 heap free=108896 max_alloc=81908 min_free=98840 frames=147 window_ms=5006
+[PF] 279 147 5002 1051 8444 9399 0
+[PH] 279 108896 81908 98840 56709 98304 65975
+[PF] 280 147 5012 1072 8494 9350 0
+[PH] 280 108896 81908 98840 56709 98304 65975
+[PERF] desk.plane fps=29.3 update avg=1072 max=1551 draw avg=8494 max=10609 flush avg=9350 max=9851 us key_lat_max=0 ms lua=56709/98304 peak=65975 heap free=108896 max_alloc=81908 min_free=98840 frames=147 window_ms=5012
+[PF] 281 147 5006 1049 8518 9351 0
+[PH] 281 108896 81908 98840 56709 98304 65975
+[PERF] desk.plane fps=29.3 update avg=1049 max=2414 draw avg=8518 max=10193 flush avg=9351 max=11464 us key_lat_max=0 ms lua=56709/98304 peak=65975 heap free=108896 max_alloc=81908 min_free=98840 frames=147 window_ms=5006
+[PF] 282 147 5000 1050 8462 9390 0
+[PH] 282 108896 81908 98840 56709 98304 65975
+[PERF] desk.plane fps=29.4 update avg=1050 max=1170 draw avg=8462 max=8675 flush avg=9390 max=10685 us key_lat_max=0 ms lua=56709/98304 peak=65975 heap free=108896 max_alloc=81908 min_free=98840 frames=147 window_ms=5000
+[PF] 283 147 5005 1050 8486 9336 0
+[PH] 283 108896 81908 98840 56709 98304 65975
+[PERF] desk.plane fps=29.3 update avg=1050 max=1187 draw avg=8486 max=10456 flush avg=9336 max=9541 us key_lat_max=0 ms lua=56709/98304 peak=65975 heap free=108896 max_alloc=81908 min_free=98840 frames=147 window_ms=5005
+[MEM] periodic free=108896 max_alloc=81908 min_free=98840 loop_stack_free=27328
+[PF] 284 147 5016 1054 8528 9349 0
+[PH] 284 108896 81908 98840 56709 98304 65975
+[PERF] desk.plane fps=29.3 update avg=1054 max=2040 draw avg=8528 max=11167 flush avg=9349 max=10309 us key_lat_max=0 ms lua=56709/98304 peak=65975 heap free=108896 max_alloc=81908 min_free=98840 frames=147 window_ms=5016
+[PF] 285 147 5017 1058 8564 9339 0
+[PH] 285 108896 81908 98840 56709 98304 65975
+[PERF] desk.plane fps=29.3 update avg=1058 max=2071 draw avg=8564 max=11330 flush avg=9339 max=9548 us key_lat_max=0 ms lua=56709/98304 peak=65975 heap free=108896 max_alloc=81908 min_free=98840 frames=147 window_ms=5017
+[PF] 286 147 5005 1041 8536 9345 0
+[PH] 286 108896 81908 98840 56709 98304 65975
+[PERF] desk.plane fps=29.3 update avg=1041 max=1131 draw avg=8536 max=10389 flush avg=9345 max=10601 us key_lat_max=0 ms lua=56709/98304 peak=65975 heap free=108896 max_alloc=81908 min_free=98840 frames=147 window_ms=5005
+[PF] 287 147 5007 1052 8462 9432 0
+[PH] 287 108896 81908 98840 56709 98304 65975
+[PERF] desk.plane fps=29.3 update avg=1052 max=1178 draw avg=8462 max=9416 flush avg=9432 max=10818 us key_lat_max=0 ms lua=56709/98304 peak=65975 heap free=108896 max_alloc=81908 min_free=98840 frames=147 window_ms=5007
+[host] a
+[UI] wake: backlight 80%
+[key] A click (injected)
+[PF] 288 147 5001 1080 8407 9341 29
+[PH] 288 113100 81908 98840 53211 98304 65975
+[PERF] desk.plane fps=29.3 update avg=1080 max=1754 draw avg=8407 max=10048 flush avg=9341 max=9522 us key_lat_max=29 ms lua=53211/98304 peak=65975 heap free=113100 max_alloc=81908 min_free=98840 frames=147 window_ms=5001
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[PF] 289 148 5016 1490 7884 9440 30
+[PH] 289 113100 81908 98840 53211 98304 65975
+[PERF] desk.plane fps=29.5 update avg=1490 max=4299 draw avg=7884 max=10212 flush avg=9440 max=11030 us key_lat_max=30 ms lua=53211/98304 peak=65975 heap free=113100 max_alloc=81908 min_free=98840 frames=148 window_ms=5016
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[PF] 290 147 5008 1510 7968 9364 29
+[PH] 290 109016 81908 98840 56645 98304 65975
+[PERF] desk.plane fps=29.3 update avg=1510 max=4340 draw avg=7968 max=9816 flush avg=9364 max=9893 us key_lat_max=29 ms lua=56645/98304 peak=65975 heap free=109016 max_alloc=81908 min_free=98840 frames=147 window_ms=5008
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[PF] 291 147 5010 1458 7992 9388 29
+[PH] 291 108896 81908 98840 56709 98304 65975
+[PERF] desk.plane fps=29.3 update avg=1458 max=4336 draw avg=7992 max=11600 flush avg=9388 max=10887 us key_lat_max=29 ms lua=56709/98304 peak=65975 heap free=108896 max_alloc=81908 min_free=98840 frames=147 window_ms=5010
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[PF] 292 148 5003 1440 7951 9376 31
+[PH] 292 113148 81908 98840 53189 98304 65975
+[PERF] desk.plane fps=29.5 update avg=1440 max=4345 draw avg=7951 max=9314 flush avg=9376 max=10709 us key_lat_max=31 ms lua=53189/98304 peak=65975 heap free=113148 max_alloc=81908 min_free=98840 frames=148 window_ms=5003
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[PF] 293 147 5004 1489 7890 9396 31
+[PH] 293 113148 81908 98840 53189 98304 65975
+[PERF] desk.plane fps=29.3 update avg=1489 max=4329 draw avg=7890 max=10221 flush avg=9396 max=10745 us key_lat_max=31 ms lua=53189/98304 peak=65975 heap free=113148 max_alloc=81908 min_free=98840 frames=147 window_ms=5004
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[PF] 294 148 5003 1523 7893 9367 30
+[PH] 294 109004 81908 98840 56645 98304 65975
+[PERF] desk.plane fps=29.5 update avg=1523 max=4317 draw avg=7893 max=9620 flush avg=9367 max=10844 us key_lat_max=30 ms lua=56645/98304 peak=65975 heap free=109004 max_alloc=81908 min_free=98840 frames=148 window_ms=5003
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[host] a
+[key] A click (injected)
+[PF] 295 147 5020 1463 7989 9354 29
+[PH] 295 109004 81908 98840 56645 98304 65975
+[PERF] desk.plane fps=29.2 update avg=1463 max=4318 draw avg=7989 max=10277 flush avg=9354 max=9601 us key_lat_max=29 ms lua=56645/98304 peak=65975 heap free=109004 max_alloc=81908 min_free=98840 frames=147 window_ms=5020
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[MEM] periodic free=108892 max_alloc=81908 min_free=98840 loop_stack_free=27328
+[PF] 296 147 5013 1449 7959 9390 29
+[PH] 296 108892 81908 98840 56709 98304 65975
+[PERF] desk.plane fps=29.3 update avg=1449 max=4348 draw avg=7959 max=10275 flush avg=9390 max=10846 us key_lat_max=29 ms lua=56709/98304 peak=65975 heap free=108892 max_alloc=81908 min_free=98840 frames=147 window_ms=5013
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[host] a
+[key] A click (injected)
+[APP desk.plane] over score=9 coins=0 best=545
+[host] p
+[PF] 297 100 3390 1570 7807 9392 30
+[PH] 297 108992 81908 98840 56645 98304 65975
+[PERF] desk.plane fps=29.4 update avg=1570 max=4353 draw avg=7807 max=9194 flush avg=9392 max=10746 us key_lat_max=30 ms lua=56645/98304 peak=65975 heap free=108992 max_alloc=81908 min_free=98840 frames=100 window_ms=3390
+[host] :stop
+[RT] stop desk.plane (serial :stop) heap 183776
+[host] :stop
+[host] :home
+[host] :led
+[LED] top=system fx=marker out=00030A 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2646 max=108828 count=372

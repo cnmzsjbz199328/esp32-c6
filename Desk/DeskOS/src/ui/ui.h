@@ -6,10 +6,14 @@
 //                   B click = next item,    B long = back
 //   mini-apps:      A down/up/click/long and B click go to the app;
 //                   holding B for 1 s exits the app (the app cannot block it)
+//   native games (Screen::rawKeys): A down/up and B click go to the screen
+//                   (no A click/long, so one press never acts twice); B held
+//                   for 1 s is delivered as B Long (exit), as in mini-apps
 #pragma once
 
 #include <Arduino_GFX_Library.h>
 #include <stdint.h>
+#include "../core/led_fx.h"
 
 namespace ui {
 
@@ -32,7 +36,9 @@ public:
     virtual void render(Arduino_GFX *g, uint32_t now) = 0;
     virtual bool isApp() const { return false; }
     virtual uint32_t refreshMs() const { return 0; }  // periodic redraw interval (0 = on change only)
+    virtual bool ledFx(desk::FxSpec *out, uint32_t now) const { return false; }
     virtual int ledSlot() const { return -1; }         // system LED marker
+    virtual bool rawKeys() const { return false; }     // native game: see the key table above
 };
 
 void begin();
@@ -47,6 +53,8 @@ void toast(const char *text, uint32_t ms = 2200);
 void showPairCode();
 void wake();                    // reset the idle timer (e.g. remote activity)
 bool dimmed();
+void powerStatus();
+void powerTest(bool sleep); // serial-only accelerated policy test, timer wake after 2s
 void applySettings();
 void injectKey(char key, char kind);  // serial / HTTP: 'a'|'b' x 'c'lick|'l'ong|'d'own|'u'p
 

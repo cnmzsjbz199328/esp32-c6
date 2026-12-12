@@ -1,0 +1,8 @@
+909c66cb823e377c65ca7e6ea2dd6c2ee90247c8080c07436ff68b39ae9db5b7  build/DeskOS/DeskOS.ino.merged.bin
+3533fbf93e4141d3dc55515f69a2086b77e4866ff5a2669f97f37bc6576a71ac  build/DeskOS/DeskOS.ino.bin
+Wrote 8192 bytes (47 compressed) at 0x0000e000 in 0.0 seconds (2003.7 kbit/s).
+Hash of data verified.
+Wrote 1871728 bytes (1137160 compressed) at 0x00010000 in 6.8 seconds (2200.8 kbit/s).
+Hash of data verified.
+[serial_capture] 1214 bytes in 1.1s, RTS reset, 0 port drop(s) -> Desk/logs/power_activityfix_20261209_20261209_101651.log
+log: Desk/logs/power_activityfix_20261209_20261209_101651.log

@@ -13,6 +13,9 @@ Evidence levels (from `00_PLAN.md`): E0 design · E1 build/host test/log replay 
 | Device smoke over USB serial (H3): `:smoke` prints `[SMOKE] PASS/FAIL <check>` and `[SMOKE] END passed=N expected=N` | `~/.venvs/esp32-c6/bin/python Desk/test/h3_smoke_test.py [--exit-app]` (no app may be open; `--exit-app` exits the app only when no timer alert is open) | E2 |
 | Phone API latency with a slow app open (R-H-HTTP) | `DESK_HOST=192.168.0.104 ~/.venvs/esp32-c6/bin/python Desk/test/h_busy_latency_test.py --tag NAME` | E2 |
 | Formal continuous run | `DESK_HOST=192.168.0.104 ~/.venvs/esp32-c6/bin/python Desk/tools/e3_run.py --minutes 65` | E3 |
+| Co-op shared core: wire golden bytes, rules, two-session simulation incl. 100-game fault matrix | part of `run_host_tests.sh` (`coop_wire_test`, `coop_game_test`, `coop_session_test`); `python3 Desk/tools/coop_peer.py --selftest` | E1 |
+| Co-op on one board: practice levels/roles, pause, alarm cover, exit, radio loan/return, install-busy refusal, 20 cycles, soak | `DESK_HOST=<ip> ~/.venvs/esp32-c6/bin/python Desk/test/coop_device_test.py OUTDIR [--only ...] [--minutes 10]` | E2 (autoplay and injected keys, not physical buttons; no second radio) |
+| Co-op session over the USB test link: golden replay, mismatched invites, handshake, PREPARE/READY/COMMIT, duplicate/stale inputs, link loss, BYE | `~/.venvs/esp32-c6/bin/python Desk/tools/coop_peer.py --port <port> run OUTDIR` | E2 (USB, not ESP-NOW) |
 
 Use the board's IP address: `c6desk.local` costs about 5 s per request on this Mac (mDNS lookup). Only one program may own the serial port at a time.
 

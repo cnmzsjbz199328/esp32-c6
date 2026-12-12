@@ -41,5 +41,30 @@ int main() {
     CHECK_EQ(ledsRead().out[0].r,123); CHECK_EQ(ledsRead().out[1].r,128);
     ledsDim(2,0); ledsShow(940); CHECK_EQ(ledsRead().out[0].r,123);
     ledsDim(0,1); ledsShow(960); CHECK_EQ(ledsRead().out[1].r,0);
+    ledFx(LED_SYSTEM,{Fx::Off,{},0,0,0,0,0,0}); ledsMax(255); ledsDim(1,1);
+    flash.start_ms=2000; ledFlash(LED_SYSTEM,flash); ledsShow(2000);
+    CHECK_EQ(ledsRead().out[0].g,90);
+    flash.start_ms=2050; flash.color=kLedBad; ledFlash(LED_SYSTEM,flash); ledsShow(2060);
+    CHECK_EQ(ledsRead().out[0].g,90); // request dropped, original group unchanged
+    ledsShow(2240); CHECK_EQ(ledsRead().top,LED_APP);
+    flash.start_ms=2999; ledFlash(LED_SYSTEM,flash); ledsShow(3000); CHECK_EQ(ledsRead().top,LED_APP);
+    flash.start_ms=3000; ledFlash(LED_SYSTEM,flash); ledsShow(3020); CHECK_EQ(ledsRead().out[0].r,90);
+    flash.start_ms=0xfffffff0u; flash.color=kLedOk; ledFlash(LED_SYSTEM,flash); ledsShow(0xfffffff0u);
+    flash.start_ms=0x20u; flash.color=kLedBad; ledFlash(LED_SYSTEM,flash); ledsShow(0x20u);
+    CHECK_EQ(ledsRead().out[0].g,90);
+    flash.start_ms=0x3d8u; ledFlash(LED_SYSTEM,flash); ledsShow(0x3d8u); CHECK_EQ(ledsRead().out[0].r,90);
+    ledReset(LED_SYSTEM); ledsShow(0x3ecu);
+    CHECK_EQ(ledsRead().fx,Fx::Raw); CHECK_EQ(ledsRead().out[0].r,0);
+    flash.start_ms=0x3f0u; ledFlash(LED_SYSTEM,flash); ledsShow(0x408u);
+    CHECK_EQ(ledsRead().fx,Fx::Raw); // owner reset cancels output, keeps layer cooldown
+    // Boot end (2026-12-12): the boot ring must not leave FEEDBACK opaque
+    // black, or the SYSTEM marker stays dark until the first B long press.
+    ledsBegin(); ledsMax(255); ledsDim(1,1);
+    ledFx(LED_FEEDBACK,{Fx::Progress,kLedSelect,kLvlDim,0,32768,0,0,0}); ledsShow(0x2000u);
+    CHECK_EQ(ledsRead().top,LED_FEEDBACK);
+    ledActive(LED_APP,false); ledFx(LED_SYSTEM,marker);
+    ledBootDone(0x2100u); ledsShow(0x2100u); CHECK_EQ(ledsRead().fx,Fx::Flash);
+    ledsShow(0x2600u); CHECK_EQ(ledsRead().top,LED_SYSTEM); CHECK_EQ(ledsRead().fx,Fx::Marker);
+    CHECK_EQ(ledsRead().out[3].b,70);
     return test_report("led_hal");
 }

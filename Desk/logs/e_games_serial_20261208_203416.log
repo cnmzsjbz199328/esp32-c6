@@ -1,0 +1,246 @@
+[APP desk.dino] best 31
+[RT] start desk.dino 1.1.0: ok init=66916 us mem=46617/98304 heap 183668 -> 120812
+[key] A click (injected)
+[key] A click (injected)
+[APP desk.dino] over score=31 eggs=0 best=31
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[PF] 1 146 5001 1200 3483 9533 34
+[PH] 1 128592 102388 115140 39086 98304 46617
+[PERF] desk.dino fps=29.1 update avg=1200 max=4403 draw avg=3483 max=6818 flush avg=9533 max=13097 us key_lat_max=34 ms lua=39086/98304 peak=46617 heap free=128592 max_alloc=102388 min_free=115140 frames=146 window_ms=5001
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[APP desk.dino] over score=31 eggs=0 best=31
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[APP desk.dino] over score=31 eggs=0 best=31
+[key] A click (injected)
+[PF] 2 145 5001 1263 3435 9623 33
+[PH] 2 125512 102388 114732 39788 98304 46617
+[PERF] desk.dino fps=28.9 update avg=1263 max=4203 draw avg=3435 max=7831 flush avg=9623 max=13383 us key_lat_max=33 ms lua=39788/98304 peak=46617 heap free=125512 max_alloc=102388 min_free=114732 frames=145 window_ms=5001
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[PF] 3 145 5008 1359 3468 9668 33
+[PH] 3 128484 102388 112276 39480 98304 46617
+[PERF] desk.dino fps=28.9 update avg=1359 max=3612 draw avg=3468 max=6835 flush avg=9668 max=13403 us key_lat_max=33 ms lua=39480/98304 peak=46617 heap free=128484 max_alloc=102388 min_free=112276 frames=145 window_ms=5008
+[key] A click (injected)
+[APP desk.dino] over score=63 eggs=0 best=63
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[APP desk.dino] over score=31 eggs=0 best=63
+[key] A click (injected)
+[PF] 4 144 5014 1418 3758 9668 31
+[PH] 4 123680 100340 112276 39086 98304 46617
+[PERF] desk.dino fps=28.7 update avg=1418 max=27584 draw avg=3758 max=6791 flush avg=9668 max=12748 us key_lat_max=31 ms lua=39086/98304 peak=46617 heap free=123680 max_alloc=100340 min_free=112276 frames=144 window_ms=5014
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[APP desk.dino] over score=75 eggs=1 best=75
+[key] A click (injected)
+[key] A click (injected)
+[PF] 5 145 5004 1514 3600 9714 34
+[PH] 5 128604 102388 112276 39086 98304 46617
+[PERF] desk.dino fps=28.9 update avg=1514 max=29570 draw avg=3600 max=7023 flush avg=9714 max=12901 us key_lat_max=34 ms lua=39086/98304 peak=46617 heap free=128604 max_alloc=102388 min_free=112276 frames=145 window_ms=5004
+[key] A click (injected)
+[key] B click (injected)
+[key] B click (injected)
+[key] B long
+[RT] stop desk.dino (user exit (B hold)) heap 184156
+[APP desk.plane] best 545
+[RT] start desk.plane 1.1.0: ok init=78024 us mem=65975/98304 heap 180760 -> 97064
+[key] A click (injected)
+[key] A click (injected)
+[APP desk.plane] over score=11 coins=0 best=545
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[APP desk.plane] over score=12 coins=0 best=545
+[key] A click (injected)
+[PF] 6 144 5024 1712 8779 9579 42
+[PH] 6 105768 77812 95408 56645 98304 65975
+[PERF] desk.plane fps=28.6 update avg=1712 max=5545 draw avg=8779 max=22036 flush avg=9579 max=11451 us key_lat_max=42 ms lua=56645/98304 peak=65975 heap free=105768 max_alloc=77812 min_free=95408 frames=144 window_ms=5024
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[APP desk.plane] over score=12 coins=0 best=545
+[key] A click (injected)
+[MEM] periodic free=107372 max_alloc=77812 min_free=95056 loop_stack_free=27328
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[PF] 7 145 5016 1530 8687 9644 31
+[PH] 7 109856 77812 95056 53189 98304 65975
+[PERF] desk.plane fps=28.9 update avg=1530 max=4278 draw avg=8687 max=12623 flush avg=9644 max=12544 us key_lat_max=31 ms lua=53189/98304 peak=65975 heap free=109856 max_alloc=77812 min_free=95056 frames=145 window_ms=5016
+[key] A click (injected)
+[APP desk.plane] over score=12 coins=0 best=545
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[APP desk.plane] over score=14 coins=0 best=545
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[PF] 8 145 5021 1603 8623 9570 33
+[PH] 8 113504 77812 95056 53189 98304 65975
+[PERF] desk.plane fps=28.8 update avg=1603 max=4900 draw avg=8623 max=12828 flush avg=9570 max=11613 us key_lat_max=33 ms lua=53189/98304 peak=65975 heap free=113504 max_alloc=77812 min_free=95056 frames=145 window_ms=5021
+[key] A click (injected)
+[APP desk.plane] over score=11 coins=0 best=545
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[APP desk.plane] over score=11 coins=0 best=545
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[PF] 9 144 5001 1561 8643 9694 33
+[PH] 9 109280 77812 95056 56709 98304 65975
+[PERF] desk.plane fps=28.7 update avg=1561 max=4539 draw avg=8643 max=13206 flush avg=9694 max=12023 us key_lat_max=33 ms lua=56709/98304 peak=65975 heap free=109280 max_alloc=77812 min_free=95056 frames=144 window_ms=5001
+[key] A click (injected)
+[key] A click (injected)
+[APP desk.plane] over score=11 coins=0 best=545
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[key] A click (injected)
+[APP desk.plane] over score=11 coins=0 best=545
+[key] A click (injected)
+[PF] 10 145 5008 1648 8589 9537 33
+[PH] 10 108964 77812 95056 56645 98304 65975
+[PERF] desk.plane fps=28.9 update avg=1648 max=6368 draw avg=8589 max=14349 flush avg=9537 max=12671 us key_lat_max=33 ms lua=56645/98304 peak=65975 heap free=108964 max_alloc=77812 min_free=95056 frames=145 window_ms=5008
+[key] A click (injected)
+[key] B click (injected)
+[key] B click (injected)
+[key] B long
+[RT] stop desk.plane (user exit (B hold)) heap 184372
+[APP desk.dino] best 75
+[RT] start desk.dino 1.1.0: ok init=68610 us mem=46617/98304 heap 180760 -> 117892
+[key] B long
+[RT] stop desk.dino (user exit (B hold)) heap 184116
+[APP desk.plane] best 545
+[RT] start desk.plane 1.1.0: ok init=78141 us mem=65975/98304 heap 181992 -> 99884
+[key] B long
+[RT] stop desk.plane (user exit (B hold)) heap 182052
+[APP desk.dino] best 75
+[RT] start desk.dino 1.1.0: ok init=69331 us mem=46617/98304 heap 180752 -> 117888
+[key] B long
+[RT] stop desk.dino (user exit (B hold)) heap 184164
+[APP desk.plane] best 545
+[RT] start desk.plane 1.1.0: ok init=79147 us mem=65975/98304 heap 180748 -> 97072
+[key] B long
+[RT] stop desk.plane (user exit (B hold)) heap 183628
+[APP desk.dino] best 75
+[RT] start desk.dino 1.1.0: ok init=65521 us mem=46617/98304 heap 183644 -> 120772
+[key] B long
+[RT] stop desk.dino (user exit (B hold)) heap 184128
+[APP desk.plane] best 545
+[RT] start desk.plane 1.1.0: ok init=80196 us mem=65975/98304 heap 183236 -> 97028
+[key] B long
+[RT] stop desk.plane (user exit (B hold)) heap 184172
+[APP desk.dino] best 75
+[RT] start desk.dino 1.1.0: ok init=65628 us mem=46617/98304 heap 183652 -> 120788
+[key] B long
+[RT] stop desk.dino (user exit (B hold)) heap 184160
+[APP desk.plane] best 545
+[RT] start desk.plane 1.1.0: ok init=75466 us mem=65975/98304 heap 183540 -> 99848
+[key] B long
+[RT] stop desk.plane (user exit (B hold)) heap 184368
+[APP desk.dino] best 75
+[RT] start desk.dino 1.1.0: ok init=67447 us mem=46617/98304 heap 183244 -> 117860
+[key] B long
+[RT] stop desk.dino (user exit (B hold)) heap 184160
+[MEM] periodic free=184176 max_alloc=167924 min_free=95056 loop_stack_free=27328
+[APP desk.plane] best 545
+[RT] start desk.plane 1.1.0: ok init=76908 us mem=65975/98304 heap 183252 -> 97064
+[key] B long
+[RT] stop desk.plane (user exit (B hold)) heap 184164
+[APP desk.dino] best 75
+[RT] start desk.dino 1.1.0: ok init=67139 us mem=46617/98304 heap 183688 -> 120824
+[key] B long
+[RT] stop desk.dino (user exit (B hold)) heap 184180
+[APP desk.plane] best 545
+[RT] start desk.plane 1.1.0: ok init=76742 us mem=65975/98304 heap 183692 -> 100004
+[key] B long
+[RT] stop desk.plane (user exit (B hold)) heap 184372
+[APP desk.dino] best 75
+[RT] start desk.dino 1.1.0: ok init=67653 us mem=46617/98304 heap 183604 -> 120744
+[key] B long
+[RT] stop desk.dino (user exit (B hold)) heap 184152
+[APP desk.plane] best 545
+[RT] start desk.plane 1.1.0: ok init=77441 us mem=65975/98304 heap 183604 -> 99916
+[key] B long
+[RT] stop desk.plane (user exit (B hold)) heap 182100
+[APP desk.dino] best 75
+[RT] start desk.dino 1.1.0: ok init=67924 us mem=46617/98304 heap 183584 -> 120720
+[key] B long
+[RT] stop desk.dino (user exit (B hold)) heap 184152
+[APP desk.plane] best 545
+[RT] start desk.plane 1.1.0: ok init=77534 us mem=65975/98304 heap 180768 -> 97052
+[key] B long
+[RT] stop desk.plane (user exit (B hold)) heap 182092
+[APP desk.dino] best 75
+[RT] start desk.dino 1.1.0: ok init=68557 us mem=46617/98304 heap 180804 -> 117940
+[key] B long
+[RT] stop desk.dino (user exit (B hold)) heap 184168
+[APP desk.plane] best 545
+[RT] start desk.plane 1.1.0: ok init=78474 us mem=65975/98304 heap 183576 -> 99884
+[key] B long
+[RT] stop desk.plane (user exit (B hold)) heap 182100
+[APP desk.dino] best 75
+[RT] start desk.dino 1.1.0: ok init=68951 us mem=46617/98304 heap 180768 -> 117920
+[key] B long
+[RT] stop desk.dino (user exit (B hold)) heap 184168
+[APP desk.plane] best 545
+[RT] start desk.plane 1.1.0: ok init=79010 us mem=65975/98304 heap 180772 -> 97088
+[key] B long
+[RT] stop desk.plane (user exit (B hold)) heap 184160
+[W] B 168518
+[STORE] receiving package (local) t_ms=168518
+[W] E 168977 1
+[STORE] install desk.dino 1.1.1: OK  (12804 B, 469 ms, heap free=183200 min=95056) t_ms=168977
+[UI] 4 apps installed
+[APP desk.dino] best 75
+[RT] start desk.dino 1.1.1: ok init=67159 us mem=46617/98304 heap 183144 -> 120276
+[key] B long
+[RT] stop desk.dino (user exit (B hold)) heap 183736
+[STORE] uninstall desk.plane (delete data): OK 
+[UI] 3 apps installed
+[W] B 173970
+[STORE] receiving package (local) t_ms=173970
+[W] E 174381 1
+[STORE] install desk.plane 1.1.0: OK  (14762 B, 418 ms, heap free=183244 min=95056) t_ms=174381
+[UI] 4 apps installed
+[APP desk.plane] best 0
+[RT] start desk.plane 1.1.0: ok init=72497 us mem=65955/98304 heap 183160 -> 99492
+[key] B long
+[RT] stop desk.plane (user exit (B hold)) heap 181704

@@ -1,0 +1,50 @@
+[host] :home
+[NET] connected, ip 192.168.0.104 rssi -55
+[TIME] SNTP sync 1796773512
+[host] a
+[key] A click (injected)
+[UI] launcher -> CLOCK
+[host] :home
+[host] :power-test off
+[TIMER] action=cancel mono_us=5796000 left_us=300000000
+[POWER] accelerated test screen off
+[POWER] stage=1
+[host] :led
+[LED] top=feedback fx=progress out=000105 000105 000105 000105 000105 000105 000105 000002
+[LED] show_us last=2206 max=2350 count=8
+[POWER] stage=2
+[UI] screen off: backlight 0%
+[host] b
+[host] :led
+[UI] wake: backlight 80%
+[key] B click (injected)
+[UI] launcher -> TIMER
+[POWER] stage=0
+[LED] top=feedback fx=flash out=000105 000105 000105 000105 000105 000105 000105 000105
+[LED] show_us last=1679 max=2350 count=53
+[host] :home
+[host] :power-test sleep
+[POWER] accelerated test sleep (2s timer wake)
+[POWER] stage=3
+[UI] screen off: backlight 0%
+[host] :led
+[LED] top=feedback fx=progress out=050200 050200 050200 050200 050200 050200 050200 040100
+[LED] show_us last=2120 max=2350 count=58
+[POWER] stage=4
+[POWER] light sleep; BOOT/PLUS to wake[host] :power-status
+[POWER] status stage=0 off=0 backlight=80 sleeps=1 result=0 cause=4
+[NET] connected, ip 192.168.0.104 rssi -55
+[host] :power-test sleep
+
+[SHOT] END
+[TIMER] action=countdown mono_us=32008768 left_us=600000000
+[TIMER] action=start mono_us=32045766 left_us=600000000
+[POWER] accelerated test sleep (2s timer wake)
+[POWER] stage=2
+[UI] screen off: backlight 0%
+[host] b
+[TIMER] action=cancel mono_us=43450771 left_us=600000000
+[POWER] stage=4
+[POWER] light sleep; BOOT/PLUS to wake[host] :power-test sleep
+[host] :led
+[host] :home

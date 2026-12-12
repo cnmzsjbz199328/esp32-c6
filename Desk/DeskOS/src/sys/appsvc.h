@@ -23,6 +23,12 @@ struct InstallResult {
     uint32_t ms = 0;
 };
 
+struct InstallActivity {
+    bool busy = false;
+    uint32_t got = 0, total = 0, seq = 0;
+    bool last_ok = false;
+};
+InstallActivity installActivity(); // short critical-section snapshot, never waits for installer
 void appsvcBegin(void *loop_task_handle);
 
 // Streaming install session; only one may be open at a time (any source).
@@ -31,7 +37,7 @@ public:
     InstallSession() = default;
     ~InstallSession();
     // source: "local" | "builtin" | "catalog"; expect_sha: verified catalog hash or null
-    bool begin(const char *source, const uint8_t *expect_sha, InstallResult *res);
+    bool begin(const char *source, const uint8_t *expect_sha, InstallResult *res, uint32_t total = 0);
     bool write(const void *data, size_t n);
     bool finish();                 // fills the result given to begin()
     void abort(const char *why);   // connection dropped / cancelled

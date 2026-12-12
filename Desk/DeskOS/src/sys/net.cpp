@@ -8,8 +8,13 @@
 #include <freertos/semphr.h>
 #include <string.h>
 
+#include <esp_wifi.h>
+
+#include "appsvc.h"
 #include "bus.h"
+#include "catalog.h"
 #include "clock.h"
+#include "ota.h"
 #include "settings.h"
 
 namespace sys {
@@ -33,6 +38,8 @@ bool s_ap_for_provisioning = false;
 volatile int s_disc_reason = 0;
 bool s_mdns = false;
 bool s_safe = false;
+// co-op radio loan (loop task only)
+bool s_lent = false, s_lent_ap = false, s_lent_prov = false;
 
 struct Lock {
     Lock() { xSemaphoreTake(s_mu, portMAX_DELAY); }
@@ -176,7 +183,7 @@ void netBegin(bool safe_mode) {
 }
 
 void netLoop(uint32_t now) {
-    if (s_safe) return;
+    if (s_safe || s_lent) return;  // requests wait until the co-op game returns the radio
     Req req;
     char rs[33], rp[65];
     {
@@ -209,8 +216,10 @@ void netLoop(uint32_t now) {
     const bool up = WiFi.status() == WL_CONNECTED;
     switch (s_st.state) {
         case NetState::Connecting:
+            // Signed: beginConnect() may have stamped a millis() later than this loop's `now`
+            // (e.g. the co-op screen returned the radio from the serial console this pass).
             if (up) onConnected(now);
-            else if (now - s_conn_started > kConnectTimeoutMs) onFailed(now, reasonText(s_disc_reason));
+            else if ((int32_t)(now - s_conn_started) > (int32_t)kConnectTimeoutMs) onFailed(now, reasonText(s_disc_reason));
             break;
         case NetState::Connected:
             if (!up) {
@@ -245,7 +254,86 @@ NetStatus netStatus() {
     return s_st;
 }
 
+void netSuspend() {
+    if (s_lent) {  // never reached: the co-op screen inhibits light sleep
+        Serial.println("[NET] suspend refused: radio lent to co-op");
+        return;
+    }
+    if (s_mdns) { MDNS.end(); s_mdns = false; }
+    WiFi.mode(WIFI_OFF);
+    { Lock l; s_st.ap_on = false; s_st.ap_clients = 0; s_st.ip[0] = 0; }
+    setState(NetState::Off);
+}
+void netResume() {
+    if (s_safe || s_lent) return;
+    if (s_ssid[0]) beginConnect(millis());
+    else { startAp(true); setState(NetState::ApOnly); }
+}
+
 bool netOnline() { return WiFi.status() == WL_CONNECTED; }
+
+bool netAcquireRadio(uint8_t channel, char *err, size_t cap) {
+    auto fail = [&](const char *m) {
+        snprintf(err, cap, "%s", m);
+        return false;
+    };
+    if (s_safe) return fail("safe mode: Wi-Fi is off");
+    if (s_lent) return fail("radio already in use");
+    // Never cut a write in progress; the user retries when it is done.
+    if (installBusy() || otaBusy() || catalogView().busy) return fail("an install or update is running");
+    s_lent_ap = s_st.ap_on;
+    s_lent_prov = s_ap_for_provisioning;
+    if (s_mdns) {
+        MDNS.end();
+        s_mdns = false;
+    }
+    WiFi.setAutoReconnect(false);
+    stopAp();
+    WiFi.disconnect(false, false);  // credentials stay in NVS and in RAM
+    WiFi.mode(WIFI_STA);
+    const esp_err_t e = esp_wifi_set_channel(channel, WIFI_SECOND_CHAN_NONE);
+    wifi_country_t cc = {};
+    esp_wifi_get_country(&cc);
+    if (e != ESP_OK) {
+        WiFi.setAutoReconnect(true);
+        s_lent = true;  // let release() restore the previous policy
+        netReleaseRadio();
+        snprintf(err, cap, "channel %u refused: %s", channel, esp_err_to_name(e));
+        return false;
+    }
+    s_lent = true;
+    {
+        Lock l;
+        s_st.ip[0] = 0;
+        s_st.lent = true;
+    }
+    setState(NetState::Off, "paused for co-op");
+    Serial.printf("[NET] radio lent to co-op: channel %u, country %.2s (%u-%u), station/AP/mDNS paused\n", channel,
+                  cc.cc, cc.schan, cc.schan + cc.nchan - 1);
+    busPost(Cmd::NetChanged);
+    return true;
+}
+
+void netReleaseRadio() {
+    if (!s_lent) return;
+    s_lent = false;
+    {
+        Lock l;
+        s_st.lent = false;
+    }
+    WiFi.setAutoReconnect(true);
+    if (s_ssid[0]) {
+        beginConnect(millis());
+        if (s_lent_ap) startAp(s_lent_prov);
+    } else {
+        startAp(true);
+        setState(NetState::ApOnly);
+    }
+    Serial.printf("[NET] radio returned: %s\n", s_ssid[0] ? "reconnecting the saved network" : "setup AP");
+    busPost(Cmd::NetChanged);
+}
+
+bool netRadioLent() { return s_lent; }
 
 void netRequestConnect(const char *ssid, const char *pass) {
     Lock l;

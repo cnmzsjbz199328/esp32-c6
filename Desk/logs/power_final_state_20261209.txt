@@ -1,0 +1,2 @@
+dim_after_s 600 led_max 40 countdown_s 300
+screen launcher dimmed False uptime_s 100

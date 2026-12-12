@@ -1,0 +1,19 @@
+custom SDK: /Users/tangjiang/Library/Caches/c6desk-toolchains/lib-builder/out/tools/esp32-arduino-libs/esp32c6
+DeskOS/src/sys/web_page.h: 30974 -> 10991 bytes gzip
+builtin packages: dino, plane -> Desk/DeskOS/src/sys/builtin_pkgs.h
+[93mGFX Library for Arduino[0m 1.6.7   [90m/Users/tangjiang/Documents/Arduino/libraries/GFX_Library_for_Arduino[0m
+[93mSPI[0m                     3.3.11  [90m/Users/tangjiang/Library/Arduino15/packages/esp32/hardware/esp32/3.3.11/libraries/SPI[0m
+[93mWire[0m                    3.3.11  [90m/Users/tangjiang/Library/Arduino15/packages/esp32/hardware/esp32/3.3.11/libraries/Wire[0m
+[93mFastLED[0m                 3.10.10 [90m/Users/tangjiang/Documents/Arduino/libraries/FastLED[0m
+[93mWiFi[0m                    3.3.11  [90m/Users/tangjiang/Library/Arduino15/packages/esp32/hardware/esp32/3.3.11/libraries/WiFi[0m
+[93mNetworking[0m              3.3.11  [90m/Users/tangjiang/Library/Arduino15/packages/esp32/hardware/esp32/3.3.11/libraries/Network[0m
+[93mESPmDNS[0m                 3.3.11  [90m/Users/tangjiang/Library/Arduino15/packages/esp32/hardware/esp32/3.3.11/libraries/ESPmDNS[0m
+[93mPreferences[0m             3.3.11  [90m/Users/tangjiang/Library/Arduino15/packages/esp32/hardware/esp32/3.3.11/libraries/Preferences[0m
+[93mLittleFS[0m                3.3.11  [90m/Users/tangjiang/Library/Arduino15/packages/esp32/hardware/esp32/3.3.11/libraries/LittleFS[0m
+[93mFS[0m                      3.3.11  [90m/Users/tangjiang/Library/Arduino15/packages/esp32/hardware/esp32/3.3.11/libraries/FS[0m
+[92mUsed platform[0m [92mVersion[0m [90mPath[0m
+[93mesp32:esp32[0m   3.3.11  [90m/Users/tangjiang/Library/Arduino15/packages/esp32/hardware/esp32/3.3.11[0m
+app image: 1941648 bytes of 2621440 (74% of one OTA slot)
+Chip ID: 13 (ESP32-C6)
+Validation hash: 3d7d97cdd92e9d55ef7aaef58378843b377b5e167f6c5801cfba01a1a596ee6e (valid)
+bash Desk/tools/build.sh  258.75s user 84.72s system 439% cpu 1:18.11 total

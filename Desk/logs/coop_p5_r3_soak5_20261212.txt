@@ -1,0 +1,5 @@
+[PASS] soak: 10.0 min of practice, 19 games cleared, both levels relay 10 bridge 9
+[PASS] soak: >= 95%% of valid 1 s windows at >= 25 FPS 255/255 windows, fps min 29.1 median 30.4, render max 2540 us, flush max 11431 us, key latency max 0 ms, 285 paused windows excluded, seq gaps 0
+[PASS] soak: no reset []
+[PASS] soak: heap free first 159752 last 159836, min_free 71884, max block min 143348
+[COOP-DEV] END passed=4 expected=4

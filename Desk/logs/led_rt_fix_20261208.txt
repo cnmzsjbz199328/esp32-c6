@@ -1,0 +1,22 @@
+- t.syntax
+- t.rterr
+- t.errobj
+- t.loop
+- t.initloop
+- t.toploop
+- t.sharedinit
+- t.pcallloop
+- t.xpcallloop
+- t.oom
+- t.oompcall
+- t.bigrep
+- t.patbomb
+- t.findbomb
+- t.nest
+- t.recurse
+- t.coord
+- t.binary
+- t.gcloop
+- t.closeloop
+- t.drawquota
+rt_test: 176 checks, 0 failed

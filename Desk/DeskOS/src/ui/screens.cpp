@@ -336,29 +336,43 @@ public:
     void tick(uint32_t) override {
         if (gen_ != appsGeneration()) rebuild(), dirty();
     }
-    int ledSlot() const override { return n_ ? sel_ % 8 : -1; }
+    int ledSlot() const override { return rows() ? sel_ % 8 : -1; }
     void event(const Event &e) override {
         if (e.key == Key::B && e.ev == Ev::Long) return pop();
-        if (!n_) return;
-        if (e.key == Key::B && e.ev == Ev::Click) sel_ = (sel_ + 1) % n_;
-        else if (e.key == Key::A && e.ev == Ev::Long) sel_ = (sel_ + n_ - 1) % n_;
-        else if (e.key == Key::A && e.ev == Ev::Click) launchApp(appAt(idx_[sel_])->id);
+        const int n = rows();
+        if (!n) return;
+        if (e.key == Key::B && e.ev == Ev::Click) sel_ = (sel_ + 1) % n;
+        else if (e.key == Key::A && e.ev == Ev::Long) sel_ = (sel_ + n - 1) % n;
+        else if (e.key == Key::A && e.ev == Ev::Click) {
+            if (sel_ == n_) push(makeCoop());  // the native co-op entry, after the installed games
+            else launchApp(appAt(idx_[sel_])->id);
+        }
     }
     void render(Arduino_GFX *g, uint32_t) override {
         g->fillScreen(col::BG);
         drawHeader(g, title_);
-        if (!n_) {
+        const int n = rows();
+        if (!n) {
             textWrap(g, "No apps here yet. Install from the phone page or the STORE.", 6, 34, 19, 6, col::MUTED);
             drawFooter(g, "B HOLD: BACK");
             return;
         }
         int first = sel_ - 2;
-        if (first > n_ - 4) first = n_ - 4;
+        if (first > n - 4) first = n - 4;
         if (first < 0) first = 0;
-        for (int i = 0; i < 4 && first + i < n_; ++i) {
-            const AppEntry *a = appAt(idx_[first + i]);
+        for (int i = 0; i < 4 && first + i < n; ++i) {
             const int y = 17 + i * 25;
             const bool on = first + i == sel_;
+            if (first + i == n_) {  // CO-OP: built into the firmware, not an installed app
+                g->fillRoundRect(2, y, 124, 23, 4, on ? col::LINE : col::BG);
+                if (on) g->drawRoundRect(2, y, 124, 23, 4, col::ACCENT);
+                g->fillRoundRect(5, y + 3, 17, 17, 4, col::ACCENT);
+                text(g, "2", 11, y + 8, col::BG);
+                text(g, "CO-OP", 26, y + 4, on ? col::TEXT : col::MUTED);
+                text(g, "2 players, radio", 26, y + 13, col::MUTED);
+                continue;
+            }
+            const AppEntry *a = appAt(idx_[first + i]);
             g->fillRoundRect(2, y, 124, 23, 4, on ? col::LINE : col::BG);
             if (on) g->drawRoundRect(2, y, 124, 23, 4, col::ACCENT);
             g->fillRoundRect(5, y + 3, 17, 17, 4, a->color);
@@ -378,8 +392,9 @@ private:
         n_ = 0;
         for (int i = 0; i < appsCount(); ++i)
             if (strcmp(appAt(i)->category, cat_) == 0) idx_[n_++] = i;
-        if (sel_ >= n_) sel_ = 0;
+        if (sel_ >= rows()) sel_ = 0;
     }
+    int rows() const { return n_ + (strcmp(cat_, "game") == 0 ? 1 : 0); }
     char cat_[8], title_[16];
     int idx_[desk::kAppsMax];
     int n_ = 0, sel_ = 0;
@@ -526,13 +541,14 @@ public:
         else if (e.key == Key::A && e.ev == Ev::Click) act();
     }
     void render(Arduino_GFX *g, uint32_t) override {
-        static const char *rows[kN] = {"Wi-Fi", "Pair phone", "Brightness", "LED ring", "About", "Restart"};
+        static const char *rows[kN] = {"Wi-Fi", "Pair phone", "Brightness", "LED ring", "About", "Restart", "Screen off"};
         const sys::Settings s = sys::settingsGet();
         const sys::NetStatus n = sys::netStatus();
-        char b[8], l[8];
+        char b[8], l[8], off[12];
         snprintf(b, sizeof(b), "%d%%", s.brightness);
         snprintf(l, sizeof(l), "%d", s.led_max);
-        const char *right[kN] = {sys::netStateName(n.state), "", b, l, "", ""};
+        snprintf(off, sizeof(off), "%us", s.dim_after_s);
+        const char *right[kN] = {sys::netStateName(n.state), "", b, l, "", "", off};
         g->fillScreen(col::BG);
         drawHeader(g, "SETTINGS");
         drawList(g, rows, right, kN, sel_, 16, 5);
@@ -540,7 +556,7 @@ public:
     }
 
 private:
-    static constexpr int kN = 6;
+    static constexpr int kN = 7;
     void act() {
         sys::Settings s = sys::settingsGet();
         switch (sel_) {
@@ -561,6 +577,10 @@ private:
                 break;
             case 4: push(makeAbout()); break;
             case 5: push(new Confirm("Restart the device now?", doRestart)); break;
+            case 6:
+                s.dim_after_s = s.dim_after_s < 300 ? 300 : s.dim_after_s < 600 ? 600 :
+                    s.dim_after_s < 900 ? 900 : s.dim_after_s < 1800 ? 1800 : s.dim_after_s < 3600 ? 3600 : 0;
+                sys::settingsPut(s); applySettings(); wake(); break;
         }
     }
     int sel_ = 0;

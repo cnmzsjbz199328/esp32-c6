@@ -58,13 +58,17 @@ struct HostGfx : rt::Gfx {
 struct HostPlatform : rt::Platform {
     std::vector<std::string> logs;
     uint8_t led[8][3] = {};
-    int led_calls = 0;
+    int led_calls = 0, led_fx_calls = 0, led_flash_calls = 0;
+    desk::FxSpec led_base{desk::Fx::Raw,{},255,0,0,0,0,0};
+    std::vector<desk::FxSpec> led_flashes;
+    int64_t fake_us = -1;
     size_t free_heap = 300 * 1024;
     bool time_valid = false;
     uint32_t rng = 12345;
     bool echo = false;
 
     int64_t nowUs() override {
+        if (fake_us >= 0) return fake_us;
         timespec ts;
         clock_gettime(CLOCK_MONOTONIC, &ts);
         return (int64_t)ts.tv_sec * 1000000 + ts.tv_nsec / 1000 + offset_us;
@@ -84,12 +88,20 @@ struct HostPlatform : rt::Platform {
         if (echo) fprintf(stderr, "  [app %s] %s\n", app, msg);
     }
     void ledSet(int slot, uint8_t r, uint8_t g, uint8_t b) override {
-        ++led_calls;
+        ++led_calls; led_base.fx = desk::Fx::Raw;
         led[slot][0] = r, led[slot][1] = g, led[slot][2] = b;
     }
     void ledClear() override {
-        ++led_calls;
+        ++led_calls; led_base.fx = desk::Fx::Raw;
         memset(led, 0, sizeof(led));
+    }
+    void ledFx(const desk::FxSpec &spec) override {
+        ++led_calls; ++led_fx_calls; led_base=spec;
+        led_base.start_ms=(uint32_t)(nowUs()/1000);
+    }
+    void ledFlash(const desk::FxSpec &spec) override {
+        ++led_calls; ++led_flash_calls;
+        auto s=spec; s.start_ms=(uint32_t)(nowUs()/1000); led_flashes.push_back(s);
     }
     size_t freeHeap() override { return free_heap; }
     bool logged(const char *needle) const {

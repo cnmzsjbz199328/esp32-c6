@@ -1,5 +1,7 @@
 #include "../../DeskOS/src/core/timer.h"
 #include "test_util.h"
+#include "../../DeskOS/src/core/timer_record.h"
+#include <type_traits>
 int main() {
     using T = desk::Timer;
     T t;
@@ -66,5 +68,37 @@ int main() {
     CHECK_EQ(t.remaining(1000000), 1000000);
     CHECK(t.tick(2000000)); t.acknowledge(2000000);
     CHECK_EQ(t.remaining(2000000), 7000000);
+    CHECK_EQ(t.total(), 7000000); // short break, unaffected by remaining time
+    t.select(false); CHECK_EQ(t.total(), 10000000);
+    t.toggle(0); CHECK_EQ(t.total(), 10000000);
+    t.toggle(1000000); CHECK_EQ(t.total(), 10000000);
+    t.select(true); CHECK_EQ(t.total(), 2000000);
+    t.toggle(0); t.tick(2000000); t.acknowledge(2000000);
+    CHECK_EQ(t.total(), 7000000);
+    T fixed; fixed.config.countdown_s = 10; fixed.select(false); fixed.toggle(0);
+    fixed.config.countdown_s = 100;
+    CHECK_EQ(fixed.remaining(2000000), 8000000); CHECK_EQ(fixed.total(), 10000000);
+    fixed.toggle(2000000); fixed.config.countdown_s = 5;
+    CHECK_EQ(fixed.total(), 10000000); CHECK_EQ(fixed.remaining(3000000), 8000000);
+    auto snap = fixed.snapshot(3000000);
+    T copy; copy.config.countdown_s = 5;
+    CHECK(copy.restore(snap, 0, 0, false)); CHECK_EQ(copy.total(), 10000000);
+    copy.toggle(0); CHECK_EQ(copy.total(), 10000000);
+    CHECK(copy.tick(8000000)); copy.acknowledge(8000000); CHECK_EQ(copy.total(), 5000000);
+    fixed.cancel(); CHECK_EQ(fixed.total(), 5000000);
+    // Legacy snapshots reconstruct a safe denominator; new snapshots retain it exactly.
+    snap.total_us = 0; CHECK(copy.restore(snap, 0, 0, false)); CHECK_EQ(copy.total(), 8000000);
+    snap.total_us = 1; CHECK(!copy.restore(snap, 0, 0, false));
+    static_assert(std::is_trivial<T::Snapshot>::value, "RTC snapshot must remain POD");
+    static_assert(std::is_trivial<desk::timer_record::Record>::value, "RTC record must remain POD");
+    using namespace desk::timer_record;
+    LegacyRecord old{}; old.magic=0x54494d32; old.rtc_us=123;
+    old.snapshot={8000000,2,0,2}; old.flags=1; old.checksum=3402322197u;
+    Record migrated{}; CHECK(migrate(old,&migrated)); CHECK(valid(migrated));
+    CHECK_EQ(migrated.snapshot.remaining_us,8000000); CHECK_EQ(migrated.snapshot.total_us,0);
+    CHECK_EQ(migrated.flags,1); CHECK_EQ(migrated.rtc_us,123);
+    migrated.snapshot.total_us=10000000; migrated.checksum=checksum(migrated);
+    CHECK(valid(migrated)); ++migrated.snapshot.total_us; CHECK(!valid(migrated));
+    ++old.snapshot.remaining_us; CHECK(!migrate(old,&migrated));
     return test_report("timer_test");
 }

@@ -23,7 +23,7 @@ template <typename T>
 T clampv(T v, T lo, T hi) { return v < lo ? lo : (v > hi ? hi : v); }
 
 void sanitize(Settings &s) {
-    s.schema = 1;
+    s.schema = 2;
     s.brightness = clampv<uint8_t>(s.brightness, 5, 100);
     s.dim_after_s = (s.dim_after_s == 0) ? 0 : clampv<uint16_t>(s.dim_after_s, 10, 3600);
     s.dim_level = clampv<uint8_t>(s.dim_level, 0, 100);
@@ -46,7 +46,11 @@ void settingsBegin() {
     Settings s;
     if (p.isKey("settings") && p.getBytesLength("settings") == sizeof(Settings)) {
         p.getBytes("settings", &s, sizeof(s));
-        if (s.schema != 1) s = Settings();  // future migrations go here
+        if (s.schema == 1) {
+            // The old factory default was one minute dimming. Keep custom delays.
+            if (s.dim_after_s == 60) s.dim_after_s = 600;
+            s.schema = 2;
+        } else if (s.schema != 2) s = Settings();
     }
     p.end();
     sanitize(s);

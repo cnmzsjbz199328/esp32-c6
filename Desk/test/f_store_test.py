@@ -8,7 +8,7 @@ phase-A negative tests (api_test.t_bad_packages) do not: downgrade refused,
 failed update keeps the old version running, uninstall keep/delete data,
 built-in restore via /api/apps/install_builtin; F3 store list/detail/confirm
 screens via injected keys + serial screenshots. Uses desk.dino as the subject
-and leaves it installed at 1.0.0 with fresh data at the end.
+and leaves it installed at the source built-in version with fresh data at the end.
 """
 import argparse
 import json
@@ -27,6 +27,7 @@ import mapk  # noqa: E402
 
 DINO = os.path.join(HERE, "..", "apps", "dino")
 fails = 0
+SHOT_TAG = time.strftime("%Y%m%d_%H%M%S")
 
 
 def check(name, ok, detail=""):
@@ -78,18 +79,27 @@ def open_store(port):
 
 
 def shot(port, name):
-    subprocess.run([sys.executable, "SelfTest/tools/serial_screenshot.py", port, "Desk/docs/device/%s.png" % name],
+    subprocess.run([sys.executable, "SelfTest/tools/serial_screenshot.py", port, "Desk/docs/device/%s_%s.png" % (SHOT_TAG,name)],
                    check=True, timeout=25)
 
 
 def main():
+    global SHOT_TAG
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", default=None)
+    ap.add_argument("--tag", default=SHOT_TAG)
     args = ap.parse_args()
+    SHOT_TAG = args.tag
+    base_version = json.load(open(os.path.join(DINO,"app.json")))["version"]
+    major,minor,patch = map(int,base_version.split('.'))
+    v1,v2,v3 = ["%d.%d.%d" % (major,minor,patch+n) for n in (1,2,3)]
     port = args.port or "/dev/" + sorted(p for p in os.listdir("/dev") if p.startswith("cu.usbmodem"))[0]
 
     have, j = apps()
     check("built-ins listed", set(j.get("builtin", [])) >= {"desk.dino", "desk.plane"}, str(j.get("builtin")))
+    if "desk.dino" in have and have["desk.dino"]["version"] != base_version:
+        a.req("POST","/api/apps/uninstall?id=desk.dino&keep_data=1")
+        have.pop("desk.dino")
     if "desk.dino" not in have:
         a.req("POST", "/api/apps/install_builtin?id=desk.dino")
     # Give dino some saved data so keep/delete is observable.
@@ -101,14 +111,14 @@ def main():
     time.sleep(1.1)
 
     # Version rules and failed update.
-    c, j, _ = a.req("POST", "/api/apps/install", pkg("1.0.2"))
-    check("update 1.0.0 -> 1.0.2", c == 200, "%d %s" % (c, j.get("error")))
-    c, j, _ = a.req("POST", "/api/apps/install", pkg("1.0.1"))
-    check("downgrade 1.0.2 -> 1.0.1 refused", c in (400, 409) and j.get("error") == "downgrade", "%d %s" % (c, j.get("error")))
-    c, j, _ = a.req("POST", "/api/apps/install", pkg("1.0.3", corrupt=True))
+    c, j, _ = a.req("POST", "/api/apps/install", pkg(v2))
+    check("update %s -> %s" % (base_version,v2), c == 200, "%d %s" % (c, j.get("error")))
+    c, j, _ = a.req("POST", "/api/apps/install", pkg(v1))
+    check("downgrade %s -> %s refused" % (v2,v1), c in (400, 409) and j.get("error") == "downgrade", "%d %s" % (c, j.get("error")))
+    c, j, _ = a.req("POST", "/api/apps/install", pkg(v3, corrupt=True))
     check("corrupt update refused", c == 400 and j.get("error") in ("checksum", "file_checksum"), "%d %s" % (c, j.get("error")))
     have, _ = apps()
-    check("old version kept after failed update", have.get("desk.dino", {}).get("version") == "1.0.2",
+    check("old version kept after failed update", have.get("desk.dino", {}).get("version") == v2,
           str(have.get("desk.dino", {}).get("version")))
     a.req("POST", "/api/apps/launch?id=desk.dino")
     s = a.wait_state("desk.dino", ("running",), seconds=6)
@@ -124,7 +134,7 @@ def main():
     c, j, _ = a.req("POST", "/api/apps/install_builtin?id=desk.dino")
     check("restore built-in via API", c == 200, "%d %s" % (c, j))
     have, _ = apps()
-    check("restored as built-in 1.0.0 with kept data", have.get("desk.dino", {}).get("version") == "1.0.0"
+    check("restored as built-in %s with kept data" % base_version, have.get("desk.dino", {}).get("version") == base_version
           and have["desk.dino"]["source"] == "builtin" and have["desk.dino"]["data_bytes"] == data_before,
           "%s data %s->%s" % (have.get("desk.dino", {}).get("version"), data_before,
                               have.get("desk.dino", {}).get("data_bytes")))

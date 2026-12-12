@@ -1,0 +1,28 @@
+[PASS] device broadcasts DISCOVER on the USB link 
+[PASS] device hello config v1 hash de6629fd fw c6-0.1.0 mac b0a6048acedc
+[PASS] golden short counted rx_short +1
+[PASS] golden too_long counted rx_long +1
+[PASS] golden bad_magic counted dec_magic +1
+[PASS] golden bad_version counted dec_version +1
+[PASS] golden bad_length counted dec_len +1
+[PASS] golden unknown_type counted dec_type +1
+[PASS] golden bad_payload counted dec_payload +1
+[PASS] still searching after malformed input discover
+[PASS] config-mismatched invite refused reply (0, 4)
+[PASS] protocol-2 invite refused as version reply (0, 3)
+[PASS] wrong-session packet counted wrong_session=7
+[PASS] device shows the invitation 
+[PASS] device accepts (reply) reply (1, 0)
+[PASS] device answers PING with PONG (host role) 
+[PASS] device is host in the lobby phase lobby host 1
+[PASS] both ready -> PREPARE 
+[PASS] READY -> COMMIT with a future start 
+[PASS] COMMIT epoch matches PREPARE epoch 2 start 378067
+[PASS] duplicate reliable packet ignored dup_rel 2 -> 3
+[PASS] stale-epoch input dropped stale_epoch 2 -> 3
+[PASS] silence -> LINK LOST note 
+[PASS] device paused, not cleared phase paused
+[PASS] traffic again -> link back 
+[PASS] BYE -> partner left 
+[PASS] no result recorded from the test link 
+[COOP-PEER] END passed=27 expected=27

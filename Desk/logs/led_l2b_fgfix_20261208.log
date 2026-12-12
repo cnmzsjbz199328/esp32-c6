@@ -1,0 +1,94 @@
+[host] :home
+[host] :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2974 max=114192 count=66
+[host] :launch desk.dino
+[APP desk.dino] best 3293
+[RT] start desk.dino 1.1.1: ok init=66520 us mem=45069/98304 heap 183712 -> 123012
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2501 max=114192 count=67
+[W] B 74213
+[STORE] receiving package (local) t_ms=74213
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2501 max=114192 count=67
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2501 max=114192 count=67
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2501 max=114192 count=67
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2501 max=114192 count=67
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2501 max=114192 count=67
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2501 max=114192 count=67
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2501 max=114192 count=67
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2501 max=114192 count=67
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2501 max=114192 count=67
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2501 max=114192 count=67
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2501 max=114192 count=67
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2501 max=114192 count=67
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2501 max=114192 count=67
+[host] :led
+[W] E 75826 1
+[STORE] install test.ledinstall 1.0.1: OK  (2316 B, 1620 ms, heap free=130048 min=111336) t_ms=75826
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2501 max=114192 count=67
+[LED] install result ok=1 (app foreground, not shown)
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2501 max=114192 count=67
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2501 max=114192 count=67
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2501 max=114192 count=67
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2501 max=114192 count=67
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2501 max=114192 count=67
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2501 max=114192 count=67
+[host] :led
+[LED] top=app fx=raw out=000000 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2501 max=114192 count=67
+[host] :stop
+[RT] stop desk.dino (serial :stop) heap 183688
+[UI] 5 apps installed
+[host] :home
+[STORE] uninstall test.ledinstall (delete data): OK 
+[UI] 4 apps installed
+[host] :led
+[LED] top=system fx=marker out=051546 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=2498 max=114192 count=68
+[host] U
+[host] :stop
+[host] :home
+[TIMER] action=cancel mono_us=77935016 left_us=10000000
+[host] :led
+[LED] top=system fx=marker out=00030A 000000 000000 000000 000000 000000 000000 000000
+[LED] show_us last=3031 max=114192 count=69
