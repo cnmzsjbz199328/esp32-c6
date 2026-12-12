@@ -8,7 +8,7 @@
 - 共享核心：`C6_FIRMWARE/src/core/coop/`（标准 C++，S3 显式编译这几份源，不要递归编译整个 `src/`）；黄金样例在 C6 仓库 `Desk/test/fixtures/coop/golden_v1.txt`（不在本交接包的链接范围内，需从 C6 仓库取同一 commit）。
 - `PLAN.md`、`S3_GUIDE.md` → 当前执行计划与未来 S3 适配指南。
 
-这些是相对软链接，编辑其内容会改动 C6 原文件。当前尚未获知 S3 固件项目路径，S3 项目内的入口尚未安装。
+这些是相对软链接，编辑其内容会改动 C6 原文件。S3 项目（2026-12-12 建立）：`../esp32-s3-085`（相对本仓库根目录），入口 `esp32-s3-085/c6-coop-reference` 已安装；它原样复用 C6 的 26 个源文件（清单与哈希见该项目 `firmware/StarRelayS3/src/C6_SNAPSHOT.txt`），S3 侧只写板级层与胶水代码。
 
 安装入口（指定已存在的 S3 项目根目录）：
 
