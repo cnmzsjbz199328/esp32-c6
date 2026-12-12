@@ -199,3 +199,15 @@ C6 主机全套通过，Python 黄金样例 15 正/7 负通过；原始日志保
 兄弟项目 esp32-s3-085/logs/board_tag_{host,golden}_20261212.txt。
 本轮主机未枚举 USB 串口；未烧录 C6，也未获得新的 E2 或双机证据。
 板上 r5 的身份与哈希仅沿用 §7a 历史记录，尚未本轮读回。
+
+### 板型标签两端重建补充（E1）
+
+C6 新 app 1 944 672 B、Chip ID 13，SHA-256
+06e05ca1abc5facbe1d9f3320a85e705f2542d1971d454fdad06a64d91e735d5；
+日志 logs/coop_board_tag_build_20261212.txt。S3 新 app 1 047 040 B、
+Chip ID 9，SHA-256 a9615348ae45cd8ea6437f6dd39e230970c28bbf513fcbfac82e269d8749843b。
+两端 core 树仍 dadf6913790504a26885ccdea2087887989f272ecb51d2e18d21e521ee3b75d1，
+协议 1.0/配置 v2/bbbdba54。两端均未本轮烧录；没有 USB 目标端口。
+S3 专用单板脚本与前台双串口捕获已准备，设备待验。
+可执行清单在兄弟项目 docs/03_BENCH_RUNBOOK.md，证据 docs/04_EVIDENCE.md。
+未据此更新 P6 为通过，也未覆盖 r5 历史记录。
