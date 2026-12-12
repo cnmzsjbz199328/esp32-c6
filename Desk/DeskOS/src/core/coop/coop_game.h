@@ -78,7 +78,7 @@ void bridgeStep(int seg, BridgeState &s, bool jump, bool bridge);
 class BridgeRun {
 public:
     static constexpr int kHistory = 64;
-    static constexpr int kMaxJumps = 48, kMaxBridges = 16;
+    static constexpr int kMaxJumps = 128, kMaxBridges = 16;  // presses are >= 100 ms apart: <= ~105 per segment
     void reset(int seg, int32_t start_x);
     // Simulates up to `tick` (cur().tick == tick afterwards), at most max_steps.
     // Returns false if it had to stop early.

@@ -11,7 +11,7 @@ const GameCfg &config() {
 
 uint32_t configHash() {
     const GameCfg &c = config();
-    uint8_t buf[200];
+    uint8_t buf[320];
     Writer w(buf, sizeof(buf));
     w.u16(kConfigVersion);
     w.u32(kTickMs);
@@ -26,6 +26,14 @@ uint32_t configHash() {
         w.i16(b.seg[s].length), w.u8(b.seg[s].runner_swap), w.u8(b.seg[s].ngaps);
         for (int g = 0; g < b.seg[s].ngaps; ++g) w.i16(b.seg[s].gaps[g].x), w.i16(b.seg[s].gaps[g].w), w.u8(b.seg[s].gaps[g].kind);
     }
+    using namespace timing;
+    const uint32_t t[] = {kHeartbeatMs, kPlayPingMs, kSyncPingMs, kStatePlayMs, kStateIdleMs, kLinkLostMs, kGiveUpMs,
+                          kRetransmitMs, kDiscoverPeriodMs, kDiscoverTimeoutMs, kPeerExpireMs, kInviteRetryMs,
+                          kInviteTimeoutMs, kInvitedTimeoutMs, kCountStartMs, kCountResumeMs, kCountRetryMs,
+                          kCountNextMs, kCountSyncMs, kRunEndMissMs, kRunEndClearMs, kRunEndLevelMs, kLevelClearShowMs,
+                          kMaxCatchupTicks, kBridgeLateTicks, kBridgeMinLeadTicks, kMaxInputAgeTicks, kCommitLateMs,
+                          kMaxRttMs};
+    for (uint32_t v : t) w.u32(v);
     return w.ok() ? fnv1a(buf, w.size()) : 0;
 }
 

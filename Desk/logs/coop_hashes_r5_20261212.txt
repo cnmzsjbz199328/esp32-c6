@@ -1,0 +1,17 @@
+# co-op fix round r5 (review 44 F1-F4, L1-L5, L9; hash-check gate), 2026-12-12
+9c01879446bd1dbae22e3733d780e25279a59df63442d73b78d01e5b68e98c5a  DeskOS/src/core/coop/coop_bot.cpp
+7aa317178beef4e73ef3e046505b553d81395c525c733944c27e3feb014f03a7  DeskOS/src/core/coop/coop_bot.h
+3f990f68841cfdafbe10c6c68557f4036907a10474fe466c43457829f09ebd15  DeskOS/src/core/coop/coop_config.cpp
+2b0d937177252502505ee9cde7e49b4a9b4d704db3720440ed0256efb7a07e60  DeskOS/src/core/coop/coop_config.h
+f8bcc3612c2947f1fcb3f6af438096882fcfb0ddbe16725a569786a54864e341  DeskOS/src/core/coop/coop_game.cpp
+a9f31d64224af8603f808c2b9cd5933ddc2a7398d14d98f00e918c25d4bf4a0d  DeskOS/src/core/coop/coop_game.h
+ab8eda0fffdac6529f578edfb8fc61e64c35ed0385eaf3c5ac4c5b1eee182cc9  DeskOS/src/core/coop/coop_session.cpp
+3c20311e8452df07863a8f9eb1011361d98372bbc1d538f8451962e361e200bb  DeskOS/src/core/coop/coop_session.h
+0b7a817810d27ea464e560fc93cc759348d4fc0bc24fc5f083f6ed79230b131b  DeskOS/src/core/coop/coop_wire.cpp
+f106d03da1296d1f3fe60a04eb1c55004b40d38266bcef96e9880f5321bde284  DeskOS/src/core/coop/coop_wire.h
+57d8706c0cad98fdfb807fa7f58583285ec7f3ac7c9a7a55c8a7cb57a7ec1b39  test/fixtures/coop/golden_v1.txt
+d3ffa6fadc097ecd0d4442db0da8b1a6806290271742b64f19c7992ee6102502  DeskOS/src/sys/coop_link.cpp
+5e2d30eeee459bf4a56054d2f5c6fd4e2c9b81fbeef0b1a9ea4424dc478b3162  DeskOS/src/sys/coop_link.h
+6db59bb89c673f7b20dfcd0f1fbe886b12cb2db64fe515d5c9e6d37ae568c958  DeskOS/src/ui/coop_screen.cpp
+core tree (cat *.h *.cpp): dadf6913790504a26885ccdea2087887989f272ecb51d2e18d21e521ee3b75d1  -
+firmware r5 app (not flashed): 306319bf8828f3accb52f7cfa0b87324aaea5467c22776779d6018f8447d9178  ../build/DeskOS/DeskOS.ino.bin

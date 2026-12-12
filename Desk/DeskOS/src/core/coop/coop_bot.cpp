@@ -20,7 +20,21 @@ uint32_t Bot::rnd() {
 
 int32_t Bot::uniform(int32_t lo, int32_t hi) { return hi <= lo ? lo : lo + (int32_t)(rnd() % (uint32_t)(hi - lo + 1)); }
 
+void Bot::press(Session &s, uint32_t edge, uint32_t now) {
+    ++presses_;
+    if (!sk_.deliver_delay_ms) {
+        s.actionDown(edge, now);
+        return;
+    }
+    pend_ = true;  // delivered later with its original edge time, like a debounced key
+    pend_edge_ = edge;
+}
+
 void Bot::tick(Session &s, uint32_t now) {
+    if (pend_ && now - pend_edge_ >= sk_.deliver_delay_ms) {
+        pend_ = false;
+        s.actionDown(pend_edge_, now);
+    }
     const Phase p = s.phase();
     if (p == Phase::Invited) {
         s.answerInvite(true, now);
@@ -59,8 +73,7 @@ void Bot::tick(Session &s, uint32_t now) {
         }
         if (!plan_done_ && !plan_skip_ && rms >= plan_ms_) {
             plan_done_ = true;
-            ++presses_;
-            s.actionDown(now - (uint32_t)(rms - plan_ms_), now);  // pressed at the planned moment
+            press(s, now - (uint32_t)(rms - plan_ms_), now);  // pressed at the planned moment
         }
         return;
     }
@@ -94,10 +107,7 @@ void Bot::tick(Session &s, uint32_t now) {
         }
         if (due) {
             gap_done_ |= (uint8_t)(1 << g);
-            if ((rnd() % 1000) >= sk_.miss_permille) {  // miss_permille also skips bridge/jump presses
-                ++presses_;
-                s.actionDown(now, now);
-            }
+            if ((rnd() % 1000) >= sk_.miss_permille) press(s, now, now);  // miss_permille also skips bridge/jump presses
         }
         return;
     }

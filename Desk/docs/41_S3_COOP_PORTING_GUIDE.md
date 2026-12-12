@@ -39,7 +39,7 @@ python3 Desk/tools/coop_peer.py --selftest        # 独立 Python 解码器核�
 | 无线所有权 | `sys/net.cpp` 的 `netAcquireRadio(6)` / `netReleaseRadio()`：暂停 STA 重连、AP、mDNS，保留凭据，固定信道；安装/OTA/目录作业忙时拒绝；netLoop 与浅睡在借出期间不动无线；恢复时按原策略重连 | S3 若有自己的 Wi-Fi 管理，必须加同样的显式所有权，而不是直接 `WiFi.mode()` |
 | 屏幕与按键 | `ui/coop_screen.cpp`：A 按下 = 动作/确认，A 松开转 `actionUp`，B 单击 = 下一项/暂停/准备，B 按住 1 s = 离开（通知同伴）；被系统页覆盖时调用 `coopSetCovered(true)` | 渲染同一 128×128 逻辑视野；大屏只缩放或居中，不得多显示前方障碍。无第二键时另设计局外退出，不臆造 GPIO |
 | LED | 进行中：RELAY 电量 / BRIDGE 段进度为环形进度；暂停与断链呼吸；搜索忙碌；接球结果闪烁 | 少灯/无灯时屏幕已有完整表达，灯只是增强；不假设 C6 的 RGB 顺序/针脚 |
-| 时间输入 | 按键边沿时间戳（本地 ms）原样传给 `actionDown(edge, now)` | 保留去抖与时间戳；C6 的输入水位按 30 ms 去抖设定为 40 ms，若 S3 去抖更长需同时调整 `kInputDelayTicks`（共享常量，须两端一起改） |
+| 时间输入 | 按键边沿时间戳（本地 ms）原样传给 `actionDown(edge, now)`；loop 中先处理按键再运行 co-op 服务 | 保留去抖与时间戳；按 S3 自己的去抖、轮询与 loop 周期估算按键最坏到达延迟，调用 `Session::setInputDelayMs()`（C6 用 70 ms）。这个值只保护本机按键，不需要与 C6 相同；会话时序常量在 `coop_config.h` 的 `timing::` 中，属于握手哈希，不得单边修改 |
 | 空闲/电源 | 有伙伴的会话中保持亮屏；持有无线时禁止浅睡；搜索 3 分钟、会话 5 分钟无按键自动退出 | 接入 S3 自己的提醒/暂停/休眠/OTA 所有权 |
 | USB 测试链路 | `:coop serial` 打印 `[CTX]`，`:crx` 注入；`Desk/tools/coop_peer.py run` | 可选；方便没有第二台板时测 S3 的会话层 |
 

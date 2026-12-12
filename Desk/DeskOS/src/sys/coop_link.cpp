@@ -33,7 +33,7 @@ volatile CoopMode s_mode = CoopMode::Off;
 CoopLinkStats s_ls = {};
 coop::Session s_player, s_partner;  // s_partner: practice bot only
 coop::Bot s_bot, s_auto;
-bool s_autoplay = false, s_covered = false;
+bool s_autoplay = false, s_covered = false, s_withdrawn = false;
 uint16_t s_cover_epoch = 0;
 coop::Mac s_self = {}, s_pal = {};
 const coop::Mac kBotMac = {{0x02, 0x00, 0x00, 0x00, 0xB0, 0x7A}};  // locally administered
@@ -64,9 +64,26 @@ void onSent(const esp_now_send_info_t *, esp_now_send_status_t status) {
     else ++s_ls.tx_fail;
 }
 
+// ESP-NOW keeps at most 20 peers: remember the unicast ones we added and drop the
+// oldest (never the current partner) before the table fills (review 44 L5).
+constexpr int kPeerSlots = 8;
+coop::Mac s_peers[kPeerSlots];
+int s_npeers = 0;
+
+void forgetOldestPeer() {
+    for (int i = 0; i < s_npeers; ++i) {
+        if (s_player.inSession() && s_peers[i] == s_player.partner()) continue;
+        esp_now_del_peer(s_peers[i].b);
+        for (int k = i; k + 1 < s_npeers; ++k) s_peers[k] = s_peers[k + 1];
+        --s_npeers;
+        return;
+    }
+}
+
 struct RadioLink : coop::Transport {
     void send(const coop::Mac &dst, const uint8_t *d, size_t n) override {
         if (!esp_now_is_peer_exist(dst.b)) {
+            if (!(dst == coop::kBroadcast) && s_npeers == kPeerSlots) forgetOldestPeer();
             esp_now_peer_info_t p = {};
             memcpy(p.peer_addr, dst.b, 6);
             p.channel = 0;  // the channel the STA interface is parked on
@@ -77,6 +94,7 @@ struct RadioLink : coop::Transport {
                 return;
             }
             ++s_ls.peers_added;
+            if (!(dst == coop::kBroadcast) && s_npeers < kPeerSlots) s_peers[s_npeers++] = dst;
         }
         if (esp_now_send(dst.b, d, n) != ESP_OK) ++s_ls.tx_err;
     }
@@ -86,7 +104,7 @@ struct RadioLink : coop::Transport {
 // answers with ":crx <mac> <hex>". Not a radio.
 struct SerialLink : coop::Transport {
     void send(const coop::Mac &dst, const uint8_t *d, size_t n) override {
-        char line[16 + 2 * coop::kMaxPacket + 4];
+        char line[6 + 12 + 1 + 2 * coop::kMaxPacket + 2 + 1];  // tag, mac, space, hex, newline, NUL
         int k = snprintf(line, sizeof(line), "[CTX] %02x%02x%02x%02x%02x%02x ", dst.b[0], dst.b[1], dst.b[2],
                          dst.b[3], dst.b[4], dst.b[5]);
         static const char hex[] = "0123456789abcdef";
@@ -135,6 +153,7 @@ const char *noteName(coop::NoteKind k) {
 }
 
 void radioDown() {
+    s_npeers = 0;  // esp_now_deinit drops the whole table
     esp_now_unregister_recv_cb();
     esp_now_unregister_send_cb();
     esp_now_deinit();
@@ -198,6 +217,10 @@ bool coopStart(CoopMode mode, char *err, size_t cap) {
         s_auto_invite = true;
     }
     s_player.begin(s_self, esp_random(), s_fw, t, now);
+    // C6 key path: 25 ms debounce + 5 ms polling + up to one loop pass before ui::loop
+    // hands the edge to the session (render ~3 ms, flush ~12 ms, LEDs ~3 ms, 5 ms yield):
+    // about 55 ms worst case, 70 ms leaves margin (review 44 F3).
+    s_player.setInputDelayMs(70);
     s_player.startDiscovery(now);
     s_mode = mode;
     s_last_user = now;
@@ -243,6 +266,7 @@ void coopUserInput(uint32_t now) { s_last_user = now; }
 void coopSetCovered(bool covered) {
     if (covered == s_covered) return;
     s_covered = covered;
+    s_withdrawn = false;
     s_cover_epoch = 0xffff;
     Serial.printf("[COOP] screen %s\n", covered ? "covered by a system screen" : "visible again");
 }
@@ -297,7 +321,10 @@ bool coopLoop(uint32_t now) {
     }
     if (s_covered && s_player.inSession() && !s_player.linkLost()) {
         const coop::Phase p = s_player.phase();
-        if (p == coop::Phase::Lobby && (s_player.ready() & (1 << s_player.slot()))) {
+        const bool mine = s_player.ready() & (1 << s_player.slot());
+        if (!mine) s_withdrawn = false;
+        if (p == coop::Phase::Lobby && mine && !s_withdrawn) {
+            s_withdrawn = true;  // one request; the host's next STATE clears the bit (review 44 L3)
             s_player.lobbyReady(now);  // withdraw: nobody can see the game
         } else if (p >= coop::Phase::Preparing && p <= coop::Phase::RunEnd && s_cover_epoch != s_player.epoch()) {
             s_cover_epoch = s_player.epoch();

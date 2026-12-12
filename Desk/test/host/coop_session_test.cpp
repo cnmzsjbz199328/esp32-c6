@@ -65,6 +65,7 @@ struct World {
     bool down = false;
     std::function<bool(int from, int to, const Bytes &)> drop;  // custom filter
     std::function<void(int from, int to, const Bytes &)> tap;   // sees every sent packet
+    std::function<int(int from, int to, const Bytes &)> extra;  // extra delivery delay (ms)
     uint32_t sent = 0, lost = 0, duped = 0;
 
     ~World() {
@@ -95,7 +96,9 @@ struct World {
         }
         const int copies = rng.uni() < dup ? 2 : 1;
         duped += copies - 1;
-        for (int c = 0; c < copies; ++c) q.push_back(Pkt{to, devs[from]->mac, b, t + (uint64_t)rng.range(dmin, dmax), order++});
+        const int more = extra ? extra(from, to, b) : 0;
+        for (int c = 0; c < copies; ++c)
+            q.push_back(Pkt{to, devs[from]->mac, b, t + (uint64_t)rng.range(dmin, dmax) + (uint64_t)more, order++});
     }
     void step(int ms = 1) {
         for (int i = 0; i < ms; ++i) {
@@ -567,6 +570,150 @@ void testRelWrap() {
     CHECK(!a.s.linkLost());
 }
 
+
+// ---------------------------------------------------------------- review 44 follow-ups
+
+bool noteAfter(const Dev &d, size_t from, NoteKind k, int32_t a = -1) {
+    for (size_t i = from; i < d.notes.size(); ++i)
+        if (d.notes[i].kind == k && (a < 0 || d.notes[i].a == a)) return true;
+    return false;
+}
+
+size_t firstNote(const Dev &d, size_t from, NoteKind k, int32_t a = -1) {
+    for (size_t i = from; i < d.notes.size(); ++i)
+        if (d.notes[i].kind == k && (a < 0 || d.notes[i].a == a)) return i;
+    return (size_t)-1;
+}
+
+void testCancelInvite() {  // F1: cancelling tells the invited device
+    World w;
+    Dev &a = w.add(0x01, 10, 110), &b = w.add(0x02, 20, 110);
+    a.use_bot = b.use_bot = false;
+    a.s.startDiscovery(w.local(a));
+    b.s.startDiscovery(w.local(b));
+    CHECK(w.until([&] { return a.s.peerCount() && b.s.peerCount(); }, 1500));
+    CHECK(a.s.invite(b.mac, w.local(a)));
+    CHECK(w.until([&] { return b.s.phase() == Phase::Invited; }, 500));
+    a.s.cancelInvite(w.local(a));
+    CHECK(a.s.phase() == Phase::Discover);
+    CHECK(w.until([&] { return b.s.phase() == Phase::Discover; }, 200));
+    b.s.answerInvite(true, w.local(b));  // too late: nothing to accept
+    w.step(500);
+    CHECK(!b.s.inSession() && !a.s.inSession());
+}
+
+// F2: one-way loss while the client runs; the frozen client must not be judged.
+void oneWay(bool host_to_client) {
+    World w;
+    Dev &a = w.add(0x01, 0x00001000, 111), &b = w.add(0x02, 0x7FFFFFF0, 111);
+    CHECK(connect(w, a, b));
+    setup(w, a, LEVEL_BRIDGE, 1);  // first = slot 1: the client runs segments 1-2
+    CHECK(w.until([&] { return a.s.phase() == Phase::Playing && b.s.phase() == Phase::Playing; }, 8000));
+    CHECK(bridgeRunner(a.s.run().segment, a.s.run().first) == 1);
+    w.step(1000);
+    const size_t n0 = a.notes.size();
+    if (host_to_client) w.drop = [](int from, int to, const Bytes &) { return from == 0 && to == 1; };
+    else w.drop = [](int from, int to, const Bytes &) { return from == 1 && to == 0; };
+    w.step(3500);
+    char msg[48];
+    snprintf(msg, sizeof(msg), "one-way loss %s", host_to_client ? "host->client" : "client->host");
+    CHECK_MSG(!noteAfter(a, n0, NoteKind::RunEnd, (int32_t)Outcome::Fall), msg);
+    CHECK_MSG(a.s.phase() == Phase::Paused || a.s.phase() == Phase::Preparing, msg);
+    w.drop = nullptr;
+    CHECK_MSG(w.until([&] { return a.clears && b.clears; }, 90000, 2), msg);
+    checkConsistent(a, b, msg);
+}
+
+void testLateEdges() {  // F3: a debounced key reaches the session ~55-60 ms after its edge
+    for (int margin : {70, 40}) {
+        World w;
+        Dev &a = w.add(0x01, 100, 112), &b = w.add(0x02, 200, 112);
+        a.s.setInputDelayMs((uint32_t)margin);
+        CHECK(connect(w, a, b));
+        setup(w, a, LEVEL_RELAY, 0);  // the host catches ball 0
+        CHECK(w.until([&] { return a.s.phase() == Phase::Playing; }, 8000));
+        a.use_bot = false;
+        const uint32_t edge = a.s.run().start + (uint32_t)relay::arrival(0, 0) + 170;  // host: local == session ms
+        CHECK(w.until([&] { return (int32_t)(w.local(a) - (edge + 60)) >= 0; }, 3000));
+        a.s.actionDown(edge, w.local(a));
+        const Session::Feedback &fb = a.s.feedback();
+        char msg[48];
+        snprintf(msg, sizeof(msg), "dt=+170 delivered 60 ms late, margin %d ms", margin);
+        if (margin == 70) CHECK_MSG(fb.ball == 0 && fb.result == RES_NORMAL, msg);
+        else CHECK_MSG(fb.ball == 0 && fb.result == RES_MISS, msg);  // the r3 margin: judged MISS
+    }
+    // Whole games with every press delivered 55 ms late on both sides.
+    for (int level = 0; level < 2; ++level) {
+        World w;
+        Dev &a = w.add(0x01, 0xFFFFF000, 113 + level), &b = w.add(0x02, 77, 113 + level);
+        Bot::Skill sk;
+        sk.jitter_ms = 120;
+        sk.deliver_delay_ms = 55;
+        a.bot.skill() = sk, b.bot.skill() = sk;
+        CHECK(connect(w, a, b));
+        const GameResult g = playLevel(w, a, b, level, 1, 120000);
+        char msg[48];
+        snprintf(msg, sizeof(msg), "level %d with 55 ms key delivery", level);
+        CHECK_MSG(g.cleared, msg);
+        CHECK_MSG(a.s.stats().sync_pauses + b.s.stats().sync_pauses == 0, msg);
+        checkConsistent(a, b, msg);
+    }
+}
+
+void testLateBridgeRequest() {  // F4: a bridge request 450 ms late resynchronises instead of costing a fall
+    World w;
+    Dev &a = w.add(0x01, 1, 114), &b = w.add(0x02, 2, 114);
+    CHECK(connect(w, a, b));
+    bool slow = true;
+    w.extra = [&](int from, int, const Bytes &p) {
+        return slow && from == 1 && p.size() == kHeaderLen + InputMsg::kSize && p[4] == (uint8_t)Type::Input &&
+                       p[kHeaderLen] == (uint8_t)In::BridgeReq
+                   ? 450
+                   : 0;
+    };
+    setup(w, a, LEVEL_BRIDGE, 0);  // the host runs, the client builds
+    const size_t n0 = a.notes.size();
+    CHECK(w.until([&] { return noteAfter(a, n0, NoteKind::SyncPause) || noteAfter(a, n0, NoteKind::RunEnd, (int32_t)Outcome::Fall); }, 20000, 2));
+    const size_t sync = firstNote(a, n0, NoteKind::SyncPause), fall = firstNote(a, n0, NoteKind::RunEnd, (int32_t)Outcome::Fall);
+    CHECK(sync != (size_t)-1 && (fall == (size_t)-1 || sync < fall));
+    CHECK(a.s.stats().too_old_inputs >= 1);
+    slow = false;
+    CHECK(w.until([&] { return a.clears && b.clears; }, 90000, 2));
+    checkConsistent(a, b, "late bridge request");
+}
+
+void testClearDuringLinkDrop() {  // L4: a level won during its banner is not lost to a long outage
+    World w;
+    Dev &a = w.add(0x01, 1, 115), &b = w.add(0x02, 2, 115);
+    CHECK(connect(w, a, b));
+    setup(w, a, LEVEL_RELAY, 0);
+    CHECK(w.until([&] { return a.s.phase() == Phase::RunEnd && a.s.lastOutcome() == Outcome::LevelClear; }, 60000, 2));
+    w.down = true;
+    w.step(8000);
+    CHECK(a.s.hostState().cleared & (1 << LEVEL_RELAY));
+    CHECK_EQ(a.clears, 1);
+    w.down = false;
+    CHECK(w.until([&] { return b.clears == 1; }, 3000));  // told by the clear counter when the link returns
+    w.step(3000);
+    CHECK_EQ(a.clears, 1);
+}
+
+void testMashing() {  // L1: a runner mashing the key neither overflows nor resyncs
+    World w;
+    Dev &a = w.add(0x01, 1, 116), &b = w.add(0x02, 2, 116);
+    CHECK(connect(w, a, b));
+    setup(w, a, LEVEL_BRIDGE, 1);  // the client runs
+    CHECK(w.until([&] { return b.s.phase() == Phase::Playing; }, 8000));
+    const uint64_t t0 = w.t;
+    while (w.t - t0 < 9000) {
+        if (b.s.phase() == Phase::Playing) b.s.actionDown(w.local(b), w.local(b));
+        w.step(30);
+    }
+    CHECK_EQ(b.s.stats().too_old_inputs + a.s.stats().too_old_inputs, 0);
+    CHECK(b.s.bridge().jumps() <= BridgeRun::kMaxJumps);
+    checkConsistent(a, b, "mashing");
+}
+
 // ---------------------------------------------------------------- fault matrix
 
 struct Tally {
@@ -662,6 +809,13 @@ int main(int argc, char **argv) {
     testDelayedCommit();
     testDuplicateAction();
     testCatchupLimit();
+    testCancelInvite();
+    oneWay(true);
+    oneWay(false);
+    testLateEdges();
+    testLateBridgeRequest();
+    testClearDuringLinkDrop();
+    testMashing();
     if (!quick) {
         testRelWrap();
         testFaultMatrix();

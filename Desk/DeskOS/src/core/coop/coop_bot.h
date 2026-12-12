@@ -19,6 +19,7 @@ public:
         int16_t bridge_jitter_ticks = 15;
         uint16_t ready_delay_ms = 400; // lobby / pause readiness
         bool auto_lobby = true;        // false: the bot only readies after its partner did
+        uint16_t deliver_delay_ms = 0;  // a press reaches the session this long after its edge (debounce + loop)
     };
     void begin(uint32_t seed, const Skill &skill);
     void tick(Session &s, uint32_t now);
@@ -40,6 +41,9 @@ private:
     uint8_t gap_done_ = 0;     // bit per gap index handled in this epoch
     int32_t gap_aim_[8] = {};
     uint32_t presses_ = 0;
+    bool pend_ = false;          // a press waiting for delivery
+    uint32_t pend_edge_ = 0;
+    void press(Session &s, uint32_t edge, uint32_t now);
 };
 
 }  // namespace coop

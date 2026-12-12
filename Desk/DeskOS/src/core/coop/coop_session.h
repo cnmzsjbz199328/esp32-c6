@@ -83,6 +83,10 @@ public:
 
     void begin(const Mac &self, uint32_t nonce, const char *fw, Transport *t, uint32_t now);
     void setHello(const Hello &h);  // tests: pretend another build (version/config mismatch)
+    // Worst-case time from a key edge to actionDown() on this device (debounce, polling,
+    // one loop pass). Each device protects its own presses with it; default 70 ms.
+    void setInputDelayMs(uint32_t ms) { input_delay_ms_ = ms; }
+    uint32_t inputDelayMs() const { return input_delay_ms_; }
 
     // ---- before a session
     void startDiscovery(uint32_t now);
@@ -91,6 +95,7 @@ public:
     int peerCount() const { return npeers_; }
     const Peer &peer(int i) const { return peers_[i]; }
     bool invite(const Mac &mac, uint32_t now);
+    void cancelInvite(uint32_t now);  // tells the invited device (BYE) and searches again
     void answerInvite(bool accept, uint32_t now);
     const Mac &inviter() const { return invited_by_; }
     // ---- leave / reset
@@ -191,8 +196,9 @@ private:
     void commitRelay(uint8_t from, uint16_t ball, uint8_t result, uint32_t now);
     void endRun(Outcome o, uint32_t now);
     void doPause(Why why, uint8_t by, uint32_t now);
+    void finishLevel(uint32_t now);
     void setReady(uint8_t slot, bool on, uint32_t now);
-    void hostBridgeAction(uint32_t press_tick, uint32_t now);
+    void hostBridgeAction(uint32_t press_tick, uint8_t from, uint32_t now);
     void sendState(uint32_t now);
     void fillState();
     // client
@@ -251,6 +257,8 @@ private:
     RunDesc run_{}, resume_{};
     uint32_t phase_at_ = 0, level_t0_ = 0, countdown_ms_ = 0, now_ = 0;
     uint16_t last_in_id_ = 0;
+    uint32_t input_delay_ms_ = timing::kDefaultInputDelayMs;
+    uint32_t last_jump_tick_ = 0xffffffffu;
     bool run_ready_ = false;   // host: client READY for run_.epoch
     bool frozen_ = false;      // client: waiting for the host after a local sync request
     uint16_t in_id_ = 0;

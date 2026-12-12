@@ -604,8 +604,10 @@ void loop() {
     handleBus();
     sys::netLoop(now);
     if (!s_reset_failed) sys::timerLoop();
-    if (sys::coopLoop(millis())) ui::dirty();
     ui::loop(now);
+    // After ui::loop: key edges already queued reach the co-op session before it
+    // closes catch windows or confirms ticks in this pass (review 44 F3).
+    if (sys::coopLoop(millis())) ui::dirty();
     hal::ledsShow(millis());
     app::perfLog(now);
     static const ui::Screen *s_last_top = nullptr;

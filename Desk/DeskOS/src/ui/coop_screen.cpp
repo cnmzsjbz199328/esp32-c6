@@ -193,7 +193,7 @@ private:
                 }
                 return;
             case Phase::Inviting:
-                if (!a) s.reset(), s.startDiscovery(now);
+                if (!a) s.cancelInvite(now);  // tells the invited board (review 44 F1)
                 return;
             case Phase::Invited: s.answerInvite(a, now); return;
             case Phase::Lobby:

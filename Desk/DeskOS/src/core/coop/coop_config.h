@@ -8,8 +8,25 @@
 
 namespace coop {
 
-constexpr uint16_t kConfigVersion = 1;
+constexpr uint16_t kConfigVersion = 2;  // 2: session timing below joined the hash (review 44 L9)
 constexpr uint32_t kTickMs = 10;  // fixed logic step
+
+// Session timing. Both devices must use the same values, so configHash()
+// covers them and the handshake refuses a mismatch. (The input margin is not
+// here: each device protects its own key presses, see Session::setInputDelayMs.)
+namespace timing {
+constexpr uint32_t kHeartbeatMs = 500, kPlayPingMs = 100, kSyncPingMs = 100;
+constexpr uint32_t kStatePlayMs = 250, kStateIdleMs = 500;
+constexpr uint32_t kLinkLostMs = 2000, kGiveUpMs = 5000, kRetransmitMs = 120;
+constexpr uint32_t kDiscoverPeriodMs = 1000, kDiscoverTimeoutMs = 60000, kPeerExpireMs = 4000;
+constexpr uint32_t kInviteRetryMs = 300, kInviteTimeoutMs = 12000, kInvitedTimeoutMs = 15000;
+constexpr uint32_t kCountStartMs = 3000, kCountResumeMs = 3000, kCountRetryMs = 1000, kCountNextMs = 1500,
+                   kCountSyncMs = 2000;
+constexpr uint32_t kRunEndMissMs = 800, kRunEndClearMs = 1200, kRunEndLevelMs = 1500, kLevelClearShowMs = 3000;
+constexpr uint32_t kMaxCatchupTicks = 50, kBridgeLateTicks = 10, kBridgeMinLeadTicks = 3, kMaxInputAgeTicks = 40;
+constexpr uint32_t kCommitLateMs = 300, kMaxRttMs = 1000;
+constexpr uint32_t kDefaultInputDelayMs = 70;  // per device; default for a 25 ms debounce + 5 ms poll + one loop pass
+}  // namespace timing
 
 enum Level : uint8_t { LEVEL_RELAY = 0, LEVEL_BRIDGE = 1, LEVEL_COUNT = 2 };
 constexpr int kSegments = 3;  // per level

@@ -4,21 +4,10 @@
 
 namespace coop {
 
+using namespace timing;
+
 namespace {
-constexpr uint32_t kHeartbeatMs = 500, kPlayPingMs = 100, kSyncPingMs = 100;
-constexpr uint32_t kStatePlayMs = 250, kStateIdleMs = 500;
-constexpr uint32_t kLinkLostMs = 2000, kGiveUpMs = 5000, kRetransmitMs = 120;
-constexpr uint32_t kDiscoverPeriodMs = 1000, kDiscoverTimeoutMs = 60000, kPeerExpireMs = 4000;
-constexpr uint32_t kInviteRetryMs = 300, kInviteTimeoutMs = 12000, kInvitedTimeoutMs = 15000;
-constexpr uint32_t kCountStartMs = 3000, kCountResumeMs = 3000, kCountRetryMs = 1000, kCountNextMs = 1500,
-                   kCountSyncMs = 2000;
-constexpr uint32_t kRunEndMissMs = 800, kRunEndClearMs = 1200, kRunEndLevelMs = 1500, kLevelClearShowMs = 3000;
-constexpr uint32_t kMaxCatchupTicks = 50, kBridgeLateTicks = 10, kBridgeMinLeadTicks = 3, kMaxInputAgeTicks = 40;
-// Key edges reach the loop up to ~30 ms after they happened (25 ms debounce,
-// 5 ms polling): an input horizon or a host confirmation never covers them.
-constexpr uint32_t kInputDelayTicks = 4;
-constexpr int32_t kCommitLateMs = 300;
-constexpr uint32_t kMaxRttMs = 1000;
+constexpr uint32_t kMinJumpGapTicks = 10;  // runner presses closer than 100 ms are one press (review 44 L1)
 
 bool after(uint32_t now, uint32_t t) { return (int32_t)(now - t) >= 0; }
 uint16_t nextRel(uint16_t r) { return (uint16_t)(r + 1) == 0 ? 1 : (uint16_t)(r + 1); }
@@ -268,6 +257,21 @@ bool Session::invite(const Mac &mac, uint32_t now) {
         return true;
     }
     return false;
+}
+
+void Session::cancelInvite(uint32_t now) {
+    now_ = now;
+    if (phase_ != Phase::Inviting) return;
+    ByeMsg b;
+    b.reason = (uint8_t)ByeReason::Exit;
+    for (int i = 0; i < 2; ++i) sendTo(invite_to_, Type::Bye, b, invite_session_);  // closes their prompt
+    phase_ = Phase::Discover;
+    reject_ = Reject::None;
+    if (!disc_on_) {
+        disc_on_ = true;
+        disc_until_ = now + kDiscoverTimeoutMs;
+        disc_next_ = now;
+    }
 }
 
 void Session::answerInvite(bool accept, uint32_t now) {
@@ -596,7 +600,7 @@ void Session::deliver(const Header &h, Reader &rd, uint32_t now) {
                 run_.start = m.start;
                 run_.committed = true;
                 if (phase_ == Phase::Preparing) phase_ = Phase::Countdown;
-                if ((int32_t)(stime(now) - m.start) > kCommitLateMs) clientSync(now);  // too late to join safely
+                if ((int32_t)(stime(now) - m.start) > (int32_t)kCommitLateMs) clientSync(now);  // too late to join safely
             }
             return;
         }
@@ -613,14 +617,18 @@ void Session::deliver(const Header &h, Reader &rd, uint32_t now) {
                 ++st_.stale_epoch;
                 return;
             }
-            ++events_rx_;
+            // events_rx_ counts events applied to the sim; a rejected one means this client is
+            // out of date until the resync, so its hash is not comparable meanwhile.
             if (ev.kind == (uint8_t)Ev::Jump && run_.level == LEVEL_BRIDGE) {
-                if (!bridge_.addJump(ev.tick)) clientSync(now);  // older than the history
+                if (bridge_.addJump(ev.tick)) ++events_rx_;
+                else clientSync(now);  // older than the history
             } else if (ev.kind == (uint8_t)Ev::Bridge && run_.level == LEVEL_BRIDGE) {
                 if ((int32_t)(ev.tick + kBridgeLateTicks - bridge_.cur().tick) < 0) {
                     ++st_.late_events;  // would appear already half gone: resynchronise instead
                     clientSync(now);
-                } else if (!bridge_.addBridge(ev.tick)) {
+                } else if (bridge_.addBridge(ev.tick)) {
+                    ++events_rx_;
+                } else {
                     clientSync(now);
                 }
             }
@@ -680,7 +688,9 @@ void Session::tick(uint32_t now) {
         offline_ = true;
         note(NoteKind::PartnerOffline);
         if (phase_ != Phase::Lobby) {
-            if (host_ && (phase_ == Phase::Paused || phase_ == Phase::RunEnd))
+            // A level already won stays won even if the partner vanished during its banner (review 44 L4).
+            if (host_ && phase_ == Phase::RunEnd && (Outcome)hs_.outcome == Outcome::LevelClear) finishLevel(now);
+            else if (host_ && (phase_ == Phase::Paused || phase_ == Phase::RunEnd))
                 hs_.progress[resume_.level & 1] = resume_.segment;
             phase_ = Phase::Lobby;
             phase_at_ = now;
@@ -710,6 +720,7 @@ void Session::initRunGame() {
     horizon_ = confirmed_ = 0;
     have_pending_horizon_ = false;
     bridge_ids_ = events_rx_ = in_id_ = last_in_id_ = 0;
+    last_jump_tick_ = 0xffffffffu;
     fb_ = Feedback();
     sync_sent_ = frozen_ = false;
     hash_ = relayHash(run_.epoch, run_.segment, run_.attempt, charge_, 0);
@@ -743,8 +754,8 @@ void Session::playTick(uint32_t now) {
     const RelayCfg &rc = config().relay;
     if (run_.level == LEVEL_RELAY) {
         RelayJudge::Verdict v;
-        // A press reaches the loop up to kInputDelayTicks after it happened: close windows that much later.
-        while (phase_ == Phase::Playing && judge_.expire(rms - (int32_t)(kInputDelayTicks * kTickMs), resolved(), &v)) {
+        // A key press reaches the session up to input_delay_ms_ after it happened: close windows that much later.
+        while (phase_ == Phase::Playing && judge_.expire(rms - (int32_t)input_delay_ms_, resolved(), &v)) {
             fb_ = Feedback{v.ball, RES_MISS, 0, now};
             my_verdict_[v.ball % 8] = RES_MISS;
             if (host_) commitRelay(slot_, v.ball, RES_MISS, now);
@@ -770,7 +781,8 @@ void Session::playTick(uint32_t now) {
         return;
     }
     if (!host_) return;
-    const uint32_t settled = tick > kInputDelayTicks ? tick - kInputDelayTicks : 0;
+    const uint32_t delay_ticks = (input_delay_ms_ + kTickMs - 1) / kTickMs;
+    const uint32_t settled = tick > delay_ticks ? tick - delay_ticks : 0;
     uint32_t conf = settled;
     if (runner() != slot_ && (int32_t)(horizon_ - conf) < 0) conf = horizon_;
     confirmed_ = conf;
@@ -805,14 +817,7 @@ void Session::hostTick(uint32_t now) {
                                                            : kRunEndMissMs;
             if (now - phase_at_ < wait || link_lost_) break;
             if (o == Outcome::LevelClear) {
-                phase_ = Phase::LevelClear;
-                phase_at_ = now;
-                hs_.clear_ms = stime(now) - level_t0_;
-                hs_.progress[run_.level & 1] = 0;
-                hs_.cleared |= (uint8_t)(1 << run_.level);
-                ++hs_.clears;
-                note(NoteKind::LevelClear, run_.level, (int32_t)hs_.clear_ms);
-                state_dirty_ = true;
+                finishLevel(now);
             } else {
                 startRun(resume_.level, resume_.segment, resume_.first, resume_.attempt, resume_.base, Why::None,
                          o == Outcome::SegClear ? kCountNextMs : kCountRetryMs, now);
@@ -840,6 +845,17 @@ void Session::hostTick(uint32_t now) {
     }
     const bool active = phase_ >= Phase::Preparing && phase_ <= Phase::RunEnd;
     if (state_dirty_ || now - last_state_tx_ >= (active ? kStatePlayMs : kStateIdleMs)) sendState(now);
+}
+
+void Session::finishLevel(uint32_t now) {
+    phase_ = Phase::LevelClear;
+    phase_at_ = now;
+    hs_.clear_ms = stime(now) - level_t0_;
+    hs_.progress[run_.level & 1] = 0;
+    hs_.cleared |= (uint8_t)(1 << run_.level);
+    ++hs_.clears;
+    note(NoteKind::LevelClear, run_.level, (int32_t)hs_.clear_ms);
+    state_dirty_ = true;
 }
 
 void Session::startRun(uint8_t level, uint8_t seg, uint8_t first, uint16_t attempt, int16_t base, Why reason,
@@ -997,11 +1013,14 @@ void Session::setReady(uint8_t slot, bool on, uint32_t now) {
     state_dirty_ = true;
 }
 
-void Session::hostBridgeAction(uint32_t press, uint32_t now) {
+void Session::hostBridgeAction(uint32_t press, uint8_t from, uint32_t now) {
     if (phase_ != Phase::Playing || run_.level != LEVEL_BRIDGE) return;
     const uint32_t tick = gameTick(now);
     if ((int32_t)(tick - press) > (int32_t)kMaxInputAgeTicks) {
+        // Too late to place where the builder meant it: a network delay must not turn
+        // into the runner's fall, so resynchronise instead (review 44 F4).
         ++st_.too_old_inputs;
+        doPause(Why::Sync, from, now);
         return;
     }
     // Pressing again does not extend a bridge or queue another one.
@@ -1063,7 +1082,7 @@ void Session::hostInput(const InputMsg &in, uint32_t now) {
             doPause(Why::Sync, 1, now);
         }
     } else if (kind == In::BridgeReq && runner() == 0) {
-        hostBridgeAction(in.tick, now);
+        hostBridgeAction(in.tick, 1, now);
     }
 }
 
@@ -1176,7 +1195,7 @@ void Session::clientState(const Header &h, const StateMsg &s, uint32_t now) {
                 ++st_.hash_checks;
                 if (stateHash() != s.hash) ++st_.hash_mismatch;
             }
-        } else if (s.hash && s.nevents == (uint8_t)events_rx_) {  // only with the same host events
+        } else if (!frozen_ && s.hash && s.nevents == (uint8_t)events_rx_) {  // same host events, not awaiting a resync
             BridgeState b;
             if (bridge_.stateAt(s.confirmed, &b)) {
                 ++st_.hash_checks;
@@ -1208,7 +1227,10 @@ void Session::clientTick(uint32_t now) {
         Ping p;
         p.t0 = now;
         const uint32_t t = gameTick(now);
-        p.horizon = playing && run_.committed && t > kInputDelayTicks ? t - kInputDelayTicks : 0;
+        const uint32_t delay_ticks = (input_delay_ms_ + kTickMs - 1) / kTickMs;
+        // A frozen client (link loss, resync, pause request) cannot press: never let its
+        // horizon confirm ticks it did not play (review 44 F2). 0 keeps the host's old value.
+        p.horizon = playing && run_.committed && !frozen_ && !link_lost_ && t > delay_ticks ? t - delay_ticks : 0;
         p.rel_upto = out_last_rel_;
         sendTo(partner_, Type::Ping, p, session_);
     }
@@ -1271,6 +1293,10 @@ void Session::actionDown(uint32_t edge, uint32_t now) {
     const uint32_t t = (uint32_t)rms / kTickMs;
     if (runner() == slot_) {
         if (bridge_.hasJump(t)) return;  // the same tick: one action
+        if (last_jump_tick_ != 0xffffffffu && (int32_t)(t - last_jump_tick_) < (int32_t)kMinJumpGapTicks &&
+            (int32_t)(t - last_jump_tick_) > -(int32_t)kMinJumpGapTicks)
+            return;  // mashing: presses within 100 ms are one press
+        last_jump_tick_ = t;
         if (!bridge_.addJump(t)) {
             ++st_.too_old_inputs;
             localPause(Why::Sync, now);
@@ -1287,7 +1313,7 @@ void Session::actionDown(uint32_t edge, uint32_t now) {
         }
     } else {
         fb_ = Feedback{0, 0, 0, now};
-        if (host_) hostBridgeAction(t, now);
+        if (host_) hostBridgeAction(t, slot_, now);
         else clientInput(In::BridgeReq, ++in_id_, t, 0);
     }
 }
