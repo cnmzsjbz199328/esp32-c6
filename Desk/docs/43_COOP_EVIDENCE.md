@@ -211,3 +211,35 @@ Chip ID 9，SHA-256 a9615348ae45cd8ea6437f6dd39e230970c28bbf513fcbfac82e269d8749
 S3 专用单板脚本与前台双串口捕获已准备，设备待验。
 可执行清单在兄弟项目 docs/03_BENCH_RUNBOOK.md，证据 docs/04_EVIDENCE.md。
 未据此更新 P6 为通过，也未覆盖 r5 历史记录。
+
+## 7d. S3 首次上板与单板关键检查（E2，2026-12-12）
+
+兄弟项目 main@466d1df（S1 7822520、S2 部分 4648cc3、S3 466d1df）。
+设备实际识别为 ESP32-S3-PICO-1 rev v0.2，STA 10:51:db:39:7f:60，
+端口 /dev/cu.usbmodem21201；Flash/PSRAM 各 8 388 608 B。
+先整片备份 8 MB（忽略目录），再首次写 S3 自己的 merged（Chip ID 9）。
+首次写入后的校验因执行者过早打开另一串口读取而中止（exit 2），日志保留；
+未重复写入。独占串口执行 verify-flash 全 8 MB digest matched（exit 0），
+随后 :info 可读。失败和争用读取原文均在 S3 logs/s1_20261212_connected/。
+
+S3 烧录 app SHA-256 a9615348ae45cd8ea6437f6dd39e230970c28bbf513fcbfac82e269d8749843b；
+merged d9a0b636d51b80574acc6434e814e25e6209b1c1758bfe68638e921602242241。
+共享核心 dadf6913790504a26885ccdea2087887989f272ecb51d2e18d21e521ee3b75d1，
+协议 1.0 / 配置 v2/bbbdba54，Hello s3-0.1.0。
+
+- S3 practice + autoplay，RELAY/BRIDGE × swap0/1 全通关，时间 15 948 / 16 012 /
+  39 465 / 39 434 ms，全 record=practice；设备都是客户端、板内机器人主控。
+  104 CPF 窗口，各页序号连续，最低全窗口 29.56 FPS；57 个未暂停 playing 窗口
+  最低 29.91 FPS；render max 1.481 ms、flush max 8.261 ms。无复位、无 duo。
+- USB peer 原工具 27/27，包含设备为主控的握手/COMMIT、静默断链与恢复等。
+- 注入 B 暂停/电量保持/继续/B 长按退出、单板 radio 信道6借出/关闭，9/9。
+- LED show 观测最大 1.678 ms；S3 输入路径预算约 51.4 ms，保留显式 70 ms。
+  这是估算，不是实体按键窗口末端验收；RF 干扰下调度仍待验。
+- 新 S3 脚本首次因软链接路径导致辅助模块导入失败（尚未串口操作）；修正路径后
+  新目录运行一次。原失败 logs/s3_practice_20261212_first-result.txt 保留。
+
+原始证据均在兄弟项目 logs/s3_practice_20261212_pathfix/、s3_usb_peer_20261212_first/、
+s3_smoke_20261212/；汇总 docs/05_DEVICE_EVIDENCE.md，执行单 docs/03_BENCH_RUNBOOK.md。
+C6 本轮未接入、未重刷，板上 r5 仍只沿用 §7a 历史记录。
+S3 LCD 物理四边、逐键、灯方向/GRB、PWR/电池关机与真人手感待用户。
+**P6 仍待验：这些全部是单板，不是 ESP-NOW 双机通过。** 不覆盖以前的失败或未验记录。
