@@ -417,9 +417,9 @@ void coopStatus() {
     const coop::Session &s = s_player;
     const coop::Stats &st = s.stats();
     const coop::RunDesc &r = s.run();
-    Serial.printf("[COOP] status mode=%s phase=%s host=%d slot=%u epoch=%u link_lost=%d rtt=%u off=%ld level=%u seg=%u "
+    Serial.printf("[COOP] status mode=%s phase=%s host=%d slot=%u epoch=%u session=%u link_lost=%d rtt=%u off=%ld level=%u seg=%u "
                   "attempt=%u charge=%d resolved=%u peers=%d\n",
-                  coopModeName(s_mode), coop::phaseName(s.phase()), s.isHost(), s.slot(), s.epoch(), s.linkLost(),
+                  coopModeName(s_mode), coop::phaseName(s.phase()), s.isHost(), s.slot(), s.epoch(), (unsigned)s.session(), s.linkLost(),
                   (unsigned)s.rtt(), (long)s.offset(), r.level, r.segment, r.attempt, s.charge(),
                   (unsigned)s.resolved(), s.peerCount());
     Serial.printf("[COOP] stats rx=%u tx=%u dec_short=%u dec_long=%u dec_magic=%u dec_version=%u dec_len=%u dec_type=%u "

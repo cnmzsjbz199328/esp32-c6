@@ -412,7 +412,7 @@ private:
             relayart::astronaut(g,90,69,false);
             textCenter(g,complete?"BOTH LEVELS CLEAR":next?"NEXT: BRIDGE":"RELAY 1/3",79,col::ACCENT);
             const bool mine=s.ready()&(1<<s.slot()), pal=s.ready()&(1<<(s.slot()^1));
-            textCenter(g,mine?(pal?"STARTING...":"WAITING FOR PAL"):(next?"A CONTINUE":"GET READY"),96,col::TEXT);
+            textCenter(g,mine?(pal?"STARTING...":"WAITING FOR PAL"):(complete?"A REPLAY":next?"A CONTINUE":"GET READY"),96,col::TEXT);
             drawFooter(g,complete?(mine?"WAIT FOR PAL":"A REPLAY  B HOME"):next?(mine?"PAL CONTINUES":"A CONTINUE"):"PAIRING COMPLETE");
             return;
         }
