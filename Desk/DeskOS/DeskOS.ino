@@ -53,6 +53,15 @@ bool s_reset_failed = false;
 char s_line[640];  // ":crx" carries up to 250 packet bytes as hex
 size_t s_line_len = 0;
 bool s_in_line = false;
+// Boot timeline for ":power-status": a power-on happens before any host listens.
+// RTC values are "since power" only after a power-on reset (a USB/JTAG chip
+// reset does not clear the RTC timer); differences between stages always hold.
+struct BootTimes { int reset; unsigned setup, led, lcd, ready; } s_boot = {};
+void printBootTimes() {
+    Serial.printf("[BOOT] reset=%d rtc_since_power_valid=%d setup=%u ms; after setup: first LED +%u ms, "
+                  "first screen +%u ms, launcher +%u ms\n", s_boot.reset, s_boot.reset == ESP_RST_POWERON,
+                  s_boot.setup, s_boot.led - s_boot.setup, s_boot.lcd - s_boot.setup, s_boot.ready - s_boot.setup);
+}
 
 void printMem(const char *tag) {
     Serial.printf("[MEM] %s free=%u max_alloc=%u min_free=%u loop_stack_free=%u\n", tag,
@@ -266,6 +275,7 @@ void lineCommand(char *cmd) {
     if (arg) *arg++ = 0;
     if (strcmp(cmd, "power-status") == 0) {
         ui::powerStatus();
+        printBootTimes();
     } else if (strcmp(cmd, "power-test") == 0 && arg) {
         unsigned secs = 0;
         if (!strcmp(arg, "off")) ui::powerTest(false);
@@ -612,8 +622,9 @@ void setup() {
     hal::ledBootDone(millis());
     printMem("ready");
     Serial.printf("[BOOT] ready in %lu ms\n", (unsigned long)(millis() - t0));
-    Serial.printf("[BOOT] since reset: setup %u ms, app start %u ms, first LED %u ms, first screen %u ms, "
-                  "launcher %u ms\n", r_setup, app_ms, r_led, r_lcd, since_reset_ms());
+    s_boot = {(int)esp_reset_reason(), r_setup, r_led, r_lcd, since_reset_ms()};
+    Serial.printf("[BOOT] app start-up %u ms before setup\n", app_ms);
+    printBootTimes();
     help();
 }
 
