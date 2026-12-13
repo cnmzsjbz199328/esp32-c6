@@ -21,6 +21,7 @@
 #include "../sys/net.h"
 #include "../sys/settings.h"
 #include "screens.h"
+#include "ui_power.h"
 
 namespace ui {
 
@@ -42,7 +43,11 @@ bool s_hold_progress = false;
 uint32_t s_last_input = 0;
 bool s_dimmed = false;
 bool s_sleep_wake_pending = false;
-bool s_power_test = false;
+bool s_power_test = false;          // forced diagnostic sleep with a timer wake
+uint32_t s_power_test_wake_s = 2;
+uint32_t s_usb_seen = 0;            // last time the USB host sent SOF (HWCDC::isPlugged)
+bool s_usb_hold_logged = false;
+uint32_t s_wake_at = 0, s_wake_lit_ms = 0;
 uint32_t s_sleep_count = 0;
 int s_sleep_result = -1, s_sleep_cause = 0;
 desk::IdleStage s_idle_stage = desk::IdleStage::Awake;
@@ -57,11 +62,20 @@ void applyBacklight() { hal::backlight(s_dimmed ? 0 : s_set.brightness); }
 void setDimmed(bool d) {
     if (s_dimmed == d) return;
     s_dimmed = d;
-    hal::displaySleep(d);
     s_dirty = true;
-    applyBacklight();
-    hal::ledsDim(d ? 0 : 1, 1);
-    if (!d) hal::ledFlash(hal::LED_FEEDBACK, {desk::Fx::Flash, desk::kLedSelect, desk::kLvlDim, 0, 0, 0, 1, millis()});
+    if (!d) {
+        // Waking: light the LED flash at once (respects led_max), then the
+        // panel, whose sleep-out blocks 120 ms, then the backlight.
+        hal::ledsDim(1, 1);
+        hal::ledFlash(hal::LED_FEEDBACK, {desk::Fx::Flash, desk::kLedSelect, desk::kLvlDim, 0, 0, 0, 1, millis()});
+        hal::ledsShow(millis());
+        hal::displaySleep(false);
+        applyBacklight();
+    } else {
+        hal::displaySleep(true);
+        applyBacklight();
+        hal::ledsDim(0, 1);
+    }
     Serial.printf("[UI] %s: backlight %d%%\n", d ? "screen off" : "wake", d ? 0 : s_set.brightness);
 }
 
@@ -335,15 +349,38 @@ void wake() {
 }
 
 bool dimmed() { return s_dimmed; }
+static bool usbHostAttached() {
+    // HWCDC::isPlugged() follows USB SOF frames and can flap for a few ms on a
+    // healthy link, so a host counts as attached for 3 s after its last frame.
+    if (HWCDC::isPlugged()) s_usb_seen = millis();
+    return s_usb_seen && (int32_t)(millis() - s_usb_seen) < 3000;
+}
 void powerStatus() {
-    Serial.printf("[POWER] status stage=%u off=%d backlight=%d sleeps=%u result=%d cause=%d\n",
-        (unsigned)s_idle_stage, s_dimmed, hal::backlightPercent(), s_sleep_count, s_sleep_result, s_sleep_cause);
+    Serial.printf("[POWER] status stage=%u off=%d backlight=%d sleeps=%u result=%d cause=%d usb_host=%d "
+                  "last_wake_lit_ms=%u\n",
+        (unsigned)s_idle_stage, s_dimmed, hal::backlightPercent(), s_sleep_count, s_sleep_result, s_sleep_cause,
+        usbHostAttached(), (unsigned)s_wake_lit_ms);
 }
 void powerTest(bool sleep) {
+    if (sleep) { powerTestSleep(2); return; }
     if (!s_set.dim_after_s) { Serial.println("[POWER] disabled; set screen-off delay first"); return; }
-    s_power_test = sleep;
-    s_last_input = millis() - ((uint32_t)s_set.dim_after_s * 1000 + (sleep ? 1790000 : -5000));
-    Serial.printf("[POWER] accelerated test %s\n", sleep ? "sleep (2s timer wake)" : "screen off");
+    s_power_test = false;
+    s_last_input = millis() - ((uint32_t)s_set.dim_after_s * 1000 - 5000);
+    Serial.println("[POWER] accelerated test screen off");
+}
+void powerTestSleep(uint32_t wake_s) {
+    if (!s_set.dim_after_s) { Serial.println("[POWER] disabled; set screen-off delay first"); return; }
+    s_power_test = true;  // diagnostic: sleeps even with a USB host, timer wake
+    s_power_test_wake_s = wake_s < 1 ? 1 : wake_s > 60 ? 60 : wake_s;
+    s_last_input = millis() - ((uint32_t)s_set.dim_after_s * 1000 + 1790000);
+    Serial.printf("[POWER] accelerated test sleep (%us timer wake; forced even with a USB host)\n",
+                  (unsigned)s_power_test_wake_s);
+}
+void powerTestIdleSleep() {
+    if (!s_set.dim_after_s) { Serial.println("[POWER] disabled; set screen-off delay first"); return; }
+    s_power_test = false;  // the normal policy path: no timer wake, USB host holds it off
+    s_last_input = millis() - ((uint32_t)s_set.dim_after_s * 1000 + 1790000);
+    Serial.println("[POWER] accelerated test idle-sleep (normal policy, no timer wake)");
 }
 
 void injectKey(char key, char kind) {
@@ -391,9 +428,29 @@ void loop(uint32_t now) {
     // A co-op run with a partner counts as activity; holding the radio (even while
     // searching) only blocks light sleep, which would cut the link.
     if (sys::coopKeepAwake()) s_last_input = millis();
+    // A first press after a very short wake tap (shorter than the 25 ms debounce)
+    // never produced an edge: do not swallow the next real press as well.
+    if (s_sleep_wake_pending && (int32_t)(millis() - s_wake_at) > 150 && !hal::buttonRawHeld(hal::KEY_A) &&
+        !hal::buttonRawHeld(hal::KEY_B)) {
+        s_sleep_wake_pending = false;
+        Serial.println("[POWER] wake press already released; next press acts");
+    }
     const bool inhibit = sys::timerModel().state() == desk::Timer::State::Running || alarm ||
         install.busy || sys::catalogView().busy || s_g[0].held() || s_g[1].held() || sys::coopHoldsRadio();
-    const auto stage = alarm ? desk::IdleStage::Awake : desk::idleStage(millis(), s_last_input, s_set.dim_after_s, inhibit);
+    // With a USB host attached the board is on external power: light sleep saves
+    // little and silences USB serial/flashing and Wi-Fi (the board then looks
+    // dead). Keep the screen-off stage only. The forced diagnostic still sleeps.
+    const bool usb_hold = !s_power_test && usbHostAttached();
+    if (!alarm && !inhibit && usb_hold &&
+        desk::idleStage(millis(), s_last_input, s_set.dim_after_s, false) >= desk::IdleStage::SleepWarning) {
+        if (!s_usb_hold_logged) Serial.println("[POWER] light sleep held off: USB host attached (screen off; "
+                                               "CPU, USB serial and Wi-Fi stay up)");
+        s_usb_hold_logged = true;
+    } else if (!usb_hold) {
+        s_usb_hold_logged = false;
+    }
+    const auto stage = alarm ? desk::IdleStage::Awake
+                             : desk::idleStage(millis(), s_last_input, s_set.dim_after_s, inhibit || usb_hold);
     if (stage != s_idle_stage) {
         hal::ledFx(hal::LED_FEEDBACK, {desk::Fx::Off, {}, 0, 0, 0, 0, 0, 0});
         s_idle_stage = stage;
@@ -420,8 +477,9 @@ void loop(uint32_t now) {
             sys::netSuspend();
             hal::ledsShow(millis());
             Serial.println("[POWER] light sleep; BOOT/PLUS to wake");
-            if (s_power_test) esp_sleep_enable_timer_wakeup(2000000);
+            if (s_power_test) esp_sleep_enable_timer_wakeup((uint64_t)s_power_test_wake_s * 1000000);
             const esp_err_t result = esp_light_sleep_start();
+            s_wake_at = millis();
             ++s_sleep_count;
             s_sleep_result = result;
             s_sleep_cause = esp_sleep_get_wakeup_cause();
@@ -431,11 +489,18 @@ void loop(uint32_t now) {
             esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_GPIO);
             gpio_wakeup_disable((gpio_num_t)DESK_BTN_BOOT);
             gpio_wakeup_disable((gpio_num_t)DESK_BTN_PLUS);
+            // Visible feedback before the network: Wi-Fi start-up can take a while.
+            wake();
+            s_wake_lit_ms = millis() - s_wake_at;
             sys::netResume();
-            Serial.printf("[POWER] resumed result=%d cause=%d\n", result, esp_sleep_get_wakeup_cause());
-        } else Serial.printf("[POWER] wake setup failed=%d\n", armed);
-        // The first debounced physical press is consumed even if it arrives next loop.
-        wake();
+            Serial.printf("[POWER] resumed result=%d cause=%d; LED at +0 ms, screen lit +%u ms, Wi-Fi resume "
+                          "started +%u ms\n", result, esp_sleep_get_wakeup_cause(), (unsigned)s_wake_lit_ms,
+                          (unsigned)(millis() - s_wake_at));
+        } else {
+            Serial.printf("[POWER] wake setup failed=%d\n", armed);
+            // The first debounced physical press is consumed even if it arrives next loop.
+            wake();
+        }
         return;
     }
 
