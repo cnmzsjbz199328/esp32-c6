@@ -3,6 +3,7 @@
 #include <Arduino.h>
 #include <esp_sleep.h>
 #include <driver/gpio.h>
+#include <soc/io_mux_reg.h>
 #include <string.h>
 
 #include "../app/host.h"
@@ -349,6 +350,25 @@ void wake() {
 }
 
 bool dimmed() { return s_dimmed; }
+
+// Outputs that must keep driving through light sleep. The Arduino C6 build sets
+// CONFIG_ESP_SLEEP_GPIO_RESET_WORKAROUND, which isolates every pad while asleep:
+// LCD reset and chip select then float, the panel resets to display-off, and the
+// wake shows a lit backlight over a black picture until the next reboot. The key
+// pins stay isolated: they are the wake inputs. Bit i of the mask = entry i.
+static const gpio_num_t kSleepDriven[] = {
+    (gpio_num_t)DESK_LCD_RST, (gpio_num_t)DESK_LCD_CS, (gpio_num_t)DESK_LCD_DC,  (gpio_num_t)DESK_LCD_SCLK,
+    (gpio_num_t)DESK_LCD_MOSI, (gpio_num_t)DESK_LCD_BL, (gpio_num_t)DESK_SD_CS, (gpio_num_t)DESK_LED_PIN};
+static void keepOutputsDrivenInSleep() {
+    for (gpio_num_t p : kSleepDriven) gpio_sleep_sel_dis(p);
+}
+static unsigned sleepIsolatedMask() {
+    unsigned m = 0;
+    for (unsigned i = 0; i < sizeof(kSleepDriven) / sizeof(kSleepDriven[0]); ++i)
+        if (REG_GET_BIT(IO_MUX_GPIO0_REG + kSleepDriven[i] * 4, SLP_SEL)) m |= 1u << i;
+    return m;
+}
+
 static bool usbHostAttached() {
     // HWCDC::isPlugged() follows USB SOF frames and can flap for a few ms on a
     // healthy link, so a host counts as attached for 3 s after its last frame.
@@ -357,9 +377,9 @@ static bool usbHostAttached() {
 }
 void powerStatus() {
     Serial.printf("[POWER] status stage=%u off=%d backlight=%d sleeps=%u result=%d cause=%d usb_host=%d "
-                  "last_wake_lit_ms=%u\n",
+                  "last_wake_lit_ms=%u sleep_isolated=0x%02x\n",
         (unsigned)s_idle_stage, s_dimmed, hal::backlightPercent(), s_sleep_count, s_sleep_result, s_sleep_cause,
-        usbHostAttached(), (unsigned)s_wake_lit_ms);
+        usbHostAttached(), (unsigned)s_wake_lit_ms, sleepIsolatedMask());
 }
 void powerTest(bool sleep) {
     if (sleep) { powerTestSleep(2); return; }
@@ -476,6 +496,7 @@ void loop(uint32_t now) {
         if (armed == ESP_OK) {
             sys::netSuspend();
             hal::ledsShow(millis());
+            keepOutputsDrivenInSleep();
             Serial.println("[POWER] light sleep; BOOT/PLUS to wake");
             if (s_power_test) esp_sleep_enable_timer_wakeup((uint64_t)s_power_test_wake_s * 1000000);
             const esp_err_t result = esp_light_sleep_start();
