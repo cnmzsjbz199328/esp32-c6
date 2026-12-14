@@ -507,6 +507,10 @@ void loop(uint32_t now) {
             hal::ledsShow(millis());
             keepOutputsDrivenInSleep();
             Serial.println("[POWER] light sleep; BOOT/PLUS to wake");
+            // Let a reading host fetch the line: it was often cut before its newline.
+            // Bounded (~100 ms) when a host stops reading; immediate with no host.
+            Serial.flush();
+            delay(2);
             if (s_power_test) esp_sleep_enable_timer_wakeup((uint64_t)s_power_test_wake_s * 1000000);
             const esp_err_t result = esp_light_sleep_start();
             s_wake_at = millis();
