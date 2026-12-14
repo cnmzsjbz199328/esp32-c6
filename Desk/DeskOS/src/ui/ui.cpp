@@ -359,8 +359,12 @@ bool dimmed() { return s_dimmed; }
 static const gpio_num_t kSleepDriven[] = {
     (gpio_num_t)DESK_LCD_RST, (gpio_num_t)DESK_LCD_CS, (gpio_num_t)DESK_LCD_DC,  (gpio_num_t)DESK_LCD_SCLK,
     (gpio_num_t)DESK_LCD_MOSI, (gpio_num_t)DESK_LCD_BL, (gpio_num_t)DESK_SD_CS, (gpio_num_t)DESK_LED_PIN};
+static unsigned s_sleep_keep = 0xff;  // diagnostic override via :power-test keep
 static void keepOutputsDrivenInSleep() {
-    for (gpio_num_t p : kSleepDriven) gpio_sleep_sel_dis(p);
+    for (unsigned i = 0; i < sizeof(kSleepDriven) / sizeof(kSleepDriven[0]); ++i) {
+        if (s_sleep_keep & (1u << i)) gpio_sleep_sel_dis(kSleepDriven[i]);
+        else gpio_sleep_sel_en(kSleepDriven[i]);
+    }
 }
 static unsigned sleepIsolatedMask() {
     unsigned m = 0;
@@ -395,6 +399,11 @@ void powerTestSleep(uint32_t wake_s) {
     s_last_input = millis() - ((uint32_t)s_set.dim_after_s * 1000 + 1790000);
     Serial.printf("[POWER] accelerated test sleep (%us timer wake; forced even with a USB host)\n",
                   (unsigned)s_power_test_wake_s);
+}
+void powerTestKeep(unsigned mask) {
+    s_sleep_keep = mask & 0xff;
+    Serial.printf("[POWER] sleep keep mask=0x%02x for the next light sleeps (diagnostic; 0xff again at boot)\n",
+                  s_sleep_keep);
 }
 void powerTestIdleSleep() {
     if (!s_set.dim_after_s) { Serial.println("[POWER] disabled; set screen-off delay first"); return; }

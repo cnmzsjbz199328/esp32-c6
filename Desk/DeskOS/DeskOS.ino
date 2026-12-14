@@ -77,7 +77,8 @@ void help() {
         "[help] s screenshot, m memory, l list apps, p perf now, h help\n"
         "[help] :launch <id>  :stop  :home  :uninstall <id> [keep]  :addtoken <sha256hex>\n"
         "[help] :power-status  :power-test off|sleep [s]|idle-sleep (sleep: forced, timer wake 2s or s;\n"
-        "[help]   idle-sleep: normal policy, no timer wake; a USB host keeps the board out of light sleep)\n"
+        "[help]   idle-sleep: normal policy, no timer wake; a USB host keeps the board out of light sleep;\n"
+        "[help]   keep <hex>: outputs driven through sleep, diagnostic, 0xff at boot)\n"
         "[help] :led  :ledfx <marker N|progress P|busy|flash ok|flash bad|alert|breathe|off>\n"
         "[help] :wifi <hexssid> <hexpass>  :panic  :hang (boot-guard tests)  :fs  :smoke (H3 self-check)\n"
         "[help] :coop open|practice|radio|serial|stop|status|invite <mac12>|accept|decline|level|swap|ready|autoplay on|off\n"
@@ -282,7 +283,8 @@ void lineCommand(char *cmd) {
         else if (!strcmp(arg, "sleep")) ui::powerTestSleep(2);
         else if (sscanf(arg, "sleep %u", &secs) == 1 && secs >= 1 && secs <= 60) ui::powerTestSleep(secs);
         else if (!strcmp(arg, "idle-sleep")) ui::powerTestIdleSleep();
-        else Serial.println("[POWER] usage: :power-test off|sleep [1-60]|idle-sleep");
+        else if (sscanf(arg, "keep %x", &secs) == 1) ui::powerTestKeep(secs);
+        else Serial.println("[POWER] usage: :power-test off|sleep [1-60]|idle-sleep|keep <hex>");
     } else if (strcmp(cmd, "led") == 0) {
         auto r = hal::ledsRead();
         const char *names[] = {"app", "system", "feedback", "alert"};

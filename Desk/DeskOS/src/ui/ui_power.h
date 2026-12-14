@@ -9,4 +9,7 @@ void powerTestSleep(uint32_t wake_s);
 // Jump to the sleep warning on the normal policy path: no timer wake; with a
 // USB host attached the board must stay at screen-off.
 void powerTestIdleSleep();
+// Which outputs keep their drive through light sleep (bit i = pin i of the list
+// in ui.cpp; 0xff, all of them, is the product setting and returns at boot).
+void powerTestKeep(unsigned mask);
 }  // namespace ui
