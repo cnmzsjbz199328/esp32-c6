@@ -47,6 +47,8 @@ uint32_t s_last_input = 0;
 bool s_dimmed = false;
 bool s_sleep_wake_pending = false;
 bool s_power_test = false;          // forced diagnostic sleep with a timer wake
+bool s_usb_idle_test = false;       // accelerated idle test: the USB host does not keep the screen on
+bool s_usb_keep_lit = false;        // a USB host is holding the screen on (logged on change)
 uint32_t s_power_test_wake_s = 2;
 uint32_t s_usb_seen = 0;            // last time the USB host sent SOF (HWCDC::isPlugged)
 bool s_usb_hold_logged = false;
@@ -129,6 +131,7 @@ void handleEdges(uint32_t now) {
         if (!e.injected) hal::ledDebugStop();
         s_last_input = now;
         s_power_test = false;
+        s_usb_idle_test = false;
         if (s_dimmed && e.injected) setDimmed(false);  // remote keys wake and act
         if ((s_dimmed || s_sleep_wake_pending) && !e.injected) {
             s_sleep_wake_pending = false;  // a physical first press only wakes the screen
@@ -347,6 +350,7 @@ void showPairCode() {
 
 void wake() {
     s_power_test = false;
+    s_usb_idle_test = false;
     s_last_input = millis();
     setDimmed(false);
 }
@@ -418,14 +422,15 @@ static void usjTxWatch(uint32_t now) {
 
 void powerStatus() {
     Serial.printf("[POWER] status stage=%u off=%d backlight=%d sleeps=%u result=%d cause=%d usb_host=%d "
-                  "last_wake_lit_ms=%u sleep_isolated=0x%02x usj_kicks=%u\n",
+                  "last_wake_lit_ms=%u sleep_isolated=0x%02x usj_kicks=%u usb_keep_lit=%d\n",
         (unsigned)s_idle_stage, s_dimmed, hal::backlightPercent(), s_sleep_count, s_sleep_result, s_sleep_cause,
-        usbHostAttached(), (unsigned)s_wake_lit_ms, sleepIsolatedMask(), (unsigned)s_usj_kicks);
+        usbHostAttached(), (unsigned)s_wake_lit_ms, sleepIsolatedMask(), (unsigned)s_usj_kicks, (int)s_usb_keep_lit);
 }
 void powerTest(bool sleep) {
     if (sleep) { powerTestSleep(2); return; }
     if (!s_set.dim_after_s) { Serial.println("[POWER] disabled; set screen-off delay first"); return; }
     s_power_test = false;
+    s_usb_idle_test = true;
     s_last_input = millis() - ((uint32_t)s_set.dim_after_s * 1000 - 5000);
     Serial.println("[POWER] accelerated test screen off");
 }
@@ -445,6 +450,7 @@ void powerTestKeep(unsigned mask) {
 void powerTestIdleSleep() {
     if (!s_set.dim_after_s) { Serial.println("[POWER] disabled; set screen-off delay first"); return; }
     s_power_test = false;  // the normal policy path: no timer wake, USB host holds it off
+    s_usb_idle_test = true;
     s_last_input = millis() - ((uint32_t)s_set.dim_after_s * 1000 + 1790000);
     Serial.println("[POWER] accelerated test idle-sleep (normal policy, no timer wake)");
 }
@@ -495,6 +501,18 @@ void loop(uint32_t now) {
     // A co-op run with a partner counts as activity; holding the radio (even while
     // searching) only blocks light sleep, which would cut the link.
     if (sys::coopKeepAwake()) s_last_input = millis();
+    // A USB host keeps the screen on, as on common dev boards (only a computer is
+    // visible, by its SOF frames; a bare charger is not). Its arrival lights the
+    // screen, and losing it restarts the idle clock, so a host that naps for a
+    // minute no longer drops a long-idle board straight into light sleep. The
+    // accelerated idle tests opt out until the next key press.
+    const bool usb_lit = !s_power_test && !s_usb_idle_test && usbHostAttached();
+    if (usb_lit != s_usb_keep_lit) {
+        s_usb_keep_lit = usb_lit;
+        Serial.println(usb_lit ? "[POWER] USB host attached: screen stays on"
+                               : "[POWER] USB host not holding the screen: idle timer runs");
+    }
+    if (usb_lit) s_last_input = millis();
     // A first press after a very short wake tap (shorter than the 25 ms debounce)
     // never produced an edge: do not swallow the next real press as well.
     if (s_sleep_wake_pending && (int32_t)(millis() - s_wake_at) > 150 && !hal::buttonRawHeld(hal::KEY_A) &&
@@ -507,6 +525,8 @@ void loop(uint32_t now) {
     // With a USB host attached the board is on external power: light sleep saves
     // little and silences USB serial/flashing and Wi-Fi (the board then looks
     // dead). Keep the screen-off stage only. The forced diagnostic still sleeps.
+    // The host normally keeps the screen on as well (above), so this hold now
+    // matters only for the accelerated idle test.
     const bool usb_hold = !s_power_test && usbHostAttached();
     if (!alarm && !inhibit && usb_hold &&
         desk::idleStage(millis(), s_last_input, s_set.dim_after_s, false) >= desk::IdleStage::SleepWarning) {
