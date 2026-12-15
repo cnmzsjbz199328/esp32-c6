@@ -8,6 +8,14 @@ Each trial: ':power-test keep M', ':power-test sleep 2', then watch the port
 the port if needed. If serial stays silent, one esptool chip-id resets the
 board (recorded) before the next trial. Only this process owns the port.
 Writes OUTDIR/serial.log (host-stamped) and OUTDIR/results.json.
+
+Optional diagnostics (no reset, no halt):
+  --probe-tcl FILE  after each wake run OpenOCD over the board's own USB-JTAG
+                    with FILE (register/RAM reads for the flashed ELF); when
+                    serial is silent, probe once more after sending a command
+  --probe-url URL   fetch URL over Wi-Fi after each wake (is the loop alive?)
+  --stop-on-silent  leave a silent board as it is (no reset) and stop, so the
+                    state can be examined; reset it afterwards by hand
 """
 import argparse
 from datetime import datetime, timezone
@@ -18,9 +26,31 @@ import subprocess
 import sys
 import time
 
+import urllib.request
+
 import serial
 
 PY = str(Path.home() / ".venvs/esp32-c6/bin/python")
+OPENOCD = Path.home() / "Library/Arduino15/packages/esp32/tools/openocd-esp32/v0.12.0-esp32-20260424"
+
+
+def probe(a, name, log_note):
+    """OpenOCD read-only dump and/or HTTP check; output kept in OUTDIR."""
+    out = []
+    if a.probe_tcl:
+        log_note(f"probe {name}: openocd")
+        e = subprocess.run([str(OPENOCD / "bin/openocd"), "-s", str(OPENOCD / "share/openocd/scripts"),
+                            "-f", "board/esp32c6-builtin.cfg", "-f", str(a.probe_tcl)],
+                           capture_output=True, text=True, timeout=60)
+        out.append(e.stdout + e.stderr + f"[openocd exit {e.returncode}]")
+    if a.probe_url:
+        try:
+            with urllib.request.urlopen(a.probe_url, timeout=4) as r:
+                out.append(f"[http {r.status}] " + r.read(400).decode(errors="replace"))
+        except Exception as ex:
+            out.append(f"[http failed] {ex!r}")
+    if out:
+        (a.outdir / f"probe-{name}.txt").write_text(f"{stamp()}\n" + "\n".join(out) + "\n")
 
 
 def stamp():
@@ -109,6 +139,9 @@ def main():
     ap.add_argument("--port", required=True)
     ap.add_argument("outdir", type=Path)
     ap.add_argument("masks", nargs="+")
+    ap.add_argument("--probe-tcl", type=Path)
+    ap.add_argument("--probe-url")
+    ap.add_argument("--stop-on-silent", action="store_true")
     a = ap.parse_args()
     a.outdir.mkdir(parents=True, exist_ok=False)
     results = []
@@ -152,9 +185,25 @@ def main():
                 st, raw = p.status()
             r["after"] = raw
             r["serial_after_wake"] = st is not None
-            if st is None:
-                p.note("serial silent after the wake: one esptool chip-id (board reset) to continue")
+            if st is not None:
+                probe(a, f"trial{i}-alive", p.note)
+            else:
                 p.close()
+                probe(a, f"trial{i}-silent-a", p.note)
+                # Send once more, then look whether the bytes reached the chip.
+                if p.wait_open(5):
+                    n = len(p.lines)
+                    p.send(":power-status")
+                    p.pump(1.5)
+                    p.close()
+                    r["silent_retry_reply"] = any(t.startswith("[POWER] status ") for _, t in p.lines[n:])
+                probe(a, f"trial{i}-silent-b", p.note)
+                if a.stop_on_silent:
+                    p.note("serial silent after the wake: stopping with the board left as it is")
+                    r["left_silent"] = True
+                    results.append(r)
+                    break
+                p.note("serial silent after the wake: one esptool chip-id (board reset) to continue")
                 e = subprocess.run([PY, "-m", "esptool", "--chip", "esp32c6", "--port", a.port, "chip-id"],
                                    capture_output=True, text=True)
                 (a.outdir / f"esptool-trial{i}.txt").write_text(e.stdout + e.stderr + f"\n[exit {e.returncode}]\n")
