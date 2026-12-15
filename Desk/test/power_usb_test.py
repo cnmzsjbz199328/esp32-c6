@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """C6 power check with a USB host attached (E2). Usage: power_usb_test.py --port P OUTDIR
 
-1. Boot timeline after a USB/JTAG reset.
-2. Normal idle policy (':power-test idle-sleep', no timer wake): with a USB host
-   the board must stop at screen-off, keep answering serial, and accept esptool.
+1. Boot timeline after a USB/JTAG reset; a USB host keeps the screen on.
+2. Normal idle policy (':power-test idle-sleep', no timer wake; the accelerated
+   test opts out of the keep-on until the next key): with a USB host the board
+   must stop at screen-off, keep answering serial, and accept esptool.
 3. Forced diagnostic light sleep (':power-test sleep 25', timer wake): esptool
    while asleep reproduces the old failure mechanism; after the timer wake the
    status shows the sleep, and the wake lit the screen before Wi-Fi resumed.
@@ -83,10 +84,14 @@ def main():
               tm.group(0) if tm else out[-200:])
         st, raw = power()
         check("awake, USB host seen", st.get("stage") == "0" and st.get("usb_host") == "1", raw)
+        check("USB host keeps the screen on", st.get("usb_keep_lit") == "1"
+              and d.wait_line(r"USB host attached: screen stays on", 1, n), raw)
 
         # 2. Normal policy with a USB host: screen off only, serial and esptool work.
         n = len(d.lines)
         cmd(":power-test idle-sleep", 0.5)
+        check("idle test opts out of the USB keep-on",
+              d.wait_line(r"USB host not holding the screen", 2, n), "")
         check("sleep held off for the USB host",
               d.wait_line(r"light sleep held off: USB host attached", 3, n), "")
         d.pump(15)
