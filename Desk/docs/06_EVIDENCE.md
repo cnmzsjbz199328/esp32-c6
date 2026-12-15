@@ -497,7 +497,7 @@ API2增加progress/busy/breathe/flash/stop，颜色/frac/周期/count有限值�
 - 设备：`Desk/test/power_usb_test.py` r2 16/17、r3 18/19（睡前行被截断）、r4 19/19；`power_sleep_usb_trials.py` 10 次浸泡全部按时唤醒、0x00、122 ms，但串口有 2 次失效（入睡时端口断开，需要复位）；`power_wifi_resume.py` 显示唤醒后 3.04–3.10 s Wi-Fi 恢复。
 - 板上 app `01ebf12efd08e4ca5240b1278905b48c6f33b85255e97e8428b6fa98704dfaa9`（17063ed）只写入 app0，回读一致，NVS 和文件系统保留。
 - 待用户：自然浅睡后用 PLUS 和 BOOT 唤醒的画面目视；PWR（ECJ23001）插 USB 长按和电池下的行为（插 USB 短按无反应，1 次）。
-- 用户离开后（2026-12-15，自主）：**d50b28f：浅睡后 USB 串口只收不发（C6-7）**。IDF 在浅睡中关掉 USB Serial/JTAG；Mac 有时在睡眠中复位端口、重新枚举，之后 HWCDC 已提交的包丢了 WR_DONE（`EP1_CONF.data_free=0`，IN 端点 1 为空，state 1），主机一直轮询，设备一直 NAK，只能复位。OpenOCD 在失效现场写一次 WR_DONE 即不复位恢复。固件现在检测到这一状态持续 300 ms 就自动补发，并在 `:power-status` 中计 `usj_kicks`。修复前，端口复位 6 次全部失效；修复后 26 次强制睡眠中端口复位 2 次，都自行恢复（`usj_kicks=1`）。
+- 用户离开后（2026-12-15，自主）：**d50b28f：浅睡后 USB 串口只收不发（C6-7）**。IDF 在浅睡中关掉 USB Serial/JTAG；Mac 有时在睡眠中复位端口、重新枚举，之后 HWCDC 已提交的包丢了 WR_DONE（`EP1_CONF.data_free=0`，IN 端点 1 为空，state 1），主机一直轮询，设备一直 NAK，只能复位。OpenOCD 在失效现场写一次 WR_DONE 即不复位恢复。固件现在检测到这一状态持续 300 ms 就自动补发，并在 `:power-status` 中计 `usj_kicks`。修复前，端口复位 6 次全部失效；修复后 58 次强制睡眠中端口复位 7 次，全部自行恢复，每次 `usj_kicks` 恰好加 1，其余 51 次计数不变。
 - **10c5316**：`otaConfirmIfPending()` 原先每帧都映射、解除映射 otadata，改为每次开机只读一次。起因：一次 OpenOCD 只读探测期间出现 IDF 断言 `spi_flash_munmap: invalid handle, or handle already unmapped`（调用链来自 loopTask 栈：`loop` → `otaConfirmIfPending` → `read_otadata`），原因未确定。之后不再对运行中的 C6 挂 OpenOCD；接 GDB 时 OpenOCD 会做 JTAG CPU 复位。
 - 板上 app 现为 `f80676ed3602609b02e4ad4e70c65f53aec1252d2a0c4633f09833c348ac3e52`（10c5316，只写 app0，回读一致，备份 4917a1c9…）。`power_usb_test.py` 19/19，主机测试全过。
 - 先前记录的“串口停滞约 8 分钟后自行恢复”，以及一次 655 s 的写入，是 Mac 维护睡眠（`pmset -g log` 时刻吻合），不是 C6 的问题。
