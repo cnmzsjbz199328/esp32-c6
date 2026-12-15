@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """C6 power check with a USB host attached (E2). Usage: power_usb_test.py --port P OUTDIR
 
-1. Boot timeline after a USB/JTAG reset; a USB host keeps the screen on.
+1. Boot timeline after a USB/JTAG reset; a USB host keeps the lit screen on.
 2. Normal idle policy (':power-test idle-sleep', no timer wake; the accelerated
    test opts out of the keep-on until the next key): with a USB host the board
    must stop at screen-off, keep answering serial, and accept esptool.
-3. Forced diagnostic light sleep (':power-test sleep 25', timer wake): esptool
-   while asleep reproduces the old failure mechanism; after the timer wake the
-   status shows the sleep, and the wake lit the screen before Wi-Fi resumed.
+3. Forced diagnostic light sleep (':power-test sleep 25', timer wake): after the
+   timer wake the status shows the sleep, and the wake lit the screen before
+   Wi-Fi resumed. With --esptool-in-sleep, esptool also runs while the board is
+   asleep and reproduces the old failure mechanism. Opening the port then can
+   make macOS reset it; the board cannot answer while asleep, and after about
+   8 s of failed retries macOS disables the port until a replug (seen
+   2026-12-15 22:57), so this is off by default.
    Before the first sleep the LCD reset/chip-select pads are set to be isolated
    in sleep (the black-picture mechanism); after it every listed output is kept
    driven (sleep_isolated=0x00, fix 82c8915).
@@ -36,6 +40,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--port", required=True)
     ap.add_argument("outdir", type=Path)
+    ap.add_argument("--esptool-in-sleep", action="store_true",
+                    help="run esptool during the forced sleep (may leave the port disabled until a replug)")
     a = ap.parse_args()
     a.outdir.mkdir(parents=True, exist_ok=False)
     results, timings = [], {}
@@ -84,14 +90,14 @@ def main():
               tm.group(0) if tm else out[-200:])
         st, raw = power()
         check("awake, USB host seen", st.get("stage") == "0" and st.get("usb_host") == "1", raw)
-        check("USB host keeps the screen on", st.get("usb_keep_lit") == "1"
-              and d.wait_line(r"USB host attached: screen stays on", 1, n), raw)
+        check("USB host keeps the lit screen on", st.get("usb_keep_lit") == "1"
+              and d.wait_line(r"USB host attached: a lit screen stays on", 1, n), raw)
 
         # 2. Normal policy with a USB host: screen off only, serial and esptool work.
         n = len(d.lines)
         cmd(":power-test idle-sleep", 0.5)
         check("idle test opts out of the USB keep-on",
-              d.wait_line(r"USB host not holding the screen", 2, n), "")
+              d.wait_line(r"USB keep-on off", 2, n), "")
         check("sleep held off for the USB host",
               d.wait_line(r"light sleep held off: USB host attached", 3, n), "")
         d.pump(15)
@@ -121,13 +127,22 @@ def main():
         t_sleep = time.monotonic()
         check("forced light sleep entered", slept, slept)
         d.s.close()
-        rc, out = esptool("forced-sleep", ["--connect-attempts", "2"])
-        timings["esptool_during_sleep_exit"] = rc
-        check("esptool cannot connect during light sleep (old failure mechanism)",
-              rc != 0 and "No serial data received" in out, f"exit {rc}")
+        if a.esptool_in_sleep:
+            rc, out = esptool("forced-sleep", ["--connect-attempts", "2"])
+            timings["esptool_during_sleep_exit"] = rc
+            check("esptool cannot connect during light sleep (old failure mechanism)",
+                  rc != 0 and "No serial data received" in out, f"exit {rc}")
         wait = 25 + 4 - (time.monotonic() - t_sleep)
         if wait > 0:
             time.sleep(wait)
+        for _ in range(30):
+            if os.path.exists(a.port):
+                break
+            time.sleep(0.5)
+        if not os.path.exists(a.port):
+            check("USB port back after the wake", False,
+                  "port gone: macOS gave up enumerating while the board slept; replug needed")
+            return
         d = peer.Dev(a.port, str(a.outdir))
         d.pump(1.0)
         st, raw = power()
