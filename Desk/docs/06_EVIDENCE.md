@@ -486,3 +486,15 @@ API2增加progress/busy/breathe/flash/stop，颜色/frac/周期/count有限值�
 ## 2026-12-12 · 双星接力 co-op P0–P5（E1 / E2，S3 双机待验）
 
 实现、测试、烧录与全部失败记录见 [43](43_COOP_EVIDENCE.md)；协议契约 [42](42_COOP_PROTOCOL.md)；S3 指南 [41](41_S3_COOP_PORTING_GUIDE.md)；遗留风险 16 的 R-COOP-*。本节只作索引，不重复数据。附带修正：`:smoke` 的 settings 检查改为 schema 2（P-IDLE 起的陈旧断言，基线 10/11 → 11/11）。
+
+## 2026-12-13 至 12-15 · 电源与唤醒体验（E1 / E2；与 S3 同轮）
+
+完整证据、玩家操作表、哈希与回滚写在 S3 仓库 `docs/13_POWER_UX_EVIDENCE.md`（审核与根因在 `docs/12`），日志在 S3 仓库 `logs/power_ux_20261213/`。本节只列 C6 的要点。
+
+- 9319345 / 33b2bd1：USB 主机（3 s 内有 SOF）在时不浅睡，只熄屏；唤醒先亮灯、亮屏，再恢复 Wi-Fi；极短唤醒按压不再吞掉下一次按键；`:power-test sleep [1-60]|idle-sleep`；启动时间线进入 `:power-status`。真实空闲 30 min 两次都被拦下（`light sleep held off`）。
+- **82c8915：浅睡唤醒后背光亮、画面黑（C6-6）**。SDK 的 `CONFIG_ESP_SLEEP_GPIO_RESET_WORKAROUND=y` 在浅睡时隔离所有焊盘，LCD RST/CS 等输出因此悬空。修复：浅睡前对 LCD、背光、SD 片选和 LED 数据共 8 个输出清除 `SLP_SEL`；`:power-status` 读回 `sleep_isolated`（首次睡眠前 0xbf，睡眠后 0x00）。修复前用户 3 次目视都是黑画面（CPU、按键、LED、网页仍在工作）；修复后 1 次目视为正常桌面。**12-09 一节的“唤醒恢复”用的是画布截图，截图看不到面板，不能作为画面证据**；本文件第 120 行的无响应和 power-on 复位可能同源，未确定。
+- ffc6481 `:power-test keep <hex>`（诊断，开机恢复 0xff）；17063ed 睡前 flush，使 `[POWER] light sleep` 行完整。
+- 设备：`Desk/test/power_usb_test.py` r2 16/17、r3 18/19（睡前行被截断）、r4 19/19；`power_sleep_usb_trials.py` 10 次浸泡全部按时唤醒、0x00、122 ms，但串口有 2 次失效（入睡时端口断开，需要复位）；`power_wifi_resume.py` 显示唤醒后 3.04–3.10 s Wi-Fi 恢复。
+- 板上 app `01ebf12efd08e4ca5240b1278905b48c6f33b85255e97e8428b6fa98704dfaa9`（17063ed）只写入 app0，回读一致，NVS 和文件系统保留。
+- 待用户：自然浅睡后用 PLUS 和 BOOT 唤醒的画面目视；PWR（ECJ23001）插 USB 长按和电池下的行为（插 USB 短按无反应，1 次）。
+
