@@ -4,6 +4,8 @@
 #include <esp_sleep.h>
 #include <driver/gpio.h>
 #include <soc/io_mux_reg.h>
+#include <soc/usb_serial_jtag_reg.h>
+#include <soc/usb_serial_jtag_struct.h>
 #include <string.h>
 
 #include "../app/host.h"
@@ -379,11 +381,46 @@ static bool usbHostAttached() {
     if (HWCDC::isPlugged()) s_usb_seen = millis();
     return s_usb_seen && (int32_t)(millis() - s_usb_seen) < 3000;
 }
+
+// USB serial output can stall for good after a light sleep. The C6 has no USB
+// Serial/JTAG light-sleep support, so IDF gates the peripheral while asleep; the
+// host meanwhile sees a silent device and may reset and re-enumerate the port.
+// The packet HWCDC had committed then loses its "write done": the chip reports
+// the TX FIFO busy while the USB side holds nothing to send, so the host polls
+// IN forever, HWCDC never gets IN_EMPTY, and only a reset used to recover (input
+// still worked). Seen in about 1 of 4 forced sleeps with a Mac attached; one
+// WR_DONE write cleared it with no reset (OpenOCD, 2026-12-15). Re-commit the
+// FIFO when that exact state lasts 300 ms. A packet that merely waits for a host
+// that is not reading shows IN endpoint state 2, not 1, and is left alone.
+static uint32_t s_usj_stall_since = 0, s_usj_last_kick = 0, s_usj_kicks = 0;
+static bool usjTxStalled() {
+    return !USB_SERIAL_JTAG.ep1_conf.serial_in_ep_data_free && USB_SERIAL_JTAG.in_ep1_st.in_ep1_state == 1;
+}
+static void usjTxWatch(uint32_t now) {
+    static uint32_t last_check = 0;
+    if ((uint32_t)(now - last_check) < 100) return;
+    last_check = now;
+    if (!usjTxStalled() || !HWCDC::isPlugged()) {
+        s_usj_stall_since = 0;
+        return;
+    }
+    if (!s_usj_stall_since) s_usj_stall_since = now | 1;
+    if ((uint32_t)(now - s_usj_stall_since) < 300) return;
+    if (s_usj_last_kick && (uint32_t)(now - s_usj_last_kick) < 1000) return;
+    if (!usjTxStalled()) return;
+    USB_SERIAL_JTAG.ep1_conf.val = USB_SERIAL_JTAG_WR_DONE;
+    s_usj_last_kick = now | 1;
+    s_usj_stall_since = 0;
+    ++s_usj_kicks;
+    Serial.printf("[USB] serial output was stuck (host reset while asleep); re-committed, kicks=%u\n",
+                  (unsigned)s_usj_kicks);
+}
+
 void powerStatus() {
     Serial.printf("[POWER] status stage=%u off=%d backlight=%d sleeps=%u result=%d cause=%d usb_host=%d "
-                  "last_wake_lit_ms=%u sleep_isolated=0x%02x\n",
+                  "last_wake_lit_ms=%u sleep_isolated=0x%02x usj_kicks=%u\n",
         (unsigned)s_idle_stage, s_dimmed, hal::backlightPercent(), s_sleep_count, s_sleep_result, s_sleep_cause,
-        usbHostAttached(), (unsigned)s_wake_lit_ms, sleepIsolatedMask());
+        usbHostAttached(), (unsigned)s_wake_lit_ms, sleepIsolatedMask(), (unsigned)s_usj_kicks);
 }
 void powerTest(bool sleep) {
     if (sleep) { powerTestSleep(2); return; }
@@ -436,6 +473,7 @@ void loop(uint32_t now) {
         }
     handleEdges(now);
     updateHoldLeds(millis());
+    usjTxWatch(millis());
     static uint32_t install_seq = 0;
     const auto install = sys::installActivity();
     if (install.seq != install_seq) {
