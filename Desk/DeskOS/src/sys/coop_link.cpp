@@ -360,7 +360,9 @@ bool coopLoop(uint32_t now) {
             // Only a real radio partner makes a two-player result; practice and the
             // USB test link are labelled as what they are.
             const char *rec = s_mode == CoopMode::Radio ? "duo" : s_mode == CoopMode::Practice ? "practice" : "serial-sim";
-            Serial.printf("[COOP] result level=%s time_ms=%ld record=%s\n", n.a ? "bridge" : "relay", (long)n.b, rec);
+            static const char *const kLevel[coop::LEVEL_COUNT] = {"relay", "bridge", "split"};
+            const char *lv = (unsigned)n.a < (unsigned)coop::LEVEL_COUNT ? kLevel[n.a] : "?";
+            Serial.printf("[COOP] result level=%s time_ms=%ld record=%s\n", lv, (long)n.b, rec);
         }
     }
     const bool changed = s_player.phase() != before || s_player.epoch() != epoch;
