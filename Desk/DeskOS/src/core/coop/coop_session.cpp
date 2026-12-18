@@ -102,6 +102,8 @@ void Session::reset() {
     resume_ = RunDesc();
     frozen_ = false;
     fb_ = Feedback();
+    split_progress_ = 0;
+    my_hold_ = false;
 }
 
 Hello Session::hello() const {
@@ -309,6 +311,7 @@ void Session::establish(const Mac &partner, uint32_t session, uint32_t now) {
     best_rtt_ = 0;
     hs_ = StateMsg();
     hs_.phase = WP_LOBBY;
+    split_progress_ = 0;
     have_hs_ = host_;
     hs_seq_ = 0;
     run_ = RunDesc();
@@ -632,6 +635,9 @@ void Session::deliver(const Header &h, Reader &rd, uint32_t now) {
                 } else {
                     clientSync(now);
                 }
+            } else if (ev.kind == (uint8_t)Ev::Hold && run_.level == LEVEL_SPLIT) {
+                if (split_.addEdge(ev.tick, 0, ev.arg != 0)) ++events_rx_;
+                else clientSync(now);  // older than the history
             }
             return;
         }
@@ -692,7 +698,7 @@ void Session::tick(uint32_t now) {
             // A level already won stays won even if the partner vanished during its banner (review 44 L4).
             if (host_ && phase_ == Phase::RunEnd && (Outcome)hs_.outcome == Outcome::LevelClear) finishLevel(now);
             else if (host_ && (phase_ == Phase::Paused || phase_ == Phase::RunEnd))
-                hs_.progress[resume_.level & 1] = resume_.segment;
+                progress(resume_.level) = resume_.segment;
             phase_ = Phase::Lobby;
             phase_at_ = now;
             hs_.ready = 0;
@@ -718,6 +724,9 @@ void Session::initRunGame() {
     memset(pending_, -1, sizeof(pending_));
     memset(my_verdict_, -1, sizeof(my_verdict_));
     bridge_.reset(run_.segment, run_.level == LEVEL_BRIDGE ? (int32_t)run_.base * 100 : 0);
+    split_.reset(run_.segment, run_.level == LEVEL_SPLIT ? run_.base : 0);
+    my_hold_ = false;
+    my_edge_tick_ = 0xffffffffu;
     horizon_ = confirmed_ = 0;
     have_pending_horizon_ = false;
     bridge_ids_ = events_rx_ = in_id_ = last_in_id_ = 0;
@@ -732,8 +741,12 @@ void Session::hashCommit() { hash_ = relayHash(run_.epoch, run_.segment, run_.at
 uint32_t Session::stateHash() const {
     if (run_.level == LEVEL_RELAY)
         return host_ ? hash_ : relayHash(run_.epoch, run_.segment, run_.attempt, replica_charge_, replica_next_);
-    BridgeState s;
     const uint32_t at = host_ ? confirmed_ : hs_.confirmed;
+    if (run_.level == LEVEL_SPLIT) {
+        SplitState s;
+        return split_.stateAt(at, &s) ? splitHash(s) : 0;
+    }
+    BridgeState s;
     return bridge_.stateAt(at, &s) ? bridgeHash(s) : 0;
 }
 
@@ -774,8 +787,12 @@ void Session::playTick(uint32_t now) {
         }
         return;
     }
-    // BRIDGE
     const uint32_t tick = (uint32_t)(rms < 0 ? 0 : rms) / kTickMs;
+    if (run_.level == LEVEL_SPLIT) {
+        splitTick(tick, now);
+        return;
+    }
+    // BRIDGE
     if (!bridge_.advanceTo(tick, kMaxCatchupTicks)) {
         ++st_.catchup_limit;  // this device fell too far behind to catch up safely
         localPause(Why::Sync, now);
@@ -804,15 +821,16 @@ void Session::hostTick(uint32_t now) {
             if ((hs_.ready & 3) == 3 && !link_lost_) {
                 // Only the host advances the itinerary, after BOTH players explicitly
                 // ready in this lobby. A reconnect at a checkpoint never skips a level.
-                if (journey_) {
-                    if ((hs_.cleared & 3) == 3) {
+                if (journey_) {  // v4: the journey is chapter 1; once cleared it starts over
+                    if (hs_.cleared & (1 << LEVEL_SPLIT)) {
                         hs_.cleared = 0;
                         hs_.progress[0] = hs_.progress[1] = 0;
+                        split_progress_ = 0;
                         hs_.swap ^= 1;
                     }
-                    hs_.level = (hs_.cleared & 1) ? LEVEL_BRIDGE : LEVEL_RELAY;
+                    hs_.level = LEVEL_SPLIT;
                 }
-                const uint8_t level = hs_.level % LEVEL_COUNT, seg = hs_.progress[level] % kSegments;
+                const uint8_t level = hs_.level % LEVEL_COUNT, seg = progress(level) % kSegments;
                 level_t0_ = stime(now);
                 hs_.ready = 0;
                 startRun(level, seg, hs_.swap & 1, 0, level == LEVEL_RELAY ? relayCheckpoint(seg) : 0, Why::None,
@@ -862,7 +880,7 @@ void Session::finishLevel(uint32_t now) {
     phase_ = Phase::LevelClear;
     phase_at_ = now;
     hs_.clear_ms = stime(now) - level_t0_;
-    hs_.progress[run_.level & 1] = 0;
+    progress(run_.level) = 0;
     hs_.cleared |= (uint8_t)(1 << run_.level);
     ++hs_.clears;
     note(NoteKind::LevelClear, run_.level, (int32_t)hs_.clear_ms);
@@ -887,7 +905,7 @@ void Session::startRun(uint8_t level, uint8_t seg, uint8_t first, uint16_t attem
     run_ready_ = false;
     hs_.outcome = 0;
     hs_.level = level;
-    hs_.progress[level & 1] = seg;
+    progress(level) = seg;
     ++st_.runs;
     RunMsg m;
     m.epoch = epoch_, m.level = level, m.segment = seg, m.first = first, m.reason = (uint8_t)reason;
@@ -973,7 +991,7 @@ void Session::endRun(Outcome o, uint32_t now) {
             break;
         default: break;
     }
-    if (o != Outcome::LevelClear) hs_.progress[run_.level & 1] = resume_.segment;
+    if (o != Outcome::LevelClear) progress(run_.level) = resume_.segment;
     state_dirty_ = true;
     note(NoteKind::RunEnd, (int32_t)o, run_.segment);
 }
@@ -995,6 +1013,10 @@ void Session::doPause(Why why, uint8_t by, uint32_t now) {
         resume_.committed = false;
         if (run_.level == LEVEL_RELAY) {
             resume_.base = charge_;  // keep every committed cell: no penalty for pausing
+        } else if (run_.level == LEVEL_SPLIT) {
+            SplitState s;  // both runners go on from their last flags
+            if (!split_.stateAt(confirmed_, &s)) s = split_.cur();
+            resume_.base = splitBase(run_.segment, s);
         } else {
             BridgeState s;
             if (!bridge_.stateAt(confirmed_, &s)) s = bridge_.cur();
@@ -1085,7 +1107,15 @@ void Session::hostInput(const InputMsg &in, uint32_t now) {
         return;
     }
     last_in_id_ = in.id;
-    if (run_.level != LEVEL_BRIDGE || (phase_ != Phase::Playing && phase_ != Phase::Countdown)) return;
+    if (phase_ != Phase::Playing && phase_ != Phase::Countdown) return;
+    if (kind == In::Hold && run_.level == LEVEL_SPLIT) {
+        if (!split_.addEdge(in.tick, 1, in.arg != 0)) {
+            ++st_.too_old_inputs;
+            doPause(Why::Sync, 1, now);
+        }
+        return;
+    }
+    if (run_.level != LEVEL_BRIDGE) return;
     if (kind == In::Jump && runner() == 1) {
         if ((int32_t)(in.tick - horizon_) > 0) horizon_ = in.tick;
         if (!bridge_.addJump(in.tick)) {
@@ -1207,10 +1237,18 @@ void Session::clientState(const Header &h, const StateMsg &s, uint32_t now) {
                 if (stateHash() != s.hash) ++st_.hash_mismatch;
             }
         } else if (!frozen_ && s.hash && s.nevents == (uint8_t)events_rx_) {  // same host events, not awaiting a resync
-            BridgeState b;
-            if (bridge_.stateAt(s.confirmed, &b)) {
-                ++st_.hash_checks;
-                if (bridgeHash(b) != s.hash) ++st_.hash_mismatch;
+            if (run_.level == LEVEL_SPLIT) {
+                SplitState b;
+                if (split_.stateAt(s.confirmed, &b)) {
+                    ++st_.hash_checks;
+                    if (splitHash(b) != s.hash) ++st_.hash_mismatch;
+                }
+            } else {
+                BridgeState b;
+                if (bridge_.stateAt(s.confirmed, &b)) {
+                    ++st_.hash_checks;
+                    if (bridgeHash(b) != s.hash) ++st_.hash_mismatch;
+                }
             }
         }
     }
@@ -1280,6 +1318,10 @@ void Session::actionDown(uint32_t edge, uint32_t now) {
         else clientInput(In::PauseReady, 0, 0, 1);
         return;
     }
+    if (run_.level == LEVEL_SPLIT) {
+        splitKey(true, edge, now);
+        return;
+    }
     if (phase_ != Phase::Playing || !run_.committed || link_lost_ || frozen_) return;
     const int32_t rms = (int32_t)(edge + (uint32_t)off_ - run_.start);
     if (rms < 0) return;
@@ -1330,8 +1372,75 @@ void Session::actionDown(uint32_t edge, uint32_t now) {
 }
 
 void Session::actionUp(uint32_t edge, uint32_t now) {
-    (void)edge;
     now_ = now;  // RELAY and BRIDGE act on the down edge only
+    if (run_.level == LEVEL_SPLIT) splitKey(false, edge, now);
+}
+
+// ---------------------------------------------------------------- split
+
+uint8_t &Session::progress(uint8_t level) { return level == LEVEL_SPLIT ? split_progress_ : hs_.progress[level & 1]; }
+
+// A key edge of this device's player takes effect lead_ticks after it happened (never in the
+// local past, strictly after the previous one), so a hold lasts exactly as long on both boards.
+void Session::splitKey(bool down, uint32_t edge, uint32_t now) {
+    if ((phase_ != Phase::Playing && phase_ != Phase::Countdown) || !run_.committed || link_lost_ || frozen_) return;
+    if (down == my_hold_) return;
+    const int32_t rms = (int32_t)(edge + (uint32_t)off_ - run_.start);
+    uint32_t t = (rms < 0 ? 0u : (uint32_t)rms / kTickMs) + config().split.lead_ticks;
+    const uint32_t cur = split_.cur().tick;
+    if ((int32_t)(t - cur) < 0) t = cur;
+    if (my_edge_tick_ != 0xffffffffu && (int32_t)(t - my_edge_tick_) <= 0) t = my_edge_tick_ + 1;
+    if (!split_.addEdge(t, slot_, down)) {
+        ++st_.too_old_inputs;
+        localPause(Why::Sync, now);
+        return;
+    }
+    my_hold_ = down;
+    my_edge_tick_ = t;
+    if (down) last_press_ = now;
+    bool sent;
+    if (host_) {
+        InputMsg ev;
+        ev.kind = (uint8_t)Ev::Hold;
+        ev.epoch = epoch_;
+        ev.id = ++bridge_ids_;
+        ev.tick = t;
+        ev.arg = down ? 1 : 0;
+        sent = sendReliable(Type::Event, ev);
+        state_dirty_ = true;
+    } else {
+        InputMsg in;
+        in.kind = (uint8_t)In::Hold;
+        in.epoch = epoch_;
+        in.id = ++in_id_;
+        in.tick = t;
+        in.arg = down ? 1 : 0;
+        sent = sendReliable(Type::Input, in);
+    }
+    if (!sent) localPause(Why::Sync, now);  // the partner would never learn this edge
+}
+
+void Session::splitTick(uint32_t tick, uint32_t now) {
+    if (!split_.advanceTo(tick, kMaxCatchupTicks)) {
+        ++st_.catchup_limit;  // this device fell too far behind to catch up safely
+        localPause(Why::Sync, now);
+        return;
+    }
+    if (!host_) return;
+    // Every edge takes effect lead ticks after it happened: the host's own edges are all known up
+    // to now - delay + lead, the client's up to its horizon + lead (all sent and delivered).
+    const SplitCfg &sc = config().split;
+    const uint32_t delay_ticks = (input_delay_ms_ + kTickMs - 1) / kTickMs;
+    uint32_t conf = tick + sc.lead_ticks > delay_ticks ? tick + sc.lead_ticks - delay_ticks : 0;
+    if ((int32_t)(conf - tick) > 0) conf = tick;
+    if ((int32_t)(horizon_ + sc.lead_ticks - conf) < 0) conf = horizon_ + sc.lead_ticks;
+    confirmed_ = conf;
+    const SplitState &c = split_.cur();
+    if (c.done && (int32_t)(c.end_tick - conf) <= 0) {
+        endRun(run_.segment + 1 >= kSegments ? Outcome::LevelClear : Outcome::SegClear, now);
+        return;
+    }
+    if (tick - conf > sc.max_lag_ticks) doPause(Why::Sync, slot_, now);
 }
 
 void Session::pauseKey(uint32_t now) {

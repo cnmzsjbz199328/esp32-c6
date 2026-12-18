@@ -82,7 +82,7 @@ public:
     static constexpr int kOutbox = 16;
 
     void begin(const Mac &self, uint32_t nonce, const char *fw, Transport *t, uint32_t now);
-    void setJourney(bool enabled) { journey_ = enabled; }  // host selects the RELAY -> BRIDGE itinerary
+    void setJourney(bool enabled) { journey_ = enabled; }  // host plays the product itinerary (chapter 1)
     bool journey() const { return journey_; }
     void setHello(const Hello &h);  // tests: pretend another build (version/config mismatch)
     // Worst-case time from a key edge to actionDown() on this device (debounce, polling,
@@ -112,8 +112,8 @@ public:
     void lobbyLevel(uint32_t now);
     void lobbySwap(uint32_t now);
     void lobbyReady(uint32_t now);
-    void actionDown(uint32_t edge_ms, uint32_t now);  // A down (game action / ready in pause)
-    void actionUp(uint32_t edge_ms, uint32_t now);    // reserved for hold mechanics (later levels)
+    void actionDown(uint32_t edge_ms, uint32_t now);  // A down (game action / ready in pause / SPLIT hold)
+    void actionUp(uint32_t edge_ms, uint32_t now);    // A up (SPLIT: release)
     void pauseKey(uint32_t now);                      // B click: pause, or ready to continue
     void localPause(Why why, uint32_t now);           // system overlay / local hitch
 
@@ -144,6 +144,8 @@ public:
     uint32_t resolved() const { return host_ ? next_ball_ : hs_.next_ball; }
     const RelayJudge &judge() const { return judge_; }
     const BridgeRun &bridge() const { return bridge_; }
+    const SplitRun &split() const { return split_; }
+    bool holding() const { return my_hold_; }  // SPLIT: the hold this device last put into the run
     bool frozen() const { return frozen_; }
     Outcome lastOutcome() const { return (Outcome)hs_.outcome; }
     uint32_t clearMs() const { return hs_.clear_ms; }
@@ -201,6 +203,7 @@ private:
     void finishLevel(uint32_t now);
     void setReady(uint8_t slot, bool on, uint32_t now);
     void hostBridgeAction(uint32_t press_tick, uint8_t from, uint32_t now);
+    uint8_t &progress(uint8_t level);  // host: checkpoint segment of a level
     void sendState(uint32_t now);
     void fillState();
     // client
@@ -215,6 +218,8 @@ private:
     uint32_t gameTick(uint32_t now) const;
     void hashCommit();
     uint8_t runner() const;
+    void splitKey(bool down, uint32_t edge, uint32_t now);
+    void splitTick(uint32_t tick, uint32_t now);
 
     // identity / transport
     Mac self_{}, partner_{}, invite_to_{}, invited_by_{};
@@ -281,6 +286,11 @@ private:
     bool have_pending_horizon_ = false;
     uint16_t bridge_ids_ = 0;   // host: EVENTs sent in this run
     uint16_t events_rx_ = 0;    // client: EVENTs received in this run
+    // split
+    SplitRun split_;
+    uint8_t split_progress_ = 0;  // host: SPLIT checkpoint (STATE.progress[] has room for two levels only)
+    bool my_hold_ = false;
+    uint32_t my_edge_tick_ = 0xffffffffu;  // tick of this device's last edge in the run
     // feedback / notes / stats
     Feedback fb_;
     uint32_t last_press_ = 0;

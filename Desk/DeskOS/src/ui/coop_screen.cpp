@@ -1,5 +1,5 @@
 // Star Relay (CO-OP) native screen: menu, Wi-Fi notice, partner search,
-// invitation, lobby and the two levels. Game rules and sync live in
+// invitation, lobby and the levels (RELAY, BRIDGE, chapter 1 SPLIT). Game rules and sync live in
 // core/coop (shared with the S3); the link lives in sys/coop_link.
 // Keys (rawKeys): A down = action / confirm, B click = next / pause / ready,
 // B held 1 s = leave (the partner is told). Text is English, size 1.
@@ -7,6 +7,7 @@
 #include <string.h>
 
 #include "../core/coop/coop_session.h"
+#include "../hal/buttons.h"
 #include "../hal/display.h"
 #include "../hal/leds.h"
 #include "../sys/coop_link.h"
@@ -62,6 +63,20 @@ public:
         }
         if (!gamePhase()) return false;
         uint32_t frac = 0;
+        if (s.run().level == LEVEL_SPLIT) {
+            // My ring shows the partner's colour while the partner holds for me, else my progress.
+            static constexpr desk::Rgb kHeroLed[2] = {{0, 150, 255}, {255, 110, 0}};
+            const SplitState &st = s.split().cur();
+            const int me = s.slot() & 1;
+            if (p == Phase::Playing && st.r[me].lit) {
+                *out = {desk::Fx::Progress, kHeroLed[me ^ 1], desk::kLvlFocus, 0, 32768, 0, 0, 0};
+                return true;
+            }
+            const int32_t len = config().split.sec[s.run().segment % kSegments].length * 100, x = st.r[me].x;
+            frac = x <= 0 ? 0 : x >= len ? 32768 : (uint32_t)((int64_t)x * 32768 / len);
+            *out = {desk::Fx::Progress, kHeroLed[me], desk::kLvlDim, 0, (uint16_t)frac, 0, 0, 0};
+            return true;
+        }
         if (s.run().level == LEVEL_RELAY) {
             frac = (uint32_t)(s.charge() < 0 ? 0 : s.charge()) * 32768 / config().relay.cells;
         } else {
@@ -150,6 +165,14 @@ public:
                 if (!(s.ready() & (1<<s.slot()))) s.lobbyReady(now);
             }
         }
+        // SPLIT: the run only sees key edges, so a key already held when a run starts is entered
+        // once at its start (debounced physical state; injected test keys are not affected).
+        if ((p == Phase::Countdown || p == Phase::Playing) && s.run().level == LEVEL_SPLIT && s.run().committed &&
+            hold_epoch_ != s.run().epoch && !covered_) {
+            hold_epoch_ = s.run().epoch;
+            if (hal::buttonRawHeld(hal::KEY_A) && !s.holding()) s.actionDown(now, now);
+        }
+        if (p != last_phase_) phase_since_ = now;
         if (last_phase_ == Phase::Inviting && p == Phase::Discover) toast(rejectText(s.rejectWhy()));
         if (p == Phase::Ended && last_phase_ != Phase::Ended && s.endWhy() == End::PartnerLeft) toast("PARTNER LEFT");
         if (p==Phase::RunEnd && last_phase_!=p && s.lastOutcome()==Outcome::LevelClear)
@@ -225,7 +248,7 @@ private:
             case Phase::Lobby:
                 if (journey_) {
                     if (a && !(s.ready() & (1<<s.slot()))) s.lobbyReady(now);
-                    else if (!a && (s.hostState().cleared & 3)==3) {
+                    else if (!a && journeyDone(s)) {
                         closing_=true; sys::coopStop("journey complete"); pop();
                     }
                     return;
@@ -343,6 +366,7 @@ private:
         if (p <= Phase::Invited || p == Phase::Ended) return drawSearch(g, s, now);
         if (p == Phase::Lobby) return drawLobby(g, s, now);
         if (s.run().level == LEVEL_RELAY) drawRelay(g, s, now);
+        else if (s.run().level == LEVEL_SPLIT) drawSplit(g, s, now);
         else drawBridge(g, s, now);
         drawOverlay(g, s, now);
     }
@@ -409,26 +433,25 @@ private:
     void drawLobby(Arduino_GFX *g, const Session &s, uint32_t now) {
         if (journey_) {
             relayart::stars(g);
-            const auto &h=s.hostState();
-            const bool complete=(h.cleared&3)==3, next=(h.cleared&1)!=0;
-            textCenter(g,complete?"TOGETHER!":next?"RELAY CLEAR":"CONNECTED",12,relayart::white);
-            if(next||complete) {
+            const bool complete=journeyDone(s);
+            if(complete) {
                 drawChapterScene(g,s,now,complete);
                 return;
             }
+            textCenter(g,"CONNECTED",12,relayart::white);
             relayart::astronaut(g,38,69,relayart::Hero::Nova);
             relayart::astronaut(g,90,69,relayart::Hero::Echo);
             text(g,"NOVA",26,71,relayart::cyan);
             text(g,"ECHO",78,71,relayart::amber);
-            textCenter(g,complete?"BOTH LEVELS CLEAR":next?"NEXT: BRIDGE":"RELAY 1/3",79,col::ACCENT);
+            textCenter(g,"CHAPTER 1",79,col::ACCENT);
             const bool mine=s.ready()&(1<<s.slot()), pal=s.ready()&(1<<(s.slot()^1));
             if(s.linkLost()) {
                 textCenter(g,"PARTNER OFFLINE",96,col::BAD);
                 drawFooter(g,"HOLD B TO LEAVE");
                 return;
             }
-            textCenter(g,!s.clockOk()?"SYNCING CLOCK...":mine?(pal?"STARTING...":"WAITING FOR PAL"):(complete?"A REPLAY":next?"A CONTINUE":"GET READY"),96,col::TEXT);
-            drawFooter(g,complete?(mine?"WAIT FOR PAL":"A REPLAY  B HOME"):next?(mine?"PAL CONTINUES":"A CONTINUE"):"PAIRING COMPLETE");
+            textCenter(g,!s.clockOk()?"SYNCING CLOCK...":mine?(pal?"STARTING...":"WAITING FOR PAL"):"GET READY",96,col::TEXT);
+            drawFooter(g,"PAIRING COMPLETE");
             return;
         }
         topBar(g, "LOBBY");
@@ -443,7 +466,8 @@ private:
         const uint8_t lv = h.level % LEVEL_COUNT;
         const uint8_t me = (uint8_t)(1 << s.slot()), pal = (uint8_t)(1 << (s.slot() ^ 1));
         char r0[24], r1[24], r2[24];
-        snprintf(r0, sizeof(r0), "LEVEL %s%s", lv ? "BRIDGE" : "RELAY", (h.cleared >> lv) & 1 ? " +" : "");
+        static const char *const kLevelName[LEVEL_COUNT] = {"RELAY", "BRIDGE", "SPLIT"};
+        snprintf(r0, sizeof(r0), "LEVEL %s%s", kLevelName[lv], (h.cleared >> lv) & 1 ? " +" : "");
         snprintf(r1, sizeof(r1), "START %s", (h.swap & 1) == s.slot() ? "YOU" : "PAL");
         snprintf(r2, sizeof(r2), "READY %s/%s", h.ready & me ? "YOU" : "-", h.ready & pal ? "PAL" : "-");
         const char *rows[3] = {r0, r1, r2};
@@ -454,7 +478,7 @@ private:
             if (on) g->drawRoundRect(3, y, 122, 18, 4, col::ACCENT);
             text(g, rows[i], 8, y + 5, on ? col::TEXT : col::MUTED);
         }
-        if (h.progress[lv]) {
+        if (lv < 2 && h.progress[lv]) {  // SPLIT's checkpoint stays on the host
             snprintf(line, sizeof(line), "checkpoint %u/3", h.progress[lv] + 1);
             text(g, line, 64, 28, col::ACCENT);
         }
@@ -462,7 +486,11 @@ private:
         drawFooter(g, "A SET  B NEXT");
     }
 
+    // v4 journey: chapter 1 (SPLIT) is the whole itinerary.
+    static bool journeyDone(const Session &s) { return (s.hostState().cleared >> LEVEL_SPLIT) & 1; }
+
     void drawChapterScene(Arduino_GFX *g,const Session &s,uint32_t now,bool complete) {
+        if (s.run().level == LEVEL_SPLIT) return drawSplitEnd(g, s);
         relayart::chapterScene(g,transition_at_?now-transition_at_:1600,complete);
         textCenter(g,complete?"TOGETHER!":"POWER RESTORED",8,relayart::white);
         textCenter(g,complete?"NOVA + ECHO":"TO THE BRIDGE",23,relayart::mint);
@@ -629,6 +657,75 @@ private:
         if (s.phase() == Phase::Playing) drawFooter(g,runner?"A JUMP":"A BUILD");
     }
 
+    // SPLIT (chapter 1): my side only, mirrored on ECHO's board; my key lights the partner's side.
+    void drawSplit(Arduino_GFX *g, const Session &s, uint32_t now) {
+        const SplitCfg &c = config().split;
+        const int seg = s.run().segment % kSegments, me = s.slot() & 1;
+        const SplitState &st = s.split().cur();
+        const Phase p = s.phase();
+        relayart::Flip<Arduino_GFX> f{g, me == 1};
+        relayart::stars(&f);
+        char buf[28];
+        if (p == Phase::RunEnd && seg == 0 && s.lastOutcome() == Outcome::SegClear) {
+            const uint32_t ms = now - phase_since_;
+            relayart::splitTear(&f, me, ms);
+            if (ms >= 600) {
+                g->fillRect(0, 114, 128, 14, relayart::dark);
+                snprintf(buf, sizeof(buf), "%s?!", relayart::heroName(relayart::heroForSlot(me ^ 1)));
+                textCenter(g, buf, 118, relayart::white);
+            }
+            return;
+        }
+        if (seg == 0) {
+            relayart::splitCorridor(&f, st, me, st.r[0].lamp && st.r[1].lamp ? (int)((now / 50) % 3) - 1 : 0);
+        } else {
+            relayart::splitWorld(&f, c.sec[seg], c, st, me, now);
+            relayart::splitTop(g, relayart::splitProgress(c, seg, st, 0), relayart::splitProgress(c, seg, st, 1));
+            const char *need = p == Phase::Playing ? relayart::splitNeed(st, c.sec[seg], me, buf, sizeof(buf)) : "";
+            if (*need) {
+                const int n = 6 * (int)strlen(need);
+                g->fillRect(64 - n / 2 - 2, 14, n + 3, 11, relayart::dark);
+                textCenter(g, need, 16, st.r[me].stop == SS_FALLEN ? col::BAD : relayart::white);
+            }
+        }
+        const bool hold = s.holding();
+        relayart::splitKeyBar(g, me, hold);
+        const char *hint = relayart::splitHint(st, me, seg, buf, sizeof(buf));
+        if (*hint) {
+            const int n = 6 * (int)strlen(hint);
+            if (n > 96) g->fillRect(0, 116, 128, 12, relayart::dark);  // long: no stray bits of the key bar
+            else g->fillRect(64 - n / 2 - 2, 117, n + 3, 10, relayart::dark);
+            textCenter(g, hint, 119, hold ? relayart::heroColor(relayart::heroForSlot(me)) : relayart::white);
+        }
+    }
+
+    // End of what exists of chapter 1: still apart, the seam between them.
+    void drawSplitEnd(Arduino_GFX *g, const Session &s) {
+        relayart::stars(g);
+        relayart::platform(g, 2, 94, 54);
+        relayart::platform(g, 72, 94, 54);
+        for (int y = 52; y < 92; y += 6) g->fillRect(63, y, 2, 3, relayart::mint);
+        relayart::astronaut(g, 46, 94, relayart::Hero::Nova);
+        relayart::Flip<Arduino_GFX> f{g, true};
+        relayart::astronaut(&f, 46, 94, relayart::Hero::Echo);  // faces the seam too
+        textCenter(g, "PART 1 CLEAR", 8, relayart::white);
+        textCenter(g, "SECTIONS 3-5 SOON", 21, relayart::mint);
+        char line[24];
+        const uint32_t ms = s.clearMs();  // set by the host when the RunEnd banner ends
+        const char *you = relayart::heroName(relayart::heroForSlot(s.slot()));
+        if (s.phase() == Phase::RunEnd) snprintf(line, sizeof(line), "YOU: %s", you);
+        else snprintf(line, sizeof(line), "%u:%02u  YOU: %s", (unsigned)(ms / 60000), (unsigned)(ms / 1000 % 60), you);
+        textCenter(g, line, 34, relayart::heroColor(relayart::heroForSlot(s.slot())));
+        if (s.linkLost()) {
+            textCenter(g, "PARTNER OFFLINE", 44, col::BAD);
+            drawFooter(g, "HOLD B TO LEAVE");
+            return;
+        }
+        const bool lobby = s.phase() == Phase::Lobby;
+        const bool mine = s.ready() & (1 << s.slot()), pal = s.ready() & (1 << (s.slot() ^ 1));
+        drawFooter(g, !lobby ? "WELL DONE" : mine ? (pal ? "STARTING..." : "WAIT FOR PARTNER") : "A REPLAY  B HOME");
+    }
+
     void card(Arduino_GFX *g, int y, int h) const {
         g->fillRoundRect(8, y, 112, h, 6, col::CARD);
         g->drawRoundRect(8, y, 112, h, 6, col::ACCENT);
@@ -650,6 +747,28 @@ private:
             textCenter(g, "SYNC...", 119, col::ACCENT);
             return;
         }
+        if (s.run().level == LEVEL_SPLIT && (p == Phase::Preparing || p == Phase::Countdown)) {
+            static const char *const kTitle[kSegments] = {"CHAPTER 1", "1  HOLD", "2  LET GO"};
+            static const char *const kSub[kSegments] = {"THE SPLIT", "my A key helps you", "hold - or let go?"};
+            const RunDesc &r = s.run();
+            g->fillRect(0, 30, 128, 50, relayart::dark);
+            g->drawFastHLine(0, 30, 128, relayart::steel);
+            g->drawFastHLine(0, 79, 128, relayart::steel);
+            textCenter(g, kTitle[r.segment % kSegments], 35, relayart::white);
+            textCenter(g, kSub[r.segment % kSegments], 47, relayart::mint);
+            if (p == Phase::Preparing) {
+                textCenter(g, "GET READY", 62, col::MUTED);
+            } else {
+                const int32_t left = -s.runMs(now);
+                snprintf(line, sizeof(line), "%s%d", r.attempt ? "RETRY " : r.reason != Why::None ? "RESUME " : "",
+                         left > 0 ? (int)(left / 1000 + 1) : 1);
+                textCenter(g, line, 62, relayart::white, r.attempt || r.reason != Why::None ? 1 : 2);
+            }
+            return;
+        }
+        if (s.run().level == LEVEL_SPLIT && p == Phase::RunEnd && s.lastOutcome() == Outcome::SegClear &&
+            s.run().segment == 0)
+            return;  // the corridor tears (drawn by drawSplit)
         if (p == Phase::Preparing) {
             card(g, 44, 30);
             textCenter(g, "GET READY", 55, col::TEXT);
@@ -670,7 +789,7 @@ private:
         } else if (p == Phase::RunEnd) {
             const Outcome o = s.lastOutcome();
             if(journey_ && o==Outcome::LevelClear) {
-                drawChapterScene(g,s,now,s.run().level==LEVEL_BRIDGE);
+                drawChapterScene(g,s,now,s.run().level!=LEVEL_RELAY);
                 return;
             }
             const char *w = o == Outcome::Miss ? "MISSED" : o == Outcome::Fall ? "FELL" : o == Outcome::SegClear ? "SECTION CLEAR" : "DOOR OPEN!";
@@ -689,7 +808,7 @@ private:
             textCenter(g, line, 64, col::TEXT);
             if (why != Why::Sync) textCenter(g, "A or B: READY", 78, col::MUTED);
         } else if (p == Phase::LevelClear) {
-            if(journey_) {drawChapterScene(g,s,now,s.run().level==LEVEL_BRIDGE);return;}
+            if(journey_) {drawChapterScene(g,s,now,s.run().level!=LEVEL_RELAY);return;}
             card(g, 30, 66);
             textCenter(g, "CLEAR!", 36, kGreen, 2);
             const uint32_t ms = s.clearMs();
@@ -703,7 +822,8 @@ private:
     }
 
     bool journey_=false, reconnect_attempted_=false;
-    uint32_t auto_ready_session_=0, transition_at_=0;
+    uint32_t auto_ready_session_=0, transition_at_=0, phase_since_=0;
+    uint16_t hold_epoch_=0xffff;
     Page page_ = Page::Menu;
     sys::CoopMode mode_ = sys::CoopMode::Off;
     int sel_ = 0, peer_sel_ = 0, row_ = 0;

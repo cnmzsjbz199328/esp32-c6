@@ -92,6 +92,8 @@ Decode decodeHeader(const uint8_t *d, size_t n, Header *h);
 
 // ---- payloads (fixed sizes; each has put()/get()) ----
 
+// SPLIT needs no capability bit: config v4 (version and hash) already refuses older builds,
+// and a new bit would change the frozen golden bytes.
 enum Caps : uint16_t { CAP_RELAY = 1, CAP_BRIDGE = 2 };
 constexpr uint16_t kCapsRequired = CAP_RELAY | CAP_BRIDGE;
 
@@ -190,8 +192,10 @@ struct CommitMsg {  // COMMIT, 6 bytes
 enum class In : uint8_t {
     LobbyLevel = 1, LobbySwap = 2, LobbyReady = 3, Pause = 4, PauseReady = 5,
     Catch = 6, Jump = 7, BridgeReq = 8, SyncReq = 9,
+    Hold = 10,  // SPLIT: the client's key edge; tick = the tick it takes effect, arg 1 down / 0 up
 };
-enum class Ev : uint8_t { Bridge = 1, Jump = 2 };  // host-committed bridge / host runner's jump
+// Host-committed bridge / host runner's jump / SPLIT: the host's key edge (as In::Hold)
+enum class Ev : uint8_t { Bridge = 1, Jump = 2, Hold = 3 };
 
 struct InputMsg {  // INPUT (client -> host) and EVENT (host -> client), 11 bytes
     uint8_t kind = 0;

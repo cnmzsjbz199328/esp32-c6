@@ -11,7 +11,7 @@ const GameCfg &config() {
 
 uint32_t configHash() {
     const GameCfg &c = config();
-    uint8_t buf[320];
+    uint8_t buf[1024];
     Writer w(buf, sizeof(buf));
     w.u16(kConfigVersion);
     w.u32(kTickMs);
@@ -25,6 +25,17 @@ uint32_t configHash() {
     for (int s = 0; s < kSegments; ++s) {
         w.i16(b.seg[s].length), w.u8(b.seg[s].runner_swap), w.u8(b.seg[s].ngaps);
         for (int g = 0; g < b.seg[s].ngaps; ++g) w.i16(b.seg[s].gaps[g].x), w.i16(b.seg[s].gaps[g].w), w.u8(b.seg[s].gaps[g].kind);
+    }
+    const SplitCfg &sp = c.split;
+    w.u16(sp.speed_cpx), w.u8(sp.body_px), w.u8(sp.grace_ticks), w.u8(sp.lead_ticks), w.u8(sp.idle_falls);
+    w.u8(sp.lamp_ticks), w.u16(sp.respawn_ticks), w.u16(sp.max_lag_ticks);
+    for (int s = 0; s < kSegments; ++s) {
+        w.i16(sp.sec[s].length);
+        for (int p = 0; p < 2; ++p) {
+            const SplitSide &d = sp.sec[s].side[p];
+            w.u8(d.n);
+            for (int i = 0; i < d.n && i < kMaxThings; ++i) w.i16(d.t[i].x), w.i16(d.t[i].w), w.u8(d.t[i].kind), w.u8(d.t[i].arg);
+        }
     }
     using namespace timing;
     const uint32_t t[] = {kHeartbeatMs, kPlayPingMs, kSyncPingMs, kStatePlayMs, kStateIdleMs, kLinkLostMs, kGiveUpMs,

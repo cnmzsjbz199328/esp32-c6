@@ -9,8 +9,8 @@
 |---|---|---|
 | 协议主/次版本 | 1.0（包头字节 2/3） | 主版本不同：解码即拒绝（`bad_version`），对 INVITE 回 `Reject::Version`。次版本只允许在载荷末尾追加可选字段；接收端按最小长度解码、忽略多余尾部 |
 | 游戏 ID | `0x52545344`（字节 "DSTR"） | 不同即 `Reject::Game` |
-| 关卡配置 | 版本 3，FNV-1a 哈希 `9ed99135`（`configHash()`，覆盖 `coop_config.h` 的关卡参数与 `timing::` 会话时序常量；版本 1 / `de6629fd` 是 r3 固件） | 版本或哈希任一不同即 `Reject::Config`，不勉强开局。调参必须改版本并重建两端 |
-| 能力位 | bit0 RELAY，bit1 BRIDGE，必须两者都有 | 缺少即 `Reject::Caps` |
+| 关卡配置 | 版本 4，FNV-1a 哈希 `2c851694`（`configHash()`，覆盖 `coop_config.h` 的关卡参数，含 v4 的 `SplitCfg`，与 `timing::` 会话时序常量；v3 / `9ed99135` 是 2026-12-12 至 12-18 的两端固件，v1 / `de6629fd` 是 r3 固件） | 版本或哈希任一不同即 `Reject::Config`，不勉强开局。调参必须改版本并重建两端 |
+| 能力位 | bit0 RELAY，bit1 BRIDGE，必须两者都有。v4 的 SPLIT 不加能力位：配置 v4 已拒绝旧固件，新位会改动冻结的黄金字节 | 缺少即 `Reject::Caps` |
 | 固件标识 | Hello.fw 14 字节（例 `c6-0.1.0`、`s3-0.1.0`；编译期 `COOP_BOARD_TAG` 默认 `c6`） | 仅追踪，不参与兼容判断 |
 
 黄金样例文件冻结：任何字节变化都要同时改主版本或次版本，并让两端测试都读新文件。
@@ -62,7 +62,7 @@ Hello（30）：game_id u32, config_ver u16, config_hash u32, caps u16, nonce u3
 
 STATE（39）：phase, reason（低 4 位原因、高 4 位发起暂停的 slot）, ready（bit0 主控/bit1 客户端）, level, segment, first, swap, cleared（各关通过位）, clears（本会话通关计数，回绕）, progress[2]（各关检查点段）, attempt u16, base i16, start u32, charge i16, next_ball u16, results u16（RELAY 已提交球结果，每球 2 位，球 k 在 bit 2·(k%8)）, outcome u8, nevents u8（本轮主控已发 EVENT 数）, confirmed u32, hash u32, clear_ms u32。phase：1 大厅 2 准备 3 倒计时 4 进行 5 本轮结束 6 暂停 7 通关。
 
-INPUT kind：1 换关 2 换先手 3 大厅准备 4 暂停 5 暂停中准备 6 接球结果（id = 球号，arg = dt·4 + 结果）7 跳跃 8 申请桥 9 请求重同步。EVENT kind：1 桥（tick = 生效 tick）2 主控跑者的跳跃。
+INPUT kind：1 换关 2 换先手 3 大厅准备 4 暂停 5 暂停中准备 6 接球结果（id = 球号，arg = dt·4 + 结果）7 跳跃 8 申请桥 9 请求重同步 10 SPLIT 客户端按键边沿（v4；tick = 生效 tick，arg 1 按下 / 0 松开）。EVENT kind：1 桥（tick = 生效 tick）2 主控跑者的跳跃 3 SPLIT 主控按键边沿（v4，同 INPUT 10）。
 
 样例（完整 22 行见 fixture；C++ 与 Python 两套解码器都读同一文件）：
 
@@ -133,3 +133,17 @@ Idle → Discover ⇄ Inviting / Invited → Lobby → Preparing → Countdown �
 
 主机新增 testJourney：单人 continue 不推进、双人开始、RELAY/BRIDGE/重玩顺序、
 先手交换、哈希一致；390 checks 当前全过。画面更新不修改接球/跳跃/桥的时序参数。
+
+## 11. v4 第一章 SPLIT（2026-12-19）
+
+配置升 v4 / `2c851694`，拒绝 v3。包头、载荷布局、黄金字节都没变，协议仍是 1.0。设计稿在 S3 兄弟项目 `docs/15_CHAPTER1_DESIGN.md`。这一版只有序幕和第 1、2 段，第 3–5 段与终章未做。
+
+- **关卡**：`LEVEL_SPLIT = 2`，`LEVEL_COUNT = 3`。三个段是序幕、1 HOLD、2 LET GO（`SplitCfg.sec`）。产品旅程（`setJourney(true)`）只走 SPLIT，通关后 `cleared` 清零、`swap` 翻转、从序幕重玩。RELAY 与 BRIDGE 留在诊断大厅（practice/USB 手动选关），规则与测试不变。
+- **规则**（`coop_game` 的 `splitStep`）：玩家 p 按住 A，点亮 p^1 那一侧的光板：缺口上是桥，墙柱上是墙。每侧一个自动前进的跑者（32 px/s）：亮着的墙前停下；教学缺口（arg 1）没有桥时停在边上；双人门等对方也到；序幕灯没亮够 30 tick 就停在灯下。松手后墙立刻消失，桥再撑 35 tick。掉落只影响自己：150 tick 后回到最近的旗子；对方连续 3 次没有按键边沿就停在旗子处等，对方任何一个边沿都能叫醒。两人都到段尾即本段完成。
+- **同步**：按键边沿在发生后 `lead_ticks = 12` 生效（不早于本机当前 tick，且严格晚于自己上一个边沿），两端用同一个生效 tick，所以按住多久，在两端就是多久。客户端发 INPUT 10，主控发 EVENT 10/3。两端各保留 64 tick 历史，迟到的边沿回滚重算；超出历史即重同步，不硬插。主控确认 tick = min(本地 − 输入余量 + 12, 客户端水位 + 12, 本地)，只在这个 tick 上判段尾；落后超过 50 tick 即重同步。STATE 带确认 tick 与该 tick 的状态哈希，客户端在收到相同数量 EVENT 时核对。发件箱满（边沿发不出去）也重同步。
+- **暂停与恢复**：`base` 记两个跑者最后一面旗子的序号（低字节 slot 0，高字节 slot 1，0 = 段首），恢复时两人都从自己的旗子开始。
+- **检查点**：STATE.progress[] 只有两格，SPLIT 的检查点只存在主控（`Session::progress()`）。客户端只用它显示诊断大厅，看不到 SPLIT 的检查点；断链回大厅后仍由主控从当前段重开。这是有意不改载荷布局的取舍。
+- **按住进入下一轮**：会话只认边沿，所以新的一轮开始时，屏幕页面读一次去抖后的物理按键状态，已按住就补一个按下（注入的测试按键不受影响）。
+
+主机测试（E1，UBSan）：`coop_game_test` 681 项（序幕/教学缺口/墙/桥的余量边界/重生/连掉 3 次等待/门/恢复点/0–1.6 s 反应延迟下三段都能通过/不按与一直按通不过/迟到回滚的确定性/历史与追帧上限）；`coop_session_test` 484 项（三关各两种先手、新旅程三轮、暂停从旗子恢复、客户端边沿迟到 60/300 ms 不暂停、900 ms 先重同步再通过、连按 9 s 无溢出无重同步、3 s/7 s 断链、两个方向的单向丢包；故障矩阵 100 局 10% 丢包 + 10% 重复 + 0–120 ms 延迟与 20 局 2–5 s 突发断网全部通关，三分之一是 SPLIT，哈希不一致 0）。这些是同一份核心逻辑的模拟，不是 ESP-NOW 实测，也不是双机通过。
+

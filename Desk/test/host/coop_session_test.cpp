@@ -346,7 +346,7 @@ GameResult playLevel(World &w, Dev &a, Dev &b, int level, int swap, uint32_t tim
 }
 
 void testFullGames() {
-    for (int level = 0; level < 2; ++level)
+    for (int level = 0; level < LEVEL_COUNT; ++level)
         for (int swap = 0; swap < 2; ++swap) {
             World w;
             Dev &a = w.add(0x01, 0xFFFFF000, 10 + level * 2 + swap), &b = w.add(0x02, 0x7FFFFFF0, 20 + level);
@@ -379,8 +379,7 @@ void testJourney() {
     a.s.setJourney(true);
     b.s.setJourney(true);
     a.bot.skill().auto_lobby = b.bot.skill().auto_lobby = false;
-    const int levels[] = {LEVEL_RELAY, LEVEL_BRIDGE, LEVEL_RELAY};
-    for (int round = 0; round < 3; ++round) {
+    for (int round = 0; round < 3; ++round) {  // v4: chapter 1 each time, the start swaps after a clear
         a.use_bot = b.use_bot = false;
         CHECK_EQ((int)a.s.phase(), (int)Phase::Lobby);
         const uint16_t epoch = a.s.epoch();
@@ -390,9 +389,10 @@ void testJourney() {
         CHECK_EQ(a.s.epoch(), epoch);
         b.s.lobbyReady(w.local(b));
         CHECK(w.until([&] { return a.s.phase() == Phase::Playing && b.s.phase() == Phase::Playing; }, 6000));
-        CHECK_EQ(a.s.run().level, levels[round]);
-        CHECK_EQ(b.s.run().level, levels[round]);
-        CHECK_EQ(a.s.run().first, round == 2 ? 1 : 0);
+        CHECK_EQ(a.s.run().level, LEVEL_SPLIT);
+        CHECK_EQ(b.s.run().level, LEVEL_SPLIT);
+        CHECK_EQ(a.s.run().segment, 0);  // from the prologue
+        CHECK_EQ(a.s.run().first, round % 2);
         CHECK_EQ(a.s.run().first, b.s.run().first);
         a.use_bot = b.use_bot = true;
         const int clears = a.clears;
@@ -675,7 +675,7 @@ void testLateEdges() {  // F3: a debounced key reaches the session ~55-60 ms aft
         else CHECK_MSG(fb.ball == 0 && fb.result == RES_MISS, msg);  // the r3 margin: judged MISS
     }
     // Whole games with every press delivered 55 ms late on both sides.
-    for (int level = 0; level < 2; ++level) {
+    for (int level = 0; level < LEVEL_COUNT; ++level) {
         World w;
         Dev &a = w.add(0x01, 0xFFFFF000, 113 + level), &b = w.add(0x02, 77, 113 + level);
         Bot::Skill sk;
@@ -746,6 +746,152 @@ void testMashing() {  // L1: a runner mashing the key neither overflows nor resy
     checkConsistent(a, b, "mashing");
 }
 
+
+// ---------------------------------------------------------------- SPLIT (chapter 1)
+
+// Waits until both devices play section `seg` of SPLIT.
+bool splitAt(World &w, Dev &a, Dev &b, int seg, uint32_t timeout = 60000) {
+    return w.until([&] {
+        return a.s.phase() == Phase::Playing && b.s.phase() == Phase::Playing && a.s.run().level == LEVEL_SPLIT &&
+               a.s.run().segment == seg && b.s.run().segment == seg;
+    }, timeout, 2);
+}
+
+void testSplitPause() {
+    World w;
+    Dev &a = w.add(0x01, 1000, 120), &b = w.add(0x02, 0xFFFFFF00, 120);
+    CHECK(connect(w, a, b));
+    setup(w, a, LEVEL_SPLIT, 0);
+    CHECK(splitAt(w, a, b, 2));
+    // Both runners well into section 2, past at least one flag each.
+    CHECK(w.until([&] { return a.s.split().cur().r[0].flag >= 164 && a.s.split().cur().r[1].flag >= 110; }, 30000, 2));
+    w.step(500);
+    b.s.pauseKey(w.local(b));
+    CHECK(w.until([&] { return a.s.phase() == Phase::Paused && b.s.phase() == Phase::Paused; }, 500));
+    const int16_t base = a.s.hostState().base;
+    a.use_bot = b.use_bot = false;
+    w.step(3000);
+    a.s.actionDown(w.local(a), w.local(a));
+    b.s.actionDown(w.local(b), w.local(b));
+    CHECK(w.until([&] { return a.s.phase() == Phase::Countdown && b.s.phase() == Phase::Countdown; }, 1000));
+    // Resumes at the last flags (not the section start), the same on both boards.
+    const SplitState &ha = a.s.split().cur(), &hb = b.s.split().cur();
+    CHECK(ha.r[0].flag >= 164 && ha.r[1].flag >= 110);
+    CHECK(ha.r[0].x == ha.r[0].flag * 100 && ha.r[1].x == ha.r[1].flag * 100);
+    CHECK_EQ(splitHash(ha), splitHash(hb));
+    CHECK_EQ(a.s.run().segment, 2);
+    printf("split pause: resume base 0x%04x (flags %d / %d)\n", (unsigned)(uint16_t)a.s.run().base, ha.r[0].flag,
+           ha.r[1].flag);
+    (void)base;
+    a.use_bot = b.use_bot = true;
+    CHECK(w.until([&] { return a.clears && b.clears; }, 60000, 2));
+    checkConsistent(a, b, "split pause");
+}
+
+// The client's key edges reach the host late: within the history the host rewinds and the
+// result is the same; beyond it the run is resynchronised, never judged on a guess.
+void testSplitLateHold() {
+    for (int late : {60, 300, 900}) {
+        World w;
+        Dev &a = w.add(0x01, 7, 121), &b = w.add(0x02, 0x80000000, 121);
+        CHECK(connect(w, a, b));
+        w.extra = [&](int from, int, const Bytes &p) {
+            return from == b.idx && p.size() == kHeaderLen + InputMsg::kSize && p[4] == (uint8_t)Type::Input &&
+                           p[kHeaderLen] == (uint8_t)In::Hold
+                       ? late
+                       : 0;
+        };
+        setup(w, a, LEVEL_SPLIT, 0);
+        char msg[48];
+        snprintf(msg, sizeof(msg), "split hold %d ms late", late);
+        if (late > 600) {  // too late to place: a resync first, then the link recovers
+            CHECK_MSG(w.until([&] { return a.s.stats().sync_pauses > 0; }, 60000, 2), msg);
+            CHECK_MSG(a.clears == 0, msg);
+            late = 0;
+        }
+        CHECK_MSG(w.until([&] { return a.clears && b.clears; }, 120000, 2), msg);
+        checkConsistent(a, b, msg);
+        const Stats &h = a.s.stats();
+        printf("%s: host rewinds %u, too old %u, sync pauses %u/%u, hash checks %u\n", msg,
+               (unsigned)a.s.split().rewinds(), (unsigned)h.too_old_inputs, (unsigned)h.sync_pauses,
+               (unsigned)b.s.stats().sync_pauses, (unsigned)b.s.stats().hash_checks);
+        if (late) CHECK_MSG(h.sync_pauses + b.s.stats().sync_pauses == 0, msg);
+        else CHECK_MSG(h.sync_pauses >= 1, msg);
+    }
+}
+
+void testSplitMashing() {  // the client hammers A for 9 s: no overflow, no resync, same world
+    World w;
+    Dev &a = w.add(0x01, 1, 122), &b = w.add(0x02, 2, 122);
+    CHECK(connect(w, a, b));
+    setup(w, a, LEVEL_SPLIT, 0);
+    CHECK(splitAt(w, a, b, 2));
+    b.use_bot = false;
+    const uint64_t t0 = w.t;
+    bool down = false;
+    while (w.t - t0 < 9000) {
+        if (b.s.phase() == Phase::Playing) {
+            down = !down;
+            if (down) b.s.actionDown(w.local(b), w.local(b));
+            else b.s.actionUp(w.local(b), w.local(b));
+        }
+        w.step(30);
+    }
+    CHECK_EQ(b.s.stats().too_old_inputs + a.s.stats().too_old_inputs, 0);
+    CHECK_EQ(b.s.stats().rel_overflow + a.s.stats().rel_overflow, 0);
+    CHECK_EQ(a.s.stats().sync_pauses + b.s.stats().sync_pauses, 0);
+    CHECK(b.s.split().edges() <= SplitRun::kMaxEdges);
+    checkConsistent(a, b, "split mashing");
+    CHECK(b.s.stats().hash_checks > 20);
+    b.use_bot = true;
+    CHECK(w.until([&] { return a.clears && b.clears; }, 90000, 2));
+}
+
+void testSplitLinkLoss() {
+    World w;
+    Dev &a = w.add(0x01, 1000, 123), &b = w.add(0x02, 0xFFFF0000, 123);
+    CHECK(connect(w, a, b));
+    setup(w, a, LEVEL_SPLIT, 1);
+    CHECK(splitAt(w, a, b, 1));
+    w.step(1500);
+    w.down = true;  // 3 s: LINK LOST, both ready again, the section goes on
+    w.step(3000);
+    CHECK(a.s.phase() == Phase::Paused && a.s.pauseWhy() == Why::Link);
+    w.down = false;
+    CHECK(w.until([&] { return a.s.phase() == Phase::Playing && b.s.phase() == Phase::Playing; }, 8000));
+    CHECK_EQ(a.s.run().segment, 1);
+    CHECK(splitAt(w, a, b, 2));
+    w.down = true;  // 7 s: back to the lobby with the checkpoint kept (host side)
+    w.step(7200);
+    CHECK(a.s.phase() == Phase::Lobby && b.s.phase() == Phase::Lobby);
+    CHECK_EQ(a.clears + b.clears, 0);
+    w.down = false;
+    CHECK(w.until([&] { return a.s.phase() == Phase::Playing; }, 8000));
+    CHECK_EQ(a.s.run().level, LEVEL_SPLIT);
+    CHECK_EQ(a.s.run().segment, 2);  // the current section again, not the prologue
+    CHECK(w.until([&] { return a.clears && b.clears; }, 90000, 2));
+    checkConsistent(a, b, "split link loss");
+}
+
+void testSplitOneWay(bool host_to_client) {  // a frozen client is never judged
+    World w;
+    Dev &a = w.add(0x01, 0x00001000, 124), &b = w.add(0x02, 0x7FFFFFF0, 124);
+    CHECK(connect(w, a, b));
+    setup(w, a, LEVEL_SPLIT, 0);
+    CHECK(splitAt(w, a, b, 2));
+    w.step(2000);
+    if (host_to_client) w.drop = [](int from, int to, const Bytes &) { return from == 0 && to == 1; };
+    else w.drop = [](int from, int to, const Bytes &) { return from == 1 && to == 0; };
+    w.step(3500);
+    char msg[48];
+    snprintf(msg, sizeof(msg), "split one-way %s", host_to_client ? "host->client" : "client->host");
+    CHECK_MSG(a.s.phase() == Phase::Paused || a.s.phase() == Phase::Preparing, msg);
+    CHECK_MSG(a.clears == 0, msg);
+    w.drop = nullptr;
+    CHECK_MSG(w.until([&] { return a.clears && b.clears; }, 90000, 2), msg);
+    checkConsistent(a, b, msg);
+}
+
 // ---------------------------------------------------------------- fault matrix
 
 struct Tally {
@@ -770,7 +916,7 @@ void stress(const char *name, int games, double loss, double dup, int dmax, bool
         const uint32_t sp0 = a.s.stats().sync_pauses + b.s.stats().sync_pauses;
         const uint32_t ll0 = a.s.stats().link_lost + b.s.stats().link_lost;
         const int ca = a.clears, cb = b.clears;
-        setup(w, g % 2 ? b : a, g % 2, (g / 2) % 2);
+        setup(w, g % 2 ? b : a, g % LEVEL_COUNT, (g / 2) % 2);
         const uint64_t t0 = w.t;
         uint64_t burst_at = 0, burst_len = 0;
         if (bursts) burst_at = t0 + 5000 + w.rng.range(0, 15000), burst_len = (uint64_t)w.rng.range(2000, 5000);
@@ -849,6 +995,12 @@ int main(int argc, char **argv) {
     testLateBridgeRequest();
     testClearDuringLinkDrop();
     testMashing();
+    testSplitPause();
+    testSplitLateHold();
+    testSplitMashing();
+    testSplitLinkLoss();
+    testSplitOneWay(true);
+    testSplitOneWay(false);
     if (!quick) {
         testRelWrap();
         testFaultMatrix();
