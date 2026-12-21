@@ -5,6 +5,9 @@
 // and catch-up bounds, retry positions.
 #include <stdio.h>
 
+#include <utility>
+#include <vector>
+
 #include "../../DeskOS/src/core/coop/coop_game.h"
 #include "test_util.h"
 
@@ -215,10 +218,247 @@ void bridgeTests() {
     CHECK_EQ(bridgeY(s), 0);
 }
 
+
+// ---------------------------------------------------------------- SPLIT
+
+// Plays one section with two splitWant() callers: player p follows what the partner's runner
+// needs, `delay[p]` ticks late, and each edge takes effect lead ticks after it happened (as the
+// session does). Returns the tick both runners were done, or 0.
+struct SplitPlay {
+    uint32_t done = 0;
+    int falls[2] = {0, 0}, presses[2] = {0, 0};
+    uint32_t waits = 0;  // ticks some runner spent waiting for a key after repeated falls
+};
+SplitPlay splitPlay(int seg, int d0, int d1, uint32_t limit, bool hold_always = false, bool never = false) {
+    const SplitCfg &c = config().split;
+    SplitRun r;
+    r.reset(seg, 0);
+    const int delay[2] = {d0, d1};
+    std::vector<uint8_t> want[2];
+    bool held[2] = {false, false};
+    uint32_t last[2] = {0, 0};
+    SplitPlay out;
+    for (uint32_t t = 0; t < limit; ++t) {
+        for (int p = 0; p < 2; ++p) {
+            want[p].push_back(splitWant(seg, r.cur(), p ^ 1));
+            bool w = (int)want[p].size() > delay[p] ? want[p][want[p].size() - 1 - delay[p]] : false;
+            if (hold_always) w = true;
+            if (never) w = false;
+            if (w != held[p]) {
+                uint32_t e = t + c.lead_ticks;
+                if (last[p] && e <= last[p]) e = last[p] + 1;
+                CHECK(r.addEdge(e, (uint8_t)p, w));
+                last[p] = e;
+                held[p] = w;
+                if (w) ++out.presses[p];
+            }
+        }
+        r.advanceTo(t + 1);
+        if (r.cur().r[0].stop == SS_WAIT || r.cur().r[1].stop == SS_WAIT) ++out.waits;
+        if (r.cur().done) {
+            out.done = r.cur().end_tick;
+            break;
+        }
+    }
+    out.falls[0] = r.cur().r[0].falls, out.falls[1] = r.cur().r[1].falls;
+    return out;
+}
+
+void splitTests() {
+    const SplitCfg &c = config().split;
+    // Layout sanity: every side ordered, inside the section, gaps have width, flags exist.
+    for (int g = 0; g < kSegments; ++g)
+        for (int p = 0; p < 2; ++p) {
+            const SplitSide &d = c.sec[g].side[p];
+            CHECK(d.n > 0 && d.n <= kMaxThings);
+            for (int i = 0; i < d.n; ++i) {
+                CHECK(d.t[i].x > 0 && d.t[i].x + d.t[i].w < c.sec[g].length);
+                if (i) CHECK(d.t[i].x > d.t[i - 1].x);
+                if (d.t[i].kind == SK_GAP) CHECK(d.t[i].w > 0);
+            }
+        }
+    const int8_t none[2] = {-1, -1};
+    auto stepN = [&](int seg, SplitState &s, int n, int8_t h0 = -1, int8_t h1 = -1) {
+        const int8_t e[2] = {h0, h1};
+        splitStep(seg, s, e);
+        for (int i = 1; i < n; ++i) splitStep(seg, s, none);
+    };
+    // Section 1 teaches: without a bridge the runner waits at the edge and never falls.
+    {
+        SplitState s;
+        splitStart(1, 0, &s);
+        stepN(1, s, 2000);
+        CHECK_EQ(s.r[0].stop, SS_EDGE);
+        CHECK_EQ(s.r[1].stop, SS_EDGE);
+        CHECK(s.r[0].x / 100 + c.body_px < 70 && s.r[1].x / 100 + c.body_px < 130);
+        CHECK_EQ(s.r[0].falls + s.r[1].falls, 0);
+        // ECHO holds (player 1 lights side 0): NOVA crosses; the light is ECHO's, not NOVA's.
+        stepN(1, s, 1, -1, 1);
+        CHECK(s.r[0].lit && !s.r[1].lit);
+        stepN(1, s, 200);
+        CHECK(s.r[0].x / 100 > 98);
+        CHECK_EQ(s.r[0].falls, 0);
+    }
+    // Releasing on a bridge: it stands for grace_ticks, then the runner falls (only that runner).
+    {
+        SplitState s;
+        splitStart(1, 0, &s);
+        stepN(1, s, 1, -1, 1);
+        uint32_t t = 0;
+        while (s.r[0].x < 80 * 100 && t++ < 2000) splitStep(1, s, none);  // centre over the gap (70..98)
+        stepN(1, s, 1, -1, 0);                                            // ECHO lets go
+        stepN(1, s, c.grace_ticks - 1);
+        CHECK(s.r[0].stop != SS_FALLEN);
+        CHECK(splitBridge(s.r[0]));
+        stepN(1, s, 1);
+        CHECK_EQ(s.r[0].stop, SS_FALLEN);
+        CHECK_EQ(s.r[1].falls, 0);  // the partner is not affected
+        CHECK_EQ(s.r[0].flag, 10);
+        stepN(1, s, c.respawn_ticks - 1);
+        CHECK_EQ(s.r[0].stop, SS_FALLEN);
+        stepN(1, s, 1);
+        CHECK(s.r[0].stop == SS_WALK && s.r[0].x == 10 * 100);  // back at its last flag
+    }
+    // Pressing again within the grace keeps the bridge.
+    {
+        SplitState s;
+        splitStart(1, 0, &s);
+        stepN(1, s, 1, -1, 1);
+        while (s.r[0].x < 75 * 100) splitStep(1, s, none);
+        stepN(1, s, 1, -1, 0);
+        stepN(1, s, c.grace_ticks - 2);
+        stepN(1, s, 1, -1, 1);
+        stepN(1, s, 200);
+        CHECK_EQ(s.r[0].falls, 0);
+    }
+    // A lit wall stops the runner; it vanishes the moment the partner lets go.
+    {
+        SplitState s;
+        splitStart(2, 0, &s);
+        stepN(2, s, 600, -1, 1);  // ECHO holds all the time: NOVA meets the wall at 70
+        CHECK_EQ(s.r[0].stop, SS_WALL);
+        CHECK(s.r[0].x / 100 + c.body_px < 70);
+        stepN(2, s, 1, -1, 0);
+        CHECK_EQ(s.r[0].stop, SS_WALK);
+        // A wall that lights up when the runner already overlaps it does not push it back.
+        SplitState o;
+        splitStart(2, 0, &o);
+        while (o.r[0].x / 100 + c.body_px < 72) splitStep(2, o, none);
+        stepN(2, o, 5, -1, 1);
+        CHECK_EQ(o.r[0].stop, SS_WALK);
+    }
+    // Nobody presses: at most idle_falls falls, then the runner waits at its flag; one partner
+    // edge sends it on.
+    {
+        SplitState s;
+        splitStart(2, 0, &s);
+        stepN(2, s, 6000);
+        CHECK_EQ(s.r[1].falls, c.idle_falls);  // ECHO's first gap is at 70
+        CHECK_EQ(s.r[1].stop, SS_WAIT);
+        CHECK_EQ(s.r[0].falls, c.idle_falls);  // NOVA: no wall without light, then the gap at 124
+        stepN(2, s, 1, 1, -1);                 // NOVA's key wakes ECHO
+        CHECK_EQ(s.r[1].stop, SS_WALK);
+        CHECK_EQ(s.r[0].stop, SS_WAIT);
+    }
+    // Prologue: each runner stops under its lamp until the partner lit it for lamp_ticks.
+    {
+        SplitState s;
+        splitStart(0, 0, &s);
+        stepN(0, s, 400);
+        CHECK(s.r[0].stop == SS_LAMP && s.r[1].stop == SS_LAMP);
+        stepN(0, s, 1, 1, -1);  // NOVA holds: ECHO's lamp
+        stepN(0, s, c.lamp_ticks - 2);
+        stepN(0, s, 1, 0, -1);  // one tick short
+        CHECK(!s.r[1].lamp);
+        stepN(0, s, 1, 1, -1);
+        stepN(0, s, c.lamp_ticks);
+        CHECK(s.r[1].lamp && !s.r[0].lamp);
+        stepN(0, s, 200);
+        CHECK_EQ(s.r[1].stop, SS_DONE);
+        CHECK(!s.done);
+        stepN(0, s, 1, -1, 1);
+        stepN(0, s, 300);
+        CHECK(s.done && s.end_tick > 0);
+    }
+    // The door for both in section 1 opens only when the other runner is there too.
+    {
+        SplitState s;
+        splitStart(1, 0, &s);
+        stepN(1, s, 1, 1, 1);  // both hold: no walls in section 1
+        stepN(1, s, 700);
+        CHECK(s.r[0].x / 100 + c.body_px <= 180 || s.r[1].x / 100 + c.body_px >= 175);
+        CHECK_EQ(s.r[0].falls + s.r[1].falls, 0);
+    }
+    // Resume points: the last flags, side 1 in the high byte.
+    {
+        SplitState s, t;
+        splitStart(2, 0, &s);
+        s.r[0].flag = 288, s.r[1].flag = 110;
+        const int16_t b = splitBase(2, s);
+        CHECK_EQ(b, 3 | 2 << 8);
+        splitStart(2, b, &t);
+        CHECK(t.r[0].x == 288 * 100 && t.r[1].x == 110 * 100 && t.r[0].flag == 288);
+        splitStart(2, 0, &t);
+        CHECK_EQ(splitBase(2, t), 0);
+    }
+    // Every section can be played to the end by two followers, slow or quick; and it cannot be
+    // played by never pressing or (except section 1) by always holding.
+    const int delays[] = {0, 25, 80, 120, 160};
+    for (int g = 0; g < kSegments; ++g) {
+        for (int d : delays) {
+            const SplitPlay a = splitPlay(g, d, d, 12000), b = splitPlay(g, d / 2, d, 12000);
+            char m[48];
+            snprintf(m, sizeof(m), "section %d delay %d", g, d);
+            CHECK_MSG(a.done && b.done, m);
+            if (d <= 80) CHECK_MSG(a.falls[0] + a.falls[1] == 0, m);
+            printf("split section %d delay %3d ms: %5.1f s, falls %d/%d, presses %d/%d\n", g, d * 10,
+                   a.done / 100.0, a.falls[0], a.falls[1], a.presses[0], a.presses[1]);
+        }
+        const SplitPlay n = splitPlay(g, 0, 0, 12000, false, true);
+        CHECK(!n.done);
+        CHECK(n.falls[0] <= c.idle_falls && n.falls[1] <= c.idle_falls);
+        const SplitPlay h = splitPlay(g, 0, 0, 12000, true, false);
+        CHECK(g == 2 ? !h.done : h.done);
+    }
+    // Determinism: late edges (inside the history) give the same result as edges on time.
+    {
+        SplitRun a, b;
+        a.reset(2, 0), b.reset(2, 0);
+        uint32_t rng = 12345;
+        std::vector<std::pair<uint32_t, int>> ev;
+        for (uint32_t t = 20; t < 3000; t += 20 + (rng = rng * 1664525u + 1013904223u) % 60) ev.push_back({t, (int)(rng >> 16) & 1});
+        bool h[2] = {false, false};
+        for (auto &e : ev) {  // on time
+            a.advanceTo(e.first);
+            h[e.second] = !h[e.second];
+            CHECK(a.addEdge(e.first, (uint8_t)e.second, h[e.second]));
+        }
+        a.advanceTo(3200);
+        CHECK_EQ(a.rewinds(), 0);
+        h[0] = h[1] = false;
+        for (auto &e : ev) {
+            b.advanceTo(e.first + 30);  // 30 ticks late
+            h[e.second] = !h[e.second];
+            CHECK(b.addEdge(e.first, (uint8_t)e.second, h[e.second]));
+        }
+        b.advanceTo(3200);
+        CHECK_EQ(splitHash(a.cur()), splitHash(b.cur()));
+        CHECK(b.rewinds() > 50);
+        CHECK(!b.addEdge(3200 - SplitRun::kHistory, 0, true));  // beyond the history
+        CHECK(b.edges() <= SplitRun::kMaxEdges);                // old edges were dropped as it filled
+        SplitState x;
+        CHECK(b.stateAt(3190, &x) && x.tick == 3190);
+        CHECK(!b.stateAt(3100, &x));
+        CHECK(!b.advanceTo(5000, 50));  // catch-up limit
+        CHECK_EQ(b.cur().tick, 3250);
+    }
+}
+
 }  // namespace
 
 int main() {
     relayTests();
     bridgeTests();
+    splitTests();
     return test_report("coop_game_test");
 }

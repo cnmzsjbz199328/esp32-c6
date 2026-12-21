@@ -20,6 +20,7 @@ public:
         uint16_t ready_delay_ms = 400; // lobby / pause readiness
         bool auto_lobby = true;        // false: the bot only readies after its partner did
         uint16_t deliver_delay_ms = 0;  // a press reaches the session this long after its edge (debounce + loop)
+        uint16_t call_delay_ms = 400;   // SPLIT: partner's need -> this bot's key (a call-out and a reaction)
     };
     void begin(uint32_t seed, const Skill &skill);
     void tick(Session &s, uint32_t now);
@@ -43,7 +44,12 @@ private:
     uint32_t presses_ = 0;
     bool pend_ = false;          // a press waiting for delivery
     uint32_t pend_edge_ = 0;
+    bool pend_up_ = false;       // SPLIT: the waiting edge is a release
+    uint16_t split_epoch_ = 0xffff;
+    bool split_want_ = false;
+    uint32_t split_since_ = 0;
     void press(Session &s, uint32_t edge, uint32_t now);
+    void deliver(Session &s, bool up, uint32_t edge, uint32_t now);
 };
 
 }  // namespace coop

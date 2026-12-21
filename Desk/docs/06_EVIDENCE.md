@@ -486,3 +486,22 @@ API2增加progress/busy/breathe/flash/stop，颜色/frac/周期/count有限值�
 ## 2026-12-12 · 双星接力 co-op P0–P5（E1 / E2，S3 双机待验）
 
 实现、测试、烧录与全部失败记录见 [43](43_COOP_EVIDENCE.md)；协议契约 [42](42_COOP_PROTOCOL.md)；S3 指南 [41](41_S3_COOP_PORTING_GUIDE.md)；遗留风险 16 的 R-COOP-*。本节只作索引，不重复数据。附带修正：`:smoke` 的 settings 检查改为 schema 2（P-IDLE 起的陈旧断言，基线 10/11 → 11/11）。
+
+## 2026-12-13 至 12-15 · 电源与唤醒体验（E1 / E2；与 S3 同轮）
+
+完整证据、玩家操作表、哈希与回滚写在 S3 仓库 `docs/13_POWER_UX_EVIDENCE.md`（审核与根因在 `docs/12`），日志在 S3 仓库 `logs/power_ux_20261213/`。本节只列 C6 的要点。
+
+- 9319345 / 33b2bd1：USB 主机（3 s 内有 SOF）在时不浅睡，只熄屏；唤醒先亮灯、亮屏，再恢复 Wi-Fi；极短唤醒按压不再吞掉下一次按键；`:power-test sleep [1-60]|idle-sleep`；启动时间线进入 `:power-status`。真实空闲 30 min 两次都被拦下（`light sleep held off`）。
+- **82c8915：浅睡唤醒后背光亮、画面黑（C6-6）**。SDK 的 `CONFIG_ESP_SLEEP_GPIO_RESET_WORKAROUND=y` 在浅睡时隔离所有焊盘，LCD RST/CS 等输出因此悬空。修复：浅睡前对 LCD、背光、SD 片选和 LED 数据共 8 个输出清除 `SLP_SEL`；`:power-status` 读回 `sleep_isolated`（首次睡眠前 0xbf，睡眠后 0x00）。修复前用户 3 次目视都是黑画面（CPU、按键、LED、网页仍在工作）；修复后 1 次目视为正常桌面。**12-09 一节的“唤醒恢复”用的是画布截图，截图看不到面板，不能作为画面证据**；本文件第 120 行的无响应和 power-on 复位可能同源，未确定。
+- ffc6481 `:power-test keep <hex>`（诊断，开机恢复 0xff）；17063ed 睡前 flush，使 `[POWER] light sleep` 行完整。
+- 设备：`Desk/test/power_usb_test.py` r2 16/17、r3 18/19（睡前行被截断）、r4 19/19；`power_sleep_usb_trials.py` 10 次浸泡全部按时唤醒、0x00、122 ms，但串口有 2 次失效（入睡时端口断开，需要复位）；`power_wifi_resume.py` 显示唤醒后 3.04–3.10 s Wi-Fi 恢复。
+- 板上 app `01ebf12efd08e4ca5240b1278905b48c6f33b85255e97e8428b6fa98704dfaa9`（17063ed）只写入 app0，回读一致，NVS 和文件系统保留。
+- 待用户：自然浅睡后用 PLUS 和 BOOT 唤醒的画面目视；PWR（ECJ23001）插 USB 长按和电池下的行为（插 USB 短按无反应，1 次）。
+- 用户离开后（2026-12-15，自主）：**d50b28f：浅睡后 USB 串口只收不发（C6-7）**。IDF 在浅睡中关掉 USB Serial/JTAG；Mac 有时在睡眠中复位端口、重新枚举，之后 HWCDC 已提交的包丢了 WR_DONE（`EP1_CONF.data_free=0`，IN 端点 1 为空，state 1），主机一直轮询，设备一直 NAK，只能复位。OpenOCD 在失效现场写一次 WR_DONE 即不复位恢复。固件现在检测到这一状态持续 300 ms 就自动补发，并在 `:power-status` 中计 `usj_kicks`。修复前，端口复位 6 次全部失效；修复后 58 次强制睡眠中端口复位 7 次，全部自行恢复，每次 `usj_kicks` 恰好加 1，其余 51 次计数不变。
+- **10c5316**：`otaConfirmIfPending()` 原先每帧都映射、解除映射 otadata，改为每次开机只读一次。起因：一次 OpenOCD 只读探测期间出现 IDF 断言 `spi_flash_munmap: invalid handle, or handle already unmapped`（调用链来自 loopTask 栈：`loop` → `otaConfirmIfPending` → `read_otadata`），原因未确定。之后不再对运行中的 C6 挂 OpenOCD；接 GDB 时 OpenOCD 会做 JTAG CPU 复位。
+- 板上 app 现为 `f80676ed3602609b02e4ad4e70c65f53aec1252d2a0c4633f09833c348ac3e52`（10c5316，只写 app0，回读一致，备份 4917a1c9…）。`power_usb_test.py` 19/19，主机测试全过。
+- 用户在场（2026-12-15 18:00 至 12-16 00:25 ACDT）：自然浅睡后 PLUS、BOOT 各唤醒 1 次，“马上亮，画面正常”，`cause=7`、亮屏 122 ms、`sleep_isolated=0x00`。两次浅睡都由 Mac 睡眠引起：Mac 只睡 65 s，C6 就入睡，醒来后串口和 Wi-Fi 都没了，直到按键。12-15 23:00 拔插 USB 2 s 未复位：这块 C6 接着电池。
+- **c5c3eb8 / 0b7a409：接电脑常亮（用户需求）**。USB 主机在、屏幕亮着时，每帧刷新最后操作时间：亮屏不自动熄、不浅睡；主机消失即从此刻重新计时，Mac 打盹不再让空闲已久的板子立刻浅睡；主机回来不点亮黑屏。第一版在主机回来时亮屏，Mac 睡眠时约每 15 min 的后台唤醒反复点亮屏幕，整夜大部分时间亮着，用户于是选了 0b7a409 的规则。加速空闲测试（`:power-test off|idle-sleep`）在下一次按键前不受此规则影响；`:power-status` 增加 `usb_keep_lit`。真实空闲 12.7 min 一直 `stage=0`；`power_usb_test.py` 20/20（两版各一次）。
+- **主机侧发现（C6-9）**：强制睡眠中打开端口，macOS 复位端口并给睡着的 C6 分配地址，约 8 s 内失败 8 次后判定 “persistent enumeration failures”，禁用该口，直到重插；板子本身正常。固件无法修复。4800b19 把 `power_usb_test.py` 中“睡眠中跑 esptool”改为可选（`--esptool-in-sleep`），端口不回来时如实记录。
+- 板上 app 现为 `652003e5786fab398a6db58caf01f2df897ccea7f26a423874d269200234aaca`（0b7a409，2026-12-16 00:20 ACDT 只写 app0，回读一致，备份 9a2a01fa…；中间版 fddf7ddc…（c5c3eb8）于 12-15 22:56 写入，备份 4e688e44…）。主机测试全过。证据目录：S3 仓库 `logs/power_ux_20261213/human-r8`、`usblit-r9`、`usblit-r10`。
+- 先前记录的“串口停滞约 8 分钟后自行恢复”，以及一次 655 s 的写入，是 Mac 维护睡眠（`pmset -g log` 时刻吻合），不是 C6 的问题。

@@ -9,6 +9,8 @@
 #include <Arduino.h>
 #include <esp_heap_caps.h>
 #include <esp_ota_ops.h>
+#include <esp_rtc_time.h>
+#include <esp_timer.h>
 #include <math.h>
 #include <stdarg.h>
 #include <freertos/FreeRTOS.h>
@@ -35,6 +37,7 @@
 #include "src/sys/web.h"
 #include "src/ui/screens.h"
 #include "src/ui/ui.h"
+#include "src/ui/ui_power.h"
 
 // The Lua parser and nested pcalls need more than the default 8 KB; sized with
 // LUAI_MAXCCALLS (24) at ~700-900 B per level, measured with tools/stack_probe.py.
@@ -50,6 +53,15 @@ bool s_reset_failed = false;
 char s_line[640];  // ":crx" carries up to 250 packet bytes as hex
 size_t s_line_len = 0;
 bool s_in_line = false;
+// Boot timeline for ":power-status": a power-on happens before any host listens.
+// RTC values are "since power" only after a power-on reset (a USB/JTAG chip
+// reset does not clear the RTC timer); differences between stages always hold.
+struct BootTimes { int reset; unsigned setup, led, lcd, ready; } s_boot = {};
+void printBootTimes() {
+    Serial.printf("[BOOT] reset=%d rtc_since_power_valid=%d setup=%u ms; after setup: first LED +%u ms, "
+                  "first screen +%u ms, launcher +%u ms\n", s_boot.reset, s_boot.reset == ESP_RST_POWERON,
+                  s_boot.setup, s_boot.led - s_boot.setup, s_boot.lcd - s_boot.setup, s_boot.ready - s_boot.setup);
+}
 
 void printMem(const char *tag) {
     Serial.printf("[MEM] %s free=%u max_alloc=%u min_free=%u loop_stack_free=%u\n", tag,
@@ -64,7 +76,9 @@ void help() {
         "[help] keys: a/b click, A/B long, d/u = A down/up, D/U = B down/up\n"
         "[help] s screenshot, m memory, l list apps, p perf now, h help\n"
         "[help] :launch <id>  :stop  :home  :uninstall <id> [keep]  :addtoken <sha256hex>\n"
-        "[help] :power-status  :power-test off|sleep (accelerated, sleep uses 2s timer wake)\n"
+        "[help] :power-status  :power-test off|sleep [s]|idle-sleep (sleep: forced, timer wake 2s or s;\n"
+        "[help]   idle-sleep: normal policy, no timer wake; a USB host keeps the board out of light sleep;\n"
+        "[help]   keep <hex>: outputs driven through sleep, diagnostic, 0xff at boot)\n"
         "[help] :led  :ledfx <marker N|progress P|busy|flash ok|flash bad|alert|breathe|off>\n"
         "[help] :wifi <hexssid> <hexpass>  :panic  :hang (boot-guard tests)  :fs  :smoke (H3 self-check)\n"
         "[help] :coop open|practice|radio|serial|stop|status|invite <mac12>|accept|decline|level|swap|ready|autoplay on|off\n"
@@ -262,8 +276,15 @@ void lineCommand(char *cmd) {
     if (arg) *arg++ = 0;
     if (strcmp(cmd, "power-status") == 0) {
         ui::powerStatus();
+        printBootTimes();
     } else if (strcmp(cmd, "power-test") == 0 && arg) {
-        if (!strcmp(arg, "off") || !strcmp(arg, "sleep")) ui::powerTest(!strcmp(arg, "sleep"));
+        unsigned secs = 0;
+        if (!strcmp(arg, "off")) ui::powerTest(false);
+        else if (!strcmp(arg, "sleep")) ui::powerTestSleep(2);
+        else if (sscanf(arg, "sleep %u", &secs) == 1 && secs >= 1 && secs <= 60) ui::powerTestSleep(secs);
+        else if (!strcmp(arg, "idle-sleep")) ui::powerTestIdleSleep();
+        else if (sscanf(arg, "keep %x", &secs) == 1) ui::powerTestKeep(secs);
+        else Serial.println("[POWER] usage: :power-test off|sleep [1-60]|idle-sleep|keep <hex>");
     } else if (strcmp(cmd, "led") == 0) {
         auto r = hal::ledsRead();
         const char *names[] = {"app", "system", "feedback", "alert"};
@@ -522,6 +543,10 @@ void setup() {
     // loop() reserves 2-5 ms for HTTP/background work every iteration (a quarter
     // of the frame time after frames longer than 40 ms).
     vTaskPrioritySet(nullptr, 2);
+    // Milliseconds since the chip reset (RTC timer): includes ROM, bootloader and
+    // app start-up, which millis() misses. The PWR key's own delay is hardware.
+    auto since_reset_ms = [] { return (unsigned)(esp_rtc_get_time_us() / 1000); };
+    const unsigned r_setup = since_reset_ms(), app_ms = (unsigned)(esp_timer_get_time() / 1000);
     // Logging must never stall the device when no host reads the USB port:
     // a 4 KB buffer absorbs bursts, and a zero timeout drops what does not fit.
     Serial.setTxBufferSize(4096);
@@ -533,12 +558,16 @@ void setup() {
     hal::ledsMax(sys::settingsGet().led_max);
     hal::ledFx(hal::LED_FEEDBACK, {desk::Fx::Progress, desk::kLedSelect, desk::kLvlDim, 0, 32768, 0, 0, 0});
     hal::ledsShow(millis());
+    const unsigned r_led = since_reset_ms();
     hal::displayBegin();
     Arduino_GFX *g = hal::gfx();
     g->fillScreen(ui::col::BG);
     ui::textCenter(g, "C6 DESK", 50, ui::col::ACCENT, 2);
     ui::textCenter(g, sys::kFirmwareVersion, 72, ui::col::MUTED);
+    ui::textCenter(g, "STARTING...", 96, ui::col::TEXT);
     hal::flush();
+    hal::backlight(sys::settingsGet().brightness);  // the saved brightness from the first frame
+    const unsigned r_lcd = since_reset_ms();
 
     hal::buttonsBegin();
     safeModeHold();
@@ -595,6 +624,9 @@ void setup() {
     hal::ledBootDone(millis());
     printMem("ready");
     Serial.printf("[BOOT] ready in %lu ms\n", (unsigned long)(millis() - t0));
+    s_boot = {(int)esp_reset_reason(), r_setup, r_led, r_lcd, since_reset_ms()};
+    Serial.printf("[BOOT] app start-up %u ms before setup\n", app_ms);
+    printBootTimes();
     help();
 }
 

@@ -1,4 +1,5 @@
-// Star Relay game rules: RELAY catch judging and the BRIDGE fixed-step runner.
+// Star Relay game rules: RELAY catch judging, the BRIDGE fixed-step runner and the
+// SPLIT (chapter 1) two-runner world.
 // Deterministic integer logic only (same result on every device). Times are
 // "run ms" or ticks (kTickMs) since the start of the current run.
 #pragma once
@@ -105,6 +106,73 @@ private:
     uint32_t jumps_[kMaxJumps];
     uint32_t bridges_[kMaxBridges];
     int njumps_ = 0, nbridges_ = 0;
+    uint32_t rewinds_ = 0;
+};
+
+// ---------------------------------------------------------------- SPLIT
+
+// Player p's key lights the panels of side p^1 (the partner's world). Each side has one runner
+// that walks on its own; it stops at a lit wall, at a teaching gap without a bridge, at a door
+// for both (until the partner is there too) and at an unlit prologue lamp.
+enum SplitStop : uint8_t {
+    SS_WALK = 0, SS_EDGE = 1, SS_WALL = 2, SS_SYNC = 3, SS_LAMP = 4, SS_FALLEN = 5, SS_WAIT = 6, SS_DONE = 7,
+};
+struct SplitRunner {
+    int32_t x = 0;         // centre, 1/100 px from the section start
+    int16_t flag = 0;      // px of the respawn flag (0 = the section start)
+    uint8_t stop = SS_WALK;
+    uint8_t lit = 0;       // the partner holds: this side's panels exist
+    uint8_t lamp = 0;      // lit for lamp_ticks at least once (prologue lamp stays lit)
+    uint8_t idle = 0;      // falls since the partner's last key edge
+    uint16_t dark = 0x7fff;  // ticks since the light went out (saturating), 0 while lit
+    uint16_t lit_for = 0;  // ticks lit without a break (saturating)
+    uint16_t t = 0;        // fallen: ticks until the respawn
+    uint16_t falls = 0;
+};
+struct SplitState {
+    uint32_t tick = 0;           // ticks simulated so far (state at the start of this tick)
+    uint8_t hold[2] = {0, 0};    // [player] holds A
+    SplitRunner r[2];            // [side]
+    uint8_t done = 0;            // both runners reached the section end
+    uint32_t end_tick = 0;
+};
+bool splitBridge(const SplitRunner &q);  // a bridge stands on this side now (lit or within the grace)
+uint32_t splitHash(const SplitState &s);
+// Resume point: per side the 1-based index of its last flag (0 = section start), side 1 in the high byte.
+int16_t splitBase(int seg, const SplitState &s);
+void splitStart(int seg, int16_t base, SplitState *s);
+// One fixed step. edge[p]: player p's key edge effective at s.tick (-1 none, 0 up, 1 down).
+void splitStep(int seg, SplitState &s, const int8_t edge[2]);
+// What the runner on `side` needs from its partner's key now, judged from that side only (the
+// call-out of the practice bot and of the host tools; a person can do better).
+bool splitWant(int seg, const SplitState &s, int side);
+
+class SplitRun {
+public:
+    static constexpr int kHistory = 64;
+    static constexpr int kMaxEdges = 64;  // edges older than the history are dropped when it fills
+    void reset(int seg, int16_t base);
+    bool advanceTo(uint32_t tick, uint32_t max_steps = 0xffffffff);
+    // false: older than the history (caller must resynchronise) or no room.
+    bool addEdge(uint32_t tick, uint8_t player, bool down);
+    const SplitState &cur() const { return cur_; }
+    bool stateAt(uint32_t tick, SplitState *out) const;
+    int seg() const { return seg_; }
+    int edges() const { return nedges_; }
+    uint32_t rewinds() const { return rewinds_; }
+
+private:
+    struct Edge {
+        uint32_t tick;
+        uint8_t player, down;
+    };
+    bool rewindTo(uint32_t tick);
+    void prune();
+    int seg_ = 0;
+    SplitState cur_;
+    SplitState hist_[kHistory];
+    Edge edges_[kMaxEdges];
+    int nedges_ = 0;
     uint32_t rewinds_ = 0;
 };
 

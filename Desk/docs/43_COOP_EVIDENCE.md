@@ -1,5 +1,7 @@
 # 43 · 双星接力：实现、证据与未验矩阵
 
+> 当前更新：UX 配置 v3 已烧录两端，真实 ESP-NOW 配对/开局/暂停/退出/再连已有关键观察；见 §7f。原轮无线脚本整体失败保留，完整真人 P6 仍待验。历史正文按其固件版本解读。
+
 日期：2026-12-12（Australia/Adelaide）。范围：计划 [40](40_COOP_GAME_EXECUTION_PLAN.md) 的 P0–P5。
 **结论口径：C6 单机已验证范围（E1 主机/编译 + E2 C6 实测）+ S3 双机全部待验（PENDING）。** 不是联机通过。独立复核：[44](44_COOP_P0_P5_REVIEW.md)，结论"可以提交，带遗留"，无必须修复，建议修复 F1–F4。
 
@@ -187,3 +189,167 @@ coop_session_test（两个/三个 Session，独立回绕时钟 `0xFFFFF000`/`0x7
 | 安全：配对密钥、加密/认证 | 未实现 | v1 明确不加密（42 §2，R-COOP-AUTH） |
 | 后续关卡（风洞、双城机关、护送火种、双核守卫） | 未开始 | 按 40 不阻塞首版 |
 | 独立复核 | 已做（44） | 可以提交，带遗留；F1–F4 建议修复、L1–L9 低风险，另行处理 |
+
+## 7c. S3 接入前板型标签修正（2026-12-12，E1）
+
+基线 feat/miniapp-platform@325a641；仅原有未跟踪 AGENTS.md，保留。
+Hello.fw 改为编译期 COOP_BOARD_TAG（默认 c6，S3 构建传 s3）加版本；
+搜索列表严格识别 c6-/s3-，未知显示 ?。fw 仅追踪，未修改 core/coop、
+wire、配置 v2/bbbdba54，不触发协议/配置升级。
+
+C6 主机全套通过，Python 黄金样例 15 正/7 负通过；原始日志保存在
+兄弟项目 esp32-s3-085/logs/board_tag_{host,golden}_20261212.txt。
+本轮主机未枚举 USB 串口；未烧录 C6，也未获得新的 E2 或双机证据。
+板上 r5 的身份与哈希仅沿用 §7a 历史记录，尚未本轮读回。
+
+### 板型标签两端重建补充（E1）
+
+C6 新 app 1 944 672 B、Chip ID 13，SHA-256
+06e05ca1abc5facbe1d9f3320a85e705f2542d1971d454fdad06a64d91e735d5；
+日志 logs/coop_board_tag_build_20261212.txt。S3 新 app 1 047 040 B、
+Chip ID 9，SHA-256 a9615348ae45cd8ea6437f6dd39e230970c28bbf513fcbfac82e269d8749843b。
+两端 core 树仍 dadf6913790504a26885ccdea2087887989f272ecb51d2e18d21e521ee3b75d1，
+协议 1.0/配置 v2/bbbdba54。两端均未本轮烧录；没有 USB 目标端口。
+S3 专用单板脚本与前台双串口捕获已准备，设备待验。
+可执行清单在兄弟项目 docs/03_BENCH_RUNBOOK.md，证据 docs/04_EVIDENCE.md。
+未据此更新 P6 为通过，也未覆盖 r5 历史记录。
+
+## 7d. S3 首次上板与单板关键检查（E2，2026-12-12）
+
+兄弟项目 main@466d1df（S1 7822520、S2 部分 4648cc3、S3 466d1df）。
+设备实际识别为 ESP32-S3-PICO-1 rev v0.2，STA 10:51:db:39:7f:60，
+端口 /dev/cu.usbmodem21201；Flash/PSRAM 各 8 388 608 B。
+先整片备份 8 MB（忽略目录），再首次写 S3 自己的 merged（Chip ID 9）。
+首次写入后的校验因执行者过早打开另一串口读取而中止（exit 2），日志保留；
+未重复写入。独占串口执行 verify-flash 全 8 MB digest matched（exit 0），
+随后 :info 可读。失败和争用读取原文均在 S3 logs/s1_20261212_connected/。
+
+S3 烧录 app SHA-256 a9615348ae45cd8ea6437f6dd39e230970c28bbf513fcbfac82e269d8749843b；
+merged d9a0b636d51b80574acc6434e814e25e6209b1c1758bfe68638e921602242241。
+共享核心 dadf6913790504a26885ccdea2087887989f272ecb51d2e18d21e521ee3b75d1，
+协议 1.0 / 配置 v2/bbbdba54，Hello s3-0.1.0。
+
+- S3 practice + autoplay，RELAY/BRIDGE × swap0/1 全通关，时间 15 948 / 16 012 /
+  39 465 / 39 434 ms，全 record=practice；设备都是客户端、板内机器人主控。
+  104 CPF 窗口，各页序号连续，最低全窗口 29.56 FPS；57 个未暂停 playing 窗口
+  最低 29.91 FPS；render max 1.481 ms、flush max 8.261 ms。无复位、无 duo。
+- USB peer 原工具 27/27，包含设备为主控的握手/COMMIT、静默断链与恢复等。
+- 注入 B 暂停/电量保持/继续/B 长按退出、单板 radio 信道6借出/关闭，9/9。
+- LED show 观测最大 1.678 ms；S3 输入路径预算约 51.4 ms，保留显式 70 ms。
+  这是估算，不是实体按键窗口末端验收；RF 干扰下调度仍待验。
+- 新 S3 脚本首次因软链接路径导致辅助模块导入失败（尚未串口操作）；修正路径后
+  新目录运行一次。原失败 logs/s3_practice_20261212_first-result.txt 保留。
+
+原始证据均在兄弟项目 logs/s3_practice_20261212_pathfix/、s3_usb_peer_20261212_first/、
+s3_smoke_20261212/；汇总 docs/05_DEVICE_EVIDENCE.md，执行单 docs/03_BENCH_RUNBOOK.md。
+C6 本轮未接入、未重刷，板上 r5 仍只沿用 §7a 历史记录。
+S3 LCD 物理四边、逐键、灯方向/GRB、PWR/电池关机与真人手感待用户。
+**P6 仍待验：这些全部是单板，不是 ESP-NOW 双机通过。** 不覆盖以前的失败或未验记录。
+
+## 7e. 已批准 UX 优化实施（进行中，2026-12-12）
+
+S3 用户已认可设计并授权实施/烧录；计划见兄弟项目 docs/07_IMPLEMENTATION_PLAN.md。
+核心新增可选 journey，配置 v3/9ed99135，格式不变；旧 v2/r5 须重建重刷才能配对。
+首轮 E1：S3 logs/ux_v2/core-host-first.txt，host 全套通过，session 390 项、0 失败；
+新增双人继续门槛/顺序推进/先手交换。此时尚未新版本上板，不追认旧 E2 为新 UX 证据。
+
+## 7f. UX v3 已烧录两端，真实无线关键流程留证（2026-12-12，E1/E2）
+
+实现/原生像素稿/证据汇总在兄弟项目 docs/07、08。C6 源码提交 8847aa5/f730618；
+S3 实现 c4d000a/6412ea9。增加共享 ui/coop_art.h，总计 27 个只读复用文件。
+核心 389f6731d1cd9acf40f6bc003c96197eb3c64348cc1a71a9dcab07f305004308，
+配置 v3/9ed99135，wire1.0 未变；旧 v2/r5 不能混用。
+
+两板完整8MB先备份；从板上旧app读回确认 C6 的确是r5（306319bf…7d9178），
+两板分区各自一致。只写 otadata/app0 后，r2文字/日志修订只写app0；所有写入哈希校验通过。
+最终板上 C6 app 1 949 728 B，Chip ID13，SHA-256
+9505573df0a764f4c1edca25eb9dbd61a33938c862170e5ed852bdd34f122689；
+S3 app 1 106 592 B，Chip ID9，SHA-256
+965d5324c478ca1a1e20ff71d07467242fa2e26209dc4a0031370be64e16f5dd。
+证据 logs/coop_ux_v2_build_{first,r2}_20261212.txt、coop_ux_v2_flash_r2_20261212.txt；
+完整双板备份与NVS只留S3的忽略目录，未提交任何凭据。
+
+E1：host全套通过，session390检查（新增旅程门槛/推进/先手交换），黄金15正7负通过。
+C6首次全量编译3条 FastLED PARLIO废弃API警告；非项目源码告警，不隐藏。
+E2 r1（同一核心，r2仅session日志/重玩短文案）：S3四组合practice全过、104个CPF序号连续、
+最低29.56FPS；旅程RELAY→A继续→BRIDGE→重玩换先手13/13；桌面设置17/17，
+AP起停/无线借出恢复/熄屏/首按仅唤醒/NVS重启保持。USB对端两端各27/27。
+C6 smoke11/11，原Dino/Plane版本不变；最终r2机身GAMES入口与单次B退出回归7/7。
+Desk/test/coop_device_test.py已适应直接搜索路径，借出时改用串口判断，截图保存本轮OUT。
+
+**真实ESP-NOW新证据**：独立文件 `logs/coop_ux_v2_radio_first_c6_20261212.log`
+与S3 `logs/ux_v2/radio-first/s3/serial.log` 对应。两端session1718555152，开局epoch2、
+暂停epoch3、恢复epoch4；再连新session978135348/epoch2；真实双向rx_queued增长、
+S3较小MAC主控，C6 RTT约5–10ms。观察到拒绝重邀、首次确认后自动倒计时、暂停/双方恢复、
+一次B退出及对方BYE、记住伙伴后自动重连、退出C6连回Laban/IP192.168.0.108且AP off。
+没有开启autoplay、没有 :crx、没有关卡通关/duo成绩。这是RF流程，不是完整真人双机验收。
+
+**失败原样保留**：无线脚本16个功能断言PASS后，末项把启动帮助文字 `autoplay on|off`
+误匹配成开启autoplay，原轮exit1；随后清理已关闭的端口又报PortNotOpenError，
+未生成results.json。原脚本/两端原文/result/异常全在S3 logs/ux_v2/radio-first，
+不重跑掩盖，不将整轮改判为17/17。独立原文核查 independent-log-audit.json 证明
+实际 `[COOP] autoplay on` 与 `result ... record=duo` 行均0；最终两端off/idle另行读回。
+
+P6仍未完成：真人两关两先手完整通关、按键手感/灯观感、真实掉电/重启/干扰与长测待验。
+S3手机正向配网正在等待用户输入凭据；AP起停证据不能代替路由器联网验收。
+历史§7/41中的“尚无空中收包”只描述旧轮次，当前关键项以本节为准，原失败不覆盖。
+
+### S3 Wi-Fi 正向补充（最终r2，E2）
+
+用户随后主动提供 Laban 凭据，S3 经 USB 单次配置成功，密码未回显/未写脚本或日志。
+IP192.168.0.111，重启后自动重连，游戏借出/归还后恢复 STA、AP off，8/8、exit0；
+证据兄弟项目 logs/ux_v2/wifi-positive-first/。未改变固件，最终 app/hash 仍为上表r2。
+只有手机网页表单交互继续待验，不能以USB测试代替；用户的“暂不方便手机”不再意味着
+S3 无法联网。源码/文档/日志扫描无所提供密码的匹配，不提交凭据。
+
+## 7g. 固定双主角与关卡连续性（2026-12-13）
+
+用户要求审核并实施固定角色/自然关卡承接。审核发现旧UI形象取决于本机/同伴，
+同一玩家在两端换色；BRIDGE建桥者缺少肖像，跨关仍是通用卡片拼接。
+源提交4ca7c1c：固定slot0=NOVA青色天线、slot1=ECHO琥珀背包，YOU不决定造型；
+相同角色跨关/职责交换/重玩不变；通电舱门→汇合→桥区入场，建桥者保留肖像。
+416b05c补充等待页离线提示。仅UI/绘制变更，核心hash仍389f6731…004308，
+协议1.0/配置v3/9ed99135不变。完整审核计划/截图在S3兄弟项目docs/09、10。
+
+E1：新增像素51/51、原会话390项和主机全套通过。首次像素测试16失败，因比较区
+含跳跃抬臂触及的颈部行；修正为头盔真实边界后通过，原失败日志保留。
+E2：S3板内旅程24/24，含PNG取色验证同一角色在RELAY/转场/建桥/跑/重玩不换身份；
+61个CPF窗口0–60连续，最低31.0FPS，无重启。均为practice，不是双机通过。
+第一构建真实无线身份11/11：S3本机NOVA与C6对方NOVA同色，反向ECHO亦然；
+session1229020215，开局epoch2/暂停epoch3，真实收包/无autoplay/无duo通关。
+原文分别在S3 logs/continuity_20261213/journey-first 和radio-identity-first。
+
+两板完整8MB先备份，仅增量app0，第一构建均写入并校验通过：
+C6 1,951,856 B、Chip13、SHA35cfc2a2671cdf28820022dd7e72b94fd166ade76aa623439b0ecf9837b12eb4；
+S3 1,108,016 B、Chip9、SHA740f553c8093ccff076d08ecc0075ff0fa2d76fb1f2f339c7330277b8fa32c41。
+
+收尾r2：S3已写入1,108,064 B，SHA1f1b993452f62c6f9885276bd8c74472cff691042487725c7c97144279cbca43；
+C6候选1,951,504 B，SHA8011bd87c1b63caf93e93aaaac8f6c104bab0a0b35033b9f3d5efd9103ca7674，
+连接阶段No serial data received，退出2，未写。USB仍枚举、串口/HTTP无响应，
+一次usb-reset诊断也未恢复；原因未知，不推断为此次渲染缺陷或睡眠。
+在核对失败前启动的radio-identity-r2亦因C6无状态失败，1项0过，原样保留；
+第一轮11/11不改写成最终r2通过。已请求用户PLUS唤醒或BOOT重插，再核对身份补写。
+
+真人连续冒险是否自然、实体观感、完整两关双角色与旧硬件待验项仍待用户；
+不以截图/练习或局部无线身份检查代签完整P6。失败原文均在S3 logs/continuity_20261213。
+
+## 7h. 第一章 SPLIT 第 1、2 段（2026-12-19，E1；已刷两板，真实无线 USB 注入检查通过；人工双机待做）
+
+用户 12-18 认同重做关卡（S3 兄弟项目 docs/15），12-19 批准先做第 1、2 段并刷两块板。共享核心配置升 v4 / `2c851694`（协议 1.0 与黄金字节不变），规则与同步见 [42 §11](42_COOP_PROTOCOL.md)。
+
+E1：`bash Desk/test/run_host_tests.sh` 全过（第一次跑时 `coop_wire_test` 4 项失败：给 SPLIT 加的能力位改动了 Hello 黄金样例；已撤掉能力位，原因与取舍记在 42 §1）。规则模拟里出现过一处差一错误（桥只撑 34 tick），已改成 35 tick，并加了边界测试。像素帧由 S3 兄弟项目 `tools/chapter1/frames.cpp` 用同一份美术与规则在主机上画出，不是设备截图。
+
+刷写与设备检查（详见 S3 兄弟项目 docs/16 与 `logs/chapter1_20261219/`）：
+
+- 另加了提交 7474954：串口结果行原来把 SPLIT 记成 `bridge`，现在写 `level=split`。
+- 两块板刷的都是 r3 镜像，各自先整片备份，只写 app0，并独立回读核对：
+  - C6：a714a73e…，1,972,704 B，Chip 13，刷前 app 为 652003e5…，与预期一致。
+  - S3：e0d36d1b…。
+- C6 第一次刷前检查失败：Mac 维护睡眠，C6 进入浅睡，esptool 收不到数据，没有写入任何内容。用户按 PLUS 唤醒后重做，通过。
+- 真实 ESP-NOW、串口注入按键（无机器人、无自动操作、不打到通关）：`radio_split.py` 23/23 通过。
+  - 双方打印 v4/2c851694，S3 为主机，产品入口直接进入 SPLIT 序章。
+  - 不按、只有一方按住时都停在序章，双方都按住才进入第 1 段。
+  - 暂停、续玩、离开、自动重连都正常，C6 恢复了原来的 Wi-Fi。
+  - 第 1 段客户端做了 110 次哈希比对，0 次不一致。
+- 以上不是人工双机验收：两人亲手玩、观感与难度仍待用户完成。
+

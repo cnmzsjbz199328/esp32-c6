@@ -22,18 +22,30 @@ int32_t Bot::uniform(int32_t lo, int32_t hi) { return hi <= lo ? lo : lo + (int3
 
 void Bot::press(Session &s, uint32_t edge, uint32_t now) {
     ++presses_;
+    deliver(s, false, edge, now);
+}
+
+void Bot::deliver(Session &s, bool up, uint32_t edge, uint32_t now) {
+    if (pend_) {  // one edge at a time, in order
+        pend_ = false;
+        if (pend_up_) s.actionUp(pend_edge_, now);
+        else s.actionDown(pend_edge_, now);
+    }
     if (!sk_.deliver_delay_ms) {
-        s.actionDown(edge, now);
+        if (up) s.actionUp(edge, now);
+        else s.actionDown(edge, now);
         return;
     }
     pend_ = true;  // delivered later with its original edge time, like a debounced key
+    pend_up_ = up;
     pend_edge_ = edge;
 }
 
 void Bot::tick(Session &s, uint32_t now) {
     if (pend_ && now - pend_edge_ >= sk_.deliver_delay_ms) {
         pend_ = false;
-        s.actionDown(pend_edge_, now);
+        if (pend_up_) s.actionUp(pend_edge_, now);
+        else s.actionDown(pend_edge_, now);
     }
     const Phase p = s.phase();
     if (p == Phase::Invited) {
@@ -61,6 +73,25 @@ void Bot::tick(Session &s, uint32_t now) {
     if (p != Phase::Playing || s.frozen() || s.linkLost()) return;
     const RunDesc &r = s.run();
     const int32_t rms = s.runMs(now);
+    if (r.level == LEVEL_SPLIT) {
+        // My key serves the partner's runner: follow what it needs, call_delay_ms late.
+        if (split_epoch_ != r.epoch) {
+            split_epoch_ = r.epoch;
+            split_want_ = false;
+            split_since_ = now;
+        }
+        const bool want = splitWant(r.segment, s.split().cur(), s.slot() ^ 1);
+        if (want != split_want_) {
+            split_want_ = want;
+            split_since_ = now;
+        }
+        const bool held = pend_ ? !pend_up_ : s.holding();
+        if (held != split_want_ && now - split_since_ >= sk_.call_delay_ms) {
+            if (split_want_) ++presses_;
+            deliver(s, !split_want_, now, now);
+        }
+        return;
+    }
     if (r.level == LEVEL_RELAY) {
         const uint32_t k = s.judge().nextBall();
         if (s.resolved() < k) return;

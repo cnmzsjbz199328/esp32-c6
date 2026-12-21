@@ -127,6 +127,13 @@ void otaBootReport() {
 }
 
 void otaConfirmIfPending() {
+    // The caller runs every frame. Reading the state maps the otadata flash page
+    // and unmaps it again (a cache stop each time), so read it once per boot: it
+    // only changes through this call or a new OTA, which reboots. 2026-12-15: an
+    // IDF assert in spi_flash_munmap hit this per-frame read (cause undetermined).
+    static bool s_checked = false;
+    if (s_checked) return;
+    s_checked = true;
     esp_ota_img_states_t s;
     if (esp_ota_get_state_partition(esp_ota_get_running_partition(), &s) == ESP_OK && s == ESP_OTA_IMG_PENDING_VERIFY) {
         const esp_err_t e = esp_ota_mark_app_valid_cancel_rollback();

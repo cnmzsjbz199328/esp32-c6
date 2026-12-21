@@ -43,5 +43,8 @@ void coopStatus();                        // one "[COOP] status ..." line
 // through the same Session calls as the keys. Logged; never physical-key evidence.
 void coopAutoplay(bool on);
 bool coopAutoplaying();
+void coopJourney(bool on);  // product itinerary; diagnostic modes default off
+bool coopJourneyEnabled();
+bool coopForgetPal();
 
 }  // namespace sys

@@ -14,6 +14,11 @@
 #include "settings.h"
 #include "web.h"
 
+// Informational Hello label only; the game/protocol configuration is unchanged.
+#ifndef COOP_BOARD_TAG
+#define COOP_BOARD_TAG "c6"
+#endif
+
 namespace sys {
 
 namespace {
@@ -33,6 +38,7 @@ volatile CoopMode s_mode = CoopMode::Off;
 CoopLinkStats s_ls = {};
 coop::Session s_player, s_partner;  // s_partner: practice bot only
 coop::Bot s_bot, s_auto;
+bool s_journey = false;
 bool s_autoplay = false, s_covered = false, s_withdrawn = false;
 uint16_t s_cover_epoch = 0;
 coop::Mac s_self = {}, s_pal = {};
@@ -176,7 +182,7 @@ bool coopStart(CoopMode mode, char *err, size_t cap) {
     if (mode == CoopMode::Off) return true;
     const uint32_t now = millis();
     esp_read_mac(s_self.b, ESP_MAC_WIFI_STA);
-    snprintf(s_fw, sizeof(s_fw), "c6-%s", kFirmwareVersion);
+    snprintf(s_fw, sizeof(s_fw), "%s-%s", COOP_BOARD_TAG, kFirmwareVersion);
     if (!s_rx) s_rx = xQueueCreate(kRxDepth, sizeof(RxPkt));
     if (!s_rx) {
         snprintf(err, cap, "out of memory");
@@ -184,7 +190,7 @@ bool coopStart(CoopMode mode, char *err, size_t cap) {
     }
     xQueueReset(s_rx);
     s_loop_r = s_loop_n = 0;
-    s_have_pal = nvsGetBlob("coop_pal", s_pal.b, 6);
+    s_have_pal = nvsGetBlob("coop_pal", s_pal.b, 6) && !s_pal.zero();
     coop::Transport *t = &s_serial_link;
     if (mode == CoopMode::Radio) {
         if (!netAcquireRadio(kCoopChannel, err, cap)) return false;
@@ -216,6 +222,7 @@ bool coopStart(CoopMode mode, char *err, size_t cap) {
         s_partner.startDiscovery(now);
         s_auto_invite = true;
     }
+    s_journey = false;
     s_player.begin(s_self, esp_random(), s_fw, t, now);
     // C6 key path: 25 ms debounce + 5 ms polling + up to one loop pass before ui::loop
     // hands the edge to the session (render ~3 ms, flush ~12 ms, LEDs ~3 ms, 5 ms yield):
@@ -252,6 +259,7 @@ void coopStop(const char *why) {
     s_player.reset();
     s_partner.reset();
     s_auto_invite = false;
+    s_journey = false;
     s_autoplay = false;
     s_covered = false;
     s_loop_r = s_loop_n = 0;
@@ -352,7 +360,9 @@ bool coopLoop(uint32_t now) {
             // Only a real radio partner makes a two-player result; practice and the
             // USB test link are labelled as what they are.
             const char *rec = s_mode == CoopMode::Radio ? "duo" : s_mode == CoopMode::Practice ? "practice" : "serial-sim";
-            Serial.printf("[COOP] result level=%s time_ms=%ld record=%s\n", n.a ? "bridge" : "relay", (long)n.b, rec);
+            static const char *const kLevel[coop::LEVEL_COUNT] = {"relay", "bridge", "split"};
+            const char *lv = (unsigned)n.a < (unsigned)coop::LEVEL_COUNT ? kLevel[n.a] : "?";
+            Serial.printf("[COOP] result level=%s time_ms=%ld record=%s\n", lv, (long)n.b, rec);
         }
     }
     const bool changed = s_player.phase() != before || s_player.epoch() != epoch;
@@ -383,6 +393,21 @@ void coopAutoplay(bool on) {
 }
 
 bool coopAutoplaying() { return s_autoplay; }
+void coopJourney(bool on) {
+    s_journey = on;
+    s_player.setJourney(on);
+    s_partner.setJourney(on);
+    Serial.printf("[COOP] journey %s\n", on ? "on" : "off");
+}
+bool coopJourneyEnabled() { return s_journey; }
+bool coopForgetPal() {
+    if (s_mode != CoopMode::Off) return false;
+    const uint8_t empty[6] = {};
+    if (!nvsPutBlob("coop_pal", empty, sizeof(empty))) return false;
+    s_have_pal = false;
+    s_pal = {};
+    return true;
+}
 
 bool coopHoldsRadio() { return s_mode == CoopMode::Radio; }
 
@@ -394,9 +419,9 @@ void coopStatus() {
     const coop::Session &s = s_player;
     const coop::Stats &st = s.stats();
     const coop::RunDesc &r = s.run();
-    Serial.printf("[COOP] status mode=%s phase=%s host=%d slot=%u epoch=%u link_lost=%d rtt=%u off=%ld level=%u seg=%u "
+    Serial.printf("[COOP] status mode=%s phase=%s host=%d slot=%u epoch=%u session=%u link_lost=%d rtt=%u off=%ld level=%u seg=%u "
                   "attempt=%u charge=%d resolved=%u peers=%d\n",
-                  coopModeName(s_mode), coop::phaseName(s.phase()), s.isHost(), s.slot(), s.epoch(), s.linkLost(),
+                  coopModeName(s_mode), coop::phaseName(s.phase()), s.isHost(), s.slot(), s.epoch(), (unsigned)s.session(), s.linkLost(),
                   (unsigned)s.rtt(), (long)s.offset(), r.level, r.segment, r.attempt, s.charge(),
                   (unsigned)s.resolved(), s.peerCount());
     Serial.printf("[COOP] stats rx=%u tx=%u dec_short=%u dec_long=%u dec_magic=%u dec_version=%u dec_len=%u dec_type=%u "
